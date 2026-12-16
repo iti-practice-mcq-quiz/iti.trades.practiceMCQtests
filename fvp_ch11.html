@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 11 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 11</h1>
+        <p>Process of wine preparation & canning, defects in canned foods & food safety standards</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const quizData = {
+            "Set 1: Wine Preparation Basics": [
+                { q: "1. वाईन (Wine) प्रामुख्याने कशाच्या किण्वनातून (Fermentation) तयार केली जाते? (What is wine primarily produced from through fermentation?)", options: ["द्राक्षे किंवा इतर फळांचा रस (Grapes or other fruit juices)", "दूध (Milk)", "मोहरीचे तेल (Mustard oil)", "मीठ पाणी (Brine)"], ans: 0 },
+                { q: "2. वाईन तयार करण्यासाठी कोणता सूक्ष्मजीव (Yeast) वापरला जातो? (Which microorganism is used for wine fermentation?)", options: ["सॅकॅरोमायसेस सेरेव्हिसिया (Saccharomyces cerevisiae)", "ॲसिटोबॅक्टर ॲसिटी (Acetobacter aceti)", "लॅक्टोबॅसिलस (Lactobacillus)", "साल्मोनेला (Salmonella)"], ans: 0 },
+                { q: "3. वाईन निर्मितीमध्ये साखरेचे रूपांतर कशामध्ये होते? (What is sugar converted into during wine fermentation?)", options: ["इथाइल अल्कोहोल आणि कार्बन डायऑक्साइड (Ethyl alcohol and carbon dioxide)", "ॲसिटिक ॲसिड आणि ऑक्सिजन (Acetic acid and oxygen)", "स्टार्च आणि पाणी (Starch and water)", "चरबी आणि प्रथिने (Fats and proteins)"], ans: 0 },
+                { q: "4. वाईन तयार करण्यासाठी द्राक्षाच्या रसाचा आदर्श ब्रिक्स (TSS / °Brix) किती असावा? (What should be the ideal TSS / °Brix of grape juice for wine making?)", options: ["5° – 8° Brix", "20° – 24° Brix", "45° – 50° Brix", "65° – 70° Brix"], ans: 1 },
+                { q: "5. वाईन किण्वनापूर्वी द्राक्षाच्या रसात कोणते रसायन मिसळून अनावश्यक सूक्ष्मजीव नष्ट केले जातात? (Which chemical is added to grape must before fermentation to inhibit wild yeast and bacteria?)", options: ["पोटॅशियम मेटाबायसल्फाइट - KMS (Potassium metabisulfite - KMS)", "सोडियम क्लोराईड (Sodium chloride)", "कॅल्शियम कार्बोनेट (Calcium carbonate)", "बोरिक ॲसिड (Boric acid)"], ans: 0 },
+                { q: "6. वाईन तयार करण्यासाठी कुस्करलेल्या द्राक्षाच्या लगद्याला काय म्हणतात? (What is the crushed grape pulp/juice used for wine making called?)", options: ["मस्ट (Must)", "ब्राइन (Brine)", "सिरप (Syrup)", "व्हे (Whey)"], ans: 0 },
+                { q: "7. रेड वाईन (Red Wine) बनवताना लाल रंग कशामुळे येतो? (What gives red wine its red color?)", options: ["काळ्या द्राक्षांच्या साली (Skins of black/red grapes)", "कृत्रिम रंग (Artificial color)", "हळद (Turmeric)", "सफरचंदाच्या बिया (Apple seeds)"], ans: 0 },
+                { q: "8. व्हाईट वाईन (White Wine) बनवताना द्राक्षाच्या साली कधी काढल्या जातात? (When are grape skins removed while making white wine?)", options: ["किण्वन सुरू होण्यापूर्वीच (Before fermentation starts)", "बाटलीत भरल्यानंतर (After bottling)", "एक वर्षानंतर (After one year)", "कधीच काढत नाहीत (Never removed)"], ans: 0 },
+                { q: "9. वाईन किण्वनासाठी आदर्श तापमान किती असते? (What is the ideal temperature range for wine fermentation?)", options: ["20°C – 28°C", "0°C – 4°C", "60°C – 70°C", "90°C – 100°C"], ans: 0 },
+                { q: "10. किण्वन पूर्ण झाल्यावर तळाशी साचलेला गाळ वेगळा करून स्वच्छ वाईन काढण्याच्या प्रक्रियेला काय म्हणतात? (What is the process of siphoning clear wine off the sediment/lees called?)", options: ["रॅकिंग (Racking)", "ब्लँचिंग (Blanching)", "पीलिंग (Peeling)", "सल्फ्युरिंग (Sulfuring)"], ans: 0 }
+            ],
+            "Set 2: Wine Clarification, Aging & Types": [
+                { q: "11. वाईन स्वच्छ आणि पारदर्शक करण्यासाठी (Clarification/Fining) कोणता पदार्थ वापरला जातो? (Which fining agent is used to clarify wine?)", options: ["बेंटोनाइट किंवा जिलेटिन (Bentonite or gelatin)", "वाळू (Sand)", "साखर (Sugar)", "मीठ (Salt)"], ans: 0 },
+                { q: "12. वाईनची चव आणि सुगंध सुधारण्यासाठी तिला लाकडी पिंपात (Oak barrels) साठवून ठेवण्याच्या प्रक्रियेला काय म्हणतात? (What is the process of storing wine in oak barrels to improve flavor and aroma called?)", options: ["एजिंग / मॅच्युरेशन (Aging / Maturation)", "फ्रीझिंग (Freezing)", "कॅनिंग (Canning)", "ड्रायिंग (Drying)"], ans: 0 },
+                { q: "13. ज्या वाईनमध्ये साखर पूर्णपणे आंबवून अल्कोहोलमध्ये रूपांतरित केलेली असते, तिला काय म्हणतात? (What is wine called when almost all sugar has been fermented into alcohol?)", options: ["ड्राय वाईन (Dry wine)", "स्वीट वाईन (Sweet wine)", "स्पार्कलिंग वाईन (Sparkling wine)", "फोर्टिफाइड वाईन (Fortified wine)"], ans: 0 },
+                { q: "14. 'शॅम्पेन' (Champagne) हा कोणत्या वाईनचा प्रकार आहे? (Champagne is a type of which wine?)", options: ["स्पार्कलिंग वाईन - कार्बन डायऑक्साइडयुक्त (Sparkling wine)", "रेड ड्राय वाईन (Red dry wine)", "व्हिनेगर (Vinegar)", "सायडर (Cider)"], ans: 0 },
+                { q: "15. ज्या वाईनमध्ये ब्रँडीसारखे अतिरिक्त अल्कोहोल मिसळले जाते, तिला काय म्हणतात? (What is wine called when extra distilled spirit/brandy is added to it?)", options: ["फोर्टिफाइड वाईन (Fortified wine)", "टेबल वाईन (Table wine)", "नॉन-अल्कोहोलिक वाईन (Non-alcoholic wine)", "ऑर्गेनिक वाईन (Organic wine)"], ans: 0 },
+                { q: "16. टेबल वाईनमध्ये अल्कोहोलचे प्रमाण सामान्यतः किती असते? (What is the typical alcohol percentage in table wine?)", options: ["8% – 14%", "1% – 2%", "30% – 40%", "50% – 60%"], ans: 0 },
+                { q: "17. सफरचंदाच्या रसापासून बनवलेल्या सौम्य मद्याला काय म्हणतात? (What is fermented alcoholic beverage made from apple juice called?)", options: ["सायडर (Cider)", "पेरी (Perry)", "बिअर (Beer)", "रम (Rum)"], ans: 0 },
+                { q: "18. वाईनमध्ये जर हवा (ऑक्सिजन) गेली तर तिचे रूपांतर कशामध्ये होते? (What happens if wine is exposed to air/oxygen?)", options: ["व्हिनेगरमध्ये - आंबट होते (It turns into vinegar / turns sour)", "गोड होते (It becomes sweeter)", "गोठते (It freezes)", "रंग निळा होतो (It turns blue)"], ans: 0 },
+                { q: "19. वाईन बाटलीत भरल्यानंतर कॉर्क लावलेल्या बाटल्या कशा ठेवल्या जातात? (How are corked wine bottles stored?)", options: ["आडव्या स्थितीत - कॉर्क ओला राहण्यासाठी (Horizontally, to keep the cork moist)", "उलट्या (Upside down)", "उन्हात (In sunlight)", "फ्रीझरमध्ये (In freezer)"], ans: 0 },
+                { q: "20. वाईन किण्वन टाकीमध्ये हवा आत येऊ न देता CO2 बाहेर जाण्यासाठी कोणते उपकरण लावतात? (Which device allows CO2 to escape from a fermentation tank without letting air in?)", options: ["एअर लॉक / फर्मेंटेशन लॉक (Air lock / Fermentation lock)", "थर्मामीटर (Thermometer)", "रिफ्रॅक्टोमीटर (Refractometer)", "सेफ्टी व्हॉल्व्ह (Safety valve)"], ans: 0 }
+            ],
+                        "Set 3: Canning Process Basics": [
+                { q: "21. कॅनिंग (Canning) प्रक्रियेचा शोध कोणी लावला? (Who invented the canning process?)", options: ["निकोलस ॲपर्ट (Nicolas Appert)", "लुई पाश्चर (Louis Pasteur)", "पीटर ड्युरंड (Peter Durand)", "अलेक्झांडर फ्लेमिंग (Alexander Fleming)"], ans: 0 },
+                { q: "22. निकोलस ॲपर्ट यांना काय म्हणून ओळखले जाते? (What is Nicolas Appert known as?)", options: ["फादर ऑफ कॅनिंग (Father of Canning)", "फादर ऑफ कॉम्प्युटर (Father of Computer)", "फादर ऑफ ॲग्रिकल्चर (Father of Agriculture)", "फादर ऑफ केमिस्ट्री (Father of Chemistry)"], ans: 0 },
+                { q: "23. टिन कॅन (Tin Can) चे पेटंट कोणी घेतले? (Who patented the tin-plated iron can for food preservation?)", options: ["पीटर ड्युरंड (Peter Durand)", "निकोलस ॲपर्ट (Nicolas Appert)", "जेम्स वॉट (James Watt)", "थॉमस एडिसन (Thomas Edison)"], ans: 0 },
+                { q: "24. कॅनिंग प्रक्रियेत अन्न खराब न होण्यासाठी मुख्यत्वे कशाचा वापर केला जातो? (What is the primary principle used in canning to preserve food?)", options: ["हवाबंद डब्यात भरून उष्णतेने निर्जंतुकीकरण करणे (Hermetic sealing and heat sterilization)", "फक्त मीठ लावणे (Only salting)", "उन्हात वाळवणे (Sun drying)", "गोठवणे (Freezing)"], ans: 0 },
+                { q: "25. फळे व भाज्या कॅनिंग करण्यापूर्वी उकळत्या पाण्यात किंवा वाफेत थोडा वेळ ठेवण्याच्या क्रियेला काय म्हणतात? (What is the process of dipping fruits/vegetables in boiling water or steam briefly before canning called?)", options: ["ब्लँचिंग (Blanching)", "एझॉस्टिंग (Exhausting)", "लॅकरिंग (Lacquering)", "रॅकिंग (Racking)"], ans: 0 },
+                { q: "26. ब्लँचिंग (Blanching) करण्याचा मुख्य उद्देश कोणता आहे? (What is the main objective of blanching?)", options: ["एन्झाईम्स निष्क्रिय करणे आणि रंग टिकवणे (Inactivating enzymes and retaining natural color)", "फळे गोड करणे (Sweetening fruits)", "वजन वाढवणे (Increasing weight)", "फळे सुकवणे (Drying fruits)"], ans: 0 },
+                { q: "27. कॅनिंगमध्ये फळे भरताना डब्यात कोणता द्रव ओतला जातो? (Which liquid medium is poured into cans while canning fruits?)", options: ["साखरेचा पाक - सिरप (Sugar syrup)", "मिठाचे पाणी - ब्राइन (Brine)", "तेल (Oil)", "व्हिनेगर (Vinegar)"], ans: 0 },
+                { q: "28. भाज्यांचे कॅनिंग करताना डब्यात कोणते द्रावण भरले जाते? (Which liquid medium is filled in cans while canning vegetables?)", options: ["मिठाचे पाणी - ब्राइन 1% ते 2% (Brine solution - 1% to 2% salt)", "घट्ट साखरेचा पाक (Thick sugar syrup)", "अल्कोहोल (Alcohol)", "दूध (Milk)"], ans: 0 },
+                { q: "29. कॅन सील करण्यापूर्वी डब्यातील हवा बाहेर काढण्याच्या प्रक्रियेला काय म्हणतात? (What is the process of removing air from the can before sealing called?)", options: ["एझॉस्टिंग (Exhausting)", "ब्लँचिंग (Blanching)", "कुलिंग (Cooling)", "लेबलिंग (Labeling)"], ans: 0 },
+                { q: "30. कॅनमध्ये अन्न भरताना वरच्या बाजूला किती मोकळी जागा (Headspace) ठेवली जाते? (How much headspace is normally left at the top of a can while filling?)", options: ["0.3 ते 0.5 सेंमी / 1/4 ते 1/2 इंच (0.3 to 0.5 cm or 1/4 to 1/2 inch)", "अर्धा डबा रिकामा (Half can empty)", "अजिबात जागा न ठेवणे (Zero space)", "5 इंच (5 inches)"], ans: 0 }
+            ],
+            "Set 4: Canning Steps & Equipment": [
+                { q: "31. कॅनचे झाकण हवाबंद (Airtight) बसवण्यासाठी कोणते यंत्र वापरतात? (Which machine is used to seal the lid of a tin can hermetically?)", options: ["डबल सीमर (Double seamer)", "पल्पर (Pulper)", "रिफ्रॅक्टोमीटर (Refractometer)", "सेंट्रीफ्यूज (Centrifuge)"], ans: 0 },
+                { q: "32. कमी आम्लयुक्त भाज्यांचे (Low-acid foods, pH > 4.5) निर्जंतुकीकरण कोणत्या यंत्रात केले जाते? (In which equipment are low-acid vegetables sterilized under pressure?)", options: ["रिटॉर्ट / ऑटोक्लेव्ह (Retort / Autoclave at 115°C – 121°C)", "ओपन वॉटर बाथ (Open water bath at 100°C)", "रेफ्रिजरेटर (Refrigerator)", "सोलर ड्रायर (Solar dryer)"], ans: 0 },
+                { q: "33. जास्त आम्लयुक्त फळांचे (High-acid foods, pH < 4.5) प्रोसेसिंग कोणत्या तापमानाला केले जाते? (At what temperature are high-acid fruits processed?)", options: ["100°C (उकळत्या पाण्यात / Boiling water bath)", "150°C", "50°C", "10°C"], ans: 0 },
+                { q: "34. प्रोसेसिंग (गरम) केल्यानंतर कॅन लगेच कशात थंड केले जातात? (How are cans cooled immediately after heat processing?)", options: ["स्वच्छ थंड पाण्यात - सुमारे 38°C पर्यंत (In clean cold water down to about 38°C)", "उन्हात ठेवून (Keeping in sunlight)", "गरम हवेत (In hot air)", "वाळूत पुरून (Burying in sand)"], ans: 0 },
+                { q: "35. थंड करताना कॅन पूर्णपणे 0°C पर्यंत थंड न करता 38°C पर्यंतच का थंड करतात? (Why are cans cooled to ~38°C instead of room/cold temperature completely?)", options: ["कॅनच्या पृष्ठभागावरील पाणी बाष्पीभवनाने सुकून गंज रोखण्यासाठी (So residual heat evaporates surface water and prevents rusting)", "अन्न कच्चे राहण्यासाठी (To keep food raw)", "कॅन फुटण्यासाठी (To burst the can)", "रंग बदलण्यासाठी (To change color)"], ans: 0 },
+                { q: "36. आम्लयुक्त फळांचा डब्याच्या धातूशी संपर्क टाळण्यासाठी कॅनच्या आतील बाजूला कशाचा थर दिला जातो? (What is coated on the inside of cans to prevent reaction between acidic foods and metal?)", options: ["ॲसिड-रेझिस्टंट लॅकर / इनॅमल (Acid-resistant lacquer / R-enamel)", "तेल (Oil)", "मेण (Wax)", "चुना (Lime)"], ans: 0 },
+                { q: "37. गंधकयुक्त (Sulfur-containing) भाज्यांसाठी (उदा. वाटाणे, मका) कोणते लॅकर वापरले जाते? (Which lacquer is used for sulfur-containing vegetables like peas and corn?)", options: ["सल्फर-रेझिस्टंट लॅकर / C-इनॅमल (Sulfur-resistant lacquer / C-enamel)", "साधे पेंट (Plain paint)", "काजळी (Soot)", "काहीही नाही (None)"], ans: 0 },
+                { q: "38. कॅनिंग प्रक्रियेतील मुख्य धोकादायक जिवाणू कोणता आहे जो कमी आम्लयुक्त अन्नात विष तयार करतो? (Which dangerous spore-forming bacteria produces toxin in improperly canned low-acid foods?)", options: ["क्लॉस्ट्रिडियम बोटुलिनम (Clostridium botulinum)", "यीस्ट (Yeast)", "रायझोबियम (Rhizobium)", "ॲसिटोबॅक्टर (Acetobacter)"], ans: 0 },
+                { q: "39. कॅनच्या आतील पोकळीतील निर्वात दाब (Vacuum) मोजण्यासाठी कोणते उपकरण वापरतात? (Which instrument is used to measure the vacuum inside a sealed can?)", options: ["व्हॅक्यूम गेज (Vacuum gauge)", "लॅक्टोमीटर (Lactometer)", "हायग्रोमीटर (Hygrometer)", "रिफ्रॅक्टोमीटर (Refractometer)"], ans: 0 },
+                { q: "40. टिन कॅन बनवण्यासाठी मुख्यतः कोणता धातू वापरला जातो? (Which base metal is primarily used to make tin cans?)", options: ["कथीलचा थर दिलेली लोखंडी पत्रा शीट (Tin-plated low-carbon steel sheet)", "शुद्ध सोने (Pure gold)", "शुद्ध तांबे (Pure copper)", "शिसे (Lead)"], ans: 0 }
+            ],
+                        "Set 5: Swell Defects in Canned Foods": [
+                { q: "41. कॅनच्या दोन्ही बाजू आतून बाहेरच्या दिशेने फुगलेल्या असतील तर त्या दोषाला काय म्हणतात? (What is the defect called when both ends of a can bulge outward?)", options: ["स्वेल (Swell)", "डेंट (Dent)", "पिन होल (Pin hole)", "रस्ट (Rust)"], ans: 0 },
+                { q: "42. कॅनच्या एका टोकाला दाबल्यास दुसरे टोक बाहेर येते व आवाज येतो, या दोषाला काय म्हणतात? (What is it called when pressing one end of a can causes the other end to bulge out with a flip?)", options: ["फ्लिपर (Flipper)", "हार्ड स्वेल (Hard swell)", "सॉफ्ट स्वेल (Soft swell)", "लीकर (Leaker)"], ans: 0 },
+                { q: "43. जेव्हा कॅनचे एक टोक कायमस्वरूपी फुगलेले असते आणि दाबल्यावर दुसऱ्या बाजूला जाते, तेव्हा त्याला काय म्हणतात? (When one end of a can is permanently bulged and can be pushed in only to bulge the opposite end, it is called?)", options: ["स्प्रिंगर (Springer)", "हार्ड स्वेल (Hard swell)", "पिन होल (Pin hole)", "रस्टिंग (Rusting)"], ans: 0 },
+                { q: "44. कॅनची दोन्ही टोके फुगलेली असून हाताने दाबल्यास थोडी आत दबतात, या दोषाला काय म्हणतात? (What is the defect where both ends are bulged but yield slightly to finger pressure?)", options: ["सॉफ्ट स्वेल (Soft swell)", "हार्ड स्वेल (Hard swell)", "फ्लिपर (Flipper)", "डेंट (Dent)"], ans: 0 },
+                { q: "45. कॅनची दोन्ही टोके इतकी कडक फुगलेली असतात की हाताने दाबल्यास अजिबात आत जात नाहीत, याला काय म्हणतात? (When both ends of a can are tightly bulged and cannot be pressed in by hand, what is it called?)", options: ["हार्ड स्वेल (Hard swell)", "फ्लिपर (Flipper)", "स्प्रिंगर (Springer)", "ब्रीदर (Breather)"], ans: 0 },
+                { q: "46. सूक्ष्मजीवांच्या वाढीमुळे कॅनमध्ये कोणते वायू तयार होऊन कॅन फुगतो? (Which gases are produced by microbial growth causing cans to swell?)", options: ["कार्बन डायऑक्साइड आणि हायड्रोजन (Carbon dioxide and hydrogen)", "ऑक्सिजन (Oxygen)", "नायट्रोजन (Nitrogen)", "ओझोन (Ozone)"], ans: 0 },
+                { q: "47. आम्लयुक्त अन्नाची टिन प्लेटशी रासायनिक अभिक्रिया होऊन कोणता वायू तयार होतो ज्यामुळे 'हायड्रोजन स्वेल' होतो? (Which gas is formed by chemical reaction between acid food and tinplate causing 'Hydrogen Swell'?)", options: ["हायड्रोजन वायू (Hydrogen gas)", "मिथेन वायू (Methane gas)", "अमोनिया (Ammonia)", "क्लोरीन (Chlorine)"], ans: 0 },
+                { q: "48. फुगलेला (Swelled) डबा उघडून आतील अन्न खावे का? (Should food from a swelled can be consumed?)", options: ["अजिबात नाही, ते विषारी (Botulism) असू शकते (Never, it can be toxic and cause botulism)", "होय, गरम करून खावे (Yes, after heating)", "फक्त पाणी काढून खावे (After draining liquid)", "साखर टाकून खावे (After adding sugar)"], ans: 0 },
+                { q: "49. कॅन जास्त भरल्यामुळे (Overfilling) कोणता दोष निर्माण होऊ शकतो? (Which defect can occur due to overfilling of cans?)", options: ["फ्लिपर किंवा स्प्रिंगर (Flipper or Springer)", "पिन होल (Pin hole)", "गंज (Rust)", "रंग बदलणे (Color change)"], ans: 0 },
+                { q: "50. कॅन व्यवस्थित एझॉस्ट (Exhaust) न केल्यास कोणता दोष उद्भवतो? (What defect arises if cans are not properly exhausted?)", options: ["डब्यात हवा राहून कॅन फुगणे व धातू गंजणे (Trapped air causes swelling and internal corrosion)", "अन्न गोठणे (Food freezes)", "डबा आकुंचन पावणे (Can shrinks)", "वजन कमी होणे (Weight decreases)"], ans: 0 }
+            ],
+            "Set 6: Pin Holes, Color & Coating Defects": [
+                { q: "51. टिन कॅनच्या पत्र्याला गंज लागून किंवा आम्लाच्या अभिक्रियेने पडणाऱ्या अतिसूक्ष्म छिद्रांना काय म्हणतात? (What are tiny holes formed in the tinplate due to corrosion or acid attack called?)", options: ["पिन होल्स (Pin holes)", "डेंट्स (Dents)", "पॅनेलिंग (Paneling)", "स्वेल (Swell)"], ans: 0 },
+                { q: "52. पिन होल (Pin hole) दोषामुळे डब्यातील अन्नावर काय परिणाम होतो? (What happens to canned food due to pin holes?)", options: ["बाहेरची हवा व सूक्ष्मजीव आत जाऊन अन्न खराब होते (Air and microbes enter, spoiling the food)", "अन्न अधिक चविष्ट होते (Food becomes tastier)", "जीवनसत्त्वे वाढतात (Vitamins increase)", "डबा मजबूत होतो (Can becomes stronger)"], ans: 0 },
+                { q: "53. कॅनमध्ये गडद तपकिरी किंवा काळा रंग (Color defect / Sulfide staining) येण्याचे मुख्य कारण काय? (What is the main cause of black/dark sulfide staining inside cans?)", options: ["अन्नातील सल्फरची डब्याच्या लोखंड किंवा कथीलशी अभिक्रिया (Reaction of sulfur from food with iron/tin of the can)", "साखरेचे प्रमाण जास्त असणे (Excess sugar)", "पाणी थंड असणे (Cold water)", "कॅन लहान असणे (Small can size)"], ans: 0 },
+                { q: "54. 'कोटिंग डिफेक्ट' (Coating defect) म्हणजे काय? (What is a coating defect in cans?)", options: ["कॅनच्या आतील लॅकरचा थर निघणे किंवा असमान असणे (Peeling, cracking, or uneven application of internal lacquer coating)", "लेबल फाटणे (Torn label)", "डबा वाकडा होणे (Bent can)", "झाकण नसणे (Missing lid)"], ans: 0 },
+                { q: "55. कोटिंग डिफेक्टमुळे कोणता मोठा धोका निर्माण होतो? (What major problem arises from a coating defect?)", options: ["आम्लयुक्त अन्न थेट धातूच्या संपर्कात येऊन धातू विरघळतो व रंग बदलतो (Acidic food contacts bare metal, causing corrosion and discoloration)", "डबा तरंगतो (Can floats)", "साखर विरघळते (Sugar dissolves)", "वाफ बाहेर पडते (Steam escapes)"], ans: 0 },
+                { q: "56. 'फ्लॅट सावर स्पॉइलेज' (Flat Sour Spoilage) या दोषाचे वैशिष्ट्य काय आहे? (What is the characteristic of 'Flat Sour Spoilage'?)", options: ["डबा बाहेरून सपाट (सामान्य) दिसतो, पण आतील अन्न आंबट व खराब झालेले असते (Can ends remain flat, but food inside becomes sour and spoiled)", "डबा फुटतो (Can bursts)", "डब्याला छिद्र पडते (Can gets holes)", "डबा गंजतो (Can rusts)"], ans: 0 },
+                { q: "57. फ्लॅट सावर स्पॉइलेज कोणत्या जिवाणूंमुळे होते? (Which bacteria cause flat sour spoilage?)", options: ["बॅसिलस स्टीरोथर्मोफिलस - थर्मोफिलिक बॅक्टेरिया (Bacillus stearothermophilus - thermophilic bacteria)", "यीस्ट (Yeast)", "बुरशी (Mold)", "विषाणू (Virus)"], ans: 0 },
+                { q: "58. लाल रंगाच्या फळांमध्ये (उदा. चेरी, स्ट्रॉबेरी) कॅनिंगनंतर रंग फिका पडणे किंवा जांभळा होणे कशामुळे होते? (Why do red fruits fade or turn purplish in unlacquered cans?)", options: ["अँथोसायनिन रंगद्रव्याची टिन प्लेटशी अभिक्रिया झाल्यामुळे (Reaction of anthocyanin pigments with tinplate)", "मीठ जास्त झाल्यामुळे (Excess salt)", "थंड ठेवल्यामुळे (Cold storage)", "प्रकाशामुळे (Due to light)"], ans: 0 },
+                { q: "59. कॅनच्या बाहेरील बाजूला गंज (External Rust) कशामुळे लागतो? (What causes external rust on tin cans?)", options: ["ओलसर जागेत साठवणूक किंवा थंड केल्यावर डबा नीट न सुकवणे (Storage in damp/humid places or inadequate drying after cooling)", "कोरड्या जागेत ठेवणे (Keeping in dry place)", "लेबल लावणे (Labeling)", "बॉक्समध्ये ठेवणे (Packing in cartons)"], ans: 0 },
+                { q: "60. कॅनमधील अन्नात जास्त तापमान दिल्यास (Over-processing) कोणता दोष निर्माण होतो? (What defect occurs due to over-processing/overheating of canned food?)", options: ["अन्न जास्त मऊ (Mushy) होणे आणि जळकट रंग/चव येणे (Soft/mushy texture and scorched color/flavor)", "अन्न कच्चे राहणे (Food stays raw)", "डबा गोठणे (Can freezes)", "जीवनसत्त्वे वाढणे (Vitamins increase)"], ans: 0 }
+            ],
+                        "Set 7: Can-End, Seam & Handling Defects": [
+                { q: "61. सीमिंग प्रक्रियेत कॅनचे झाकण आणि बॉडी यांच्या सांध्यामध्ये राहणाऱ्या दोषास काय म्हणतात? (What are defects in the joint between the can body and lid called?)", options: ["सीम डिफेक्ट्स (Seam defects)", "कलर डिफेक्ट्स (Color defects)", "पिन होल्स (Pin holes)", "फ्लॅट सावर (Flat sour)"], ans: 0 },
+                { q: "62. 'ब्रीदर' (Breather) कॅन म्हणजे काय? (What is a 'Breather' can?)", options: ["ज्या कॅनच्या सीममधून हवा आत-बाहेर जाऊ शकते पण अन्न बाहेर गळत नाही (A can with a tiny seam leak allowing air in/out, without food leaking)", "फुगलेला कॅन (Swelled can)", "गंजलेला कॅन (Rusted can)", "रंगीत कॅन (Colored can)"], ans: 0 },
+                { q: "63. सीम डिफेक्टमध्ये 'ड्रूप' (Droop) किंवा 'व्ही' (Vee) म्हणजे काय? (What is 'Droop' or 'Vee' in seam defects?)", options: ["डबल सीमच्या खालच्या कडेला धातू खाली लोंबकळणे किंवा V आकाराचा उंचवटा येणे (Smooth or V-shaped projection of metal below the bottom of the double seam)", "डबा मधोमध दबणे (Dent in middle)", "झाकण गंजणे (Rusted lid)", "रंग उडणे (Faded color)"], ans: 0 },
+                { q: "64. डबल सीमर मशिनचे रोलर जास्त घट्ट असल्यास सीमच्या वरच्या कडेला धारदार भाग तयार होतो, त्याला काय म्हणतात? (What is the sharp edge formed at the top of the seam when seaming rollers are too tight?)", options: ["शार्प सीम / कट ओव्हर (Sharp seam / Cut-over)", "फाल्स सीम (False seam)", "स्प्रिंगर (Springer)", "पॅनेलिंग (Paneling)"], ans: 0 },
+                { q: "65. झाकणाचा हुक (Cover hook) आणि बॉडीचा हुक (Body hook) एकमेकांत न अडकता केवळ दाबले गेल्यास कोणता दोष होतो? (What defect occurs when the cover hook and body hook fail to interlock?)", options: ["फाल्स सीम (False seam)", "हार्ड स्वेल (Hard swell)", "पिन होल (Pin hole)", "रस्ट (Rust)"], ans: 0 },
+                { q: "66. वाहतूक किंवा हाताळणीदरम्यान कॅन खाली पडून किंवा आदळून पडणाऱ्या खड्ड्यांना काय म्हणतात? (What are physical depressions on a can caused by dropping or rough handling called?)", options: ["डेंट्स / हँडलिंग डिफेक्ट्स (Dents / Handling defects)", "पिन होल्स (Pin holes)", "स्वेल (Swell)", "फ्लॅट सावर (Flat sour)"], ans: 0 },
+                { q: "67. सीमवर (Seam) मोठा डेंट पडल्यास कोणता धोका असतो? (What is the danger if a deep dent occurs directly on the can seam?)", options: ["सीम सैल होऊन हवा व जीवाणू आत शिरण्याचा धोका (Seam may open, allowing air and bacteria to contaminate the food)", "डबा गोड होतो (Can becomes sweet)", "डबा हलका होतो (Can becomes light)", "काहीच धोका नसतो (No danger)"], ans: 0 },
+                { q: "68. मोठ्या आकाराच्या कॅनमध्ये जास्त व्हॅक्यूम तयार झाल्यामुळे डब्याच्या बाजू आतल्या दिशेने दबल्या जातात, याला काय म्हणतात? (What is the inward collapse of the can body due to excessive internal vacuum called?)", options: ["पॅनेलिंग (Paneling)", "स्वेलिंग (Swelling)", "बकलिंग (Buckling)", "रस्टिंग (Rusting)"], ans: 0 },
+                { q: "69. रिटॉर्टमधून बाहेर काढताना अचानक दाब कमी केल्याने कॅनची टोके कायमची वाकडी होतात, या दोषाला काय म्हणतात? (What is the permanent distortion of can ends caused by sudden pressure drop during retorting called?)", options: ["बकलिंग (Buckling)", "पॅनेलिंग (Paneling)", "ब्लँचिंग (Blanching)", "रॅकिंग (Racking)"], ans: 0 },
+                { q: "70. कॅन-एंड डिफेक्ट (Can-end defect) टाळण्यासाठी कोणती काळजी घ्यावी? (How can can-end defects be prevented?)", options: ["योग्य हेडस्पेस ठेवणे, योग्य एझॉस्टिंग आणि रिटॉर्ट दाब नियंत्रित ठेवणे (Maintaining proper headspace, proper exhausting, and controlled retort pressure)", "डबा पूर्ण भरणे (Overfilling cans)", "डबे फेकून ठेवणे (Throwing cans)", "ओल्या जागी ठेवणे (Storing in wet area)"], ans: 0 }
+            ],
+            "Set 8: Physical Observation & Inspection": [
+                { q: "71. तयार कॅनची गुणवत्ता तपासताना सर्वात पहिली पायरी कोणती असते? (What is the first step in inspecting finished canned foods?)", options: ["बाह्य प्रत्यक्ष निरीक्षण - डबा फुगला आहे का, गंजला आहे का किंवा डेंट आहे का हे पाहणे (Visual external inspection for swells, rust, dents, or leaks)", "डबा फोडून पाहणे (Smashing the can)", "डबा जाळणे (Burning the can)", "डबा पाण्यात टाकणे (Submerging in water)"], ans: 0 },
+                { q: "72. चांगल्या व निर्जंतुक कॅनची टोके (Can ends) कशी दिसतात? (How do the ends of a good, sterile can look?)", options: ["किंचित आतल्या बाजूला दबलेली किंवा सपाट - अवतल (Slightly concave or flat)", "बाहेर फुगलेली (Convex / bulged)", "फाटलेली (Torn)", "गंजलेली (Rusted)"], ans: 0 },
+                { q: "73. कॅनच्या सीममधून अन्न बाहेर गळत असल्यास त्या कॅनला काय म्हणतात? (What is a can called when food leaks out through a hole or faulty seam?)", options: ["लीकर (Leaker)", "फ्लिपर (Flipper)", "स्प्रिंगर (Springer)", "पॅनेल (Panel)"], ans: 0 },
+                { q: "74. कॅन उघडल्यानंतर आतील सिरप किंवा ब्राइन कसे असले पाहिजे? (How should the syrup or brine look upon opening a good can?)", options: ["स्वच्छ आणि पारदर्शक (Clear and bright, not turbid/cloudy)", "फेसाळ आणि गढूळ (Foamy and turbid)", "काळे पडलेले (Blackened)", "बुरशी आलेले (Moldy)"], ans: 0 },
+                { q: "75. कॅन उघडताना जोरात 'फुस्स' असा गॅस बाहेर पडण्याचा आवाज आला तर ते कशाचे लक्षण आहे? (What does a loud hissing sound of gas escaping upon opening a can indicate?)", options: ["डब्यात वायू तयार होऊन अन्न खराब झाल्याचे (Spoilage and gas formation inside the can)", "उत्तम व्हॅक्यूम असल्याचे (Good vacuum)", "अन्न ताजे असल्याचे (Fresh food)", "जास्त साखर असल्याचे (Excess sugar)"], ans: 0 },
+                { q: "76. कॅनमध्ये 'ड्रेन वेट' (Drained Weight) तपासणे म्हणजे काय? (What is checking 'Drained Weight' in canned food?)", options: ["द्रव (सिरप/ब्राइन) गाळून काढल्यानंतर उरलेल्या घन फळांचे/भाज्यांचे वजन मोजणे (Weight of solid fruit/vegetable pieces after draining the liquid)", "रिकाम्या डब्याचे वजन (Weight of empty can)", "फक्त पाण्याचे वजन (Weight of water only)", "बॉक्सचे वजन (Weight of carton)"], ans: 0 },
+                { q: "77. कॅनिंग केल्यानंतर ताबडतोब डबे विक्रीस न पाठवता काही दिवस निरीक्षण कक्षात ठेवण्याच्या प्रक्रियेला काय म्हणतात? (What is keeping canned batches in a storage room for observation before dispatch called?)", options: ["इनक्युबेशन टेस्ट / होल्डिंग पिरियड (Incubation test / Quarantine holding period)", "ब्लँचिंग (Blanching)", "फ्रीझिंग (Freezing)", "ड्रायिंग (Drying)"], ans: 0 },
+                { q: "78. सीमची जाडी आणि लांबी मोजण्यासाठी कोणते अचूक साधन वापरतात? (Which precision tool is used to measure can seam thickness and length?)", options: ["सीम मायक्रोमीटर (Seam micrometer)", "थर्मामीटर (Thermometer)", "लॅक्टोमीटर (Lactometer)", "पीएच पेपर (pH paper)"], ans: 0 },
+                { q: "79. डब्यातील व्हॅक्यूम कमी असल्यास प्रत्यक्ष तपासणीत काय जाणवते? (What is observed if a can has low vacuum?)", options: ["डब्याचे झाकण सपाट किंवा किंचित वर आलेले जाणवते (Can lid feels flat or slightly loose/sprung)", "डबा आत दबतो (Can collapses inward)", "डबा थंड होतो (Can gets cold)", "रंग लाल होतो (Color turns red)"], ans: 0 },
+                { q: "80. दोषयुक्त (Defective) कॅन आढळल्यास काय केले पाहिजे? (What should be done when defective cans are found during inspection?)", options: ["त्या बॅचमधून बाजूला काढून सुरक्षितपणे नष्ट करावेत (Segregate immediately from the batch and destroy safely)", "कमी किमतीत विकावेत (Sell at discount)", "नवीन लेबल लावून विकावेत (Relabel and sell)", "परत रिटॉर्टमध्ये टाकावेत (Re-retort them)"], ans: 0 }
+            ],
+                        "Set 9: Food Safety Standards": [
+                { q: "81. भारतातील अन्न सुरक्षा आणि मानक नियंत्रित करणारी सर्वोच्च संस्था कोणती आहे? (Which is the apex body regulating food safety and standards in India?)", options: ["FSSAI (Food Safety and Standards Authority of India)", "RBI", "ISRO", "UGC"], ans: 0 },
+                { q: "82. FSSAI कायदा कोणत्या वर्षी संमत करण्यात आला? (In which year was the Food Safety and Standards Act passed in India?)", options: ["2006", "1995", "2015", "2020"], ans: 0 },
+                { q: "83. प्रत्येक अन्न उत्पादनाच्या पॅकेटवर किंवा कॅनवर किती अंकी FSSAI परवाना क्रमांक असणे बंधनकारक आहे? (How many digits are there in an FSSAI license/registration number printed on food labels?)", options: ["14 अंकी (14 digits)", "10 अंकी (10 digits)", "6 अंकी (6 digits)", "12 अंकी (12 digits)"], ans: 0 },
+                { q: "84. HACCP चा पूर्ण अर्थ काय आहे? (What is the full form of HACCP?)", options: ["Hazard Analysis and Critical Control Points", "Health And Clean Care Program", "High Acid Canning Control Process", "Hygiene Analysis Certified Company Plan"], ans: 0 },
+                { q: "85. अन्न सुरक्षा मानकांनुसार अन्नातील तीन मुख्य धोके (Hazards) कोणते आहेत? (What are the three main types of food safety hazards according to HACCP?)", options: ["भौतिक, रासायनिक आणि जैविक (Physical, Chemical, and Biological)", "हवा, पाणी आणि अग्नी (Air, Water, and Fire)", "वजन, आकार आणि रंग (Weight, Size, and Color)", "किंमत, कर आणि नफा (Price, Tax, and Profit)"], ans: 0 },
+                { q: "86. कॅनिंग उद्योगात 'क्रिटिकल कंट्रोल पॉईंट' (CCP) कोणता मानला जातो? (Which stage is considered a Critical Control Point - CCP in canning?)", options: ["डबल सीमिंग आणि थर्मल प्रोसेसिंग / रिटॉर्टिंग (Double seaming and thermal processing / retorting)", "बॉक्स पॅकिंग (Carton packing)", "ट्रक लोडिंग (Truck loading)", "जाहिरात करणे (Advertising)"], ans: 0 },
+                { q: "87. ISO 22000 हे मानक कशाशी संबंधित आहे? (What is the ISO 22000 standard related to?)", options: ["अन्न सुरक्षा व्यवस्थापन प्रणाली (Food Safety Management System - FSMS)", "वाहन सुरक्षा (Vehicle safety)", "वीज निर्मिती (Power generation)", "इमारत बांधकाम (Building construction)"], ans: 0 },
+                { q: "88. आंतरराष्ट्रीय स्तरावर अन्न मानके ठरवणारी संस्था कोणती आहे? (Which international body sets global food safety standards?)", options: ["कोडेक्स एलिमेंटेरियस कमिशन (Codex Alimentarius Commission - CAC)", "FIFA", "NASA", "OPEC"], ans: 0 },
+                { q: "89. शाकाहारी (Vegetarian) अन्न उत्पादनाच्या कॅनवर कोणत्या रंगाचे चिन्ह असणे आवश्यक आहे? (Which colored symbol is mandatory on vegetarian canned food labels in India?)", options: ["हिरवा ठिपका / त्रिकोण (Green dot inside a square)", "लाल ठिपका (Red dot)", "काळा ठिपका (Black dot)", "पिवळा ठिपका (Yellow dot)"], ans: 0 },
+                { q: "90. साठवणुकीत प्रथम आलेला माल प्रथम बाहेर काढण्याच्या पद्धतीला काय म्हणतात? (What is the inventory management rule where oldest stock is used/dispatched first called?)", options: ["FIFO (First-In, First-Out)", "LIFO (Last-In, First-Out)", "CIP", "GMP"], ans: 0 }
+            ],
+            "Set 10: Revision & NOS Based Questions": [
+                { q: "91. कॅनिंगसाठी वापरल्या जाणाऱ्या पाण्याची गुणवत्ता कशी असावी? (What should be the quality of water used in canning and cooling?)", options: ["पिण्यायोग्य व क्लोरीनयुक्त स्वच्छ पाणी (Potable and chlorinated clean water)", "नदीचे गढूळ पाणी (Turbid river water)", "सांडपाणी (Wastewater)", "खारट समुद्राचे पाणी (Salty seawater)"], ans: 0 },
+                { q: "92. अन्न प्रक्रिया केंद्रात कामगारांनी नखे कापलेली व स्वच्छ का ठेवावीत? (Why must food handlers keep their nails short and clean?)", options: ["अन्नात सूक्ष्मजीव व घाण (Biological & physical contamination) जाऊ नये म्हणून (To prevent microbial and physical contamination of food)", "सुंदर दिसण्यासाठी (To look good)", "हातमोजे फाटू नयेत म्हणून फक्त (Only to save gloves)", "काहीच कारण नाही (No reason)"], ans: 0 },
+                { q: "93. वाईन आणि कॅनिंग दोन्ही उद्योगांत स्वच्छतेसाठी कोणती प्रणाली वापरली जाते? (Which hygiene practice is essential in both wine and canning industries?)", options: ["GMP आणि GHP (Good Manufacturing Practices & Good Hygiene Practices)", "GPS", "ATM", "SMS"], ans: 0 },
+                { q: "94. कॅन केलेले अन्न साठवण्यासाठी आदर्श तापमान किती असते? (What is the ideal storage temperature for canned foods?)", options: ["थंड व कोरडे तापमान - 10°C ते 20°C (Cool and dry temperature, 10°C to 20°C)", "50°C पेक्षा जास्त (Above 50°C)", "-20°C (Deep freeze)", "थेट सूर्यप्रकाशात (Direct sunlight)"], ans: 0 },
+                { q: "95. अन्न पदार्थामध्ये काचेचा तुकडा, केस किंवा धातूचा कण आढळल्यास तो कोणता धोका (Hazard) आहे? (Finding glass pieces, hair, or metal fragments in food is which type of hazard?)", options: ["भौतिक धोका (Physical hazard)", "जैविक धोका (Biological hazard)", "रासायनिक धोका (Chemical hazard)", "आर्थिक धोका (Financial hazard)"], ans: 0 },
+                { q: "96. अन्नात कीटकनाशकांचे अंश किंवा सॅनिटायझर मिसळल्यास तो कोणता धोका आहे? (Pesticide residue or sanitizer contamination in food is which type of hazard?)", options: ["रासायनिक धोका (Chemical hazard)", "भौतिक धोका (Physical hazard)", "जैविक धोका (Biological hazard)", "यांत्रिक धोका (Mechanical hazard)"], ans: 0 },
+                { q: "97. वाईन किण्वन प्रक्रियेत तापमान 35°C पेक्षा जास्त झाल्यास काय होईल? (What happens if fermentation temperature rises above 35°C during wine making?)", options: ["यीस्ट निष्क्रिय होतील किंवा मरतील आणि किण्वन थांबेल (Yeast gets inactivated/killed and fermentation stops)", "वाईन खूप वेगाने बनेल (Wine forms faster)", "साखर वाढेल (Sugar increases)", "द्राक्षे ताजी होतील (Grapes become fresh)"], ans: 0 },
+                { q: "98. वाईनमध्ये अल्कोहोलचे प्रमाण मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to measure alcohol content in wine?)", options: ["अल्कोहोलोमीटर / हायड्रोमीटर (Alcoholometer / Hydrometer)", "बॅरोमीटर (Barometer)", "ॲनिमोमीटर (Anemometer)", "स्फिग्मोमॅनोमीटर (Sphygmomanometer)"], ans: 0 },
+                { q: "99. कॅनच्या लेबलवर 'Best Before' किंवा 'Use By' तारीख देणे का अनिवार्य आहे? (Why is printing 'Best Before' or 'Use By' date mandatory on canned food labels?)", options: ["ग्राहकांना अन्न सुरक्षितपणे खाण्याच्या कालावधीची माहिती मिळावी म्हणून (To inform consumers about the safe shelf-life period of the food)", "लेबल भरण्यासाठी (To fill label space)", "किंमत वाढवण्यासाठी (To increase price)", "रंग वाढवण्यासाठी (To enhance color)"], ans: 0 },
+                { q: "100. या पाठाचा मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for this module?)", options: ["FIC/N0204", "FIC/N9408", "SSC/N0501", "AGR/N1102"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

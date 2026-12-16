@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 12 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+        .review-card { border: 1px solid #e2e8f0; padding: 12px; margin-bottom: 10px; border-radius: 6px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 12</h1>
+        <p>Prepare synthetic vinegar, check quality & explain other methods of vinegar production</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Synthetic Vinegar Basics": [
+                { q: "1. सिंथेटिक व्हिनेगर प्रामुख्याने कशापासून तयार केले जाते? (What is synthetic vinegar primarily prepared from?)", options: ["सफरचंदाचा रस (Apple juice)", "ग्लेशियल ॲसिटिक ॲसिड आणि पाणी (Glacial acetic acid and water)", "उसाचा रस (Sugarcane juice)", "द्राक्षाचा रस (Grape juice)"], ans: 1 },
+                { q: "2. सिंथेटिक व्हिनेगरमध्ये ॲसिटिक ॲसिडचे प्रमाण सामान्यतः किती असते? (What is the typical percentage of acetic acid in synthetic vinegar?)", options: ["1% – 2%", "4% – 5%", "10% – 12%", "15% – 20%"], ans: 1 },
+                { q: "3. सिंथेटिक व्हिनेगरला तपकिरी रंग देण्यासाठी कोणता पदार्थ वापरला जातो? (Which substance is used to give brown color to synthetic vinegar?)", options: ["हळद (Turmeric)", "कॅरॅमल (Caramel)", "बीटरूट रस (Beetroot juice)", "केशर (Saffron)"], ans: 1 },
+                { q: "4. FSSAI नियमांनुसार व्हिनेगरमधील किमान ॲसिडिटी (Acidity) किती असावी? (According to FSSAI standards, what should be the minimum acidity in vinegar?)", options: ["1.5%", "2.5%", "3.75% (किंवा 4%)", "8.0%"], ans: 2 },
+                { q: "5. सिंथेटिक व्हिनेगर बनवताना पाण्याची गुणवत्ता कशी असावी? (What should be the quality of water used in making synthetic vinegar?)", options: ["खारट पाणी (Salty water)", "स्वच्छ, शुद्ध व पिण्यायोग्य पाणी (Clean, pure, and potable water)", "गढूळ पाणी (Turbid water)", "कठीण पाणी (Hard water)"], ans: 1 },
+                { q: "6. 'व्हिनेगर' (Vinegar) हा शब्द कोणत्या फ्रेंच शब्दापासून आला आहे? (The word 'Vinegar' is derived from which French word?)", options: ["Vin Aigre (आंबट वाइन / Sour wine)", "Vin Doux", "Eau de Vie", "Vin Blanc"], ans: 0 },
+                { q: "7. शुद्ध ॲसिटिक ॲसिडला (99.5% पेक्षा जास्त) काय म्हणतात? (What is pure acetic acid (>99.5%) called?)", options: ["सौम्य ॲसिड (Dilute acid)", "ग्लेशियल ॲसिटिक ॲसिड (Glacial acetic acid)", "सायट्रिक ॲसिड (Citric acid)", "लॅक्टिक ॲसिड (Lactic acid)"], ans: 1 },
+                { q: "8. ग्लेशियल ॲसिटिक ॲसिड कोणत्या तापमानाला गोठते? (At what temperature does glacial acetic acid freeze?)", options: ["0°C", "16.6°C", "-10°C", "50°C"], ans: 1 },
+                { q: "9. सिंथेटिक व्हिनेगरला नैसर्गिक चव येण्यासाठी काय मिसळले जाते? (What is added to synthetic vinegar for flavor?)", options: ["मसाल्यांचे अर्क किंवा इसेन्स (Spice extracts or essence)", "खाण्याचा सोडा (Baking soda)", "दूध (Milk)", "तेल (Oil)"], ans: 0 },
+                { q: "10. सिंथेटिक व्हिनेगर निर्मितीचा मुख्य उद्देश काय आहे? (What is the main purpose of synthetic vinegar production?)", options: ["कमी खर्चात त्वरित व्हिनेगर तयार करणे (Quick and low-cost vinegar production)", "अल्कोहोल तयार करणे (Producing alcohol)", "साखर तयार करणे (Producing sugar)", "फळे सुकवणे (Drying fruits)"], ans: 0 }
+            ],
+            "Set 2: Natural Vinegar Production Methods": [
+                { q: "11. नैसर्गिक व्हिनेगर तयार होण्याच्या प्रक्रियेत किती टप्पे असतात? (How many stages are involved in natural vinegar production?)", options: ["एक (One)", "दोन - अल्कोहोलिक आणि ॲसिटिक किण्वन (Two - Alcoholic and Acetic fermentation)", "चार (Four)", "पाच (Five)"], ans: 1 },
+                { q: "12. पहिल्या टप्प्यात साखरेचे रूपांतर अल्कोहोलमध्ये कोण करते? (Who converts sugar into alcohol in the first stage?)", options: ["ॲसिटोबॅक्टर (Acetobacter)", "यीस्ट - सॅकॅरोमायसेस सेरेव्हिसिया (Yeast - Saccharomyces cerevisiae)", "लॅक्टोबॅसिलस (Lactobacillus)", "बुरशी (Mold)"], ans: 1 },
+                { q: "13. दुसऱ्या टप्प्यात अल्कोहोलचे रूपांतर ॲसिटिक ॲसिडमध्ये कोणता जिवाणू करतो? (Which bacteria converts alcohol into acetic acid in the second stage?)", options: ["ॲसिटोबॅक्टर ॲसिटी (Acetobacter aceti)", "ई. कोलाय (E. coli)", "साल्मोनेला (Salmonella)", "रायझोबियम (Rhizobium)"], ans: 0 },
+                { q: "14. नैसर्गिक व्हिनेगर बनवण्याची सर्वात जुनी आणि संथ पद्धत कोणती आहे? (Which is the oldest and slowest method of making natural vinegar?)", options: ["सबमर्ज्ड पद्धत (Submerged method)", "ऑर्लिन्स पद्धत (Orleans process)", "जनरेटर पद्धत (Generator process)", "सिंथेटिक पद्धत (Synthetic method)"], ans: 1 },
+                { q: "15. ऑर्लिन्स पद्धतीमध्ये (Orleans process) व्हिनेगर तयार होण्यासाठी किती वेळ लागतो? (How long does it take to produce vinegar in the Orleans process?)", options: ["१ ते २ दिवस (1 to 2 days)", "१ ते ३ महिने (1 to 3 months)", "१ तास (1 hour)", "१ वर्ष (1 year)"], ans: 1 },
+                { q: "16. जलद व्हिनेगर उत्पादनासाठी कोणती पद्धत वापरली जाते? (Which method is used for quick vinegar production?)", options: ["जनरेटर पद्धत (Generator / Quick process)", "ऑर्लिन्स पद्धत (Orleans process)", "फ्रिजिंग पद्धत (Freezing method)", "कॅनिंग पद्धत (Canning method)"], ans: 0 },
+                { q: "17. जनरेटर पद्धतीमध्ये टँक कशाने भरलेला असतो? (What is the tank packed with in the generator process?)", options: ["दगड (Stones)", "बीचवूड शेव्हिंग्ज किंवा मक्याचे कणीस (Beechwood shavings or corn cobs)", "वाळू (Sand)", "प्लास्टिकचे तुकडे (Plastic pieces)"], ans: 1 },
+                { q: "18. सबमर्ज्ड फर्मेंटेशन (Submerged fermentation) पद्धतीचे वैशिष्ट्य काय आहे? (What is the specialty of submerged fermentation?)", options: ["हवेचा सतत पुरवठा व अत्यंत जलद उत्पादन (Continuous aeration and very fast production)", "हवेशिवाय प्रक्रिया (Anaerobic process)", "लाकडी पिंप वापरणे (Using wooden barrels)", "सूर्यप्रकाश वापरणे (Using sunlight)"], ans: 0 },
+                { q: "19. ॲसिटिक किण्वन (Acetic fermentation) प्रक्रियेसाठी कोणता वायू आवश्यक असतो? (Which gas is essential for acetic fermentation?)", options: ["नायट्रोजन (Nitrogen)", "ऑक्सिजन (Oxygen)", "हायड्रोजन (Hydrogen)", "मिथेन (Methane)"], ans: 1 },
+                { q: "20. 'मदर ऑफ व्हिनेगर' (Mother of Vinegar) म्हणजे काय? (What is 'Mother of Vinegar'?)", options: ["व्हिनेगरच्या पृष्ठभागावर तयार होणारा जिवाणू व सेल्युलोजचा थर (Slimy layer of acetic acid bacteria and cellulose)", "कच्चे फळ (Raw fruit)", "खारट पाणी (Brine)", "रासायनिक पावडर (Chemical powder)"], ans: 0 }
+            ],
+                        "Set 3: Types of Vinegar": [
+                { q: "21. सफरचंदाच्या रसापासून तयार होणाऱ्या व्हिनेगरला काय म्हणतात? (What is vinegar made from apple juice called?)", options: ["माल्ट व्हिनेगर (Malt vinegar)", "सायडर व्हिनेगर (Apple Cider Vinegar)", "वाइन व्हिनेगर (Wine vinegar)", "राइस व्हिनेगर (Rice vinegar)"], ans: 1 },
+                { q: "22. बार्ली (जव) पासून कोणते व्हिनेगर बनवले जाते? (Which vinegar is made from malted barley?)", options: ["माल्ट व्हिनेगर (Malt vinegar)", "केन व्हिनेगर (Cane vinegar)", "कोकोनट व्हिनेगर (Coconut vinegar)", "सिंथेटिक व्हिनेगर (Synthetic vinegar)"], ans: 0 },
+                { q: "23. द्राक्षाच्या वाइनपासून कोणते व्हिनेगर तयार होते? (Which vinegar is produced from grape wine?)", options: ["वाइन व्हिनेगर (Wine vinegar)", "राइस व्हिनेगर (Rice vinegar)", "डिस्टिल्ड व्हिनेगर (Distilled vinegar)", "केन व्हिनेगर (Cane vinegar)"], ans: 0 },
+                { q: "24. इटलीतील प्रसिद्ध गडद आणि गोडसर चवीचे व्हिनेगर कोणते आहे? (Which is the famous dark and sweet-flavored vinegar from Italy?)", options: ["बाल्सॅमिक व्हिनेगर (Balsamic vinegar)", "व्हाईट व्हिनेगर (White vinegar)", "राइस व्हिनेगर (Rice vinegar)", "माल्ट व्हिनेगर (Malt vinegar)"], ans: 0 },
+                { q: "25. तांदळाच्या किण्वनातून तयार होणारे व्हिनेगर प्रामुख्याने कोठे वापरले जाते? (Where is rice vinegar predominantly used?)", options: ["आशियाई व चायनीज पदार्थांमध्ये (Asian and Chinese cuisine)", "बेकरी केकमध्ये (Bakery cakes)", "आईस्क्रीममध्ये (Ice cream)", "चहामध्ये (Tea)"], ans: 0 },
+                { q: "26. उसाच्या रसापासून किंवा मोलॅसिसपासून कोणते व्हिनेगर बनवतात? (Which vinegar is made from sugarcane juice or molasses?)", options: ["केन व्हिनेगर (Cane vinegar)", "सायडर व्हिनेगर (Cider vinegar)", "माल्ट व्हिनेगर (Malt vinegar)", "बाल्सॅमिक व्हिनेगर (Balsamic vinegar)"], ans: 0 },
+                { q: "27. नारळाच्या पाण्यापासून किंवा निरापासून कोणते व्हिनेगर तयार होते? (Which vinegar is prepared from coconut water or toddy?)", options: ["कोकोनट व्हिनेगर (Coconut vinegar)", "वाइन व्हिनेगर (Wine vinegar)", "माल्ट व्हिनेगर (Malt vinegar)", "स्पिरिट व्हिनेगर (Spirit vinegar)"], ans: 0 },
+                { q: "28. पांढऱ्या रंगाचे आणि स्वच्छ दिसणारे 'डिस्टिल्ड व्हाईट व्हिनेगर' कशापासून बनते? (What is clear 'Distilled White Vinegar' made from?)", options: ["डिस्टिल्ड अल्कोहोलच्या किण्वनातून (Fermentation of distilled alcohol)", "काळ्या द्राक्षांपासून (Black grapes)", "बार्लीपासून (Barley)", "गुळापासून (Jaggery)"], ans: 0 },
+                { q: "29. खालीलपैकी कोणते नैसर्गिक (Brewed) व्हिनेगर नाही? (Which of the following is NOT a brewed/natural vinegar?)", options: ["सायडर व्हिनेगर (Cider vinegar)", "सिंथेटिक व्हिनेगर (Synthetic vinegar)", "माल्ट व्हिनेगर (Malt vinegar)", "वाइन व्हिनेगर (Wine vinegar)"], ans: 1 },
+                { q: "30. लोणचे टिकवण्यासाठी (Pickling) सर्वात जास्त कोणते व्हिनेगर वापरले जाते? (Which vinegar is most commonly used for pickling?)", options: ["व्हाईट डिस्टिल्ड किंवा सिंथेटिक व्हिनेगर (White distilled or synthetic vinegar)", "बाल्सॅमिक व्हिनेगर (Balsamic vinegar)", "राइस व्हिनेगर (Rice vinegar)", "कोकोनट व्हिनेगर (Coconut vinegar)"], ans: 0 }
+            ],
+            "Set 4: Tools & Equipment": [
+                { q: "31. व्हिनेगर तयार करण्यासाठी कोणत्या धातूची भांडी वापरणे योग्य आहे? (Which metal vessels are suitable for preparing vinegar?)", options: ["तांबे (Copper)", "लोखंड (Iron)", "स्टेनलेस स्टील - SS 316 (Stainless Steel - SS 316)", "पितळ (Brass)"], ans: 2 },
+                { q: "32. व्हिनेगर बनवताना लोखंड किंवा तांब्याची भांडी का वापरू नयेत? (Why should iron or copper vessels NOT be used while making vinegar?)", options: ["ॲसिडमुळे धातू गंजतो व विषारी संयुगे तयार होतात (Acid corrodes metal and forms toxic compounds)", "व्हिनेगर गोड होते (Vinegar becomes sweet)", "व्हिनेगर गोठते (Vinegar freezes)", "भांडी जड असतात (Vessels are heavy)"], ans: 0 },
+                { q: "33. ग्लेशियल ॲसिटिक ॲसिड मोजण्यासाठी कोणते उपकरण वापरतात? (Which tool is used to measure glacial acetic acid?)", options: ["मेझरिंग सिलेंडर किंवा पिपेट (Measuring cylinder or pipette)", "थर्मामीटर (Thermometer)", "हायग्रोमीटर (Hygrometer)", "बॅरोमीटर (Barometer)"], ans: 0 },
+                { q: "34. व्हिनेगर द्रावण ढवळण्यासाठी कोणते साधन वापरले जाते? (Which tool is used for stirring vinegar solution?)", options: ["काचेची कांडी किंवा फूड-ग्रेड प्लास्टिक/SS चमचा (Glass rod or food-grade plastic/SS stirrer)", "लोखंडी सळी (Iron rod)", "तांब्याचा चमचा (Copper spoon)", "ॲल्युमिनियमची कांडी (Aluminum rod)"], ans: 0 },
+                { q: "35. व्हिनेगर गाळून स्वच्छ करण्यासाठी कोणते साधन वापरतात? (Which equipment is used to filter and clarify vinegar?)", options: ["फिल्टर पेपर किंवा मस्लिन कापड / फिल्टर प्रेस (Filter paper, muslin cloth, or filter press)", "चाळणी (Coarse sieve)", "मिक्सर (Mixer)", "ओव्हन (Oven)"], ans: 0 },
+                { q: "36. व्हिनेगरची ॲसिडिटी तपासण्यासाठी प्रयोगशाळेत कोणते उपकरण वापरतात? (Which apparatus is used in the lab to test vinegar acidity?)", options: ["ब्युरेट आणि कोनिकल फ्लास्क (Burette and conical flask)", "रिफ्रॅक्टोमीटर (Refractometer)", "लॅक्टोमीटर (Lactometer)", "पीनेट्रोमीटर (Penetrometer)"], ans: 0 },
+                { q: "37. व्हिनेगरचा pH मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to measure the pH of vinegar?)", options: ["pH मीटर किंवा pH पेपर (pH meter or pH paper)", "थर्मामीटर (Thermometer)", "लॅक्टोमीटर (Lactometer)", "मॅनोमीटर (Manometer)"], ans: 0 },
+                { q: "38. व्हिनेगरची विशिष्ट घनता (Specific Gravity) मोजण्यासाठी काय वापरतात? (What is used to measure the specific gravity of vinegar?)", options: ["हायड्रोमीटर (Hydrometer)", "ॲनिमोमीटर (Anemometer)", "कॅलरीमीटर (Calorimeter)", "व्होल्टमीटर (Voltmeter)"], ans: 0 },
+                { q: "39. मोठ्या प्रमाणावर सिंथेटिक व्हिनेगर मिसळण्यासाठी कोणते यंत्र वापरतात? (Which machine is used for large-scale mixing of synthetic vinegar?)", options: ["एसएस मिक्सिंग टँक विथ एजिटेटर (SS Mixing tank with agitator)", "पल्पर (Pulper)", "स्लायसर (Slicer)", "ब्लँचिंग युनिट (Blanching unit)"], ans: 0 },
+                { q: "40. ॲल्युमिनियमची भांडी व्हिनेगर साठवण्यासाठी का अयोग्य आहेत? (Why are aluminum vessels unsuitable for storing vinegar?)", options: ["ॲसिटिक ॲसिड ॲल्युमिनियमशी अभिक्रिया करून भांडे खराब करते (Acetic acid reacts with aluminum and corrodes it)", "ते महाग असतात (They are expensive)", "त्यातून प्रकाश जातो (Light passes through them)", "ते लगेच फुटतात (They break easily)"], ans: 0 }
+            ],
+                        "Set 5: pH & Titratable Acidity": [
+                { q: "41. तयार व्हिनेगरचा सामान्य pH किती असतो? (What is the normal pH range of prepared vinegar?)", options: ["2.4 ते 3.4", "6.5 ते 7.5", "8.0 ते 9.0", "10.0 ते 12.0"], ans: 0 },
+                { q: "42. व्हिनेगरची टायट्रेबल ॲसिडिटी (Titratable Acidity) मोजण्यासाठी कोणते द्रावण वापरतात? (Which standard solution is used to measure titratable acidity of vinegar?)", options: ["सोडियम हायड्रॉक्साइड - 0.1N NaOH (Sodium hydroxide - 0.1N NaOH)", "हायड्रोक्लोरिक ॲसिड - HCl (Hydrochloric acid)", "सोडियम क्लोराईड - NaCl (Sodium chloride)", "पोटॅशियम परमँगनेट (Potassium permanganate)"], ans: 0 },
+                { q: "43. टायट्रेशन (Titration) करताना कोणता इंडिकेटर (Indicator) वापरला जातो? (Which indicator is used during titration of vinegar?)", options: ["फिनॉल्फथॅलीन (Phenolphthalein)", "मिथिल ऑरेंज (Methyl orange)", "आयोडीन (Iodine)", "स्टार्च (Starch)"], ans: 0 },
+                { q: "44. फिनॉल्फथॅलीन इंडिकेटर वापरून टायट्रेशन पूर्ण झाल्यावर कोणता रंग येतो? (What color appears at the end point of titration using phenolphthalein indicator?)", options: ["फिकट गुलाबी (Light pink)", "गडद निळा (Dark blue)", "पिवळा (Yellow)", "काळा (Black)"], ans: 0 },
+                { q: "45. व्हिनेगरची ॲसिडिटी ठरवलेल्या प्रमाणापेक्षा जास्त झाल्यास ती कशी कमी करावी? (How is vinegar acidity reduced if it exceeds the required level?)", options: ["शुद्ध पाणी मिसळून (By diluting with pure/distilled water)", "साखर मिसळून (By adding sugar)", "मीठ मिसळून (By adding salt)", "उकळून (By boiling)"], ans: 0 },
+                { q: "46. व्हिनेगरची ॲसिडिटी कमी असल्यास ती कशी वाढवली जाते? (How is acidity adjusted if it is lower than the standard in synthetic vinegar?)", options: ["मोजून ग्लेशियल ॲसिटिक ॲसिड मिसळून (By adding calculated amount of glacial acetic acid)", "पाणी मिसळून (By adding water)", "रंग मिसळून (By adding color)", "थंड करून (By cooling)"], ans: 0 },
+                { q: "47. 100 लिटर 4% सिंथेटिक व्हिनेगर तयार करण्यासाठी किती लिटर ग्लेशियल ॲसिटिक ॲसिड (100%) लागेल? (How many liters of glacial acetic acid are needed to make 100 liters of 4% synthetic vinegar?)", options: ["4 लिटर (4 liters)", "10 लिटर (10 liters)", "20 लिटर (20 liters)", "40 लिटर (40 liters)"], ans: 0 },
+                { q: "48. pH मीटर वापरण्यापूर्वी त्याचे काय करणे आवश्यक असते? (What is necessary to do before using a pH meter?)", options: ["बफर सोल्यूशनने कॅलिब्रेशन (Calibration with standard buffer solutions)", "उकळत्या पाण्यात धुणे (Washing in boiling water)", "तेलात बुडवणे (Dipping in oil)", "फ्रीजमध्ये ठेवणे (Keeping in fridge)"], ans: 0 },
+                { q: "49. व्हिनेगरमध्ये कोणते प्रमुख सेंद्रिय आम्ल (Organic acid) असते? (Which major organic acid is present in vinegar?)", options: ["ॲसिटिक ॲसिड (Acetic acid)", "टार्टारिक ॲसिड (Tartaric acid)", "ऑक्सॅलिक ॲसिड (Oxalic acid)", "मॅलिक ॲसिड (Malic acid)"], ans: 0 },
+                { q: "50. व्हिनेगरचा तीव्र आंबटपणा कशामुळे येतो? (What causes the sharp sour taste of vinegar?)", options: ["ॲसिटिक ॲसिडमधील हायड्रोजन आयन (Acetic acid / H+ ions)", "ग्लुकोज (Glucose)", "स्टार्च (Starch)", "जीवनसत्त्वे (Vitamins)"], ans: 0 }
+            ],
+            "Set 6: Quality Check & Defects": [
+                { q: "51. चांगल्या प्रतीच्या सिंथेटिक व्हिनेगरचे मुख्य लक्षण कोणते? (What is the main characteristic of good quality synthetic vinegar?)", options: ["स्वच्छ, पारदर्शक व गाळरहित (Clear, transparent, and free from sediment)", "गढूळ व फेसाळ (Turbid and foamy)", "बुरशी आलेले (Moldy)", "कुबट वास येणारे (Musty odor)"], ans: 0 },
+                { q: "52. सिंथेटिक व्हिनेगरमध्ये खनिज आम्ले (Mineral acids उदा. H2SO4, HCl) का तपासली जातात? (Why are mineral acids tested in synthetic vinegar?)", options: ["भेसळ ओळखण्यासाठी (To detect adulteration)", "रंग वाढवण्यासाठी (To enhance color)", "गोडवा तपासण्यासाठी (To check sweetness)", "वजन मोजण्यासाठी (To measure weight)"], ans: 0 },
+                { q: "53. व्हिनेगरमध्ये आढळणारा एक सामान्य जैविक दोष कोणता आहे? (What is a common biological defect found in vinegar?)", options: ["व्हिनेगर ईल्स (Vinegar eels - लहान कृमी)", "फळमाशी (Fruit fly)", "मुंग्या (Ants)", "कोंबडी (Poultry)"], ans: 0 },
+                { q: "54. 'व्हिनेगर ईल्स' (Vinegar eels) नष्ट करण्यासाठी कोणती प्रक्रिया केली जाते? (Which process is used to destroy 'Vinegar eels'?)", options: ["पाश्चरायझेशन - 60°C ते 65°C तापमानाला गरम करणे (Pasteurization at 60°C to 65°C)", "बर्फात गोठवणे (Freezing in ice)", "मीठ टाकणे (Adding salt)", "साखर टाकणे (Adding sugar)"], ans: 0 },
+                { q: "55. व्हिनेगरमध्ये लोह (Iron) किंवा तांबे (Copper) मिसळल्यास कोणता दोष निर्माण होतो? (What defect occurs if iron or copper contaminates vinegar?)", options: ["गडद रंग येणे आणि गढूळपणा (Darkening and cloudiness/turbidity)", "व्हिनेगर गोड होणे (Vinegar becomes sweet)", "रंग पांढरा होणे (Color turns white)", "वास सुगंधी होणे (Fragrant smell)"], ans: 0 },
+                { q: "56. सिंथेटिक व्हिनेगरच्या लेबलवर कोणता शब्द स्पष्टपणे लिहिणे बंधनकारक आहे? (Which word is mandatory to print clearly on the label of synthetic vinegar?)", options: ["SYNTHETIC VINEGAR (सिंथेटिक व्हिनेगर)", "PURE FRUIT VINEGAR (शुद्ध फळांचे व्हिनेगर)", "HONEY VINEGAR (मधाचे व्हिनेगर)", "ORGANIC JUICE (सेंद्रिय रस)"], ans: 0 },
+                { q: "57. व्हिनेगर गाळण्यासाठी क्लेरिफायिंग एजंट (Clarifying agent) म्हणून काय वापरले जाते? (What is used as a clarifying agent to filter vinegar?)", options: ["बेंटोनाइट किंवा केओलिन (Bentonite or Kaolin)", "वाळू (Sand)", "चुना (Lime)", "हळद (Turmeric)"], ans: 0 },
+                { q: "58. व्हिनेगरची पारदर्शकता (Clarity) कशी तपासली जाते? (How is the clarity of vinegar checked?)", options: ["स्वच्छ काचेच्या बाटलीत प्रकाशासमोर धरून (Holding in a clear glass bottle against light)", "वास घेऊन (By smelling)", "चव घेऊन (By tasting)", "वजन करून (By weighing)"], ans: 0 },
+                { q: "59. व्हिनेगर खराब होण्याचे मुख्य कारण काय असू शकते? (What can be the main reason for vinegar spoilage?)", options: ["हवेच्या संपर्कात आल्याने ॲसिटिक ॲसिडचे ऑक्सिडेशन होऊन पाणी व CO2 तयार होणे (Over-oxidation of acetic acid into water and CO2 in presence of air)", "बाटली बंद ठेवणे (Keeping bottle closed)", "थंड जागी ठेवणे (Keeping in cool place)", "काचेची बाटली वापरणे (Using glass bottle)"], ans: 0 },
+                { q: "60. ऑक्सिडेटिव्ह बॅक्टेरिया (Oxidative bacteria) रोखण्यासाठी व्हिनेगर साठवताना काय करावे? (What should be done during storage to prevent oxidative bacteria?)", options: ["बाटली पूर्ण भरून हवाबंद झाकण लावणे (Fill bottles completely and seal airtight)", "बाटली उघडी ठेवणे (Keep bottles open)", "बाटलीत हवा ठेवणे (Leave air space)", "उन्हात ठेवणे (Keep in sunlight)"], ans: 0 }
+            ],
+                        "Set 7: Bottling & Packaging": [
+                { q: "61. सिंथेटिक व्हिनेगर भरण्यासाठी सर्वात उत्तम पॅकेजिंग साहित्य कोणते? (Which is the best packaging material for bottling synthetic vinegar?)", options: ["निर्जंतुक काचेच्या बाटल्या (Sterilized glass bottles)", "पत्र्याचे डबे (Tin cans)", "ॲल्युमिनियम पाऊच (Aluminum pouches)", "कागदी बॉक्स (Paper boxes)"], ans: 0 },
+                { q: "62. व्हिनेगरच्या बाटलीसाठी कोणत्या प्रकारचे झाकण (Cap) वापरले जाते? (Which type of cap is used for vinegar bottles?)", options: ["ॲसिड-प्रतिरोधक प्लास्टिक किंवा इनर्ट कोटेड कॅप (Acid-resistant plastic or inert-coated cap)", "साधे लोखंडी झाकण (Plain iron cap)", "तांब्याचे झाकण (Copper cap)", "कापडी बूच (Cloth plug)"], ans: 0 },
+                { q: "63. व्हिनेगर भरण्यापूर्वी काचेच्या बाटल्यांचे काय करणे आवश्यक आहे? (What must be done to glass bottles before filling vinegar?)", options: ["स्वच्छ धुऊन निर्जंतुकीकरण करणे (Washing thoroughly and sterilizing)", "तेलाने पुसणे (Wiping with oil)", "मीठ लावणे (Applying salt)", "फक्त कोरड्या कापडाने पुसणे (Wiping only with dry cloth)"], ans: 0 },
+                { q: "64. बाटलीत व्हिनेगर भरताना 'हेडस्पेस' (Headspace) किती ठेवला जातो? (How much headspace is left while bottling vinegar?)", options: ["अत्यंत कमी (किमान हवा राहील इतका) (Minimal headspace to exclude air)", "अर्धी बाटली रिकामी (Half bottle empty)", "पाव बाटली रिकामी (Quarter bottle empty)", "अजिबात जागा न ठेवणे (Zero space)"], ans: 0 },
+                { q: "65. बाटलीबंद केल्यानंतर व्हिनेगरचे पाश्चरायझेशन कोणत्या तापमानाला करतात? (At what temperature is bottled vinegar pasteurized?)", options: ["60°C – 65°C (30 मिनिटांसाठी)", "120°C (1 तासासाठी)", "10°C (5 मिनिटांसाठी)", "0°C"], ans: 0 },
+                { q: "66. बाटलीवरील लेबलवर खालीलपैकी कोणती माहिती असणे आवश्यक आहे? (Which information is mandatory on a vinegar bottle label?)", options: ["उत्पादनाची तारीख, बॅच नंबर, ॲसिडिटी %, नेट व्हॉल्यूम आणि FSSAI नंबर (Mfg date, batch no., acidity %, net volume, FSSAI no.)", "फक्त उत्पादकाचा फोटो (Only manufacturer's photo)", "फक्त किंमत (Only price)", "बाटलीचे वजन (Weight of bottle)"], ans: 0 },
+                { q: "67. प्लास्टिकच्या बाटल्या वापरायच्या असल्यास कोणत्या ग्रेडचे प्लास्टिक असावे? (If plastic bottles are used, which grade of plastic should be chosen?)", options: ["फूड-ग्रेड PET किंवा HDPE (Food-grade PET or HDPE)", "पुनर्वापर केलेले काळे प्लास्टिक (Recycled black plastic)", "पातळ पिशवी (Thin polythene bag)", "PVC पाईप मटेरियल (PVC pipe material)"], ans: 0 },
+                { q: "68. व्हिनेगर भरलेल्या बाटल्या कोठे साठवून ठेवाव्यात? (Where should bottled vinegar be stored?)", options: ["थंड, कोरड्या व थेट सूर्यप्रकाशापासून दूर असलेल्या जागी (In a cool, dry place away from direct sunlight)", "उन्हात (In direct sunlight)", "बॉयलरजवळ (Near a boiler)", "ओलसर जमिनीवर (On a damp floor)"], ans: 0 },
+                { q: "69. बाटलीचे सीलिंग (Sealing) व्यवस्थित न झाल्यास काय नुकसान होते? (What happens if the bottle is not sealed properly?)", options: ["ॲसिटिक ॲसिडची वाफ उडून जाते व ॲसिडिटी कमी होते (Acetic acid evaporates, reducing acidity and causing contamination)", "बाटली फुटते (Bottle breaks)", "व्हिनेगर गोठते (Vinegar freezes)", "रंग निळा होतो (Color turns blue)"], ans: 0 },
+                { q: "70. बाटली धुण्यासाठी कोणते यंत्र वापरले जाते? (Which machine is used for washing bottles in a processing unit?)", options: ["बॉटल वॉशिंग मशिन (Bottle washing machine)", "ग्राइंडर (Grinder)", "पीलर (Peeler)", "सेंट्रीफ्यूज (Centrifuge)"], ans: 0 }
+            ],
+            "Set 8: Hygiene Standards": [
+                { q: "71. अन्न प्रक्रिया उद्योगात वैयक्तिक स्वच्छतेसाठी (Personal Hygiene) काय आवश्यक आहे? (What is essential for personal hygiene in a food processing unit?)", options: ["स्वच्छ ॲप्रन, हेअरनेट, मास्क आणि हातमोजे वापरणे (Wearing clean apron, hairnet, mask, and gloves)", "दागिने घालणे (Wearing jewelry)", "लांब नखे ठेवणे (Keeping long nails)", "काम करताना खाणे (Eating while working)"], ans: 0 },
+                { q: "72. प्रक्रिया कक्षातील उपकरणे काम सुरू करण्यापूर्वी व नंतर कशाने स्वच्छ करावीत? (How should processing equipment be cleaned before and after work?)", options: ["फूड-ग्रेड सॅनिटायझर व गरम पाण्याने (With food-grade sanitizer and hot water)", "मातीने (With soil)", "रॉकेलने (With kerosene)", "ग्रीसने (With grease)"], ans: 0 },
+                { q: "73. GMP चा पूर्ण अर्थ काय आहे? (What is the full form of GMP?)", options: ["Good Manufacturing Practices", "General Machine Process", "Good Material Product", "Global Market Price"], ans: 0 },
+                { q: "74. अन्न सुरक्षा व्यवस्थापनाशी संबंधित प्रणाली कोणती आहे? (Which system is related to food safety management?)", options: ["HACCP (Hazard Analysis and Critical Control Points)", "ISO 9000", "GPS", "UPS"], ans: 0 },
+                { q: "75. प्रक्रिया केंद्रात कीटक व उंदीर नियंत्रण (Pest Control) का महत्त्वाचे आहे? (Why is pest control important in a processing plant?)", options: ["उत्पादनाचे दूषितीकरण (Contamination) रोखण्यासाठी (To prevent product contamination)", "वीज वाचवण्यासाठी (To save electricity)", "मशिन चालवण्यासाठी (To run machines)", "रंग सुधारण्यासाठी (To improve color)"], ans: 0 },
+                { q: "76. हात धुण्यासाठी कोणता साबण वापरला पाहिजे? (Which soap should be used for handwashing in food processing?)", options: ["बिनवासाचा जंतुनाशक लिक्विड सोप (Unscented antibacterial liquid soap)", "तीव्र सुगंधी साबण (Strong perfumed soap)", "कपडे धुण्याचा साबण (Laundry detergent)", "कोणताही नाही (None)"], ans: 0 },
+                { q: "77. आजारी किंवा संसर्गजन्य रोग असलेल्या कामगाराला उत्पादन विभागात काम करू द्यावे का? (Should a worker with an infectious illness be allowed in the production area?)", options: ["नाही, पूर्ण बरे होईपर्यंत कामावरून दूर ठेवावे (No, keep away from production until fully recovered)", "होय, परवानगी द्यावी (Yes, allow)", "फक्त रात्री काम द्यावे (Only at night)", "मास्क न देता काम द्यावे (Without mask)"], ans: 0 },
+                { q: "78. प्रक्रिया कक्षातील फरशी कशी असावी? (How should the floor of the processing room be?)", options: ["गुळगुळीत, पाणी न साचणारी व न घसरणारी (Smooth, well-drained, and non-slippery)", "कच्ची व मातीची (Unpaved and muddy)", "खड्डे असलेली (With potholes)", "लाकडी (Wooden)"], ans: 0 },
+                { q: "79. CIP (Clean-In-Place) प्रणालीचा उपयोग कशासाठी होतो? (What is the CIP system used for?)", options: ["पाईपलाईन व टँक न उघडता आतून स्वच्छ करण्यासाठी (Cleaning pipes and tanks internally without dismantling)", "बाटल्या भरण्यासाठी (Filling bottles)", "लेबल लावण्यासाठी (Labeling)", "पॅकिंग करण्यासाठी (Packing)"], ans: 0 },
+                { q: "80. कच्चा माल आणि तयार झालेले व्हिनेगर कोठे ठेवावे? (How should raw materials and finished vinegar be stored?)", options: ["वेगवेगळ्या स्वच्छ व लेबल लावलेल्या विभागात (In separate clean and properly labeled areas)", "एकत्र एकाच ठिकाणी (Mixed together)", "बाथरूमजवळ (Near washroom)", "कचराकुंडीजवळ (Near garbage bin)"], ans: 0 }
+            ],
+                        "Set 9: Safety Standards": [
+                { q: "81. ग्लेशियल ॲसिटिक ॲसिड हाताळताना कोणती वैयक्तिक सुरक्षा साधने (PPE) वापरावीत? (Which PPE should be used while handling glacial acetic acid?)", options: ["ॲसिड-प्रतिरोधक हातमोजे, सेफ्टी गॉगल्स आणि ॲप्रन (Acid-resistant gloves, safety goggles, and apron)", "साधे सुती कपडे (Ordinary cotton clothes)", "फक्त चप्पल (Only slippers)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "82. ग्लेशियल ॲसिटिक ॲसिडचा थेट त्वचेशी संपर्क आल्यास काय होते? (What happens if glacial acetic acid comes in direct contact with skin?)", options: ["त्वचा भाजते व जखम (Chemical burn) होते (Causes severe chemical burns and blisters)", "त्वचा थंड होते (Skin cools down)", "काहीही होत नाही (Nothing happens)", "त्वचा मऊ होते (Skin softens)"], ans: 0 },
+                { q: "83. चुकून ॲसिटिक ॲसिड त्वचेवर किंवा डोळ्यात उडाल्यास प्रथम काय करावे? (What is the immediate first aid if acetic acid splashes on skin or eyes?)", options: ["ताबडतोब भरपूर स्वच्छ वाहत्या पाण्याने १५-२० मिनिटे धुवावे (Immediately flush with plenty of clean running water for 15-20 minutes)", "कापडाने पुसावे (Wipe with dry cloth)", "तेल लावावे (Apply oil)", "चोळावे (Rub vigorously)"], ans: 0 },
+                { q: "84. ग्लेशियल ॲसिटिक ॲसिड सौम्य (Dilute) करताना योग्य पद्धत कोणती? (What is the correct method to dilute glacial acetic acid?)", options: ["पाण्यामध्ये हळूहळू ॲसिड टाकणे (Add acid slowly into water while stirring)", "ॲसिडमध्ये एकदम पाणी ओतणे (Pour water rapidly into acid)", "दोन्ही उकळणे (Boil both together)", "बाटली बंद करून हलवणे (Shake in closed bottle)"], ans: 0 },
+                { q: "85. ग्लेशियल ॲसिटिक ॲसिड साठवण्याच्या खोलीत कोणती व्यवस्था असावी? (What facility must be present in the room where glacial acetic acid is stored?)", options: ["उत्तम वायुवीजन / एक्झॉस्ट फॅन (Proper ventilation / exhaust fan)", "हीटर (Room heater)", "बंद हवाबंद खोली (Completely airtight room)", "गॅस शेगडी (Gas stove)"], ans: 0 },
+                { q: "86. ग्लेशियल ॲसिटिक ॲसिडचे गुणधर्म कसे असतात? (What are the hazardous properties of glacial acetic acid?)", options: ["संक्षारक (Corrosive) आणि ज्वलनशील (Flammable)", "पूर्णपणे सुरक्षित (Completely harmless)", "अग्निरोधक (Fireproof)", "गोड (Sweet)"], ans: 0 },
+                { q: "87. प्रयोगशाळेत पिपेटने (Pipette) ॲसिड ओढताना काय काळजी घ्यावी? (What precaution should be taken while pipetting acid in the lab?)", options: ["तोंडाने न ओढता पिपेट बल्ब किंवा फिलर वापरावा (Never pipette by mouth; use a pipette bulb/filler)", "तोंडाने ओढावे (Pipette by mouth)", "बोटाने ओढावे (Use finger)", "काहीही काळजी घेऊ नये (No precaution needed)"], ans: 0 },
+                { q: "88. रसायनांच्या बाटल्यांवर काय लावणे अनिवार्य असते? (What is mandatory on chemical containers?)", options: ["स्पष्ट नाव आणि धोक्याचे चिन्ह (Clear chemical name and hazard warning label / MSDS)", "फक्त नंबर (Only numbers)", "काहीही नाही (Nothing)", "रंगीत कागद (Colored paper)"], ans: 0 },
+                { q: "89. ॲसिड सांडल्यास (Acid spill) ते कसे स्वच्छ करावे? (How should an acid spill be cleaned up?)", options: ["सोडियम बायकार्बोनेटने उदासीन (Neutralize) करून भरपूर पाण्याने धुवावे (Neutralize with sodium bicarbonate and wash with plenty of water)", "हाताने पुसावे (Wipe with bare hands)", "तसेच सोडून द्यावे (Leave as it is)", "कापडाने पुसून कापड खिशात ठेवावे (Wipe with cloth and keep in pocket)"], ans: 0 },
+                { q: "90. प्रक्रिया केंद्रात 'आय वॉश स्टेशन' (Eye Wash Station) कोठे असावे? (Where should an 'Eye Wash Station' be located in the processing unit?)", options: ["रासायनिक हाताळणी क्षेत्राजवळ सहज पोहोचता येईल अशा ठिकाणी (Easily accessible near the chemical handling area)", "कुलूप लावलेल्या खोलीत (In a locked room)", "इमारतीच्या छतावर (On the roof)", "कार्यालयाबाहेर दूर (Far outside the office)"], ans: 0 }
+            ],
+            "Set 10: Applications & Revision": [
+                { q: "91. अन्न प्रक्रिया उद्योगात व्हिनेगर प्रामुख्याने कशासाठी वापरले जाते? (What is vinegar primarily used for in the food processing industry?)", options: ["प्रिझर्व्हेटिव्ह (परिरक्षक) आणि फ्लेवरिंग एजंट म्हणून (As a preservative and flavoring agent)", "रंग काढण्यासाठी (To remove color)", "गोडवा देण्यासाठी (To add sweetness)", "तेल बनवण्यासाठी (To make oil)"], ans: 0 },
+                { q: "92. व्हिनेगर अन्नाचे सूक्ष्मजीवांपासून संरक्षण कसे करते? (How does vinegar preserve food from microorganisms?)", options: ["अन्नाचा pH कमी करून आम्लयुक्त वातावरण तयार करते (By lowering pH and creating an acidic environment)", "अन्नाचे तापमान वाढवून (By increasing temperature)", "अन्नातील पाणी वाढवून (By adding moisture)", "ऑक्सिजन पुरवून (By supplying oxygen)"], ans: 0 },
+                { q: "93. ॲसिटिक ॲसिडचे रासायनिक सूत्र (Chemical Formula) कोणते आहे? (What is the chemical formula of acetic acid?)", options: ["CH3COOH", "H2SO4", "NaOH", "C6H12O6"], ans: 0 },
+                { q: "94. कोणत्या पदार्थामध्ये व्हिनेगरचा वापर मोठ्या प्रमाणावर केला जातो? (In which food product is vinegar widely used?)", options: ["लोणचे, सॉस, केचप आणि चटणी (Pickles, sauces, ketchup, and chutneys)", "दूध पावडर (Milk powder)", "साखर (Sugar)", "तूप (Ghee)"], ans: 0 },
+                { q: "95. सिंथेटिक व्हिनेगरला कोणत्या नावाने देखील ओळखले जाते? (By what other name is synthetic vinegar also known?)", options: ["नॉन-ब्रूड व्हिनेगर (Non-brewed condiment / vinegar)", "फ्रूट वाइन (Fruit wine)", "सायडर (Cider)", "माल्ट एक्स्ट्रॅक्ट (Malt extract)"], ans: 0 },
+                { q: "96. कॅरॅमल (Caramel) कशापासून तयार केले जाते? (What is caramel made from?)", options: ["साखर ठराविक तापमानाला गरम करून (By heating sugar to a specific temperature)", "मीठ गरम करून (By heating salt)", "लिंबाच्या रसापासून (From lemon juice)", "दुधापासून (From milk)"], ans: 0 },
+                { q: "97. व्हिनेगरच्या गुणवत्तेत 'बायोमेथॉड' (Fermented) आणि 'सिंथेटिक' व्हिनेगर कसे ओळखतात? (How are fermented vinegar and synthetic vinegar distinguished in quality testing?)", options: ["इस्टर व व्होलाटाईल संयुगांची तपासणी करून (By testing esters, non-volatile solids, and volatile compounds)", "फक्त रंगावरून (Only by color)", "बाटलीच्या आकारावरून (By bottle shape)", "फक्त पाण्याच्या प्रमाणावरून (Only by water content)"], ans: 0 },
+                { q: "98. व्हिनेगर बनवताना पाण्यातील क्लोरीन (Chlorine) काढणे का गरजेचे असते? (Why is it necessary to remove chlorine from water when making vinegar?)", options: ["क्लोरीनमुळे चव खराब होते व किण्वनात जिवाणू मरतात (Chlorine spoils flavor and kills bacteria in fermentation)", "पाणी गोठते (Water freezes)", "रंग लाल होतो (Color turns red)", "ॲसिडिटी १००% होते (Acidity becomes 100%)"], ans: 0 },
+                { q: "99. सिंथेटिक व्हिनेगर निर्मितीमध्ये तयार द्रावण गाळल्यानंतर काय केले जाते? (What is done after filtering the prepared solution in synthetic vinegar production?)", options: ["पाश्चरायझेशन आणि निर्जंतुक बाटल्यांमध्ये भरणे (Pasteurization and filling into sterilized bottles)", "उन्हात वाळवणे (Sun drying)", "पुन्हा आंबवणे (Re-fermenting)", "गोठवणे (Freezing)"], ans: 0 },
+                { q: "100. या पाठाचा मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for this module?)", options: ["FIC/N9408", "FIC/N9001", "SSC/N0501", "AGR/N1102"], ans: 0 }
+            ]
+        };
+                        let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

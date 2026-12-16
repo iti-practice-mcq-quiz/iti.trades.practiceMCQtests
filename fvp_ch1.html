@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 1 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-item { padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 14px; line-height: 1.4; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 1</h1>
+        <p>Identify spoilage in fruits and vegetables & safety precautions</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const ch1Sets = {
+                    "Set 1: Basics of Food Spoilage & Observation (1-10)": [
+                { q: "फळे आणि भाज्या खराब होणे (Spoilage) म्हणजे नेमके काय? / What does spoilage of fruits and vegetables mean?", options: ["त्यांची चव सुधारणे / Improvement in taste", "रंग, वास, पोत आणि पौष्टिक मूल्यांमध्ये अनिष्ट बदल होणे / Undesirable changes in color, odor, texture, and nutritional value", "वजन वाढणे / Increase in weight", "आकार मोठा होणे / Increase in size"], ans: 1 },
+                { q: "खराब झालेल्या फळांमध्ये किंवा भाज्यांमध्ये कोणते दृश्य बदल दिसून येतात? / Which visual changes are observed in spoiled fruits or vegetables?", options: ["बुरशी येणे, मऊ पडणे आणि काळे डाग पडणे / Mold growth, softening, and dark spots", "चमक वाढणे / Increased shine", "कडकपणा वाढणे / Increased firmness", "ताजा सुगंध येणे / Fresh aroma"], ans: 0 },
+                { q: "फळे आणि भाज्या नाशवंत (Perishable) का असतात? / Why are fruits and vegetables perishable?", options: ["त्यांमध्ये पाण्याचे (आर्द्रतेचे) प्रमाण जास्त असते / They have high moisture (water) content", "त्यांमध्ये साखर नसते / They lack sugar", "त्यांमध्ये तेल जास्त असते / They contain high oil", "त्या खूप कठीण असतात / They are very hard"], ans: 0 },
+                { q: "खराब झालेल्या अन्नपदार्थातून आंबट किंवा कुजलेला वास कशामुळे येतो? / What causes sour or foul smell in spoiled food?", options: ["सूर्यप्रकाशामुळे / Sunlight", "सूक्ष्मजीवांच्या (Microorganisms) वाढीमुळे / Growth of microorganisms", "थंड हवेमुळे / Cold air", "स्वच्छ पाण्यामुळे / Clean water"], ans: 1 },
+                { q: "फळे कापल्यानंतर थोड्या वेळाने तपकिरी (Brown) का पडतात? / Why do cut fruits turn brown after some time?", options: ["एन्झाईम्स आणि हवेतील ऑक्सिजन यांच्यातील रासायनिक क्रियेमुळे (Enzymatic Browning) / Reaction between enzymes and oxygen (Enzymatic Browning)", "पाण्याच्या कमतरतेमुळे / Lack of water", "मीठ लागल्यामुळे / Due to salt", "थंडीमुळे / Due to cold"], ans: 0 },
+                { q: "खराब झालेले डबाबंद अन्न (Canned food) ओळखण्याचे मुख्य लक्षण कोणते? / What is the main sign of spoiled canned food?", options: ["डबा थंड असणे / Can feels cold", "डबा फुगलेला असणे किंवा त्यातून गॅस बाहेर पडणे / Bulging of the can or gas leakage", "डब्याचे लेबल स्वच्छ असणे / Clean label on the can", "डबा जड असणे / Heavy can"], ans: 1 },
+                { q: "खराब झालेल्या टोमॅटो सॉस किंवा ज्यूसमध्ये काय दिसून येते? / What is observed in spoiled tomato sauce or juice?", options: ["फेस येणे, आंबट वास येणे आणि बुरशी जमा होणे / Frothing, sour smell, and mold formation", "गडद लाल रंग येणे / Bright red color", "गोडवा वाढणे / Increased sweetness", "घट्टपणा कमी न होणे / No change in consistency"], ans: 0 },
+                { q: "अन्नाची नासाडी नोंदवताना (Record keeping) कोणती माहिती लिहिणे आवश्यक असते? / Which information is necessary while recording food spoilage?", options: ["तारीख, पदार्थाचे नाव, प्रमाण आणि नासाडीचे कारण / Date, name of item, quantity, and cause of spoilage", "फक्त कामगाराचे नाव / Only worker's name", "दुकानाचा पत्ता / Shop address", "हवामानाचा अंदाज / Weather forecast"], ans: 0 },
+                { q: "पालेभाज्या खराब झाल्याचे कसे ओळखले जाते? / How is spoilage identified in leafy vegetables?", options: ["पाने हिरवीगार राहतात / Leaves remain bright green", "पाने पिवळी पडतात, कोमेजतात आणि चिकट होतात / Leaves turn yellow, wilt, and become slimy", "पाने कुरकुरीत होतात / Leaves become crispy", "पानांचा आकार वाढतो / Leaf size increases"], ans: 1 },
+                { q: "बटाट्याला हिरवा रंग आल्यास त्यामध्ये कोणता विषारी घटक तयार होतो? / Which toxic substance is formed when potatoes turn green?", options: ["सोलॅनिन (Solanine) / Solanine", "पेक्टिन (Pectin) / Pectin", "ग्लुकोज (Glucose) / Glucose", "सायट्रिक ॲसिड (Citric acid) / Citric acid"], ans: 0 }
+            ],
+                        "Set 2: Microbial Causes of Spoilage (11-20)": [
+                { q: "अन्न खराब करणारे मुख्य सूक्ष्मजीव कोणते आहेत? / Which are the main microorganisms that spoil food?", options: ["जिवाणू (Bacteria), बुरशी (Mold) आणि यीस्ट (Yeast) / Bacteria, Mold, and Yeast", "फक्त विषाणू / Only viruses", "फक्त शैवाल / Only algae", "फक्त कीटक / Only insects"], ans: 0 },
+                { q: "आंबट फळे आणि ज्यूस खराब होण्यास कोणते सूक्ष्मजीव जास्त जबाबदार असतात? / Which microorganisms are mainly responsible for spoiling acidic fruits and juices?", options: ["यीस्ट आणि बुरशी / Yeast and Mold", "फक्त जिवाणू / Only bacteria", "फक्त अमीबा / Only amoeba", "प्रोटोझोआ / Protozoa"], ans: 0 },
+                { q: "ब्रेड, लोणचे किंवा जामच्या पृष्ठभागावर कापसासारखी वाढ दिसते, तिला काय म्हणतात? / What is the cotton-like growth seen on the surface of bread, pickle, or jam called?", options: ["यीस्ट / Yeast", "बुरशी (Mold) / Mold", "एन्झाईम / Enzyme", "स्टार्च / Starch"], ans: 1 },
+                { q: "यीस्ट (Yeast) मुळे फळांच्या रसामध्ये कोणती क्रिया घडते? / Which process occurs in fruit juice due to yeast?", options: ["किण्वन (Fermentation) होऊन अल्कोहोल व कार्बन डायऑक्साइड तयार होतो / Fermentation producing alcohol and carbon dioxide", "दूध दही बनते / Milk turns into curd", "बर्फ तयार होतो / Ice is formed", "साखर स्फटिक बनते / Sugar crystallizes"], ans: 0 },
+                { q: "कमी आम्लयुक्त (Low acid) भाज्यांमध्ये कोणते सूक्ष्मजीव वेगाने वाढतात? / Which microorganisms grow rapidly in low-acid vegetables?", options: ["जिवाणू (Bacteria) / Bacteria", "फक्त बुरशी / Only mold", "फक्त यीस्ट / Only yeast", "लायकेन / Lichen"], ans: 0 },
+                { q: "सूक्ष्मजीवांच्या वाढीसाठी सर्वात अनुकूल तापमान कोणते असते? (Danger Zone) / Which temperature range is most favorable for microbial growth (Danger Zone)?", options: ["0°C ते 4°C / 0°C to 4°C", "5°C ते 60°C / 5°C to 60°C", "80°C ते 100°C / 80°C to 100°C", "-18°C पेक्षा कमी / Below -18°C"], ans: 1 },
+                { q: "डबाबंद अन्नामध्ये विषबाधा निर्माण करणारा सर्वात धोकादायक जिवाणू कोणता? / Which is the most dangerous toxin-producing bacteria in canned food?", options: ["क्लोस्ट्रिडियम बोटुलिनम (Clostridium botulinum) / Clostridium botulinum", "लॅक्टोबॅसिलस / Lactobacillus", "रायझोबियम / Rhizobium", "सायनोंबॅक्टेरिया / Cyanobacteria"], ans: 0 },
+                { q: "बुरशीच्या वाढीसाठी कोणते वातावरण पोषक असते? / Which environment is favorable for mold growth?", options: ["उबदार आणि दमट हवामान / Warm and humid climate", "अतिशय कोरडे आणि थंड / Very dry and cold", "100°C उकळते पाणी / 100°C boiling water", "निर्वात पोकळी / Vacuum"], ans: 0 },
+                { q: "सफरचंद आणि लिंबूवर्गीय फळांवर निळी किंवा हिरवी बुरशी कोणत्या बुरशीमुळे येते? / Blue or green mold on apples and citrus fruits is caused by which fungus?", options: ["पेनिसिलियम (Penicillium) / Penicillium", "यीस्ट / Yeast", "ई. कोलाय / E. coli", "साल्मोनेला / Salmonella"], ans: 0 },
+                { q: "सूक्ष्मजीवांच्या वाढीसाठी अन्नातील कोणता घटक अत्यंत आवश्यक असतो? / Which component in food is essential for the growth of microorganisms?", options: ["उपलब्ध पाणी (Water Activity - aw) / Available water (Water Activity - aw)", "लोखंड / Iron", "काच / Glass", "प्लॅस्टिक / Plastic"], ans: 0 }
+            ],
+            "Set 3: Enzymatic, Chemical & Physical Spoilage (21-30)": [
+                { q: "फळे पिकल्यानंतरही त्यांच्यातील नैसर्गिक प्रथिने कार्यरत राहून फळ मऊ करतात, त्यांना काय म्हणतात? / Natural proteins in fruits that continue acting after ripening and soften the fruit are called?", options: ["एन्झाईम्स (Enzymes) / Enzymes", "जीवनसत्त्वे / Vitamins", "खनिजे / Minerals", "तंतूमय पदार्थ / Fiber"], ans: 0 },
+                { q: "कापलेल्या बटाट्याचा किंवा सफरचंदाचा रंग तपकिरी होण्यासाठी कोणता एन्झाईम कारणीभूत असतो? / Which enzyme is responsible for the browning of cut potatoes or apples?", options: ["पॉलीफेनॉल ऑक्सिडेज (Polyphenol Oxidase - PPO) / Polyphenol Oxidase (PPO)", "अमायलेज / Amylase", "लायपेज / Lipase", "पेप्सिन / Pepsin"], ans: 0 },
+                { q: "काढणी आणि वाहतुकीदरम्यान फळे आपटून त्यांना जखम होणे (Bruising) हा कोणत्या प्रकारचा बिघाड आहे? / Bruising of fruits due to impact during harvesting and transport is which type of spoilage?", options: ["भौतिक नासाडी (Physical Spoilage) / Physical Spoilage", "रासायनिक नासाडी / Chemical Spoilage", "जिवाणूजन्य नासाडी / Bacterial Spoilage", "अनुवांशिक बदल / Genetic change"], ans: 0 },
+                { q: "फळे व भाज्यांच्या सालीला इजा झाल्यास काय घडते? / What happens when the skin of fruits and vegetables is damaged?", options: ["सूक्ष्मजीव सहज आत प्रवेश करतात आणि नासाडी वेगाने होते / Microorganisms enter easily and spoilage accelerates", "फळ अधिक काळ टिकते / Fruit lasts longer", "फळाचा रंग सुधारतो / Fruit color improves", "वजन वाढते / Weight increases"], ans: 0 },
+                { q: "केळी किंवा आंबा अतिथंड तापमानात (फ्रिजमध्ये) ठेवल्यास साल काळी पडते, याला काय म्हणतात? / Blackening of banana or mango skin when stored at too low temperature is called?", options: ["चिलिंग इंजुरी (Chilling Injury) / Chilling Injury", "हीट स्ट्रोक / Heat stroke", "फर्मेंटेशन / Fermentation", "पाश्चरायझेशन / Pasteurization"], ans: 0 },
+                { q: "उंदीर, कीटक आणि अळ्यांमुळे होणाऱ्या अन्न नासाडीचा समावेश कशात होतो? / Spoilage caused by rodents, insects, and larvae falls under which category?", options: ["जैविक / कीटकजन्य नासाडी (Infestation) / Biological / Pest Infestation", "रासायनिक अभिक्रिया / Chemical reaction", "थंड साठवणूक / Cold storage", "निर्जलीकरण / Dehydration"], ans: 0 },
+                { q: "ऑक्सिडेशनमुळे (Oxidation) अन्नपदार्थातील कोणत्या घटकांचा नाश होतो? / Which nutrients in food are destroyed due to oxidation?", options: ["जीवनसत्त्व क (Vitamin C) आणि रंगद्रव्ये / Vitamin C and pigments", "फक्त पाणी / Only water", "फक्त मीठ / Only salt", "कॅल्शियम / Calcium"], ans: 0 },
+                { q: "कांदा आणि बटाटा चुकीच्या तापमानात व प्रकाशात साठवल्यास काय होते? / What happens when onions and potatoes are stored in improper temperature and light?", options: ["त्यांना कोंब फुटतात (Sprouting) आणि गुणवत्ता कमी होते / They sprout and lose quality", "ते अधिक गोड होतात / They become sweeter", "त्यांचा आकार दुप्पट होतो / Their size doubles", "ते कडक होतात / They become hard"], ans: 0 },
+                { q: "श्वसन क्रिया (Respiration) सुरू राहिल्यामुळे काढणीनंतर फळांमध्ये काय बदल होतो? / What happens in fruits after harvest due to continued respiration?", options: ["साठवलेली साखर खर्च होते, उष्णता निर्माण होते आणि फळ मऊ पडते / Stored sugar is used, heat is generated, and fruit softens", "फळ पुन्हा झाडाला लागते / Fruit reattaches to tree", "पाण्याचे प्रमाण वाढते / Water content increases", "फळ कच्चे होते / Fruit becomes unripe"], ans: 0 },
+                { q: "इथिलीन (Ethylene) वायूचा फळांवर कोणता परिणाम होतो? / What effect does Ethylene gas have on fruits?", options: ["फळे लवकर पिकतात आणि अतिपिकून खराब होतात / Fruits ripen faster and spoil due to over-ripening", "फळे गोठतात / Fruits freeze", "फळांचा रंग निळा होतो / Fruits turn blue", "फळे कडक राहतात / Fruits remain hard"], ans: 0 }
+            ],
+                        "Set 4: General Principles of Food Preservation (31-40)": [
+                { q: "अन्न टिकवण्याचे (Food Preservation) मुख्य तत्त्व कोणते आहे? / What is the main principle of food preservation?", options: ["सूक्ष्मजीवांची वाढ रोखणे आणि एन्झाईम्स निष्क्रिय करणे / Preventing microbial growth and inactivating enzymes", "अन्नपदार्थ गरम ठेवणे / Keeping food warm", "अन्न उघडे ठेवणे / Keeping food uncovered", "अन्नात पाणी मिसळणे / Adding water to food"], ans: 0 },
+                { q: "अन्न टिकवण्याच्या प्रक्रियेतील 'Asepsis' म्हणजे काय? / What is 'Asepsis' in food preservation?", options: ["सूक्ष्मजीवांना अन्नामध्ये प्रवेश करण्यापासून रोखणे / Keeping microorganisms out of food", "अन्न जाळणे / Burning food", "अन्नात साखर टाकणे / Adding sugar to food", "अन्न दळणे / Grinding food"], ans: 0 },
+                { q: "फळे आणि भाज्या स्वच्छ पाण्याने धुतल्यामुळे काय साध्य होते? / What is achieved by washing fruits and vegetables with clean water?", options: ["माती, कीटकनाशके आणि पृष्ठभागावरील सूक्ष्मजीव निघून जातात / Soil, pesticides, and surface microorganisms are removed", "फळांचा रंग जातो / Fruit loses color", "जीवनसत्त्वे पूर्ण नष्ट होतात / All vitamins are destroyed", "फळ शिजते / Fruit gets cooked"], ans: 0 },
+                { q: "सूक्ष्मजीवांची वाढ थांबवण्यासाठी अन्नातील कोणता घटक कमी केला जातो? / Which factor in food is reduced to stop microbial growth?", options: ["पाण्याचे प्रमाण (Moisture) / Moisture content", "प्रथिने / Proteins", "खनिजे / Minerals", "तंतूमय पदार्थ / Fiber"], ans: 0 },
+                { q: "एन्झाईम्सना निष्क्रिय (Inactivate) करण्यासाठी कोणती पद्धत वापरली जाते? / Which method is used to inactivate enzymes?", options: ["उष्णता देणे (उदा. ब्लँचिंग) / Application of heat (e.g., Blanching)", "उन्हात उघडे ठेवणे / Leaving open in sunlight", "हवेत ठेवणे / Keeping in open air", "फक्त मीठ लावणे / Just applying salt"], ans: 0 },
+                { q: "अन्न टिकवण्याच्या तीन प्रमुख पद्धती कोणत्या गटात मोडतात? / Into which three major groups are food preservation methods classified?", options: ["तात्पुरते टिकवणे, कायमस्वरूपी टिकवणे आणि सूक्ष्मजीव विरहित ठेवणे / Temporary preservation, permanent preservation, and asepsis", "कापणे, सोलणे आणि खाणे / Cutting, peeling, and eating", "रंगवणे, वाळवणे आणि फेकणे / Coloring, drying, and throwing", "मोजणे, पॅक करणे आणि विकणे / Weighing, packing, and selling"], ans: 0 },
+                { q: "निर्जंतुकीकरण (Sterilization) म्हणजे काय? / What is Sterilization?", options: ["सर्व सूक्ष्मजीव आणि त्यांचे बीजाणू (Spores) पूर्णपणे नष्ट करणे / Complete destruction of all microorganisms and their spores", "फक्त धूळ साफ करणे / Only cleaning dust", "फळे थंड करणे / Cooling fruits", "फळांची साल काढणे / Peeling fruits"], ans: 0 },
+                { q: "पाश्चरायझेशन (Pasteurization) मध्ये तापमान साधारण किती असते? / What is the approximate temperature in Pasteurization?", options: ["100°C पेक्षा कमी (उदा. 62°C ते 85°C) / Below 100°C (e.g., 62°C to 85°C)", "200°C पेक्षा जास्त / Above 200°C", "0°C / 0°C", "-10°C / -10°C"], ans: 0 },
+                { q: "अन्नाची आम्लता (Acidity) वाढवल्यास सूक्ष्मजीवांवर काय परिणाम होतो? / What happens to microorganisms when the acidity of food is increased?", options: ["बहुतेक हानिकारक जिवाणूंची वाढ थांबते / Growth of most harmful bacteria stops", "जिवाणू वेगाने वाढतात / Bacteria grow faster", "अन्न लगेच कुजते / Food rots immediately", "काहीच परिणाम होत नाही / No effect"], ans: 0 },
+                { q: "अन्न टिकवताना हवाबंद पॅकिंग (Hermetic Sealing) का केले जाते? / Why is hermetic sealing done in food preservation?", options: ["बाहेरील हवा, ओलावा आणि सूक्ष्मजीव आत जाऊ नयेत म्हणून / To prevent outside air, moisture, and microorganisms from entering", "डबा सुंदर दिसण्यासाठी / To make the can look pretty", "वजन वाढवण्यासाठी / To increase weight", "रंग बदलण्यासाठी / To change color"], ans: 0 }
+            ],
+                        "Set 5: Physical Methods of Preservation (41-50)": [
+                { q: "फळे आणि भाज्यांमधील पाणी काढून टाकून त्या टिकवण्याच्या पद्धतीला काय म्हणतात? / What is the method of preserving fruits and vegetables by removing water called?", options: ["निर्जलीकरण / वाळवणे (Dehydration / Drying) / Dehydration / Drying", "किण्वन / Fermentation", "पाश्चरायझेशन / Pasteurization", "कॅनिंग / Canning"], ans: 0 },
+                { q: "भाज्या गोठवण्यापूर्वी किंवा वाळवण्यापूर्वी गरम पाण्यात किंवा वाफेत थोडा वेळ बुडवून थंड करतात, या क्रियेला काय म्हणतात? / Dipping vegetables briefly in hot water or steam and cooling before freezing or drying is called?", options: ["ब्लँचिंग (Blanching) / Blanching", "बेकिंग / Baking", "फ्रायिंग / Frying", "रोस्टिंग / Roasting"], ans: 0 },
+                { q: "ब्लँचिंग (Blanching) करण्याचा मुख्य उद्देश काय असतो? / What is the main purpose of Blanching?", options: ["एन्झाईम्स निष्क्रिय करणे आणि भाज्यांचा नैसर्गिक रंग टिकवणे / To inactivate enzymes and retain natural color", "भाज्या पूर्ण शिजवणे / To fully cook vegetables", "भाज्या खारट करणे / To make vegetables salty", "भाज्या गोठवणे / To freeze vegetables"], ans: 0 },
+                { q: "कोल्ड स्टोरेज (Refrigeration) मध्ये तापमान साधारण किती ठेवले जाते? / What is the usual temperature maintained in Refrigeration?", options: ["0°C ते 5°C / 0°C to 5°C", "25°C ते 30°C / 25°C to 30°C", "50°C ते 60°C / 50°C to 60°C", "-40°C / -40°C"], ans: 0 },
+                { q: "डीप फ्रीझिंग (Deep Freezing) मध्ये अन्न किती तापमानाला साठवले जाते? / At what temperature is food stored in Deep Freezing?", options: ["-18°C किंवा त्यापेक्षा कमी / -18°C or below", "10°C / 10°C", "4°C / 4°C", "15°C / 15°C"], ans: 0 },
+                { q: "हवाबंद डब्यात अन्न भरून उष्णतेने निर्जंतुक करण्याच्या पद्धतीला काय म्हणतात? / Packing food in airtight cans and sterilizing with heat is called?", options: ["कॅनिंग / डबाबंदीकरण (Canning) / Canning", "पिकलिंग / Pickling", "स्मोकिंग / Smoking", "शुगरिंग / Sugaring"], ans: 0 },
+                { q: "सूर्यप्रकाशात फळे किंवा भाज्या वाळवण्याच्या पारंपारिक पद्धतीला काय म्हणतात? / What is the traditional method of drying fruits or vegetables in sunlight called?", options: ["सन ड्रायिंग (Sun Drying) / Sun Drying", "फ्रीझ ड्रायिंग / Freeze Drying", "स्प्रे ड्रायिंग / Spray Drying", "व्हॅक्यूम ड्रायिंग / Vacuum Drying"], ans: 0 },
+                { q: "अन्न किरणोत्सर्गाच्या (Radiation) साहाय्याने टिकवण्याच्या पद्धतीला काय म्हणतात? / What is the method of preserving food using radiation called?", options: ["इरॅडिएशन (Irradiation / Cold Sterilization) / Irradiation (Cold Sterilization)", "बॉयलिंग / Boiling", "चिलिंग / Chilling", "ब्रायनिंग / Brining"], ans: 0 },
+                { q: "कॅनिंगचा शोध कोणी लावला? / Who invented Canning?", options: ["निकोलस अपर्ट (Nicolas Appert) / Nicolas Appert", "लुई पाश्चर / Louis Pasteur", "आयझॅक न्यूटन / Isaac Newton", "अलेक्झांडर फ्लेमिंग / Alexander Fleming"], ans: 0 },
+                { q: "फ्रीझिंग (Freezing) मुळे सूक्ष्मजीवांवर काय परिणाम होतो? / What is the effect of Freezing on microorganisms?", options: ["सूक्ष्मजीव निष्क्रिय (सुप्त) होतात, त्यांची वाढ थांबते / Microorganisms become dormant and their growth stops", "सर्व सूक्ष्मजीव कायमचे मरतात / All microorganisms die permanently", "सूक्ष्मजीव वेगाने वाढतात / Microorganisms grow rapidly", "सूक्ष्मजीव विषारी होतात / Microorganisms become toxic"], ans: 0 }
+            ],
+                        "Set 6: Chemical & Natural Preservatives (51-60)": [
+                { q: "खालीलपैकी कोणते नैसर्गिक परिरक्षक (Natural Preservatives) आहेत? / Which of the following are Natural Preservatives?", options: ["मीठ, साखर, तेल आणि व्हिनेगर / Salt, sugar, oil, and vinegar", "सोडियम बेंझोएट / Sodium benzoate", "पोटॅशियम मेटाबायसल्फाईट / Potassium metabisulphite", "सल्फर डायऑक्साइड / Sulfur dioxide"], ans: 0 },
+                { q: "जाम आणि जेलीमध्ये साखरेचे प्रमाण किती टक्के असल्यास ती परिरक्षक म्हणून काम करते? / At what percentage does sugar act as a preservative in jam and jelly?", options: ["65% ते 68% किंवा त्याहून अधिक / 65% to 68% or more", "10% ते 15% / 10% to 15%", "20% ते 25% / 20% to 25%", "5% / 5%"], ans: 0 },
+                { q: "लोणच्यामध्ये मीठ किती टक्के टाकल्यास सूक्ष्मजीवांची वाढ थांबते? / What percentage of salt in pickles stops microbial growth?", options: ["15% ते 20% / 15% to 20%", "1% ते 2% / 1% to 2%", "5% / 5%", "50% / 50%"], ans: 0 },
+                { q: "रंगीत फळांच्या रसासाठी (उदा. टोमॅटो सॉस, जांभूळ रस) कोणते रासायनिक परिरक्षक वापरतात? / Which chemical preservative is used for colored fruit juices (e.g., tomato sauce, jamun juice)?", options: ["सोडियम बेंझोएट (Sodium Benzoate) / Sodium Benzoate", "पोटॅशियम मेटाबायसल्फाईट (KMS) / Potassium Metabisulphite (KMS)", "ब्लिचिंग पावडर / Bleaching powder", "कॉस्टिक सोडा / Caustic soda"], ans: 0 },
+                { q: "रंगहीन किंवा फिकट रंगाच्या फळांच्या रसासाठी (उदा. लिंबू, संत्रा स्क्वॅश) कोणते परिरक्षक वापरतात? / Which preservative is used for colorless or light-colored fruit juices (e.g., lemon, orange squash)?", options: ["पोटॅशियम मेटाबायसल्फाईट (KMS) / Potassium Metabisulphite (KMS)", "सोडियम बेंझोएट / Sodium Benzoate", "खाण्याचा सोडा / Baking soda", "तुरटी / Alum"], ans: 0 },
+                { q: "रंगीत फळांच्या रसात पोटॅशियम मेटाबायसल्फाईट (KMS) का वापरत नाहीत? / Why is Potassium Metabisulphite (KMS) not used in colored fruit juices?", options: ["त्यातील सल्फर डायऑक्साइडमुळे फळांचा नैसर्गिक रंग उडून जातो (Bleaching effect) / Sulfur dioxide bleaches the natural color of the fruit", "त्यामुळे रस कडू होतो / It makes juice bitter", "त्यामुळे रस घट्ट होतो / It thickens the juice", "ते पाण्यात विरघळत नाही / It does not dissolve in water"], ans: 0 },
+                { q: "व्हिनेगरमध्ये (Vinegar) कोणते आम्ल असते जे अन्न टिकवण्यास मदत करते? / Which acid is present in vinegar that helps preserve food?", options: ["ॲसिटिक ॲसिड (Acetic Acid) / Acetic Acid", "सायट्रिक ॲसिड / Citric acid", "लॅक्टिक ॲसिड / Lactic acid", "टार्टारिक ॲसिड / Tartaric acid"], ans: 0 },
+                { q: "लोणच्यावर तेलाचा थर (Oil layer) का ठेवला जातो? / Why is a layer of oil kept on top of pickles?", options: ["हवा आणि बुरशी यांचा लोणच्याशी संपर्क येऊ नये म्हणून / To prevent contact of air and mold with the pickle", "लोणचे गरम राहण्यासाठी / To keep pickle warm", "रंग बदलण्यासाठी / To change color", "तिखटपणा कमी करण्यासाठी / To reduce spiciness"], ans: 0 },
+                { q: "मीठ आणि साखर अन्न कसे टिकवतात? / How do salt and sugar preserve food?", options: ["ऑस्मोसिस (Osmosis) प्रक्रियेद्वारे सूक्ष्मजीवांतील पाणी शोषून घेतात / By drawing water out of microorganisms through osmosis", "अन्न गरम करून / By heating food", "ऑक्सिजन पुरवून / By supplying oxygen", "रंग देऊन / By adding color"], ans: 0 },
+                { q: "प्रथम वर्गातील (Class I) परिरक्षकांचे उदाहरण कोणते? / Which is an example of a Class I preservative?", options: ["साखर, मीठ, व्हिनेगर, मसाले / Sugar, salt, vinegar, spices", "सोडियम बेंझोएट / Sodium benzoate", "पोटॅशियम मेटाबायसल्फाईट / Potassium metabisulphite", "सॉर्बिक ॲसिड / Sorbic acid"], ans: 0 }
+            ],
+            "Set 7: Fermentation & Other Preservation Techniques (61-70)": [
+                { q: "किण्वन (Fermentation) प्रक्रियेत साखरेचे रूपांतर कशात होते? / Into what is sugar converted during Fermentation?", options: ["अल्कोहोल किंवा सेंद्रिय आम्ल (लॅक्टिक / ॲसिटिक ॲसिड) / Alcohol or organic acids (Lactic / Acetic acid)", "मीठ आणि तेल / Salt and oil", "प्रथिने / Proteins", "जीवनसत्त्वे / Vitamins"], ans: 0 },
+                { q: "सावरक्रॉट (Sauerkraut) हा आंबवलेला पदार्थ कोणत्या भाजीपासून बनवला जातो? / Sauerkraut is a fermented product made from which vegetable?", options: ["कोबी (Cabbage) / Cabbage", "बटाटा / Potato", "गाजर / Carrot", "भेंडी / Okra"], ans: 0 },
+                { q: "पाण्यात मीठ विरघळवून तयार केलेल्या द्रावणाला काय म्हणतात? / What is a solution of salt dissolved in water called?", options: ["ब्राईन (Brine) / Brine", "सिरप / Syrup", "स्क्वॅश / Squash", "नेक्टर / Nectar"], ans: 0 },
+                { q: "फळांच्या कॅनिंगमध्ये कोणते द्रावण वापरले जाते? / Which solution is used in the canning of fruits?", options: ["साखरेचा पाक (Sugar Syrup) / Sugar Syrup", "मिठाचे पाणी (Brine) / Brine", "तेल / Oil", "दूध / Milk"], ans: 0 },
+                { q: "भाज्यांच्या कॅनिंगमध्ये कोणते द्रावण वापरले जाते? / Which solution is used in the canning of vegetables?", options: ["मिठाचे पाणी (Brine) / Brine", "साखरेचा पाक / Sugar syrup", "मध / Honey", "तूप / Ghee"], ans: 0 },
+                { q: "निर्वात पॅकेजिंग (Vacuum Packaging) अन्न कसे टिकवते? / How does Vacuum Packaging preserve food?", options: ["पॅकेटमधील हवा (ऑक्सिजन) काढून टाकून सूक्ष्मजीवांची वाढ रोखते / By removing air (oxygen) from the pack to stop microbial growth", "पॅकेटमध्ये पाणी भरून / By filling water in the pack", "अन्न जाळून / By burning food", "मीठ टाकून / By adding salt"], ans: 0 },
+                { q: "सायट्रिक ॲसिड (Citric Acid) अन्न प्रक्रियेमध्ये कशासाठी वापरले जाते? / Why is Citric Acid used in food processing?", options: ["आम्लता वाढवण्यासाठी आणि तपकिरी रंग येणे थांबवण्यासाठी / To increase acidity and prevent browning", "अन्न गोड करण्यासाठी / To sweeten food", "अन्न काळे करण्यासाठी / To blacken food", "फेस येण्यासाठी / To create foam"], ans: 0 },
+                { q: "पाश्चरायझेशनचा शोध कोणी लावला? / Who discovered Pasteurization?", options: ["लुई पाश्चर (Louis Pasteur) / Louis Pasteur", "रॉबर्ट कोच / Robert Koch", "एडवर्ड जेन्नर / Edward Jenner", "चार्ल्स डार्विन / Charles Darwin"], ans: 0 },
+                { q: "निर्जलीकरण केलेल्या (Dehydrated) भाज्या वापरण्यापूर्वी पाण्यात भिजवून पुन्हा मूळ स्वरूपात आणण्याच्या क्रियेला काय म्हणतात? / Soaking dehydrated vegetables in water before use to restore their original state is called?", options: ["रीहायड्रेशन (Rehydration) / Rehydration", "फर्मेंटेशन / Fermentation", "स्टेरिलायझेशन / Sterilization", "फिल्ट्रेशन / Filtration"], ans: 0 },
+                { q: "फळे आणि भाज्यांवर मेणाचा पातळ थर (Waxing) देण्याचा फायदा काय? / What is the benefit of applying a thin wax coating (Waxing) on fruits and vegetables?", options: ["पाण्याचे बाष्पीभवन कमी होते आणि फळे ताजी राहतात / Reduces moisture loss and keeps fruits fresh", "फळे लवकर सडतात / Fruits rot faster", "फळांचा आकार लहान होतो / Fruit size shrinks", "फळे कडू होतात / Fruits turn bitter"], ans: 0 }
+            ],
+                        "Set 8: Safety Precautions & Personal Hygiene (71-80)": [
+                { q: "फूड प्रोसेसिंग लॅबमध्ये काम करताना वैयक्तिक स्वच्छतेसाठी (Personal Hygiene) काय परिधान करणे आवश्यक आहे? / What must be worn for personal hygiene while working in a food processing lab?", options: ["अ‍ॅप्रन, हेअरनेट (कॅप) आणि हातमोजे / Apron, hairnet (cap), and gloves", "सैल कपडे आणि दागिने / Loose clothes and jewelry", "चप्पल न घालता काम करणे / Working barefoot", "घड्याळ आणि अंगठ्या / Watch and rings"], ans: 0 },
+                { q: "खराब झालेली फळे किंवा बुरशी लागलेले पदार्थ हाताळताना कोणती काळजी घ्यावी? / Which safety precaution should be taken while handling spoiled fruits or moldy food?", options: ["हातमोजे (Gloves) आणि मास्क वापरणे व काम झाल्यावर हात साबणाने धुणे / Wear gloves and mask, and wash hands with soap after handling", "उघड्या हातांनी खाऊन तपासणे / Taste with bare hands", "चांगल्या फळांसोबत मिसळणे / Mix with fresh fruits", "कपड्यांना हात पुसणे / Wipe hands on clothes"], ans: 0 },
+                { q: "चांगल्या आणि खराब झालेल्या फळांना एकत्र का ठेवू नये? / Why should fresh and spoiled fruits not be kept together?", options: ["खराब फळांवरील सूक्ष्मजीव चांगल्या फळांनाही खराब करतात (Cross-contamination) / Microorganisms from spoiled fruits contaminate fresh ones (Cross-contamination)", "जागा कमी पडते / Lack of space", "वजन मोजता येत नाही / Cannot weigh properly", "रंग बदलत नाही / Color does not change"], ans: 0 },
+                { q: "रासायनिक परिरक्षकांचे (Chemical Preservatives) वजन करताना कोणती काळजी घ्यावी? / Which precaution should be taken while weighing chemical preservatives?", options: ["अचूक प्रमाण मोजावे कारण जास्त प्रमाण आरोग्यास हानिकारक ठरू शकते / Measure exact quantity as excess can be harmful to health", "अंदाजे मूठभर टाकावे / Add a handful roughly", "मोजण्याची गरज नसते / No need to measure", "पाण्यात न विरघळवता टाकावे / Add without dissolving"], ans: 0 },
+                { q: "धारदार चाकू किंवा पिलर वापरताना कोणती सुरक्षा काळजी घ्यावी? / Which safety precaution should be taken when using sharp knives or peelers?", options: ["नेहमी शरीरापासून दूरच्या दिशेने कापावे आणि चॉपिंग बोर्ड वापरावा / Always cut away from the body and use a chopping board", "हातावर ठेवून वेगाने कापावे / Cut quickly holding in hand", "चाकू ओल्या हाताने धरावा / Hold knife with wet hands", "चाकू पाण्याच्या बादलीत टाकून ठेवावा / Leave knife in a water bucket"], ans: 0 },
+                { q: "लॅबमध्ये आजारी किंवा हाताला जखम असलेल्या व्यक्तीने काम करताना काय करावे? / What should a person with a hand cut or illness do in the lab?", options: ["जखमेवर वॉटरप्रूफ बँडेज लावून हातमोजे घालावेत; संसर्गजन्य आजार असल्यास अन्न हाताळू नये / Cover cut with waterproof bandage and gloves; avoid handling food if sick", "जखम उघडी ठेवून काम करावे / Work with open wound", "थेट हाताने फळे कापावीत / Cut fruits directly", "काहीच काळजी घेऊ नये / Take no precaution"], ans: 0 },
+                { q: "अन्न प्रक्रियेसाठी वापरली जाणारी भांडी आणि उपकरणे कोणत्या धातूची असावीत? / Which metal should be used for utensils and equipment in food processing?", options: ["स्टेनलेस स्टील (Food-grade Stainless Steel) / Food-grade Stainless Steel", "गंजलेले लोखंड / Rusted iron", "तांबे (विना कल्हई) / Uncoated copper", "शिसे / Lead"], ans: 0 },
+                { q: "आम्लयुक्त फळांचे रस तांब्याच्या किंवा लोखंडाच्या भांड्यात का ठेवू नयेत? / Why should acidic fruit juices not be kept in copper or iron vessels?", options: ["आम्लाची धातूशी अभिक्रिया होऊन विषारी संयुगे तयार होतात / Acid reacts with metal to form toxic compounds", "रस गोड होतो / Juice becomes sweet", "भांडे थंड होते / Vessel becomes cold", "वाफ तयार होते / Steam is formed"], ans: 0 },
+                { q: "स्वच्छता आणि निर्जंतुकीकरण (Cleaning & Sanitization) यांतील फरक काय? / What is the difference between Cleaning and Sanitization?", options: ["क्लिनिंगने घाण निघते, तर सॅनिटायझेशनने सूक्ष्मजीव नष्ट होतात / Cleaning removes dirt, while sanitization kills microorganisms", "दोन्ही एकच आहेत / Both are the same", "सॅनिटायझेशनने फक्त धूळ निघते / Sanitization only removes dust", "क्लिनिंगची गरज नसते / Cleaning is not needed"], ans: 0 },
+                { q: "फूड लॅबमध्ये फरशीवर पाणी किंवा तेल सांडल्यास तात्काळ काय करावे? / What should be done immediately if water or oil spills on the lab floor?", options: ["घसरून पडण्याचा अपघात टाळण्यासाठी लगेच पुसून कोरडे करावे / Wipe and dry immediately to prevent slipping accidents", "तसेच राहू द्यावे / Leave it as it is", "त्यावर कागद टाकावा / Put paper on it", "कामाच्या शेवटी साफ करावे / Clean at the end of work"], ans: 0 }
+            ],
+                        "Set 9: Food Safety Standards & Quality Control (81-90)": [
+                { q: "भारतामध्ये अन्नसुरक्षा आणि दर्जा नियंत्रित करणारी सर्वोच्च संस्था कोणती? / Which is the apex body regulating food safety and standards in India?", options: ["FSSAI (Food Safety and Standards Authority of India) / FSSAI", "RTO / RTO", "SEBI / SEBI", "RBI / RBI"], ans: 0 },
+                { q: "अन्न उद्योगात धोक्यांचे विश्लेषण आणि नियंत्रण करण्यासाठी कोणती प्रणाली वापरली जाते? / Which system is used in the food industry to analyze and control hazards?", options: ["HACCP (Hazard Analysis Critical Control Point) / HACCP", "HTTP / HTTP", "HTML / HTML", "GPS / GPS"], ans: 0 },
+                { q: "साठवणुकीत 'FIFO' पद्धत वापरण्याचा अर्थ काय? / What does using the 'FIFO' method in storage mean?", options: ["First In, First Out (आधी आलेला माल आधी वापरणे) / First In, First Out", "Fast In, Fast Out / Fast In, Fast Out", "First In, Final Out / First In, Final Out", "Food In, Food Out / Food In, Food Out"], ans: 0 },
+                { q: "पॅकेज केलेल्या अन्नपदार्थाच्या लेबलवर कोणती माहिती असणे बंधनकारक आहे? / Which information is mandatory on the label of packaged food?", options: ["उत्पादन तारीख, एक्सपायरी तारीख, घटक आणि FSSAI क्रमांक / Manufacturing date, expiry date, ingredients, and FSSAI number", "फक्त कंपनीच्या मालकाचा फोटो / Only owner's photo", "फक्त जाहिरात / Only advertisement", "काहीच माहिती नको / No information needed"], ans: 0 },
+                { q: "खराब झालेल्या फळांच्या कचऱ्याची (Waste) विल्हेवाट कशी लावावी? / How should spoiled fruit waste be disposed of?", options: ["झाकण असलेल्या कचराकुंडीत टाकून दररोज योग्य विल्हेवाट लावावी / Put in covered dustbins and dispose of properly every day", "लॅबच्या कोपऱ्यात साठवून ठेवावे / Store in lab corner", "खिडकीबाहेर फेकावे / Throw outside window", "मशीनमध्ये टाकावे / Put inside machines"], ans: 0 },
+                { q: "अन्नातील ओलावा (Moisture) मोजण्यासाठी कोणते उपकरण वापरले जाते? / Which instrument is used to measure moisture in food?", options: ["मॉइश्चर ॲनालायझर / ओव्हन (Moisture Analyzer / Hot Air Oven) / Moisture Analyzer / Hot Air Oven", "थर्मामीटर / Thermometer", "बॅरोमीटर / Barometer", "स्पीडोमीटर / Speedometer"], ans: 0 },
+                { q: "फळांच्या रसातील विद्राव्य घन पदार्थांचे प्रमाण (TSS) मोजण्यासाठी कोणते उपकरण वापरतात? / Which instrument is used to measure Total Soluble Solids (TSS) in fruit juice?", options: ["रिफ्रॅक्टोमीटर (Refractometer) / Refractometer", "लॅक्टोमीटर / Lactometer", "हायग्रोमीटर / Hygrometer", "अ‍ॅमीटर / Ammeter"], ans: 0 },
+                { q: "कोणत्या फळांना 'Climacteric Fruits' म्हणतात? / Which fruits are called 'Climacteric Fruits'?", options: ["झाडावरून काढल्यानंतरही पिकण्याची प्रक्रिया सुरू राहणारी फळे (उदा. आंबा, केळी) / Fruits that continue to ripen after harvesting (e.g., Mango, Banana)", "कधीच न पिकणारी फळे / Fruits that never ripen", "फक्त पाण्यात उगवणारी फळे / Fruits growing only in water", "सुका मेवा / Dry fruits"], ans: 0 },
+                { q: "कोणत्या फळांना 'Non-Climacteric Fruits' म्हणतात? / Which fruits are called 'Non-Climacteric Fruits'?", options: ["झाडावरून काढल्यानंतर न पिकणारी फळे (उदा. द्राक्षे, संत्री, अननस) / Fruits that do not ripen further after harvesting (e.g., Grapes, Orange, Pineapple)", "कापल्यावर पिकणारी फळे / Fruits ripening after cutting", "आंबा आणि केळी / Mango and banana", "पपई आणि चिकू / Papaya and sapota"], ans: 0 },
+                { q: "गोदामात (Storage room) उंदीर व कीटक होऊ नयेत म्हणून काय करावे? / What should be done to prevent rodents and insects in the storage room?", options: ["खिडक्यांना जाळ्या बसवाव्यात, स्वच्छता ठेवावी आणि पेस्ट कंट्रोल करावे / Install mesh on windows, maintain cleanliness, and do pest control", "अन्न जमिनीवर उघडे ठेवावे / Keep food open on floor", "दरवाजे नेहमी उघडे ठेवावेत / Keep doors open always", "कचरा साठवून ठेवावा / Accumulate garbage"], ans: 0 }
+            ],
+                      "Set 10: Complete Revision & Practical Application (91-100)": [
+                { q: "एका विद्यार्थ्याला आंब्याच्या पेटीत २ आंबे बुरशी लागलेले दिसले, तर त्याने सर्वात आधी काय करावे? / A student notices 2 moldy mangoes in a crate; what should be done first?", options: ["ते खराब आंबे तात्काळ वेगळे काढून योग्य विल्हेवाट लावावी / Immediately remove the spoiled mangoes and dispose of them properly", "ते आंबे धुवून पुन्हा पेटीत ठेवावेत / Wash and put them back in the crate", "त्यांचा ज्यूस बनवावा / Make juice from them", "पेटी बंद करून ठेवावी / Close the crate"], ans: 0 },
+                { q: "उष्णता देऊन सूक्ष्मजीव नष्ट करण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of destroying microorganisms by applying heat called?", options: ["थर्मल प्रोसेसिंग (Thermal Processing) / Thermal Processing", "फ्रीझिंग / Freezing", "चिलिंग / Chilling", "क्लिनिंग / Cleaning"], ans: 0 },
+                { q: "फळे आणि भाज्या साठवताना हवेशीर खेळती जागा (Ventilation) का आवश्यक असते? / Why is proper ventilation necessary while storing fruits and vegetables?", options: ["श्वसनातून निर्माण होणारी उष्णता आणि कार्बन डायऑक्साइड बाहेर जाण्यासाठी / To remove heat and carbon dioxide produced during respiration", "धूळ आत येण्यासाठी / To let dust in", "उजेड कमी करण्यासाठी / To reduce light", "फळे सुकवण्यासाठी / To dry fruits"], ans: 0 },
+                { q: "रासायनिक परिरक्षक वापरताना त्याचे प्रमाण कोणत्या कायद्यानुसार ठरवलेले असते? / According to which regulation is the permissible limit of chemical preservatives decided?", options: ["FSSAI नियम / FSSAI Regulations", "वाहतूक नियम / Traffic rules", "बँकिंग नियम / Banking rules", "क्रीडा नियम / Sports rules"], ans: 0 },
+                { q: "लिंबाचा रस किंवा व्हिनेगर लावल्यास कापलेले सफरचंद तपकिरी का पडत नाही? / Why does cut apple not turn brown when lemon juice or vinegar is applied?", options: ["आम्लामुळे (Acid) एन्झाईमची क्रिया मंदावते / Acid slows down enzyme activity", "सफरचंद गोठते / Apple freezes", "सफरचंदातील साखर संपते / Sugar in apple finishes", "सफरचंद शिजते / Apple cooks"], ans: 0 },
+                { q: "पालेभाज्या साठवताना त्यांच्यावर पाणी का शिंपडले जाते? / Why is water sprinkled on leafy vegetables during storage?", options: ["त्यांचा ताजेपणा आणि टवटवीतपणा (Turgidity) टिकून राहण्यासाठी / To maintain their freshness and turgidity", "त्यांना कुजवण्यासाठी / To rot them", "रंग बदलण्यासाठी / To change color", "चव बदलण्यासाठी / To change taste"], ans: 0 },
+                { q: "अन्न नासाडीचे तीन मुख्य प्रकार कोणते? / Which are the three main types of food spoilage?", options: ["भौतिक (Physical), रासायनिक (Chemical) आणि जैविक/सूक्ष्मजीवजन्य (Biological/Microbial) / Physical, Chemical, and Biological/Microbial", "लाल, पिवळा आणि हिरवा / Red, yellow, and green", "गोड, आंबट आणि खारट / Sweet, sour, and salty", "लहान, मध्यम आणि मोठा / Small, medium, and large"], ans: 0 },
+                { q: "वाळवलेले अन्न (Dried food) हवेतील ओलावा शोषून पुन्हा खराब होऊ नये म्हणून कशात साठवावे? / How should dried food be stored so it does not absorb moisture from air and spoil?", options: ["हवाबंद डब्यात किंवा पिशवीत (Airtight containers/pouches) / In airtight containers or pouches", "उघड्या टोपलीत / In an open basket", "ओल्या कापडात / In a wet cloth", "पाण्याच्या टाकीजवळ / Near a water tank"], ans: 0 },
+                { q: "लॅबमध्ये रासायनिक बाटल्यांवर लेबल का लावलेले असावे? / Why must chemical bottles in the lab be properly labeled?", options: ["चुकीचे रसायन वापरले जाऊन होणारी विषबाधा किंवा अपघात टाळण्यासाठी / To prevent poisoning or accidents caused by using the wrong chemical", "बाटली रंगीत दिसण्यासाठी / To make the bottle look colorful", "वजन मोजण्यासाठी / To measure weight", "जागा भरण्यासाठी / To fill space"], ans: 0 },
+                { q: "'Spoilage Identification' चा मुख्य फायदा काय आहे? / What is the main benefit of 'Spoilage Identification'?", options: ["खराब अन्न खाण्यापासून बचाव होतो आणि योग्य वेळी प्रक्रिया करून अन्न नासाडी टाळता येते / Prevents eating spoiled food and helps save food through timely processing", "कचरा वाढतो / Increases waste", "खर्च वाढतो / Increases cost", "वेळ वाया जातो / Wastes time"], ans: 0 }
+            ]
+        };
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(ch1Sets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(ch1Sets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+  

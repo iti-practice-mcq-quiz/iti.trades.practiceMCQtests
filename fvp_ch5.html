@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 5 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 5</h1>
+        <p>Prepare & preserve fruit juices and determine acidity & TSS content</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const chSets = {
+                    "Set 1: Hygiene & Fruit Selection for Juice (1-10)": [
+                { q: "फळांचा रस (Fruit Juice) तयार करताना सर्वप्रथम कोणती स्वच्छता काळजी (Hygiene standard) पाळणे आवश्यक असते? / What hygiene standard must be maintained first while preparing fruit juice?", options: ["वैयक्तिक स्वच्छता (अ‍ॅप्रन, हेअरनेट, हातमोजे) आणि स्वच्छ व निर्जंतुक उपकरणे वापरणे / Personal hygiene (apron, hairnet, gloves) and using clean, sanitized equipment", "फक्त मशीन बाहेरून पुसणे / Only wiping the machine from outside", "उघड्या हातांनी फळे कापणे / Cutting fruits with bare hands", "जुन्या बाटल्या न धुता वापरणे / Using old bottles without washing"], ans: 0 },
+                { q: "फळांचा रस काढण्यासाठी कोणत्या प्रकारची फळे निवडणे सर्वोत्तम असते? / What type of fruits are best selected for extracting fruit juice?", options: ["पूर्ण पिकलेली, रसाळ, ताजी आणि बुरशी किंवा सड नसलेली फळे / Fully ripe, juicy, fresh fruits free from mold or rot", "अतिशय कच्ची आणि कडक फळे / Very raw and hard fruits", "कुजलेली व आंबलेला वास येणारी फळे / Rotten and fermented fruits", "सुकलेली व सुरकुतलेली फळे / Dried and shriveled fruits"], ans: 0 },
+                { q: "ज्यूस तयार करण्यापूर्वी फळे स्वच्छ पाण्याने का धुवावीत? / Why should fruits be washed with clean water before extracting juice?", options: ["सालीवरील माती, धूळ, कीटकनाशकांचे अवशेष आणि सूक्ष्मजीव निघून जावेत म्हणून / To remove soil, dust, pesticide residues, and surface microorganisms", "फळांचे वजन वाढवण्यासाठी / To increase fruit weight", "फळांचा रंग बदलण्यासाठी / To change fruit color", "फळे गोठवण्यासाठी / To freeze fruits"], ans: 0 },
+                { q: "सफरचंद किंवा मोसंबी यांसारख्या फळांवर मेणाचा थर (Wax coating) असल्यास ती कशी धुवावीत? / How should fruits with a wax coating (like apples or oranges) be washed?", options: ["कोमट पाण्याने आणि फूड-ग्रेड ब्रशने हलक्या हाताने घासून स्वच्छ करावीत / Wash with lukewarm water and gently scrub with a food-grade brush", "डिझेलने धुवावीत / Wash with diesel", "धुण्याची गरज नसते / No need to wash", "कडक उन्हात वाळवावीत / Dry in direct sunlight"], ans: 0 },
+                { q: "फळांचा रस काढण्यापूर्वी सडलेला किंवा डागाळलेला भाग वेगळा का केला जातो? (Trimming/Sorting) / Why are rotten or bruised parts removed before juice extraction?", options: ["संपूर्ण रसाची चव, सुगंध आणि गुणवत्ता खराब होऊ नये म्हणून / To prevent spoiling the taste, aroma, and quality of the entire juice batch", "रस कमी निघावा म्हणून / To get less juice", "मशीन बंद पडावे म्हणून / To stop the machine", "रंग काळा होण्यासाठी / To make color black"], ans: 0 },
+                { q: "संत्री आणि मोसंबी यांसारख्या लिंबूवर्गीय फळांचा रस काढण्यापूर्वी साल व बिया काढणे का गरजेचे असते? / Why is it necessary to remove peels and seeds from citrus fruits like oranges before juicing?", options: ["सालीतील तेल आणि बियांमुळे रस कडू (Bitter) होऊ शकतो / Peel oil and crushed seeds can make the juice bitter", "रस जास्त गोड होतो / Juice becomes too sweet", "रस घट्ट होतो / Juice becomes thick", "मशीनचा वेग वाढतो / Machine speed increases"], ans: 0 },
+                { q: "अननस (Pineapple) ज्यूससाठी तयार करताना कोणते भाग काढून टाकले जातात? / Which parts of a pineapple are removed while preparing it for juice?", options: ["वरचा पाला (Crown), बाहेरील काटेरी साल, डोळे (Eyes) आणि मधला कठीण गाभा (Core) / Crown, outer tough peel, eyes, and hard central core", "फक्त मधला पिवळा गर / Only the yellow flesh", "काहीच काढत नाहीत / Nothing is removed", "फक्त वरचा पाला / Only the crown"], ans: 0 },
+                { q: "डाळिंबाचा रस (Pomegranate juice) काढताना पांढरा आतील पडदा (White pith/membrane) का वेगळा करावा? / Why should the white inner membrane be separated when extracting pomegranate juice?", options: ["पांढऱ्या पडद्यातील टॅनिनमुळे रस तुरट आणि कडू लागतो / Tannins in the white membrane make the juice astringent and bitter", "रस पांढरा होतो / Juice turns white", "साखर जास्त लागते / More sugar is needed", "मशीन गरम होते / Machine heats up"], ans: 0 },
+                { q: "आंबा किंवा पेरू यांसारख्या गरयुक्त फळांचा रस/पल्प काढण्यापूर्वी काय करावे? / What should be done before extracting juice/pulp from fleshy fruits like mango or guava?", options: ["स्वच्छ धुवून, साल व कोय/बिया वेगळ्या करून लहान तुकडे करावेत / Wash thoroughly, remove peel and stone/seeds, and cut into small pieces", "अख्खे फळ तसेच मशीनमध्ये टाकावे / Put the whole fruit directly in machine", "उन्हात वाळवावे / Dry in sun", "मीठ लावून ठेवावे / Apply salt"], ans: 0 },
+                { q: "फळे कापण्यासाठी वापरले जाणारे चाकू आणि चॉपिंग बोर्ड कसे असावेत? / How should knives and chopping boards used for cutting fruits be?", options: ["स्टेनलेस स्टीलचे चाकू आणि फूड-ग्रेड नॉन-पोरस (प्लास्टिक) चॉपिंग बोर्ड स्वच्छ व निर्जंतुक असावेत / Stainless steel knives and food-grade non-porous chopping boards, clean and sanitized", "गंजलेले लोखंडी चाकू / Rusted iron knives", "ओले लाकडी तुकडे / Wet wooden logs", "अस्वच्छ भांडी / Dirty utensils"], ans: 0 }
+            ],
+                  "Set 2: Juice Extracting Machines & Operations (11-20)": [
+                { q: "फळांचा रस काढण्यासाठी वापरल्या जाणाऱ्या मुख्य यंत्रांना काय म्हणतात? / What are the main machines used for extracting juice from fruits called?", options: ["ज्यूस एक्सट्रॅक्टर, स्क्रू टाईप ज्यूसर, पल्पर आणि हायड्रॉलिक प्रेस / Juice Extractor, Screw-type Juicer, Pulper, and Hydraulic Press", "लेथ मशीन / Lathe machine", "ड्रिलिंग मशीन / Drilling machine", "वेल्डिंग मशीन / Welding machine"], ans: 0 },
+                { q: "आंबा, पेरू आणि टोमॅटो यांसारख्या मऊ फळांचा गर (Pulp) काढण्यासाठी कोणते यंत्र वापरले जाते? / Which machine is used to extract pulp from soft fruits like mango, guava, and tomato?", options: ["फ्रुट पल्पर (Fruit Pulper) / Fruit Pulper", "कॅप सीलर / Cap sealer", "ऑटोक्लेव्ह / Autoclave", "हायग्रोमीटर / Hygrometer"], ans: 0 },
+                { q: "सफरचंद आणि द्राक्षांसारख्या फळांमधून दाब देऊन स्वच्छ रस काढण्यासाठी कोणते यंत्र वापरतात? / Which machine is used to press out clear juice from fruits like apples and grapes?", options: ["हायड्रॉलिक बास्केट प्रेस (Hydraulic Basket Press) / Hydraulic Basket Press", "ग्राइंडर मिक्सर / Grinder mixer", "ओव्हन / Oven", "रिफ्रॅक्टोमीटर / Refractometer"], ans: 0 },
+                { q: "संत्री व मोसंबीचा रस काढण्यासाठी कोणते विशेष यंत्र वापरले जाते? / Which specialized equipment is used for extracting juice from oranges and sweet limes?", options: ["सिट्रस ज्यूस एक्सट्रॅक्टर / रीमर (Citrus Juice Extractor / Reamer) / Citrus Juice Extractor / Reamer", "चक्की / Flour mill", "कटर / Cutter", "पिलर / Peeler"], ans: 0 },
+                { q: "'स्क्रू टाईप ज्यूस एक्सट्रॅक्टर' (Screw-type Juice Extractor) कसे काम करते? / How does a 'Screw-type Juice Extractor' work?", options: ["फिरणाऱ्या शंकूच्या आकाराच्या स्क्रूद्वारे फळे दाबली जातात, ज्यामुळे रस जाळीतून बाहेर पडतो आणि चोथा (Pomace) वेगळा होतो / A rotating conical screw crushes the fruit, forcing juice through a perforated screen while separating pomace", "फळे उकळून रस काढते / Boils fruits to get juice", "फळे गोठवून रस काढते / Freezes fruits", "वाफेवर शिजवते / Steams fruits"], ans: 0 },
+                { q: "रस काढल्यानंतर उरलेल्या फळांच्या चोथ्याला (साल, बिया, तंतू) काय म्हणतात? / What is the solid residue (peel, seeds, fiber) left after juice extraction called?", options: ["पोमेस (Pomace) / Pomace", "सिरप (Syrup) / Syrup", "ब्राईन (Brine) / Brine", "नेक्टर (Nectar) / Nectar"], ans: 0 },
+                { q: "काढलेला ताजा रस गाळण्यासाठी (Filtration / Straining) काय वापरले जाते? / What is used to strain/filter freshly extracted fruit juice?", options: ["मलमलचे स्वच्छ कापड (Muslin cloth) किंवा स्टेनलेस स्टीलची बारीक गाळणी / Clean muslin cloth or fine stainless steel strainer", "वर्तमानपत्र / Newspaper", "जाड गोणपाट / Coarse gunny sack", "कापूस / Raw cotton"], ans: 0 },
+                { q: "ज्यूस एक्सट्रॅक्टर मशीन सुरू करण्यापूर्वी कोणती तपासणी करावी? / What check should be done before starting a juice extracting machine?", options: ["मशीनचे सर्व भाग नीट बसवले आहेत का, जाळी स्वच्छ आहे का आणि विद्युत जोडणी सुरक्षित आहे का ते तपासावे / Check that all parts are properly assembled, the screen is clean, and electrical connections are safe", "चालू मशीनमध्ये हात घालून पहावा / Put hands inside running machine", "मशीनमध्ये दगड टाकावेत / Put stones inside", "काहीच तपासू नये / Check nothing"], ans: 0 },
+                { q: "रस काढल्यानंतर त्याचे अचूक प्रमाण (Measure Juice) मोजणे का आवश्यक असते? / Why is it necessary to measure the extracted juice accurately?", options: ["परिरक्षक (Preservatives), साखर आणि सायट्रिक ॲसिडचे अचूक प्रमाण मोजून टाकण्यासाठी / To calculate the exact required quantity of preservatives, sugar, and citric acid", "फक्त वेळ घालवण्यासाठी / Just to pass time", "बाटल्या मोजण्यासाठी / To count bottles", "मशीन बंद करण्यासाठी / To stop machine"], ans: 0 },
+                { q: "रस काढल्यानंतर रसाचा रंग आणि नैसर्गिक चव टिकवून ठेवण्यासाठी कोणती प्रक्रिया केली जाते? / Which process is done to preserve the natural color and flavor of extracted juice?", options: ["डि-एअरेसन (De-aeration - हवेचे बुडबुडे काढणे) आणि पाश्चरायझेशन / De-aeration (removing air bubbles) and Pasteurization", "उन्हात ठेवणे / Keeping in sunlight", "उघडे ठेवणे / Leaving uncovered", "मीठ टाकणे / Adding salt"], ans: 0 }
+            ],
+               "Set 3: Preservation of Fruit Juices (21-30)": [
+                { q: "फळांचा रस दीर्घकाळ टिकवण्यासाठी मुख्यतः कोणत्या पद्धती वापरल्या जातात? / Which methods are primarily used to preserve fruit juices for a long time?", options: ["पाश्चरायझेशन (उष्णता प्रक्रिया) आणि रासायनिक परिरक्षकांचा वापर (Preservatives) / Pasteurization (heat treatment) and addition of chemical preservatives", "उघड्यावर ठेवणे / Keeping uncovered", "फक्त थंड पाण्यात मिसळणे / Mixing with cold water", "मातीत पुरून ठेवणे / Burying in soil"], ans: 0 },
+                { q: "फळांच्या रसाचे पाश्चरायझेशन (Pasteurization) किती तापमानाला केले जाते? / At what temperature is Pasteurization of fruit juice carried out?", options: ["साधारण 80°C ते 85°C तापमानाला काही मिनिटांसाठी / Around 80°C to 85°C for a few minutes", "150°C तापमानाला / At 150°C", "10°C तापमानाला / At 10°C", "0°C तापमानाला / At 0°C"], ans: 0 },
+                { q: "फळांचा रस उकळण्याऐवजी पाश्चराइज का केला जातो? / Why is fruit juice pasteurized instead of boiling at 100°C+?", options: ["जास्त उष्णतेमुळे रसाचा नैसर्गिक सुगंध, चव आणि जीवनसत्त्व 'क' (Vitamin C) नष्ट होऊ नये म्हणून / To prevent loss of natural aroma, flavor, and Vitamin C caused by excessive heat", "वीज वाचवण्यासाठी फक्त / Only to save electricity", "रस कच्चा ठेवण्यासाठी / To keep juice raw", "साखर विरघळू नये म्हणून / So sugar doesn't dissolve"], ans: 0 },
+                { q: "फळांच्या रसात वापरले जाणारे दोन मुख्य रासायनिक परिरक्षक कोणते? / Which are the two main chemical preservatives used in fruit juices?", options: ["पोटॅशियम मेटाबायसल्फाईट (KMS) आणि सोडियम बेंझोएट / Potassium Metabisulphite (KMS) and Sodium Benzoate", "कॉस्टिक सोडा आणि ब्लिचिंग पावडर / Caustic soda and bleaching powder", "युरिया आणि पोटॅश / Urea and potash", "बोरिक पावडर आणि तुरटी / Boric powder and alum"], ans: 0 },
+                { q: "लिंबू, संत्रा, अननस आणि आंबा यांसारख्या फळांच्या रसासाठी कोणते परिरक्षक उत्तम मानले जाते? / Which preservative is best suited for lemon, orange, pineapple, and mango juices?", options: ["पोटॅशियम मेटाबायसल्फाईट (KMS) / Potassium Metabisulphite (KMS)", "सोडियम बेंझोएट / Sodium Benzoate", "खाण्याचा सोडा / Baking soda", "मीठ / Salt"], ans: 0 },
+                { q: "जांभूळ, डाळिंब, द्राक्षे (काळी) आणि टोमॅटो यांसारख्या गडद रंगीत रसांसाठी कोणते परिरक्षक वापरतात? / Which preservative is used for dark-colored juices like jamun, pomegranate, black grape, and tomato?", options: ["सोडियम बेंझोएट (Sodium Benzoate) / Sodium Benzoate", "पोटॅशियम मेटाबायसल्फाईट (KMS) / Potassium Metabisulphite (KMS)", "सल्फर पावडर / Sulfur powder", "क्लोरीन / Chlorine"], ans: 0 },
+                { q: "पोटॅशियम मेटाबायसल्फाईट (KMS) पाण्यात किंवा रसात विरघळल्यावर कोणता वायू मुक्त होतो जो सूक्ष्मजीव नष्ट करतो? / Which gas is released when Potassium Metabisulphite (KMS) dissolves in juice, acting as a preservative?", options: ["सल्फर डायऑक्साइड (SO2) / Sulfur Dioxide (SO2)", "ऑक्सिजन (O2) / Oxygen (O2)", "नायट्रोजन (N2) / Nitrogen (N2)", "हायड्रोजन (H2) / Hydrogen (H2)"], ans: 0 },
+                { q: "सोडियम बेंझोएट रसात विरघळल्यावर कोणते आम्ल तयार होऊन सूक्ष्मजीवांची वाढ रोखते? / Which active acid is formed when Sodium Benzoate dissolves in acidic juice to inhibit microbial growth?", options: ["बेंझोईक ॲसिड (Benzoic Acid) / Benzoic Acid", "सल्फ्युरिक ॲसिड / Sulfuric acid", "नायट्रिक ॲसिड / Nitric acid", "हायड्रोक्लोरिक ॲसिड / Hydrochloric acid"], ans: 0 },
+                { q: "परिरक्षक (Preservative) थेट मोठ्या रसाच्या भांड्यात कोरडी पावडर म्हणून का टाकू नये? / Why should dry preservative powder never be dumped directly into a large batch of juice?", options: ["पावडर नीट न विरघळता गुठळ्या होऊ शकतात आणि संपूर्ण रसात एकसमान पसरणार नाही / It may form lumps without dissolving properly and will not distribute uniformly", "भांडे फुटते / Vessel breaks", "रस उतू जातो / Juice overflows", "वाफ तयार होते / Steam forms"], ans: 0 },
+                { q: "परिरक्षक टाकण्यापूर्वी रसाचे तापमान साधारण किती असणे योग्य असते? / What should be the approximate temperature of the juice when adding chemical preservatives like KMS?", options: ["कोमट किंवा सामान्य तापमान (अतिउकळत्या रसात KMS टाकल्यास SO2 वायू उडून जातो) / Lukewarm or room temperature (adding KMS to boiling juice causes SO2 gas to escape)", "उकळते 100°C तापमान / Boiling 100°C temperature", "गोठलेले -10°C तापमान / Frozen -10°C temperature", "200°C तापमान / 200°C temperature"], ans: 0 }
+            ],
+                        "Set 4: TSS Determination (31-40)": [
+                { q: "'TSS' चा पूर्ण रूप (Full Form) काय आहे? / What is the full form of 'TSS'?", options: ["Total Soluble Solids (एकूण विद्राव्य घन पदार्थ) / Total Soluble Solids", "Total Sugar Solution / Total Sugar Solution", "Technical Safety Standard / Technical Safety Standard", "Total Solid Salt / Total Solid Salt"], ans: 0 },
+                { q: "फळांच्या रसातील TSS मोजण्यासाठी कोणते उपकरण वापरले जाते? / Which instrument is used to measure the TSS of fruit juice?", options: ["रिफ्रॅक्टोमीटर (Refractometer - Hand / Abbe Refractometer) / Refractometer (Hand / Abbe Refractometer)", "लॅक्टोमीटर / Lactometer", "थर्मामीटर / Thermometer", "बॅरोमीटर / Barometer"], ans: 0 },
+                { q: "TSS कोणत्या एककात (Unit) मोजला जातो? / In which unit is TSS measured?", options: ["डिग्री ब्रिक्स (°Brix) किंवा टक्केवारी (%) / Degree Brix (°Brix) or Percentage (%)", "किलोग्रॅम (kg) / Kilogram", "लिटर (L) / Liter", "मीटर (m) / Meter"], ans: 0 },
+                { q: "'1° Brix' म्हणजे १०० ग्रॅम द्रावणामध्ये किती ग्रॅम साखर (विद्राव्य घन पदार्थ) असते? / '1° Brix' means how many grams of sucrose (soluble solids) in 100 grams of solution?", options: ["१ ग्रॅम (1 gram) / 1 gram", "१० ग्रॅम (10 grams) / 10 grams", "१०० ग्रॅम (100 grams) / 100 grams", "०.१ ग्रॅम (0.1 gram) / 0.1 gram"], ans: 0 },
+                { q: "रिफ्रॅक्टोमीटर कोणत्या वैज्ञानिक तत्त्वावर काम करतो? / On which scientific principle does a Refractometer work?", options: ["प्रकाशाचे अपवर्तन (Refraction of Light) / Refraction of Light", "गुरुत्वाकर्षण / Gravity", "चुंबकत्व / Magnetism", "ध्वनी लहरी / Sound waves"], ans: 0 },
+                { q: "हँड रिफ्रॅक्टोमीटर वापरण्यापूर्वी त्याचे कॅलिब्रेशन (Calibration / Zero setting) कशाच्या साहाय्याने केले जाते? / With what is a Hand Refractometer calibrated (set to zero) before use?", options: ["ऊर्ध्वपातित पाणी (Distilled Water - ज्याचे रीडिंग 0° Brix असते) / Distilled Water (which reads 0° Brix)", "साखरेचा पाक / Sugar syrup", "मिठाचे पाणी / Salt water", "लिंबाचा रस / Lemon juice"], ans: 0 },
+                { q: "रिफ्रॅक्टोमीटरच्या प्रिझमवर (Prism) रसाचे किती थेंब टाकले जातात? / How many drops of juice are placed on the prism of a refractometer?", options: ["१ ते २ थेंब (हवेचे बुडबुडे न राहता) / 1 to 2 drops (without air bubbles)", "१ ग्लास / 1 glass", "५० मिली / 50 ml", "अर्धा लिटर / Half liter"], ans: 0 },
+                { q: "रिफ्रॅक्टोमीटर वापरून रीडिंग घेतल्यानंतर प्रिझम कसा स्वच्छ करावा? / How should the prism of a refractometer be cleaned after taking a reading?", options: ["ऊर्ध्वपातित पाण्याने पुसून मऊ टिश्यू पेपरने किंवा मलमलच्या कापडाने हळुवार कोरडे करावे / Wipe with distilled water and gently pat dry with soft tissue or muslin cloth", "सँडपेपरने घासावे / Rub with sandpaper", "चाकूने खरडावे / Scrape with a knife", "तसेच घाण ठेवावे / Leave it dirty"], ans: 0 },
+                { q: "रिफ्रॅक्टोमीटरद्वारे मोजताना नमुन्याचे आदर्श तापमान किती असावे? / What is the standard reference temperature for taking refractometer readings?", options: ["20°C / 20°C", "100°C / 100°C", "0°C / 0°C", "60°C / 60°C"], ans: 0 },
+                { q: "TSS मोजल्यामुळे फळांच्या रसाबाबत कोणती महत्त्वाची माहिती मिळते? / What important information about fruit juice is obtained by measuring TSS?", options: ["रसातील साखरेचे प्रमाण, गोडवा आणि उत्पादनाची मानक गुणवत्ता / Sugar content, sweetness level, and standard product quality", "रसाचा रंग / Color of juice", "बाटलीचे वजन / Weight of bottle", "जिवाणूंची संख्या / Number of bacteria"], ans: 0 }
+            ],
+                        "Set 5: Acidity Determination & Calculations (41-50)": [
+                { q: "फळांच्या रसातील आम्लता (Titratable Acidity) कोणत्या पद्धतीने मोजली जाते? / By which method is the Titratable Acidity of fruit juice determined?", options: ["टायट्रेशन पद्धत (Acid-Base Titration using Standard NaOH solution) / Acid-Base Titration using Standard NaOH solution", "गाळण पद्धत / Filtration method", "वाळवणे / Drying", "फ्रीझिंग / Freezing"], ans: 0 },
+                { q: "फळांच्या रसाचे आम्लता परीक्षण (Titration) करताना ब्युरेटमध्ये (Burette) कोणते द्रावण भरले जाते? / Which solution is filled in the burette during acidity titration of fruit juice?", options: ["प्रमाणित सोडियम हायड्रॉक्साइड द्रावण (0.1 N NaOH) / Standard Sodium Hydroxide solution (0.1 N NaOH)", "हायड्रोक्लोरिक ॲसिड (HCl) / Hydrochloric acid", "साखरेचे पाणी / Sugar water", "केरोसीन / Kerosene"], ans: 0 },
+                { q: "फळांच्या रसाच्या आम्लता टायट्रेशनमध्ये कोणता दर्शक (Indicator) वापरला जातो? / Which indicator is used in the acidity titration of fruit juice?", options: ["फिनॉल्फथॅलिन दर्शक (Phenolphthalein Indicator) / Phenolphthalein Indicator", "हळद / Turmeric", "लिटमस कागद फक्त / Only litmus paper", "मिथाइल ब्लू / Methylene blue"], ans: 0 },
+                { q: "फिनॉल्फथॅलिन दर्शक वापरल्यास टायट्रेशनचा अंतिम बिंदू (End Point) कोणता रंग दर्शवतो? / What color indicates the end point of titration when using Phenolphthalein indicator?", options: ["फिकट गुलाबी रंग (Light Pink color जो किमान १५-३० सेकंद टिकतो) / Faint/Light Pink color (persisting for 15-30 seconds)", "गडद काळा रंग / Deep black color", "निळा रंग / Blue color", "पिवळा रंग / Yellow color"], ans: 0 },
+                { q: "फळांच्या रसातील आम्लता सामान्यतः कोणत्या मुख्य आम्लाच्या स्वरूपात व्यक्त केली जाते? / Acidity in most fruit juices (like citrus, mango, pineapple) is generally expressed in terms of which acid?", options: ["निर्जल सायट्रिक ॲसिड (Anhydrous Citric Acid) / Anhydrous Citric Acid", "सल्फ्युरिक ॲसिड / Sulfuric acid", "फॉस्फोरिक ॲसिड / Phosphoric acid", "कार्बोनिक ॲसिड / Carbonic acid"], ans: 0 },
+                { q: "द्राक्षाच्या रसातील आम्लता कोणत्या आम्लाच्या स्वरूपात मोजली जाते? / Acidity in grape juice is expressed in terms of which acid?", options: ["टार्टारिक ॲसिड (Tartaric Acid) / Tartaric Acid", "मॅलिक ॲसिड / Malic acid", "लॅक्टिक ॲसिड / Lactic acid", "ॲसिटिक ॲसिड / Acetic acid"], ans: 0 },
+                { q: "सफरचंदाच्या रसातील आम्लता कोणत्या आम्लाच्या स्वरूपात मोजली जाते? / Acidity in apple juice is expressed in terms of which acid?", options: ["मॅलिक ॲसिड (Malic Acid) / Malic Acid", "टार्टारिक ॲसिड / Tartaric acid", "ऑक्सॅलिक ॲसिड / Oxalic acid", "ब्युटिरिक ॲसिड / Butyric acid"], ans: 0 },
+                { q: "सायट्रिक ॲसिडचे सममूल्य वजन (Equivalent Weight) किती असते? / What is the equivalent weight of Anhydrous Citric Acid used in acidity calculation?", options: ["64 (0.064 meq factor for 1N NaOH) / 64 (0.064 meq factor)", "40 / 40", "98 / 98", "100 / 100"], ans: 0 },
+                { q: "FSSAI नियमांनुसार फळांच्या रसात (Fruit Juice) वापरल्या जाणाऱ्या परिरक्षकाची (SO2 / Benzoic acid) सामान्य कमाल मर्यादा किती असते? / According to FSSAI, what is the general maximum permissible limit for preservatives (SO2 / Benzoic acid) in fruit juices/squashes?", options: ["सामान्यतः 350 ppm (स्क्वॅशसाठी) आणि थेट पिण्याच्या रसासाठी 120-200 ppm पर्यंत (प्रकारानुसार) / Generally up to 350 ppm in squashes and 120-200 ppm in RTS/juices depending on type", "5000 ppm / 5000 ppm", "10% / 10%", "50% / 50%"], ans: 0 },
+                { q: "जर १० लिटर रसामध्ये ३५० ppm परिरक्षक टाकायचे असेल, तर किती ग्रॅम शुद्ध परिरक्षक लागेल? (Calculation) / If 350 ppm preservative is to be added to 10 liters (10,000 ml) of juice, how many grams of pure preservative are needed?", options: ["3.5 ग्रॅम (10,000 × 350 / 1,000,000 = 3.5 g) / 3.5 grams", "35 ग्रॅम / 35 grams", "350 ग्रॅम / 350 grams", "0.35 ग्रॅम / 0.35 grams"], ans: 0 }
+            ],
+                        "Set 6: Sterilization of Bottles (51-60)": [
+                { q: "फळांचा रस भरण्यापूर्वी काचेच्या बाटल्यांचे निर्जंतुकीकरण (Sterilization) का करणे आवश्यक असते? / Why is it necessary to sterilize glass bottles before filling fruit juice?", options: ["बाटलीच्या आतील सर्व सूक्ष्मजीव, यीस्ट आणि बुरशीचे बीजाणू नष्ट करण्यासाठी / To destroy all microorganisms, yeast, and mold spores inside the bottle", "बाटली रंगीत करण्यासाठी / To color the bottle", "बाटली जड करण्यासाठी / To make bottle heavy", "बाटली वितळवण्यासाठी / To melt the bottle"], ans: 0 },
+                { q: "काचेच्या बाटल्या निर्जंतुक करण्यापूर्वी त्या कशाने स्वच्छ धुवाव्यात? / How should glass bottles be cleaned before sterilization?", options: ["फूड-ग्रेड डिटर्जंट आणि बाटली ब्रशने आतून-बाहेरून घासून स्वच्छ पाण्याने विसळून घ्याव्यात / Wash inside and out with food-grade detergent and bottle brush, then rinse with clean water", "फक्त बाहेरून कापडाने पुसाव्यात / Wipe only outside with cloth", "मातीने घासाव्यात / Scrub with soil", "धुण्याची गरज नसते / No need to wash"], ans: 0 },
+                { q: "काचेच्या बाटल्या उष्णतेने निर्जंतुक (Sterilize) करण्याची योग्य पद्धत कोणती? / What is the proper method for heat sterilization of glass bottles?", options: ["पाण्यात पूर्ण बुडवून किमान १५-२० मिनिटे उकळणे किंवा स्टीम स्टेरिलायझरमध्ये वाफ देणे / Submerge in water and boil for at least 15-20 minutes or steam in a sterilizer", "थेट गॅसच्या ज्योतीवर धरणे / Hold directly over gas flame", "फ्रीझरमध्ये ठेवणे / Keep in freezer", "थंड पाण्यात भिजवणे / Soak in cold water"], ans: 0 },
+                { q: "थंड काचेच्या बाटल्या एकदम उकळत्या पाण्यात का टाकू नयेत? (Thermal Shock) / Why should cold glass bottles never be plunged directly into boiling water?", options: ["थर्मल शॉकमुळे (तापमानातील अचानक बदलामुळे) काच तडकते किंवा फुटते / Thermal shock (sudden temperature change) causes glass to crack or shatter", "बाटली मऊ होते / Bottle becomes soft", "बाटलीचा आकार मोठा होतो / Bottle expands", "पाणी थंड होते / Water cools down"], ans: 0 },
+                { q: "निर्जंतुक केलेल्या बाटल्या रिकामा होईपर्यंत कशा ठेवाव्यात? / How should sterilized bottles be kept until filling?", options: ["स्वच्छ निर्जंतुक ट्रेवर उपड्या (Inverted) ठेवाव्यात जेणेकरून पाणी निथळेल आणि आतील भाग स्वच्छ राहील / Placed inverted on a clean sanitized tray to drain water and prevent airborne contamination", "तोंड वर करून उघड्यावर जमिनीवर ठेवाव्यात / Placed upright on the floor", "धुळीच्या जागी ठेवाव्यात / Kept in dusty area", "बोटाने आतून पुसाव्यात / Wiped inside with fingers"], ans: 0 },
+                { q: "निर्जंतुक केलेली गरम बाटली उचलण्यासाठी कोणते साधन वापरावे? / Which tool should be used to lift hot sterilized bottles?", options: ["बॉटल टॉन्ग्स (Bottle Tongs / चिमटा) आणि उष्णतारोधक हातमोजे / Bottle Tongs and heat-resistant gloves", "उघड्या ओल्या हातांनी / Bare wet hands", "कागदाने / Paper", "चाकूने / Knife"], ans: 0 },
+                { q: "गरम रस (Hot Filling) भरताना बाटल्या देखील कोमट किंवा गरम का असाव्यात? / Why should bottles also be warm/hot when hot-filling fruit juice?", options: ["थंड बाटलीत गरम रस ओतल्यास बाटली फुटू नये म्हणून / To prevent the bottle from cracking when hot juice is poured into a cold bottle", "रस थंड करण्यासाठी / To cool the juice", "झाकण बसू नये म्हणून / So cap doesn't fit", "रंग बदलण्यासाठी / To change color"], ans: 0 },
+                { q: "जर काचेच्या बाटलीच्या तोंडावर (Neck/Rim) बारीक तडा किंवा खाच (Chip) दिसली, तर काय करावे? / If a tiny crack or chip is noticed on the neck/rim of a glass bottle, what should be done?", options: ["ती बाटली तात्काळ नाकारावी (Reject), कारण सीलिंग होणार नाही आणि काचेचे तुकडे रसात जाऊ शकतात / Reject the bottle immediately, as it won't seal properly and glass splinters may enter juice", "चिकटपट्टी लावून वापरावी / Use with adhesive tape", "तसेच झाकण बसवावे / Cap it anyway", "कानशीने घासावे / File it down"], ans: 0 },
+                { q: "प्लास्टिकच्या (PET) बाटल्या निर्जंतुक करण्यासाठी उकळते पाणी का वापरत नाहीत? / Why is boiling water not used to sterilize PET plastic bottles?", options: ["जास्त उष्णतेमुळे PET प्लास्टिक आकुंचन पावते आणि आकार बिघडतो (Deformation) / High heat causes PET plastic to shrink and deform", "प्लास्टिक फुटते / Plastic shatters", "प्लास्टिक विरघळते / Plastic dissolves in water", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "PET बाटल्यांचे निर्जंतुकीकरण कसे केले जाते? / How are PET bottles sanitized before filling?", options: ["फूड-ग्रेड सॅनिटायझरने (उदा. क्लोरीन किंवा परॲसिटिक ॲसिड द्रावण) धुवून निर्जंतुक पाण्याने विसळून घेतले जाते / Rinsed with food-grade sanitizer (e.g., chlorine or peracetic acid solution) followed by sterile water rinse", "120°C ओव्हनमध्ये ठेवून / Baking in 120°C oven", "वाळूने घासून / Scrubbing with sand", "साफ करण्याची गरज नसते / No cleaning needed"], ans: 0 }
+            ],
+                     "Set 7: Filling, Corking, Crowning & Labeling (61-70)": [
+                { q: "बाटलीमध्ये फळांचा रस भरताना बाटलीच्या तोंडाशी थोडी जागा मोकळी सोडली जाते, तिला काय म्हणतात? / What is the empty space left at the top of a bottle when filling juice called?", options: ["हेडस्पेस (Headspace - साधारण १.५ ते २.५ सेंमी) / Headspace (usually 1.5 to 2.5 cm)", "एअर गॅप / Air gap", "डेड झोन / Dead zone", "बॉटम स्पेस / Bottom space"], ans: 0 },
+                { q: "बाटलीत 'हेडस्पेस' (Headspace) सोडणे का आवश्यक असते? / Why is leaving 'Headspace' in a juice bottle necessary?", options: ["उष्णता प्रक्रियेदरम्यान रस प्रसरण पावल्यास बाटली फुटू नये आणि योग्य निर्वात पोकळी (Vacuum) तयार व्हावी म्हणून / To allow liquid expansion during heating without bursting the bottle and to create a proper vacuum", "रस कमी देण्यासाठी / To give less juice", "बाटली हलकी ठेवण्यासाठी / To keep bottle light", "काहीच कारण नाही / No reason"], ans: 0 },
+                { q: "काचेच्या बाटल्यांना धातूची झाकणे (Crown Caps) घट्ट बसवण्यासाठी कोणते यंत्र वापरले जाते? / Which machine is used to seal metal crown caps onto glass bottles?", options: ["क्राऊन कॉर्किंग मशीन (Crown Corking Machine) / Crown Corking Machine", "हीट सीलर / Heat sealer", "पल्पर / Pulper", "स्लायसर / Slicer"], ans: 0 },
+                { q: "बाटलीला कॉर्क किंवा क्राऊन कॅप लावण्यापूर्वी बाटलीचे तोंड स्वच्छ का पुसून घ्यावे? / Why should the neck/rim of the bottle be wiped clean before corking or crowning?", options: ["रसाचे थेंब लागून राहिल्यास त्यावर बुरशी वाढू शकते आणि झाकण घट्ट बसत नाही / Juice residue can lead to mold growth and prevent a tight seal", "चमक वाढवण्यासाठी / To increase shine", "बाटली थंड करण्यासाठी / To cool the bottle", "लेबल चिकटवण्यासाठी / To stick label"], ans: 0 },
+                { q: "झाकण लावल्यानंतर बाटलीचे इन-बॉटल पाश्चरायझेशन (In-bottle Pasteurization) का केले जाते? / Why is in-bottle pasteurization done after capping the juice bottles?", options: ["भरताना आणि झाकण लावताना चुकून शिरलेले सूक्ष्मजीव नष्ट करून बाटली पूर्ण निर्जंतुक करण्यासाठी / To destroy any microbes introduced during filling/capping and ensure complete shelf stability", "बाटलीचा रंग बदलण्यासाठी / To change bottle color", "रस आटवण्यासाठी / To evaporate juice", "झाकण सैल करण्यासाठी / To loosen cap"], ans: 0 },
+                { q: "पाश्चरायझेशननंतर गरम रसाच्या बाटल्या थंड कशा केल्या जातात? / How are hot pasteurized juice bottles cooled down?", options: ["प्रथम कोमट पाण्यात आणि नंतर थंड पाण्यात टप्प्याटप्प्याने थंड कराव्यात (जेणेकरून बाटली फुटू नये) / Gradually cooled first in lukewarm water and then in cold water (to avoid thermal shock breakage)", "थेट बर्फाच्या पाण्यात टाकून / Plunging directly into ice water", "उन्हात ठेवून / Keeping in sunlight", "गरम ओव्हनमध्ये ठेवून / Keeping in hot oven"], ans: 0 },
+                { q: "बाटल्यांवर लेबल (Label) लावण्यापूर्वी बाटलीची बाहेरील बाजू कशी असावी? / How should the outer surface of the bottle be before applying labels?", options: ["पूर्णपणे कोरडी आणि स्वच्छ असावी (जेणेकरून लेबल नीट चिकटेल आणि निघणार नाही) / Completely dry and clean (so the label adheres properly and does not peel off)", "ओलसर आणि चिकट असावी / Wet and sticky", "तेलकट असावी / Oily", "धुळीने भरलेली असावी / Dusty"], ans: 0 },
+                { q: "ज्यूसच्या बाटलीवरील लेबलवर कोणती माहिती असणे कायद्याने आवश्यक आहे? / Which information is legally required on a fruit juice bottle label?", options: ["उत्पादनाचे नाव, फळांच्या रसाचे प्रमाण (%), घटक, परिरक्षक माहिती, उत्पादन व एक्सपायरी तारीख, निव्वळ प्रमाण, बॅच नंबर आणि FSSAI लोगो / Product name, fruit juice %, ingredients, preservative declaration, Mfg & Exp date, net volume, batch no., and FSSAI logo", "फक्त फळाचे चित्र / Only picture of fruit", "फक्त कंपनीचे नाव / Only company name", "काहीच लिहू नये / Write nothing"], ans: 0 },
+                { q: "बाटली सील केल्यानंतर गळती तपासण्यासाठी कोणती साधी चाचणी केली जाते? / Which simple check is performed to verify seal tightness after capping a bottle?", options: ["बाटली उलटी करून (Inverting) झाकणातून थेंब गळत नाही ना किंवा हवेचे बुडबुडे आत जात नाहीत ना ते तपासणे / Inverting the bottle to check for any liquid leakage or air bubbles entering through the cap", "बाटली जमिनीवर आपटणे / Dropping bottle on floor", "झाकण उघडून पाहणे / Opening the cap", "बाटली हलवणे फक्त / Just shaking"], ans: 0 },
+                { q: "तयार झालेल्या फळांच्या रसाच्या बाटल्या कोठे साठवाव्यात? / Where should finished fruit juice bottles be stored?", options: ["थंड, कोरड्या आणि थेट सूर्यप्रकाशापासून दूर असलेल्या जागी / In a cool, dry place away from direct sunlight", "कडक उन्हात खिडकीजवळ / In direct sunlight near window", "गरम भट्टीशेजारी / Next to a hot furnace", "ओलसर गटाराशेजारी / Next to a damp drain"], ans: 0 }
+            ],
+                        "Set 8: Safety Precautions with Machines & Lab Operations (71-80)": [
+                { q: "ज्यूस एक्सट्रॅक्टर किंवा पल्पर मशीन चालू असताना कोणत्या गोष्टीस सक्त मनाई असते? / What is strictly prohibited while a juice extractor or pulper machine is running?", options: ["फीडिंग हूपरमध्ये (Hopper) हात किंवा चमचा घालणे (नेहमी प्लंजर/पुशर वापरावा) / Putting hands or spoons into the feeding hopper (always use the plunger/pusher)", "फळे टाकणे / Feeding fruits", "रस भांड्यात जमा करणे / Collecting juice in a vessel", "मशीनकडे लक्ष ठेवणे / Watching the machine"], ans: 0 },
+                { q: "ज्यूस मशीनमध्ये फळे अडकल्यास (Jamming) सर्वात आधी काय करावे? / What should be done first if fruits get jammed inside the juice machine?", options: ["मशीनचा मुख्य पॉवर स्विच बंद करून प्लग काढावा आणि ब्लेड पूर्ण थांबल्यावरच साफ करावे / Turn off the main power switch, unplug the machine, and clear only after blades stop completely", "चालू मशीनमध्ये बोट घालून फळे काढावीत / Put fingers inside running machine", "मशीनवर जोरात हातोडा मारावा / Hit machine with hammer", "पाणी ओतावे / Pour water on motor"], ans: 0 },
+                { q: "इलेक्ट्रिक ज्यूस मशीन वापरताना विद्युत सुरक्षिततेसाठी (Electrical Safety) कोणती काळजी घ्यावी? / Which electrical safety precaution must be taken while operating an electric juice machine?", options: ["मशीनला योग्य अर्थिंग (Earthing) असावी, वायर कोठेही कापलेली नसावी आणि ओल्या हातांनी स्विचला स्पर्श करू नये / Proper earthing, intact power cords, and never touch switches with wet hands", "वायर पाण्यात ठेवावी / Keep wire in water", "उघड्या तारा जोडाव्यात / Join bare wires", "ओल्या फरशीवर अनवाणी उभे राहावे / Stand barefoot on wet floor"], ans: 0 },
+                { q: "रसाची आम्लता मोजताना NaOH (सोडियम हायड्रॉक्साइड) हे रसायन हाताळताना कोणती सुरक्षा काळजी घ्यावी? / Which safety precaution should be taken while handling NaOH solution during acidity testing?", options: ["हातमोजे व सुरक्षा चष्मा वापरावा आणि पिपेट तोंडाने ओढू नये (Pipette bulb वापरावा) / Wear gloves and safety goggles, and never pipette by mouth (use a pipette bulb)", "तोंडाने ओढून पिपेट भरावी / Suck pipette by mouth", "हातावर सांडल्यास पुसून टाकावे / Wipe on clothes if spilled", "बाटली उघडी ठेवावी / Leave bottle open"], ans: 0 },
+                { q: "गरम रस पाश्चराइज करताना आणि बाटल्या उकळताना कोणती काळजी घ्यावी? / Which safety precaution should be taken while pasteurizing hot juice and boiling bottles?", options: ["उष्णतारोधक हातमोजे (Heat-resistant gloves) आणि अ‍ॅप्रन वापरावा व गरम भांड्यांपासून सुरक्षित अंतर राखावे / Wear heat-resistant gloves and apron, and maintain safe distance from hot vessels", "उघड्या हातांनी गरम पातेले उचलावे / Lift hot pots with bare hands", "सैल ओढणी किंवा दुपट्टा घालून काम करावे / Wear loose flowing clothes near stove", "लहान मुलांना जवळ उभे करावे / Let children stand nearby"], ans: 0 },
+                { q: "क्राऊन कॉर्किंग मशीन (Crown Corking Machine) चालवताना कोणती काळजी घ्यावी? / Which precaution should be taken while operating a Crown Corking Machine?", options: ["बाटली प्लॅटफॉर्मवर मध्यभागी स्थिर ठेवावी आणि हँडल दाबताना बोटे बाटलीच्या तोंडाजवळ ठेवू नयेत / Center the bottle firmly on the platform and keep fingers away from the bottle neck while pressing the handle", "तिरकी बाटली ठेवून जोरात दाबावे / Place bottle tilted and press hard", "तडकलेली बाटली वापरावी / Use cracked bottle", "मशीनकडे न पाहता काम करावे / Operate without looking"], ans: 0 },
+                { q: "लॅबमध्ये काचेची बाटली किंवा रिफ्रॅक्टोमीटर फुटल्यास काचेचे तुकडे कसे गोळा करावेत? / If a glass bottle or glassware breaks in the lab, how should the glass pieces be collected?", options: ["झाडू आणि सुपलीचा (Brush and dustpan) किंवा जाड हातमोजांचा वापर करावा; उघड्या हातांनी काच उचलू नये / Use a brush and dustpan or thick gloves; never pick up broken glass with bare hands", "उघड्या हातांनी गोळा करावे / Pick up with bare hands", "पायाने कोपऱ्यात ढकलावे / Kick into corner", "डस्टबिनमध्ये न टाकता तसेच ठेवावे / Leave on floor"], ans: 0 },
+                { q: "ज्यूस एक्सट्रॅक्शन मशीन काम संपल्यानंतर कशी स्वच्छ करावी? (CIP / Cleaning) / How should a juice extraction machine be cleaned after work is finished?", options: ["पॉवर बंद करून सर्व सुटे भाग वेगळे करावेत, कोमट पाण्याने व फूड-ग्रेड डिटर्जंटने घासून स्वच्छ करावेत, सॅनिटाइज करून कोरडे करावेत / Switch off power, dismantle removable parts, wash with warm water & food-grade detergent, sanitize, and dry", "संपूर्ण मोटर पाण्यात बुडवावी / Submerge electric motor in water", "दुसऱ्या दिवसापर्यंत तसेच ठेवावे / Leave dirty till next day", "फक्त कोरड्या कापडाने पुसावे / Only wipe with dry cloth"], ans: 0 },
+                { q: "फळांच्या रसाचा चोथा (Pomace) आणि साल यांचा कचरा कसा हाताळावा? / How should fruit pomace and peel waste be handled?", options: ["त्वरित झाकण असलेल्या ओल्या कचऱ्याच्या डब्यात टाकून लॅबबाहेर विल्हेवाट लावावी (जेणेकरून माश्या व जंतू होऊ नयेत) / Immediately collect in covered wet-waste bins and dispose of outside the lab to prevent flies and microbes", "टेबलाखाली साठवून ठेवावे / Store under the table", "ज्यूसमध्ये पुन्हा टाकावे / Put back in juice", "खिडकीतून बाहेर फेकावे / Throw out of window"], ans: 0 },
+                { q: "फूड लॅबमध्ये आग लागल्यास वापरण्यासाठी कोणते सुरक्षा उपकरण सहज उपलब्ध असावे? / Which safety equipment must be readily available in the food processing lab in case of fire?", options: ["योग्य प्रकारचा अग्निशामक यंत्र (Fire Extinguisher) आणि प्रथमोपचार पेटी (First Aid Box) / Proper Fire Extinguisher and First Aid Box", "फक्त पाण्याची बादली / Only a water bucket", "पंखा / Fan", "खुर्ची / Chair"], ans: 0 }
+            ],
+                        "Set 9: Juice Standards, Defects & Troubleshooting (81-90)": [
+                { q: "फळांच्या रसात (Fruit Juice) 'Brix-Acid Ratio' (गोडवा आणि आम्लता गुणोत्तर) का महत्त्वाचे असते? / Why is the 'Brix-Acid Ratio' important in fruit juice?", options: ["रसाची संतुलित चव (गोड-आंबटपणा) आणि ग्राहकांची पसंती ठरवण्यासाठी / It determines the balanced sweet-tart flavor and consumer acceptability of the juice", "बाटलीची उंची ठरवण्यासाठी / To decide bottle height", "लेबलचा रंग ठरवण्यासाठी / To decide label color", "काहीच महत्त्व नाही / No importance"], ans: 0 },
+                { q: "साठवलेल्या ज्यूसच्या बाटलीमध्ये रस दोन थरांत वेगळा होणे (Separation / Sedimentation) कशामुळे होते? / What causes separation or sedimentation of juice into two layers inside a stored bottle?", options: ["पेक्टिन एन्झाईम (Pectin Methyl Esterase - PME) निष्क्रिय न केल्यामुळे (अपुरे पाश्चरायझेशन) / Failure to inactivate natural pectin enzymes (inadequate pasteurization)", "बाटली हलवल्यामुळे / Shaking the bottle", "थंडीमुळे / Cold weather", "लेबल लावल्यामुळे / Applying label"], ans: 0 },
+                { q: "साठवलेल्या ज्यूसच्या बाटलीचे झाकण फुगणे किंवा बाटली फुटणे कशाचे लक्षण आहे? / Bulging of the cap or bursting of a stored juice bottle is a sign of what?", options: ["यीस्टमुळे झालेले किण्वन (Fermentation) आणि कार्बन डायऑक्साइड (CO2) वायूची निर्मिती / Yeast fermentation and production of Carbon Dioxide (CO2) gas", "रस जास्त गोड झाल्याचे / Juice becoming sweeter", "थंडी वाढल्याचे / Cold temperature", "बाटली मजबूत असल्याचे / Strong bottle"], ans: 0 },
+                { q: "मोसंबी किंवा संत्र्याच्या रसात साठवणुकीनंतर कडूपणा (Delayed Bitterness) कशामुळे येतो? / What causes delayed bitterness in orange or sweet lime juice after storage?", options: ["'लिमोनीन' (Limonin) या नैसर्गिक संयुगामुळे (जे बिया व पांढऱ्या भागातून रसात उतरते) / Formation of 'Limonin' compound (extracted from seeds and white albedo)", "साखर जास्त टाकल्यामुळे / Adding excess sugar", "पाणी टाकल्यामुळे / Adding water", "बाटली धुतल्यामुळे / Washing bottle"], ans: 0 },
+                { q: "रसामध्ये बुरशी (Mold) वाढल्यास ती बाटलीत कोठे दिसून येते? / If mold grows in a bottled juice, where is it usually seen?", options: ["रसाच्या वरच्या पृष्ठभागावर (हेडस्पेसमधील ऑक्सिजनमुळे) / On the top surface of the juice (due to oxygen in the headspace)", "बाटलीच्या बाहेर / Outside the bottle", "झाकणाच्या वर / On top of the cap", "फक्त तळाशी / Only at the bottom"], ans: 0 },
+                { q: "ताज्या फळांच्या रसात कोणते जीवनसत्त्व सर्वाधिक प्रमाणात आढळते जे उष्णतेने लवकर नष्ट होते? / Which vitamin is abundantly found in fresh fruit juices and is easily destroyed by heat?", options: ["जीवनसत्त्व क (Vitamin C / Ascorbic Acid) / Vitamin C (Ascorbic Acid)", "जीवनसत्त्व ड (Vitamin D) / Vitamin D", "जीवनसत्त्व के (Vitamin K) / Vitamin K", "जीवनसत्त्व ब१२ (Vitamin B12) / Vitamin B12"], ans: 0 },
+                { q: "फळांच्या रसात सायट्रिक ॲसिड टाकण्याचे दोन मुख्य फायदे कोणते? / What are the two main benefits of adding Citric Acid to fruit juice?", options: ["चव सुधारते (आंबटपणा) आणि परिरक्षकाची (Preservative) कार्यक्षमता वाढते / Improves tart flavor and enhances the effectiveness of preservatives", "रस काळा होतो / Juice turns black", "रस कडू होतो / Juice turns bitter", "बाटली फुटते / Bottle breaks"], ans: 0 },
+                { q: "नैसर्गिक 'फळांचा रस' (100% Fruit Juice) आणि 'RTS' (Ready-To-Serve) पेय यांतील मुख्य फरक काय? / What is the main difference between natural 'Fruit Juice' and 'RTS' (Ready-To-Serve) beverage?", options: ["फळांच्या रसात फळांचा भाग जवळपास 100% असतो, तर RTS पेयामध्ये किमान 10% फळांचा रस आणि पाणी-साखर असते / Fruit juice contains nearly 100% juice, while RTS contains at least 10% fruit juice diluted with water and sugar", "दोन्ही एकच आहेत / Both are identical", "RTS मध्ये फळे नसतात / RTS has no fruit", "ज्यूस पावडर असतो / Juice is a powder"], ans: 0 },
+                { q: "रसाच्या बाटलीचे झाकण गंजलेले (Rusted) आढळल्यास काय समस्या उद्भवू शकते? / What problem can occur if the metal crown cap of a juice bottle gets rusted?", options: ["गंजामुळे सील कमकुवत होऊन हवा आत जाते आणि रसात धातूचा संसर्ग होऊन रस खराब होतो / Rust weakens the seal allowing air entry, causes metallic contamination, and spoils the juice", "रसाची चव सुधारते / Juice taste improves", "जीवनसत्त्वे वाढतात / Vitamins increase", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "ज्यूस निर्मिती प्रक्रियेतील 'SOP' चा फुल फॉर्म काय आहे? / What is the full form of 'SOP' in food processing operations?", options: ["Standard Operating Procedure (मानक कार्यपद्धती) / Standard Operating Procedure", "Sweet Orange Pulp / Sweet Orange Pulp", "System Of Packaging / System Of Packaging", "Safety Of Persons / Safety Of Persons"], ans: 0 }
+            ],
+                        "Set 10: Practical Scenarios & Complete Revision (91-100)": [
+                { q: "तुम्ही ५ लिटर अननसाचा रस तयार केला आहे. त्याचे TSS मोजण्यासाठी तुम्ही कोणते उपकरण वापराल आणि रीडिंग कशात नोंदवाल? / You prepared 5 liters of pineapple juice. Which instrument will you use to measure TSS and in what unit will you record it?", options: ["हँड रिफ्रॅक्टोमीटर वापरून डिग्री ब्रिक्स (°Brix) मध्ये नोंदवू / Hand Refractometer and record in Degree Brix (°Brix)", "थर्मामीटर वापरून °C मध्ये / Thermometer in °C", "वजनकाटा वापरून ग्रॅममध्ये / Weighing scale in grams", "स्केल वापरून सेंमीमध्ये / Ruler in cm"], ans: 0 },
+                { q: "अननसाच्या रसाची आम्लता मोजताना ब्युरेटमधील 0.1 N NaOH चे रीडिंग १२.५ मिली आले; ही कृती अभ्यासक्रमाच्या कोणत्या पायरीत येते? / While testing pineapple juice acidity, burette reading is 12.5 ml of 0.1 N NaOH; which curriculum step does this belong to?", options: ["आम्लता निश्चित करणे आणि गणना करणे (Determine acidity & Perform calculation) / Determine acidity & Perform calculation", "बाटली सील करणे / Bottle sealing", "फळे धुणे / Washing fruits", "लेबल लावणे / Labeling"], ans: 0 },
+                { q: "डाळिंबाचा गडद लाल रस वर्षभर टिकवण्यासाठी तुम्ही कोणते परिरक्षक निवडाल? / Which preservative will you select to preserve dark red pomegranate juice?", options: ["सोडियम बेंझोएट (Sodium Benzoate) — कारण KMS वापरल्यास लाल रंग उडून जाईल / Sodium Benzoate — because KMS would bleach the red color", "पोटॅशियम मेटाबायसल्फाईट (KMS) / Potassium Metabisulphite (KMS)", "ब्लिचिंग पावडर / Bleaching powder", "खाण्याचा सोडा / Baking soda"], ans: 0 },
+                { q: "ज्यूस भरण्याच्या प्रक्रियेचा योग्य क्रम (Correct Sequence) कोणता आहे? / What is the correct sequence of operations in bottled juice preparation?", options: ["फळे निवडणे ➔ धुणे ➔ रस काढणे व मोजणे ➔ TSS व आम्लता तपासणे ➔ परिरक्षक मिसळणे ➔ निर्जंतुक बाटलीत भरणे ➔ कॉर्किंग ➔ लेबलिंग / Select fruits ➔ Wash ➔ Extract & measure juice ➔ Check TSS & acidity ➔ Add preservative ➔ Fill sterilized bottle ➔ Corking ➔ Labeling", "लेबलिंग ➔ कॉर्किंग ➔ फळे धुणे ➔ रस काढणे / Labeling ➔ Corking ➔ Wash ➔ Extract", "बाटलीत भरणे ➔ फळे निवडणे ➔ परिरक्षक टाकणे / Fill bottle ➔ Select fruits ➔ Add preservative", "कोणताही क्रम चालतो / Any order is fine"], ans: 0 },
+                { q: "'NOS:FIC/N0103' अंतर्गत Chapter 5 मध्ये कोणत्या कौशल्याचा समावेश आहे? / Which skill is covered in Chapter 5 under 'NOS:FIC/N0103'?", options: ["सुरक्षा काळजी घेऊन ज्यूस मशीनद्वारे फळांचा रस तयार करणे, परिरक्षक टाकून टिकवणे आणि आम्लता व TSS मोजणे / Prepare fruit juices with juice extracting machines with safety precautions, preserve with preservatives, and determine acidity & TSS", "लोणचे बनवणे / Making pickles", "वाईन बनवणे / Making wine", "बर्फ बनवणे / Making ice"], ans: 0 },
+                { q: "पोटॅशियम मेटाबायसल्फाईट (KMS) मध्ये किती टक्के सल्फर डायऑक्साइड (SO2) उपलब्ध असते ज्यावरून गणना केली जाते? / Approximately what percentage of available Sulfur Dioxide (SO2) is present in pure KMS for preservative calculations?", options: ["सुमारे 57.7% (अंदाजे 50% ते 57%) / Around 57.7% (approx. 50% to 57%)", "10% / 10%", "100% / 100%", "5% / 5%"], ans: 0 },
+                { q: "बाटलीला क्राऊन कॉर्क (Crown Cork) लावल्यानंतर ती काही वेळ आडवी (Horizontal) ठेवून का तपासली जाते? / Why are bottles laid horizontally for some time after crown corking?", options: ["झाकणातून गळती तपासण्यासाठी आणि गरम रसामुळे झाकणाची आतील बाजूही निर्जंतुक व्हावी म्हणून / To check for cap leakage and allow hot juice to sterilize the inner surface of the cap", "बाटली झोपवण्यासाठी / To lay bottle down", "लेबल सुकवण्यासाठी / To dry label", "रंग बदलण्यासाठी / To change color"], ans: 0 },
+                { q: "फळांचा रस गाळताना वापरलेले मलमलचे कापड वापरानंतर कसे हाताळावे? / How should the muslin cloth used for straining juice be handled after use?", options: ["स्वच्छ धुवून, गरम पाण्यात उकळून निर्जंतुक करावे आणि स्वच्छ जागी वाळवावे / Wash thoroughly, boil in hot water to sanitize, and dry in a clean place", "तसेच ओले कोपऱ्यात टाकावे / Leave wet in a corner", "न धुता पुन्हा वापरावे / Reuse without washing", "फरशी पुसण्यासाठी वापरावे / Use to mop floor"], ans: 0 },
+                { q: "पल्पर मशीन चालवताना कोणती महत्त्वाची सुरक्षा काळजी पाळली पाहिजे? / Which important safety precaution must be followed while operating a Fruit Pulper machine?", options: ["सेफ्टी गार्ड (Safety Guard) लावलेला असावा आणि मशीन चालू असताना जाळी किंवा पॅडलला स्पर्श करू नये / Safety guard must be in place and never touch the sieve or paddles while the machine is running", "सेफ्टी गार्ड काढून ठेवावा / Remove safety guard", "चालू मशीनमध्ये बोटाने गर काढावा / Scoop pulp with fingers while running", "सैल कपडे घालून मशीनवर झुकावे / Lean over machine in loose clothes"], ans: 0 },
+                { q: "फळांच्या रसाची निर्मिती करताना स्वच्छता, अचूक गणना (TSS/Acidity/Preservatives) आणि निर्जंतुकीकरण पाळल्यास काय साध्य होते? / What is achieved by maintaining hygiene, accurate calculations (TSS/Acidity/Preservatives), and sterilization during fruit juice production?", options: ["सुरक्षित, स्वादिष्ट, पोषक आणि दीर्घकाळ टिकणारा उच्च दर्जाचा फळांचा रस तयार होतो / Safe, tasty, nutritious, and shelf-stable high-quality fruit juice is produced", "रस दोन दिवसांत खराब होतो / Juice spoils in two days", "ग्राहकांना विषबाधा होते / Consumers get food poisoning", "बाटल्या फुटतात / Bottles break"], ans: 0 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+                  

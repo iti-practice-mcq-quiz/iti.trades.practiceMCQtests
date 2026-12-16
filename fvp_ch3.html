@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 3 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 3</h1>
+        <p>Identify spices and food additives by visual inspection</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const chSets = {
+              "Set 1: Basics & Classification of Spices (1-10)": [
+                { q: "मसाले (Spices) म्हणजे नेमके काय? / What are Spices?", options: ["अन्नपदार्थांना सुगंध, चव आणि रंग देण्यासाठी वापरले जाणारे वनस्पतींचे वाळवलेले भाग (बिया, साल, मुळे, फळे) / Dried plant parts (seeds, bark, roots, fruits) used to add aroma, flavor, and color to food", "केवळ मीठ आणि साखर / Only salt and sugar", "रासायनिक रंग / Synthetic colors", "कृत्रिम तेल / Artificial oil"], ans: 0 },
+                { q: "भारतातील कोणत्या राज्याला 'मसाल्यांचा बगीचा' (Spice Garden of India) म्हणतात? / Which state in India is known as the 'Spice Garden of India'?", options: ["केरळ (Kerala) / Kerala", "पंजाब / Punjab", "राजस्थान / Rajasthan", "बिहार / Bihar"], ans: 0 },
+                { q: "कोणत्या मसाल्याला 'मसाल्यांचा राजा' (King of Spices) म्हणतात? / Which spice is known as the 'King of Spices'?", options: ["काळी मिरी (Black Pepper) / Black Pepper", "हळद / Turmeric", "जिरे / Cumin", "मोहरी / Mustard"], ans: 0 },
+                { q: "कोणत्या मसाल्याला 'मसाल्यांची राणी' (Queen of Spices) म्हणतात? / Which spice is known as the 'Queen of Spices'?", options: ["वेलची (Cardamom) / Cardamom", "लवंग / Clove", "दालचिनी / Cinnamon", "मेथी / Fenugreek"], ans: 0 },
+                { q: "मसाल्यांना विशिष्ट सुगंध कशामुळे प्राप्त होतो? / What gives spices their characteristic aroma?", options: ["त्यांमधील बाष्पनशील तेले (Volatile / Essential Oils) / Volatile / Essential Oils present in them", "त्यांतील पाण्यामुळे / Water content", "साखरेमुळे / Sugar content", "स्टार्चमुळे / Starch content"], ans: 0 },
+                { q: "जगातील सर्वात महागडा मसाला कोणता मानला जातो? / Which is considered the most expensive spice in the world?", options: ["केशर (Saffron) / Saffron", "धणे / Coriander", "बडीशेप / Fennel", "हिंग / Asafoetida"], ans: 0 },
+                { q: "'हर्ब्ज' (Herbs) आणि 'स्पायसेस' (Spices) यांतील मुख्य फरक काय? / What is the main difference between Herbs and Spices?", options: ["हर्ब्ज वनस्पतीची ताजी किंवा वाळलेली हिरवी पाने असतात, तर स्पायसेस वाळलेली साल, मुळे, बिया किंवा फळे असतात / Herbs are fresh or dried green leaves, while spices are dried bark, roots, seeds, or fruits", "दोन्ही एकच आहेत / Both are identical", "हर्ब्ज फक्त समुद्रात उगवतात / Herbs grow only in sea", "स्पायसेस फक्त पांढरे असतात / Spices are always white"], ans: 0 },
+                { q: "खालीलपैकी कोणता मसाला झाडाची वाळलेली साल (Bark) आहे? / Which of the following spices is the dried bark of a tree?", options: ["दालचिनी (Cinnamon) / Cinnamon", "लवंग / Clove", "जिरे / Cumin", "केशर / Saffron"], ans: 0 },
+                { q: "लवंग (Clove) हा वनस्पतीचा कोणता भाग आहे? / Clove is which part of the plant?", options: ["फुलाची न उमललेली वाळलेली कळी (Dried Flower Bud) / Dried Unopened Flower Bud", "मूळ / Root", "पान / Leaf", "फळाची साल / Fruit peel"], ans: 0 },
+                { q: "केशर (Saffron) फुलाच्या कोणत्या भागापासून मिळवले जाते? / Saffron is obtained from which part of the flower?", options: ["फुलाचा स्त्रीकेसर (Dried Stigma) / Dried Stigma of the flower", "फुलाचे देठ / Flower stem", "मुळे / Roots", "बिया / Seeds"], ans: 0 }
+            ],
+               "Set 2: Visual Identification of Spices (11-20)": [
+                { q: "दृश्य निरीक्षणात (Visual Inspection) अख्खी काळी मिरी कशी ओळखली जाते? / How is whole black pepper identified during visual inspection?", options: ["लहान, गोलाकार, काळ्या-तपकिरी रंगाची आणि पृष्ठभागावर सुरकुत्या असलेली / Small, round, blackish-brown with a wrinkled surface", "लांब आणि पिवळी / Long and yellow", "त्रिकोणी आणि पांढरी / Triangular and white", "चपटी आणि हिरवी / Flat and green"], ans: 0 },
+                { q: "चक्रफूल (Star Anise) दृश्य निरीक्षणाने कसे ओळखले जाते? / How is Star Anise identified by visual inspection?", options: ["गडद तपकिरी रंगाचे, चांदणीच्या आकाराचे (६ ते ८ पाकळ्या असलेले) फळ / Dark brown, star-shaped fruit with 6 to 8 points/pods", "पांढऱ्या गोळ्यांसारखे / Like white balls", "बारीक पावडरसारखे / Like fine powder", "हिरव्या पानांसारखे / Like green leaves"], ans: 0 },
+                { q: "दृश्य निरीक्षणात जिरे (Cumin) आणि बडीशेप (Fennel) यांतील फरक कसा ओळखाल? / How do you differentiate between Cumin and Fennel visually?", options: ["जिरे लहान, पातळ आणि तपकिरी रंगाचे असते; तर बडीशेप मोठी, जाडसर आणि हिरवट रंगाची असते / Cumin is smaller, thinner, and brownish; Fennel is larger, plumper, and greenish", "दोन्ही काळ्या रंगाचे असतात / Both are black", "बडीशेप गोल असते / Fennel is round", "जिरे लाल रंगाचे असते / Cumin is red"], ans: 0 },
+                { q: "जायफळ (Nutmeg) आणि जायपत्री (Mace) यांमध्ये दृश्यदृष्ट्या काय फरक आहे? / What is the visual difference between Nutmeg and Mace?", options: ["जायफळ अंडाकृती कठीण बी असते, तर जायपत्री त्याभोवतीचे लालसर-केशरी जाळीदार आवरण असते / Nutmeg is an oval hard seed, while Mace is the reddish-orange lacy covering around it", "दोन्ही पांढऱ्या रंगाची पाने आहेत / Both are white leaves", "जायफळ द्रवरूप असते / Nutmeg is liquid", "काहीच फरक नाही / No difference"], ans: 0 },
+                { q: "हळदीच्या (Turmeric) गाठीला गडद पिवळा-केशरी रंग कोणत्या नैसर्गिक घटकामुळे येतो? / Which natural compound gives turmeric rhizomes their deep yellow-orange color?", options: ["कर्क्युमिन (Curcumin) / Curcumin", "कॅप्सायसिन / Capsaicin", "पायपरीन / Piperine", "युजेनॉल / Eugenol"], ans: 0 },
+                { q: "लाल मिरचीला तिखटपणा कोणत्या घटकामुळे येतो? / Which compound gives pungency (heat) to red chili?", options: ["कॅप्सायसिन (Capsaicin) / Capsaicin", "कर्क्युमिन / Curcumin", "मेंथॉल / Menthol", "टॅनिन / Tannin"], ans: 0 },
+                { q: "हिंग (Asafoetida / Hing) हा मसाला वनस्पतीच्या कोणत्या भागापासून मिळतो? / Asafoetida (Hing) is obtained from which part of the plant?", options: ["मुळांमधून निघणारा वाळलेला चीक / डिंक (Oleo-gum-resin from roots) / Dried oleo-gum-resin from roots", "वाळलेली फुले / Dried flowers", "हिरवी पाने / Green leaves", "फळांचा रस / Fruit juice"], ans: 0 },
+                { q: "तमालपत्र (Bay Leaf) दृश्य निरीक्षणाने कसे ओळखले जाते? / How is Bay Leaf identified visually?", options: ["अंडाकृती, टोकदार, फिकट ऑलिव्ह-हिरव्या रंगाचे सुगंधी वाळलेले पान / Oval, pointed, pale olive-green aromatic dried leaf", "लहान काळ्या बिया / Small black seeds", "पिवळी पावडर / Yellow powder", "लाल शेंग / Red pod"], ans: 0 },
+                { q: "मेथीचे दाणे (Fenugreek seeds) दृश्य निरीक्षणात कसे दिसतात? / How do Fenugreek seeds look during visual inspection?", options: ["लहान, कठीण, पिवळसर-तपकिरी रंगाचे आणि किंचित चौकोनी आकाराचे / Small, hard, yellowish-brown, and slightly rhomboidal/square-shaped", "मोठ्या काळ्या बिया / Large black seeds", "लाल रंगाचे गोल दाणे / Red round grains", "पांढरे लांब दाणे / White long grains"], ans: 0 },
+                { q: "खसखस (Poppy seeds) दृश्य निरीक्षणाने कशी ओळखली जाते? / How are Poppy seeds identified visually?", options: ["अतिशय सूक्ष्म, पांढरट किंवा क्रीम रंगाच्या मूत्रपिंडाच्या आकाराच्या बिया / Tiny, whitish or cream-colored kidney-shaped seeds", "मोठ्या हिरव्या शेंगा / Large green pods", "काळी साल / Black bark", "जाड मुळे / Thick roots"], ans: 0 }
+            ],
+               "Set 3: Visual Quality & Adulteration in Spices (21-30)": [
+                { q: "चांगल्या दर्जाची लवंग (Clove) ओळखण्याची दृश्य आणि साधी चाचणी कोणती? / What is the visual and simple test to identify good quality cloves?", options: ["लवंग ताजी, कडक, गडद तपकिरी व डोक्यावर गोलाकार कळी असावी; पाण्यात टाकल्यास उभी तरंगते किंवा बुडते / Firm, dark brown with intact crown; floats vertically or sinks in water", "लवंग पांढरी आणि पोकळ असावी / White and hollow", "पाण्यात आडवी तरंगणारी लवंग / Floating horizontally in water", "कळी नसलेली तुटलेली लवंग / Broken without crown"], ans: 0 },
+                { q: "काळी मिरीमध्ये कशाची भेसळ दृश्य निरीक्षणाने ओळखता येते? / Which adulterant in black pepper can be identified by visual inspection?", options: ["पपईच्या वाळलेल्या बिया (Papaya seeds) / Dried papaya seeds", "साखर / Sugar", "तांदूळ / Rice", "मीठ / Salt"], ans: 0 },
+                { q: "काळी मिरी आणि पपईच्या बिया यांतील दृश्य फरक कसा ओळखावा? / How to visually differentiate between black pepper and papaya seeds?", options: ["पपईच्या बिया काळी मिरीपेक्षा लहान, अंडाकृती, गुळगुळीत आणि फिकट तपकिरी असतात / Papaya seeds are smaller, oval, smoother, and lighter brown than black pepper", "पपईच्या बिया पांढऱ्या असतात / Papaya seeds are white", "दोन्ही पूर्ण सारख्याच असतात / Both are identical", "पपईच्या बिया चौकोनी असतात / Papaya seeds are square"], ans: 0 },
+                { q: "लाल मिरची पावडरमध्ये विटांची भुकटी (Brick powder) मिसळली असल्यास कसे ओळखाल? / How can brick powder adulteration in red chili powder be detected?", options: ["पाण्याच्या ग्लासमध्ये पावडर टाकल्यास विटांची भुकटी तळाशी जमा होते आणि बोटावर खरखरीत लागते / Brick powder settles at the bottom of a glass of water and feels gritty when rubbed", "पावडर पाण्यावर तरंगते / Powder floats on water", "पणी निळे होते / Water turns blue", "पावडर गोड लागते / Powder tastes sweet"], ans: 0 },
+                { q: "हळद पावडरमध्ये 'मेटॅनिल यलो' (Metanil Yellow) या घातक रंगाची भेसळ कशी तपासतात? / How is 'Metanil Yellow' adulteration in turmeric powder tested?", options: ["पाण्यात हळद मिसळून त्यात हायड्रोक्लोरिक ॲसिड (HCl) चे थेंब टाकल्यास जांभळा/गुलाबी रंग येतो / Adding drops of HCl to turmeric in water turns the solution pink/violet", "पाणी हिरवे होते / Water turns green", "वाफ निघते / Steam comes out", "बर्फ तयार होतो / Ice forms"], ans: 0 },
+                { q: "दालचिनीमध्ये (Cinnamon) कोणत्या स्वस्त सालीची भेसळ केली जाते? / Which cheaper bark is commonly used to adulterate true Cinnamon?", options: ["कॅसिया साल (Cassia bark) / Cassia bark", "आंब्याची साल / Mango bark", "कडुलिंबाची साल / Neem bark", "बाभळीची साल / Babool bark"], ans: 0 },
+                { q: "अस्सल सिलोन दालचिनी (True Cinnamon) आणि कॅसिया साल दृश्यदृष्ट्या कशी ओळखावी? / How to visually distinguish True Cinnamon from Cassia bark?", options: ["अस्सल दालचिनी पातळ, नाजूक आणि सिगारसारखी अनेक थरांत गुंडाळलेली असते; कॅसिया जाड व कठीण असते / True cinnamon is thin, delicate, and rolled in multiple layers like a cigar; Cassia is thick and hard", "अस्सल दालचिनी काळी असते / True cinnamon is black", "कॅसिया पांढरी असते / Cassia is white", "काहीच फरक नाही / No difference"], ans: 0 },
+                { q: "केशरमध्ये (Saffron) बनावट केशर कसे ओळखले जाते? / How is fake saffron identified?", options: ["बनावट केशर पाण्यात टाकल्यास लगेच गडद लाल रंग सोडते आणि धागा तुटतो; अस्सल केशर हळूहू सोनेरी पिवळा रंग सोडते / Fake saffron immediately bleeds dark red color and disintegrates; pure saffron slowly releases golden-yellow color", "अस्सल केशर काळा रंग सोडते / Pure saffron releases black color", "बनावट केशर पाण्यात विरघळत नाही / Fake saffron does not dissolve", "अस्सल केशर पांढरे असते / Pure saffron is white"], ans: 0 },
+                { q: "जिऱ्यामध्ये गवताच्या बियांची भेसळ कशी ओळखली जाते? / How is grass seed adulteration in cumin detected?", options: ["हातावर चोळल्यास काळा रंग हाताला लागतो (कोळशाचा थर दिलेला असल्यास) / Rubbing between palms blackens hands (if coated with charcoal dust)", "हात हिरवे होतात / Hands turn green", "हात लाल होतात / Hands turn red", "वास येत नाही / No smell"], ans: 0 },
+                { q: "मसाल्यांमध्ये बुरशी किंवा कीड लागल्याचे दृश्य निरीक्षण कसे करावे? / How to visually inspect spices for mold or insect infestation?", options: ["मसाल्यांमध्ये जाळी (Webbing), लहान छिद्रे, पावडरचा भुसा आणि पांढरी/हिरवी बुरशी तपासणे / Check for webbing, tiny holes, powder dust, and white/green mold growth", "फक्त पॅकेटचा रंग पाहणे / Only check packet color", "पॅकेट न उघडता वजन करणे / Weigh without opening", "पाण्यात भिजवून ठेवणे / Soak in water"], ans: 0 }
+            ],
+                "Set 4: Basics of Food Additives (31-40)": [
+                { q: "फूड अ‍ॅडिटिव्ह्ज (Food Additives) म्हणजे काय? / What are 'Food Additives'?", options: ["अन्नाची चव, रंग, पोत किंवा टिकवणक्षमता सुधारण्यासाठी मुद्दाम मिसळले जाणारे पदार्थ / Substances intentionally added to food to improve flavor, color, texture, or shelf life", "अन्नात चुकून पडणारी घाण / Dirt accidentally falling into food", "फक्त पिण्याचे पाणी / Only drinking water", "भाज्यांची साले / Vegetable peels"], ans: 0 },
+                { q: "'प्रत्यक्ष अ‍ॅडिटिव्ह्ज' (Direct Food Additives) म्हणजे काय? / What are 'Direct Food Additives'?", options: ["विशिष्ट हेतूने (उदा. रंग, चव, परिरक्षण) थेट अन्नात मिसळले जाणारे घटक / Substances added directly to food for a specific purpose (e.g., color, flavor, preservation)", "पॅकेजिंगमधून अन्नात उतरणारे घटक / Substances migrating from packaging", "मातीचे कण / Soil particles", "कीटकनाशके / Pesticides"], ans: 0 },
+                { q: "'अप्रत्यक्ष अ‍ॅडिटिव्ह्ज' (Indirect Food Additives) कशाद्वारे अन्नात येतात? / How do 'Indirect Food Additives' enter food?", options: ["पॅकेजिंग मटेरियल, साठवणूक किंवा प्रक्रियेच्या उपकरणांच्या संपर्कातून अल्प प्रमाणात / In trace amounts from packaging materials, storage, or processing equipment", "चमच्याने टाकल्यामुळे / Added by spoon", "चव वाढवण्यासाठी टाकल्यामुळे / Added to enhance taste", "जाहिरातीसाठी / For advertisement"], ans: 0 },
+                { q: "फूड अ‍ॅडिटिव्ह्जची आंतरराष्ट्रीय ओळख संख्या प्रणाली कोणती? / What is the international numbering system used to identify food additives?", options: ["INS (International Numbering System) किंवा E-numbers / INS (International Numbering System) or E-numbers", "PIN कोड / PIN code", "IFSC कोड / IFSC code", "STD कोड / STD code"], ans: 0 },
+                { q: "अन्नपदार्थांच्या लेबलवर 'INS 330' किंवा 'E330' लिहिलेले असल्यास तो कोणता घटक असतो? / What does 'INS 330' or 'E330' on a food label represent?", options: ["सायट्रिक ॲसिड (Citric Acid) / Citric Acid", "सोडियम क्लोराईड / Sodium chloride", "साखर / Sugar", "हळद / Turmeric"], ans: 0 },
+                { q: "GRAS चा फुल फॉर्म काय आहे? / What is the full form of GRAS in food safety?", options: ["Generally Recognized As Safe / Generally Recognized As Safe", "General Rules And Standards / General Rules And Standards", "Government Regulated Additive System / Government Regulated Additive System", "Green Raw Agricultural Spices / Green Raw Agricultural Spices"], ans: 0 },
+                { q: "फूड अ‍ॅडिटिव्ह्ज वापरण्याचा मुख्य उद्देश कोणता नाही? / Which of the following is NOT a valid purpose of using food additives?", options: ["खराब किंवा सडलेल्या अन्नाचा दोष लपवून ग्राहकांची फसवणूक करणे / To disguise spoiled food and deceive consumers", "अन्न अधिक काळ ताजे ठेवणे / To maintain freshness longer", "अन्नाचा पोत व एकसंधता टिकवणे / To improve texture and consistency", "पौष्टिक मूल्य वाढवणे (Fortification) / To enhance nutritional value"], ans: 0 },
+                { q: "अन्नातील पौष्टिक मूल्ये वाढवण्यासाठी जीवनसत्त्वे आणि खनिजे मिसळण्याच्या प्रक्रियेला काय म्हणतात? / Adding vitamins and minerals to food to improve its nutritional value is called?", options: ["फोर्टिफिकेशन (Fortification) / Fortification", "फर्मेंटेशन / Fermentation", "ब्लँचिंग / Blanching", "फिल्ट्रेशन / Filtration"], ans: 0 },
+                { q: "INS नंबरिंगमध्ये १०० ते १९९ (100-199) ही मालिका कोणत्या अ‍ॅडिटिव्ह्जसाठी असते? / In INS numbering, the 100-199 series is used for which type of additives?", options: ["खाद्य रंग (Food Colors) / Food Colors", "परिरक्षक (Preservatives) / Preservatives", "गोडवा देणारे पदार्थ (Sweeteners) / Sweeteners", "इमल्सीफायर्स / Emulsifiers"], ans: 0 },
+                { q: "INS नंबरिंगमध्ये २०० ते २९९ (200-299) ही मालिका कोणत्या अ‍ॅडिटिव्ह्जसाठी असते? / In INS numbering, the 200-299 series is used for which type of additives?", options: ["परिरक्षक (Preservatives) / Preservatives", "खाद्य रंग / Food colors", "अँटिऑक्सिडंट्स / Antioxidants", "सुगंधी द्रव्ये / Flavoring agents"], ans: 0 }
+            ],
+                 "Set 5: Types of Food Additives & Their Functions (41-50)": [
+                { q: "पाणी आणि तेल यांसारख्या एकमेकांत न मिसळणाऱ्या द्रवांना एकत्र धरून ठेवणाऱ्या अ‍ॅडिटिव्ह्जला काय म्हणतात? / Additives that keep immiscible liquids like oil and water mixed together are called?", options: ["इमल्सीफायर्स (Emulsifiers) (उदा. लेसिथिन) / Emulsifiers (e.g., Lecithin)", "ब्लीचिंग एजंट्स / Bleaching agents", "स्वीटनर्स / Sweeteners", "परिरक्षक / Preservatives"], ans: 0 },
+                { q: "जाम, जेली आणि सॉस यांना घट्टपणा (Thickness) देण्यासाठी कोणते अ‍ॅडिटिव्ह्ज वापरतात? / Which additives are used to give thickness and body to jam, jelly, and sauces?", options: ["थिकनर्स आणि स्टॅबिलायझर्स (Thickeners & Stabilizers - उदा. पेक्टिन, ग्वार गम, अगर) / Thickeners & Stabilizers (e.g., Pectin, Guar gum, Agar)", "अँटी-केकिंग एजंट्स / Anti-caking agents", "ब्लीचिंग एजंट्स / Bleaching agents", "कार्बन डायऑक्साइड / Carbon dioxide"], ans: 0 },
+                { q: "मीठ, मसाला पावडर किंवा साखरेच्या पावडरमध्ये गुठळ्या (Lumps) होऊ नयेत म्हणून काय मिसळतात? / What is added to salt, spice powders, or powdered sugar to prevent lump formation?", options: ["अँटी-केकिंग एजंट्स (Anti-caking Agents - उदा. सिलिकॉन डायऑक्साइड, कॅल्शियम सिलिकेट) / Anti-caking Agents (e.g., Silicon dioxide, Calcium silicate)", "इमल्सीफायर्स / Emulsifiers", "फूड कलर्स / Food colors", "जेलिंग एजंट्स / Gelling agents"], ans: 0 },
+                { q: "तेलकट पदार्थ आणि चिप्स खवट (Rancid) होऊ नयेत म्हणून कोणते अ‍ॅडिटिव्ह्ज वापरले जातात? / Which additives are used to prevent oily foods and chips from becoming rancid?", options: ["अँटिऑक्सिडंट्स (Antioxidants - उदा. BHA, BHT, जीवनसत्त्व ई / टोकोफेरॉल) / Antioxidants (e.g., BHA, BHT, Vitamin E / Tocopherol)", "स्वीटनर्स / Sweeteners", "बेकिंग पावडर / Baking powder", "स्टार्च / Starch"], ans: 0 },
+                { q: "अन्नाची नैसर्गिक चव अधिक खुलवण्यासाठी वापरल्या जाणाऱ्या 'फ्लेवर एन्हान्सर'चे (Flavor Enhancer) मुख्य उदाहरण कोणते? / Which is the most common example of a 'Flavor Enhancer' used to boost natural taste?", options: ["मोनोसोडियम ग्लुटामेट (MSG / अजिनोमोटो - INS 621) / Monosodium Glutamate (MSG - INS 621)", "पोटॅशियम मेटाबायसल्फाईट / Potassium metabisulphite", "कॅल्शियम कार्बोनेट / Calcium carbonate", "बीट रंग / Beetroot color"], ans: 0 },
+                { q: "केक आणि बिस्किटे फुगण्यासाठी (Leavening) कोणते अ‍ॅडिटिव्ह वापरले जाते? / Which additive is used as a leavening agent to make cakes and biscuits rise?", options: ["बेकिंग पावडर / सोडियम बायकार्बोनेट (Sodium Bicarbonate - INS 500) / Baking powder / Sodium Bicarbonate (INS 500)", "सोडियम बेंझोएट / Sodium benzoate", "लेसिथिन / Lecithin", "पेक्टिन / Pectin"], ans: 0 },
+                { q: "साखरेऐवजी कमी कॅलरी असलेला गोडवा देण्यासाठी कोणते कृत्रिम स्वीटनर (Artificial Sweeteners) वापरतात? / Which artificial sweeteners are used to provide low-calorie sweetness instead of sugar?", options: ["अ‍ॅस्पार्टेम, सॅकरीन आणि सुक्रॅलोज / Aspartame, Saccharin, and Sucralose", "मीठ आणि मिरची / Salt and chili", "सायट्रिक ॲसिड / Citric acid", "पोटॅशियम क्लोराईड / Potassium chloride"], ans: 0 },
+                { q: "अन्नातील आर्द्रता (ओलसरपणा) टिकवून ठेवणाऱ्या अ‍ॅडिटिव्ह्जला काय म्हणतात? / Additives that help retain moisture in food products are called?", options: ["ह्युमेक्टंट्स (Humectants - उदा. ग्लिसरॉल, सॉर्बिटॉल) / Humectants (e.g., Glycerol, Sorbitol)", "अँटी-केकिंग एजंट्स / Anti-caking agents", "ब्लीचिंग एजंट्स / Bleaching agents", "क्लॅरिफायिंग एजंट्स / Clarifying agents"], ans: 0 },
+                { q: "ज्यूस किंवा पेयांची आंबट चव आणि pH पातळी नियंत्रित करण्यासाठी काय वापरले जाते? / What is used to control sourness and pH levels in juices or beverages?", options: ["ॲसिडिटी रेग्युलेटर्स (Acidity Regulators - उदा. सायट्रिक ॲसिड, मॅलिक ॲसिड) / Acidity Regulators (e.g., Citric acid, Malic acid)", "फूड कलर्स / Food colors", "लेसिथिन / Lecithin", "जिलेटिन / Gelatin"], ans: 0 },
+                { q: "फळांचा रस स्वच्छ व पारदर्शक (Clarify) करण्यासाठी कोणते अ‍ॅडिटिव्ह किंवा एन्झाईम वापरतात? / Which additive or enzyme is used to clarify fruit juices?", options: ["पेक्टिनेज एन्झाईम किंवा जिलेटिन / बेंटोनाइट / Pectinase enzyme or Gelatin / Bentonite", "हळद पावडर / Turmeric powder", "बेकिंग सोडा / Baking soda", "मोहरीचे तेल / Mustard oil"], ans: 0 }
+            ],
+                        "Set 6: Visual Identification of Food Additives & Colors (51-60)": [
+                { q: "खालीलपैकी कोणते नैसर्गिक खाद्य रंग (Natural Food Colors) आहेत? / Which of the following are Natural Food Colors?", options: ["कर्क्युमिन (हळद), बीट लाल (Betanin), क्लोरोफिल आणि कॅरॅमल / Curcumin (turmeric), Beetroot red (Betanin), Chlorophyll, and Caramel", "टार्ट्राझिन / Tartrazine", "सनसेट यलो / Sunset Yellow", "ब्रिलियंट ब्लू / Brilliant Blue"], ans: 0 },
+                { q: "साखर तापवून तयार केला जाणारा गडद तपकिरी रंगाचा नैसर्गिक फूड कलर कोणता? / Which dark brown natural food color is made by heating sugar?", options: ["कॅरॅमल (Caramel - INS 150) / Caramel (INS 150)", "क्लोरोफिल / Chlorophyll", "टायटॅनियम डायऑक्साइड / Titanium dioxide", "इंडिगो कारमाईन / Indigo carmine"], ans: 0 },
+                { q: "दृश्य निरीक्षणात सायट्रिक ॲसिड (Citric Acid) कसे दिसते? / How does Citric Acid appear upon visual inspection?", options: ["पांढऱ्या रंगाचे, पारदर्शक स्फटिक किंवा पावडर (साखरेच्या दाण्यांसारखे) / White, translucent crystalline granules or powder (resembling sugar crystals)", "काळे द्रव / Black liquid", "हिरवी पाने / Green leaves", "लाल पेस्ट / Red paste"], ans: 0 },
+                { q: "दृश्य निरीक्षणात 'पोटॅशियम मेटाबायसल्फाईट' (KMS) कसे ओळखले जाते? / How is 'Potassium Metabisulphite' (KMS) identified visually?", options: ["पांढरी स्फटिकमय पावडर ज्याला सल्फरचा उग्र वास येतो / White crystalline powder with a pungent sulfur odor", "पिवळे तेल / Yellow oil", "निळे खडे / Blue crystals", "तपकिरी साल / Brown bark"], ans: 0 },
+                { q: "दृश्य निरीक्षणात 'सोडियम बेंझोएट' (Sodium Benzoate) कसे दिसते? / How does 'Sodium Benzoate' appear visually?", options: ["पांढऱ्या रंगाची बारीक पावडर किंवा दाणे (जवळजवळ गंधहीन) / White fine powder or granules (almost odorless)", "लाल पावडर / Red powder", "हिरवे द्रव / Green liquid", "काळे दाणे / Black granules"], ans: 0 },
+                { q: "दृश्य निरीक्षणात 'पेक्टिन पावडर' (Pectin Powder) कशी दिसते? / How does 'Pectin Powder' look visually?", options: ["फिकट क्रीम किंवा हलक्या तपकिरी रंगाची बारीक पावडर / Light cream or pale tan fine powder", "गडद निळी पावडर / Dark blue powder", "पारदर्शक तेल / Transparent oil", "लाल स्फटिक / Red crystals"], ans: 0 },
+                { q: "'टार्ट्राझिन' (Tartrazine - INS 102) हा कृत्रिम खाद्य रंग कोणता रंग देतो? / Which color does the synthetic food color 'Tartrazine' (INS 102) impart?", options: ["लिंबू पिवळा रंग (Lemon Yellow) / Lemon Yellow", "गडद निळा रंग / Deep Blue", "हिरवा रंग / Green", "काळा रंग / Black"], ans: 0 },
+                { q: "'सनसेट यलो' (Sunset Yellow FCF - INS 110) कोणता रंग देतो? / Which color does 'Sunset Yellow FCF' (INS 110) impart?", options: ["केशरी-पिवळा रंग (Orange-Yellow) / Orange-Yellow", "जांभळा रंग / Purple", "हिरवा रंग / Green", "पांढरा रंग / White"], ans: 0 },
+                { q: "बेकरी उत्पादनांमध्ये पांढरा शुभ्र रंग देण्यासाठी कोणते खनिज अ‍ॅडिटिव्ह वापरले जाते? / Which mineral additive is used to impart a bright white color in food products?", options: ["टायटॅनियम डायऑक्साइड (Titanium Dioxide - INS 171) / Titanium Dioxide (INS 171)", "कॅरॅमल / Caramel", "बीट पावडर / Beet powder", "केशर / Saffron"], ans: 0 },
+                { q: "अ‍ॅडिटिव्ह्जच्या बाटल्या किंवा पॅकेटचे दृश्य निरीक्षण करताना सर्वात आधी काय तपासले पाहिजे? / What should be checked first during visual inspection of food additive bottles or packets?", options: ["FSSAI परवाना क्रमांक, 'Food Grade' लेबल, एक्सपायरी तारीख आणि सील व्यवस्थित आहे का ते / FSSAI license number, 'Food Grade' label, expiry date, and intact seal", "बाटलीची उंची / Bottle height", "बाटलीचा आकार / Bottle shape", "फक्त झाकणाचा रंग / Only cap color"], ans: 0 }
+            ],
+                        "Set 7: Storage & Handling of Spices and Additives (61-70)": [
+                { q: "मसाल्यांचा सुगंध आणि चव टिकवून ठेवण्यासाठी ते कशात साठवावेत? / How should spices be stored to retain their aroma and flavor?", options: ["हवाबंद, अपारदर्शक (Airtight, opaque) डब्यांमध्ये थंड आणि कोरड्या जागी / In airtight, opaque containers in a cool and dry place", "उघड्या भांड्यात स्टोव्हजवळ / In open bowls near the stove", "ओलसर जागी / In a damp place", "थेट सूर्यप्रकाशात / In direct sunlight"], ans: 0 },
+                { q: "अख्खे मसाले (Whole Spices) दळलेल्या मसाल्यांपेक्षा (Ground Spices) जास्त काळ का टिकतात? / Why do whole spices last longer than ground spices?", options: ["दळल्यामुळे पृष्ठभाग वाढतो आणि बाष्पनशील तेले (Essential oils) वेगाने उडून जातात / Grinding increases surface area, causing volatile essential oils to evaporate faster", "अख्खे मसाले दगडाचे असतात / Whole spices are made of stone", "दळलेल्या मसाल्यांत पाणी असते / Ground spices contain water", "अख्खे मसाले कडू असतात / Whole spices are bitter"], ans: 0 },
+                { q: "लॅबमध्ये रासायनिक फूड अ‍ॅडिटिव्ह्ज मोजताना कोणती काळजी घ्यावी? / Which precaution should be taken while measuring chemical food additives in the lab?", options: ["अचूक डिजिटल वजनकाटा (Precision balance) आणि कोरडा, स्वच्छ चमचा वापरावा / Use an accurate digital weighing balance and a dry, clean spoon", "ओला चमचा बाटलीत घालावा / Put a wet spoon in the bottle", "हाताने मूठभर घ्यावे / Take a handful with bare hands", "अंदाजे डोळ्याने मोजावे / Estimate visually"], ans: 0 },
+                { q: "फूड अ‍ॅडिटिव्ह्जच्या डब्यांत ओला चमचा का घालू नये? / Why should a wet spoon never be put into food additive containers?", options: ["ओलाव्यामुळे पावडरच्या गुठळ्या होतात (Caking) आणि तिची रासायनिक कार्यक्षमता कमी होते / Moisture causes caking/lumping and reduces chemical effectiveness", "चमचा तुटतो / Spoon breaks", "डबा वितळतो / Container melts", "पावडर गोड होते / Powder becomes sweet"], ans: 0 },
+                { q: "'Food Grade' आणि 'Industrial/Lab Grade' रसायनांमध्ये काय फरक आहे? / What is the difference between 'Food Grade' and 'Industrial/Lab Grade' chemicals?", options: ["फक्त 'Food Grade' रसायने शुद्ध आणि खाण्यायोग्य मानकांनुसार असतात; 'Lab Grade' अन्नपदार्थांत वापरण्यास सक्त मनाई असते / Only 'Food Grade' chemicals meet edible purity standards; 'Lab Grade' is strictly prohibited in food", "दोन्ही अन्नात वापरता येतात / Both can be used in food", "काहीच फरक नाही / No difference", "Lab Grade जास्त चविष्ट असते / Lab Grade is tastier"], ans: 0 },
+                { q: "मसाल्यांमध्ये 'अफ्लाटॉक्सिन' (Aflatoxin) हा विषारी घटक कशामुळे तयार होतो? / What causes the formation of toxic 'Aflatoxin' in spices?", options: ["दमट हवामानात साठवणूक केल्यामुळे वाढणाऱ्या बुरशीमुळे (Aspergillus) / Mold growth (Aspergillus) due to storage in humid conditions", "जास्त थंडीमुळे / Excessive cold", "जास्त साखरेमुळे / Excessive sugar", "स्वच्छतेमुळे / Cleanliness"], ans: 0 },
+                { q: "काळी मिरी, लवंग आणि दालचिनी यांसारखे मसाले फ्रिजमध्ये का ठेवू नयेत? / Why should dry spices like black pepper, clove, and cinnamon not be stored in a refrigerator?", options: ["बाहेर काढल्यावर हवेतील ओलावा शोषून त्यावर बुरशी येऊ शकते / Condensation upon removal adds moisture, leading to mold growth", "ते गोठून जातात / They freeze", "त्यांचा रंग पांढरा होतो / They turn white", "फ्रिज खराब होतो / Fridge gets damaged"], ans: 0 },
+                { q: "वापर झाल्यानंतर फूड अ‍ॅडिटिव्ह्जच्या बाटल्यांचे झाकण घट्ट का बंद करावे? / Why must food additive bottle caps be closed tightly after use?", options: ["हवेतील ओलावा, ऑक्सिजन आणि धूळ आत जाऊन अ‍ॅडिटिव्ह खराब होऊ नये म्हणून / To prevent moisture, oxygen, and dust from spoiling the additive", "बाटली जड होण्यासाठी / To make bottle heavy", "वास बाहेर येण्यासाठी / To let smell out", "रंग बदलण्यासाठी / To change color"], ans: 0 },
+                { q: "पोटॅशियम मेटाबायसल्फाईट (KMS) अन्नात मिसळण्याची योग्य पद्धत कोणती? / What is the proper way to mix Potassium Metabisulphite (KMS) into food/juice?", options: ["थोड्या कोमट पाण्यात किंवा ज्यूसमध्ये पूर्ण विरघळवून नंतर संपूर्ण मिश्रणात नीट ढवळावे / Dissolve completely in a small amount of lukewarm water or juice, then mix thoroughly into the batch", "कोरडी पावडर वरून भुरभुरवावी / Sprinkle dry powder on top", "उकळत्या तेलात टाकावी / Put in boiling oil", "विरघळवण्याची गरज नाही / No need to dissolve"], ans: 0 },
+                { q: "लेबल निघालेल्या किंवा अज्ञात पांढऱ्या पावडरच्या बाटलीबाबत काय करावे? / What should be done with a bottle of unknown white powder whose label has come off?", options: ["तिचा वापर अजिबात करू नये आणि सुरक्षित नियमांनुसार विल्हेवाट लावावी / Never use it in food and dispose of it according to safety guidelines", "बोटाने चाखून ओळखावी / Taste with finger to identify", "कोणतीही पावडर समजून वापरावी / Use assuming any additive", "मसाल्यात मिसळावी / Mix in spices"], ans: 0 }
+            ],
+                        "Set 8: FSSAI Regulations & Safety Limits (71-80)": [
+                { q: "'ADI' चा फूड अ‍ॅडिटिव्ह्ज संदर्भातील फुल फॉर्म काय आहे? / What is the full form of 'ADI' regarding food additives?", options: ["Acceptable Daily Intake / Acceptable Daily Intake", "All Day Inspection / All Day Inspection", "Approved Drug Index / Approved Drug Index", "Added Dry Ingredients / Added Dry Ingredients"], ans: 0 },
+                { q: "'GMP' चा फूड प्रोसेसिंगमधील फुल फॉर्म काय आहे? / What is the full form of 'GMP' in food processing?", options: ["Good Manufacturing Practices / Good Manufacturing Practices", "General Market Price / General Market Price", "Green Material Packing / Green Material Packing", "Global Measuring Point / Global Measuring Point"], ans: 0 },
+                { q: "FSSAI नियमांनुसार कोणत्या उत्पादनांमध्ये कृत्रिम रंग (Synthetic Colors) वापरण्यास मनाई आहे? / According to FSSAI rules, in which products is the use of synthetic colors prohibited?", options: ["दूध, दही, तूप, चहा पावडर आणि अख्खे मसाले / Milk, curd, ghee, tea powder, and whole spices", "कँडी आणि जेली / Candy and jelly", "आईस्क्रीम / Ice cream", "शीतपेये / Soft drinks"], ans: 0 },
+                { q: "कृत्रिम खाद्य रंग (Synthetic Food Colors) अन्नात वापरण्याची कमाल मर्यादा सामान्यतः किती असते? / What is the general maximum permissible limit of synthetic food colors in permitted foods?", options: ["100 ppm (parts per million) / 100 ppm (parts per million)", "5000 ppm / 5000 ppm", "10% / 10%", "50% / 50%"], ans: 0 },
+                { q: "'ppm' चा फुल फॉर्म काय आहे? / What is the full form of 'ppm'?", options: ["Parts Per Million (दशलक्षातील भाग) / Parts Per Million", "Powder Per Minute / Powder Per Minute", "Pure Product Mark / Pure Product Mark", "Packet Per Month / Packet Per Month"], ans: 0 },
+                { q: "'100 ppm' म्हणजे १ किलो (1000 ग्रॅम) अन्नामध्ये किती ग्रॅम अ‍ॅडिटिव्ह असते? / '100 ppm' equals how many grams of additive in 1 kg (1000 g) of food?", options: ["0.1 ग्रॅम (100 मिलिग्रॅम) / 0.1 gram (100 milligrams)", "10 ग्रॅम / 10 grams", "100 ग्रॅम / 100 grams", "1 ग्रॅम / 1 gram"], ans: 0 },
+                { q: "शिशु आहारामध्ये (Infant Food / Baby Food) कृत्रिम रंग आणि परिरक्षक वापरण्यास परवानगी आहे का? / Are synthetic colors and preservatives allowed in Infant Food (Baby Food)?", options: ["नाही, शिशु आहारात कृत्रिम रंग व परिरक्षकांना सक्त मनाई आहे / No, synthetic colors and preservatives are strictly prohibited in infant food", "हो, कितीही वापरता येतात / Yes, any amount is allowed", "फक्त रविवारच्या दिवशी / Only on Sundays", "फक्त मीठ आणि रंग / Only salt and color"], ans: 0 },
+                { q: "सल्फाईट (Sulphites / KMS) असलेल्या अन्नपदार्थांमुळे कोणत्या व्यक्तींना ॲलर्जी होऊ शकते? / People with which condition may experience allergic reactions to foods containing sulphites (KMS)?", options: ["दमा (Asthma) असणाऱ्या व्यक्तींना / People suffering from Asthma", "दृष्टीदोष असणाऱ्यांना / People with weak eyesight", "हाडे दुखणाऱ्यांना / People with joint pain", "केस गळणाऱ्यांना / People with hair fall"], ans: 0 },
+                { q: "पॅकेज केलेल्या अन्नाच्या लेबलवर अ‍ॅडिटिव्ह्जचा उल्लेख कसा केला जातो? / How are food additives declared on packaged food labels?", options: ["त्यांच्या वर्ग नावासह विशिष्ट नाव किंवा INS क्रमांक लिहून (उदा. Class II Preservative - INS 211) / By stating functional class along with specific name or INS number (e.g., Class II Preservative - INS 211)", "गुप्त ठेवून / Kept secret", "फक्त चित्र काढून / Only by drawing a picture", "फोन नंबर लिहून / By writing phone number"], ans: 0 },
+                { q: "भारतात मसाल्यांच्या गुणवत्तेसाठी कोणते चिन्ह अत्यंत महत्त्वाचे मानले जाते? / Which quality mark is considered most important for spices in India?", options: ["ॲगमार्क (AGMARK) / AGMARK", "हॉलमार्क / Hallmark", "वूलमार्क / Woolmark", "इकोमार्क / Ecomark"], ans: 0 }
+            ],
+                      "Set 9: Advanced Spice Identification & Culinary/Processing Uses (81-90)": [
+                { q: "गरम मसाला तयार करताना प्रामुख्याने कोणते मसाले वापरले जातात? / Which spices are primarily used in making Garam Masala?", options: ["काळी मिरी, लवंग, दालचिनी, वेलची, जिरे आणि धणे / Black pepper, clove, cinnamon, cardamom, cumin, and coriander", "हळद आणि साखर / Turmeric and sugar", "फक्त मीठ आणि लिंबू / Only salt and lemon", "कोको पावडर आणि व्हॅनिला / Cocoa powder and vanilla"], ans: 0 },
+                { q: "मोठी वेलची (Black Cardamom) आणि हिरवी वेलची (Green Cardamom) दृश्य निरीक्षणाने कशा ओळखाल? / How do you visually differentiate between Black Cardamom and Green Cardamom?", options: ["मोठी वेलची आकाराने मोठी, गडद तपकिरी व खडबडीत सालीची असते; हिरवी वेलची लहान, हिरवी व गुळगुळीत असते / Black cardamom is larger, dark brown with rough skin; Green cardamom is smaller, green, and smooth", "मोठी वेलची पांढरी असते / Black cardamom is white", "हिरवी वेलची गोल असते / Green cardamom is round", "दोन्ही लाल रंगाच्या असतात / Both are red"], ans: 0 },
+                { q: "ओवा (Ajwain / Carom seeds) दृश्य निरीक्षणाने कसा ओळखला जातो? / How is Ajwain (Carom seeds) identified visually?", options: ["अतिशय लहान, अंडाकृती, राखाडी-हिरव्या रंगाच्या उभ्या रेषा असलेल्या बिया / Very small, oval, grayish-green seeds with vertical stripes", "मोठ्या पिवळ्या बिया / Large yellow seeds", "काळ्या गोळ्या / Black balls", "लाल फुले / Red flowers"], ans: 0 },
+                { q: "सुंठ (Dry Ginger) दृश्य निरीक्षणाने कशी ओळखली जाते? / How is Dry Ginger (Saunth) identified visually?", options: ["फिकट पिवळसर-पांढऱ्या रंगाचा वाळलेला, कठीण आणि तंतूमय कंद / Pale yellowish-white, dried, hard, and fibrous rhizome", "हिरवी पाने / Green leaves", "काळ्या बिया / Black seeds", "लाल फळे / Red fruits"], ans: 0 },
+                { q: "आमचूर पावडर (Amchur Powder) कशापासून बनवली जाते? / Amchur powder is made from what?", options: ["कच्च्या हिरव्या आंब्याच्या फोडी वाळवून व दळून / Drying and grinding unripe green mango slices", "पिकलेल्या केळीपासून / Ripe bananas", "लाल मिरचीपासून / Red chilies", "लिंबाच्या बियांपासून / Lemon seeds"], ans: 0 },
+                { q: "शहाजिरे (Caraway / Black Cumin) आणि साधे जिरे (Cumin) यांतील दृश्य फरक काय? / What is the visual difference between Caraway (Shahi Jeera) and regular Cumin?", options: ["शहाजिरे अधिक गडद तपकिरी, पातळ आणि टोकाकडे किंचित वळलेले असते / Shahi jeera is darker brown, thinner, and slightly curved at the ends", "शहाजिरे पांढरे असते / Shahi jeera is white", "शहाजिरे गोल असते / Shahi jeera is round", "काहीच फरक नाही / No difference"], ans: 0 },
+                { q: "दगडफूल (Stone Flower / Dagad Phool) हा मसाला कसा दिसतो? / How does Stone Flower (Dagad Phool) look?", options: ["वाळलेल्या दगडांवरील किंवा झाडांवरील लायकेनप्रमाणे पातळ, काळे-राखाडी व पांढरट चकत्यांसारखा / Thin, flat, blackish-gray and whitish lichen-like flakes", "लाल गोल फळ / Red round fruit", "पिवळी पावडर / Yellow powder", "हिरव्या शेंगा / Green pods"], ans: 0 },
+                { q: "पिंपळी (Long Pepper) दृश्य निरीक्षणात कशी दिसते? / How does Long Pepper (Pipli) appear visually?", options: ["लांबट, दंडगोलाकार, गडद काळ्या-तपकिरी रंगाची सूक्ष्म दाण्यांनी बनलेली शेंग / Elongated, cylindrical, blackish-brown spike made of tiny fused berries", "मोठी हिरवी पानं / Large green leaves", "पांढरे स्फटिक / White crystals", "पिवळी साल / Yellow bark"], ans: 0 },
+                { q: "कसुरी मेथी (Kasuri Methi) कशी ओळखली जाते? / How is Kasuri Methi identified?", options: ["वाळवलेली हिरवी मेथीची सुगंधी पाने / Dried green aromatic fenugreek leaves", "मेथीचे पिवळे दाणे / Yellow fenugreek seeds", "लाल फुले / Red flowers", "काळी साल / Black bark"], ans: 0 },
+                { q: "मोहरी (Mustard Seeds) कोणकोणत्या रंगांमध्ये आढळते? / In which colors are Mustard seeds commonly found?", options: ["पिवळी, तपकिरी आणि काळी मोहरी / Yellow, brown, and black mustard", "निळी आणि गुलाबी / Blue and pink", "हिरवी आणि जांभळी / Green and purple", "फक्त पांढरी / Only white"], ans: 0 }
+            ],
+                        "Set 10: Practical Revision & Safety Scenarios (91-100)": [
+                { q: "एका विद्यार्थ्याला टोमॅटो सॉसमध्ये परिरक्षक टाकायचे आहे; त्याने सोडियम बेंझोएट ऐवजी चुकून पोटॅशियम मेटाबायसल्फाईट (KMS) टाकल्यास काय दृश्य बदल दिसेल? / A student accidentally adds KMS instead of Sodium Benzoate to tomato sauce; what visual change will occur?", options: ["सॉसचा लाल रंग उडून जाऊन तो फिकट पिवळसर/पांढरट दिसेल (Bleaching effect) / The red color of the sauce will bleach out and turn pale", "सॉस काळा होईल / Sauce will turn black", "सॉस निळा होईल / Sauce will turn blue", "काहीच बदल होणार नाही / No change will occur"], ans: 0 },
+                { q: "लॅबमध्ये एकाच रंगाच्या दोन पांढऱ्या पावडर आहेत — सायट्रिक ॲसिड आणि मीठ; दृश्य व सुरक्षा नियमांनुसार त्या कशा ओळखाव्यात? / There are two white powders in the lab — Citric Acid and Salt; how should they be identified safely?", options: ["डब्यावरील लेबल वाचून खात्री करावी (कधीही थेट रसायनाचा वास किंवा चव घेऊ नये) / Check the container labels (never directly smell or taste unknown lab chemicals)", "बोटाने चाखून पहावे / Taste with a finger", "नाक जवळ नेऊन हुंगावे / Sniff directly", "दोन्ही एकत्र मिसळावे / Mix both together"], ans: 0 },
+                { q: "हळदीच्या गाठी खरेदी करताना दृश्य निरीक्षणात त्या खूप जास्त चमकदार पिवळ्या दिसत असल्यास कशाचा संशय येतो? / If whole turmeric rhizomes appear unnaturally bright/glossy yellow during visual inspection, what is suspected?", options: ["लेड क्रोमेट (Lead Chromate) या विषारी रंगाचा थर दिल्याचा / Coating with toxic Lead Chromate color", "साखरेचा पाक लावल्याचा / Sugar syrup coating", "दुधात भिजवल्याचा / Soaked in milk", "शुद्ध तेलाचा / Pure oil"], ans: 0 },
+                { q: "लवंग निवडताना ज्या लवंगांचे वरचे गोल डोके (Crown) गळून पडलेले असते, त्यांना काय म्हणतात? / Cloves missing their round upper bud/crown are called?", options: ["हेडलेस क्लोव्ह्ज (Headless Cloves - कमी दर्जाच्या) / Headless Cloves (inferior quality)", "सुपर क्लोव्ह्ज / Super cloves", "गोल्डन क्लोव्ह्ज / Golden cloves", "रॉयल क्लोव्ह्ज / Royal cloves"], ans: 0 },
+                { q: "बेकरी आणि मिठाईमध्ये चांदीचा वर्ख (Silver Leaf / Varakh) वापरताना कोणता दृश्य आणि गुणवत्ता निकष महत्त्वाचा असतो? / Which visual and quality criterion is important when using Silver Leaf (Varakh) in sweets?", options: ["तो शुद्ध चांदीचा (Food-grade) असावा, अ‍ॅल्युमिनियमचा नसावा (चोळल्यास चांदीचा गोळा होतो, अ‍ॅल्युमिनियमचा चुरा होतो) / Must be pure food-grade silver, not aluminum (silver rolls into a ball when rubbed, aluminum crumbles)", "तो लोखंडाचा असावा / Must be iron", "तो प्लॅस्टिकचा असावा / Must be plastic", "तो जाड पत्र्यासारखा असावा / Must be thick sheet"], ans: 0 },
+                { q: "'NOS:FIC/N9406' हा कोड अभ्यासक्रमात कशाशी संबंधित आहे? / In the curriculum, 'NOS:FIC/N9406' is related to what?", options: ["दृश्य निरीक्षणाद्वारे मसाले आणि फूड अ‍ॅडिटिव्ह्ज ओळखणे / Identify spices and food additives by visual inspection", "कॉम्प्युटर प्रोग्रामिंग / Computer programming", "मोटर दुरुस्ती / Motor repair", "शिवणकाम / Tailoring"], ans: 0 },
+                { q: "लिंबू स्क्वॅश बनवताना त्यामध्ये 'INS 224' वापरले जाते; INS 224 म्हणजे काय? / 'INS 224' is used in making lemon squash; what is INS 224?", options: ["पोटॅशियम मेटाबायसल्फाईट (Potassium Metabisulphite - KMS) / Potassium Metabisulphite (KMS)", "साखर / Sugar", "हळद / Turmeric", "मीठ / Salt"], ans: 0 },
+                { q: "टोमॅटो केचपच्या बाटलीवर 'INS 211' लिहिलेले असते; INS 211 म्हणजे कोणता घटक? / Tomato ketchup bottles list 'INS 211'; which ingredient is INS 211?", options: ["सोडियम बेंझोएट (Sodium Benzoate) / Sodium Benzoate", "सायट्रिक ॲसिड / Citric acid", "पेक्टिन / Pectin", "व्हिनेगर / Vinegar"], ans: 0 },
+                { q: "मसाल्यांचे पॅकेट खरेदी करताना ते फुगलेले (Puffed) किंवा त्याला बारीक छिद्रे दिसत असल्यास काय करावे? / What should be done if a spice packet appears puffed or has tiny holes during visual inspection?", options: ["ते पॅकेट नाकारावे, कारण आत कीटक किंवा ओलावा शिरलेला असू शकतो / Reject the packet, as insects or moisture may have entered", "ते पॅकेट सर्वात आधी विकत घ्यावे / Buy it first", "छिद्राला चिकटपट्टी लावून वापरावे / Put tape on hole and use", "पाण्यात भिजवावे / Soak in water"], ans: 0 },
+                { q: "मसाले आणि फूड अ‍ॅडिटिव्ह्जचे अचूक दृश्य निरीक्षण केल्यामुळे कोणता मुख्य फायदा होतो? / What is the main benefit of accurate visual inspection of spices and food additives?", options: ["भेसळयुक्त व कालबाह्य पदार्थ टाळले जातात आणि सुरक्षित, उच्च दर्जाचे अन्न तयार होते / Adulterated and expired ingredients are avoided, ensuring safe and high-quality food products", "उत्पादन खर्च दुप्पट होतो / Production cost doubles", "वेळ वाया जातो / Time is wasted", "अन्नाची चव बिघडते / Food taste spoils"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+                                         

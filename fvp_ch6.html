@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 6 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 6</h1>
+        <p>Prepare & package Squashes, RTS, Nectar, Cordial, Crush and Syrup</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const chSets = {
+                    "Set 1: Types of Fruit Beverages & FSSAI Standards (1-10)": [
+                { q: "'RTS' पेयाचा पूर्ण रूप (Full Form) काय आहे? / What is the full form of 'RTS' beverage?", options: ["Ready-To-Serve (पिण्यासाठी थेट तयार पेय) / Ready-To-Serve", "Raw Tomato Sauce / Raw Tomato Sauce", "Real Taste Syrup / Real Taste Syrup", "Reduced Total Solids / Reduced Total Solids"], ans: 0 },
+                { q: "FSSAI मानकांनुसार 'RTS' पेयामध्ये फळांच्या रसाचे किमान प्रमाण आणि TSS किती असावे? / According to FSSAI standards, what is the minimum fruit juice content and TSS in an RTS beverage?", options: ["किमान १०% फळांचा रस आणि किमान १०% TSS / Minimum 10% fruit juice and minimum 10% TSS", "किमान ५०% रस आणि ६५% TSS / Minimum 50% juice and 65% TSS", "२५% रस आणि ४०% TSS / 25% juice and 40% TSS", "५% रस आणि ६८% TSS / 5% juice and 68% TSS"], ans: 0 },
+                { q: "'स्क्वॅश' (Squash) या फळांच्या पेयामध्ये FSSAI नियमांनुसार किमान किती टक्के फळांचा रस आणि TSS असावा? / According to FSSAI rules, what is the minimum fruit juice content and TSS required in a 'Squash'?", options: ["किमान २५% फळांचा रस आणि किमान ४०% TSS / Minimum 25% fruit juice and minimum 40% TSS", "१०% रस आणि १०% TSS / 10% juice and 10% TSS", "२०% रस आणि १५% TSS / 20% juice and 15% TSS", "५०% रस आणि ७०% TSS / 50% juice and 70% TSS"], ans: 0 },
+                { q: "'नेक्टर' (Nectar) पेयामध्ये किमान किती टक्के फळांचा रस/गर आणि TSS असावा? / What is the minimum fruit juice/pulp content and TSS required in 'Nectar'?", options: ["किमान २०% फळांचा रस/गर आणि किमान १५% TSS / Minimum 20% fruit juice/pulp and minimum 15% TSS", "२५% रस आणि ४०% TSS / 25% juice and 40% TSS", "१०% रस आणि १०% TSS / 10% juice and 10% TSS", "५०% रस आणि ६८% TSS / 50% juice and 68% TSS"], ans: 0 },
+                { q: "'कॉर्डियल' (Cordial) म्हणजे नेमके काय? / What is a 'Cordial'?", options: ["गर व चोथा पूर्णपणे गाळून काढलेला स्वच्छ व पारदर्शक (Sparkling clear) फळांचा रस ज्यात किमान २५% रस आणि ३०% TSS असते / A sparkling clear, sweetened fruit juice from which all pulp and suspended matter are removed, containing at least 25% juice and 30% TSS", "खूप घट्ट गर असलेले पेय / Very thick pulpy drink", "साखर नसलेला कच्चा रस / Unsweetened raw juice", "भाज्यांचे सूप / Vegetable soup"], ans: 0 },
+                { q: "'क्रश' (Crush) या पेयामध्ये किमान किती टक्के फळांचा रस/गर आणि TSS असावा? / What is the minimum fruit juice/pulp content and TSS in a 'Crush'?", options: ["किमान २५% फळांचा रस/गर आणि किमान ५५% TSS / Minimum 25% fruit juice/pulp and minimum 55% TSS", "१०% रस आणि १०% TSS / 10% juice and 10% TSS", "२०% रस आणि १५% TSS / 20% juice and 15% TSS", "५% रस आणि ३०% TSS / 5% juice and 30% TSS"], ans: 0 },
+                { q: "'सिरप' (Fruit Syrup) मध्ये विद्राव्य घन पदार्थांचे (TSS) प्रमाण किमान किती टक्के असते? / What is the minimum TSS percentage required in a 'Fruit Syrup'?", options: ["किमान ६५% TSS (आणि किमान २५% फळांचा रस) / Minimum 65% TSS (and minimum 25% fruit juice)", "१०% TSS / 10% TSS", "२०% TSS / 20% TSS", "३०% TSS / 30% TSS"], ans: 0 },
+                { q: "खालीलपैकी कोणते पेय पिण्यापूर्वी पाण्यात मिसळून पातळ (Dilute) करण्याची गरज नसते? / Which of the following beverages does NOT require dilution with water before drinking?", options: ["RTS (Ready-To-Serve) आणि नेक्टर (Nectar) / RTS (Ready-To-Serve) and Nectar", "स्क्वॅश (Squash) / Squash", "कॉर्डियल (Cordial) / Cordial", "सिरप (Syrup) / Syrup"], ans: 0 },
+                { q: "कोणत्या पेयामध्ये फळांचे लहान तुकडे किंवा गर स्पष्टपणे दिसून येतो? / Which beverage distinctly contains crushed fruit pulp or small fruit pieces?", options: ["क्रश (Crush) / Crush", "कॉर्डियल (Cordial) / Cordial", "डिस्टिल्ड वॉटर / Distilled water", "व्हिनेगर / Vinegar"], ans: 0 },
+                { q: "कॉर्डियल (Cordial) बनवण्यासाठी कोणते फळ सर्वात जास्त लोकप्रिय आहे? / Which fruit is most commonly used for making Cordial?", options: ["कागदी लिंबू (Lime / Lemon) / Lime / Lemon", "केळी (Banana) / Banana", "पपई (Papaya) / Papaya", "चिकू (Sapota) / Sapota"], ans: 0 }
+            ],
+               "Set 2: Hygiene, Fruit Selection & Preparation (11-20)": [
+                { q: "फळांची पेये तयार करताना वैयक्तिक स्वच्छतेसाठी (Personal Hygiene) कोणता नियम पाळणे बंधनकारक आहे? / Which personal hygiene rule is mandatory while preparing fruit beverages?", options: ["नखे कापलेली असावीत, हात साबणाने स्वच्छ धुतलेले असावेत आणि अ‍ॅप्रन, हेअरनेट व हातमोजे परिधान करावेत / Nails trimmed, hands washed with soap, and wearing clean apron, hairnet, and gloves", "हातात अंगठ्या आणि घड्याळ घालावे / Wear rings and watches", "केस मोकळे सोडावेत / Leave hair loose", "चप्पल घालून टेबलावर चढावे / Step on table with slippers"], ans: 0 },
+                { q: "पेये बनवण्यासाठी फळांची निवड करताना कोणता निकष सर्वात महत्त्वाचा असतो? / Which criterion is most important while selecting fruits for beverage preparation?", options: ["फळे पूर्ण पिकलेली, ताजी, रसाळ आणि बुरशी किंवा कीड नसलेली असावीत / Fruits must be fully ripe, fresh, juicy, and free from mold or pest damage", "कच्ची आणि कडू फळे / Raw and bitter fruits", "सडलेली आणि मऊ पडलेली फळे / Rotten and mushy fruits", "सुकलेली फळे / Shriveled fruits"], ans: 0 },
+                { q: "फळे धुण्यासाठी वापरल्या जाणाऱ्या पाण्यात क्लोरीनचे (Chlorine) प्रमाण किती ठेवल्यास पृष्ठभागावरील जंतू नष्ट होतात? / What concentration of chlorine in wash water effectively sanitizes the surface of fruits?", options: ["50 ते 100 ppm / 50 to 100 ppm", "5000 ppm / 5000 ppm", "10% / 10%", "50% / 50%"], ans: 0 },
+                { q: "आंबा नेक्टर किंवा स्क्वॅश बनवण्यासाठी कोणत्या प्रकारचे आंबे निवडणे योग्य ठरते? / Which type of mangoes are best selected for making mango nectar or squash?", options: ["तंतूविरहित (Fibreless), गडद केशरी रंगाचा गर व तीव्र सुगंध असलेले पूर्ण पिकलेले आंबे (उदा. हापूस, तोतापुरी) / Fully ripe, fibreless mangoes with deep orange pulp and strong aroma (e.g., Alphonso, Totapuri)", "कच्च्या कैऱ्या / Raw green mangoes", "अतिशय तंतूमय आणि आंबट आंबे / Very fibrous sour mangoes", "डागाळलेले सडके आंबे / Spotted rotten mangoes"], ans: 0 },
+                { q: "संत्र्याचा स्क्वॅश तयार करताना रस काढल्यानंतर तो लगेच का गाळून घेतला जातो? / Why is orange juice strained immediately after extraction when making squash?", options: ["रसातील बिया, जाड तंतू आणि पांढरा चोथा वेगळा करून रस एकसंध बनवण्यासाठी / To remove seeds, coarse fibers, and white rag for a smooth consistency", "रसाचा रंग काढण्यासाठी / To remove color", "साखर काढण्यासाठी / To remove sugar", "रस थंड करण्यासाठी / To cool the juice"], ans: 0 },
+                { q: "लिंबू कॉर्डियल तयार करताना लिंबाचा रस काढल्यानंतर तो काही आठवडे काचेच्या मोठ्या बाटलीत (Carboy) का साठवून ठेवतात? (Clarification) / Why is lime juice stored in a glass carboy for a few weeks before making cordial?", options: ["रसातील गाळ तळाशी बसून वरचा रस पूर्णपणे स्वच्छ व पारदर्शक (Clear) व्हावा म्हणून / So that suspended sediment settles down, leaving sparkling clear juice on top", "रस आंबवण्यासाठी / To ferment the juice", "रस गोठवण्यासाठी / To freeze the juice", "रस काळा करण्यासाठी / To blacken the juice"], ans: 0 },
+                { q: "फळांचा ताजा रस काढल्यानंतर त्याचे आकारमान (Volume) अचूक मोजणे का आवश्यक असते? / Why is it necessary to measure the exact volume of freshly extracted fruit juice?", options: ["FSSAI मानकांनुसार २५% किंवा १०% रस ठेवण्यासाठी लागणारी साखर, पाणी, सायट्रिक ॲसिड व परिरक्षक यांचे गणित करण्यासाठी / To calculate the exact amounts of sugar, water, citric acid, and preservative needed to meet FSSAI standards", "फक्त वेळ घालवण्यासाठी / Just to pass time", "बाटल्या मोजण्यासाठी / To count bottles", "वजन कमी करण्यासाठी / To reduce weight"], ans: 0 },
+                { q: "पेरूचा (Guava) नेक्टर बनवताना बिया वेगळ्या करण्यासाठी कोणते यंत्र वापरतात? / Which machine is used to separate seeds from pulp when making Guava Nectar?", options: ["बारीक जाळी असलेला फ्रुट पल्पर (Fine-mesh Fruit Pulper) / Fine-mesh Fruit Pulper", "कटर / Cutter", "ऑटोक्लेव्ह / Autoclave", "कॉर्किंग मशीन / Corking machine"], ans: 0 },
+                { q: "अननसाचा स्क्वॅश तयार करताना फळाच्या सालीसोबत आतील कठीण भाग (Core) का काढून टाकतात? / Why is the hard central core removed along with the peel when preparing pineapple squash?", options: ["गाभा कठीण आणि तंतूमय असल्यामुळे मशीनला अडथळा येतो आणि रसाची चव बिघडते / The core is hard and fibrous, which can jam the machine and lower juice quality", "गाभा विषारी असतो / Core is toxic", "गाभा निळ्या रंगाचा असतो / Core is blue", "काहीच कारण नाही / No reason"], ans: 0 },
+                { q: "फळांची पेये तयार करण्यासाठी वापरली जाणारी सर्व भांडी कोणत्या धातूची असावीत? / Which metal should all vessels and kettles used in fruit beverage preparation be made of?", options: ["फूड-ग्रेड स्टेनलेस स्टील (SS 304 / SS 316) / Food-grade Stainless Steel (SS 304 / SS 316)", "गंजलेले लोखंड / Rusted iron", "विना कल्हईचे तांबे / Uncoated copper", "ॲल्युमिनियम (आम्लयुक्त रसासाठी अयोग्य) / Aluminum (unsuitable for acidic juices)"], ans: 0 }
+            ],
+                  "Set 3: TSS & Acidity Determination (21-30)": [
+                { q: "फळांच्या पेयातील विद्राव्य घन पदार्थ (TSS) मोजण्यासाठी कोणते उपकरण वापरतात? / Which instrument is used to measure the TSS of fruit beverages?", options: ["हँड रिफ्रॅक्टोमीटर (Hand Refractometer) / Hand Refractometer", "थर्मामीटर / Thermometer", "बॅरोमीटर / Barometer", "लॅक्टोमीटर / Lactometer"], ans: 0 },
+                { q: "स्क्वॅश किंवा सिरपचे उच्च TSS (उदा. 40° ते 68° Brix) मोजण्यासाठी कोणत्या श्रेणीचा (Range) रिफ्रॅक्टोमीटर वापरतात? / Which range of Hand Refractometer is used to measure high TSS (e.g., 40° to 68° Brix) of squash or syrup?", options: ["28–62° Brix किंवा 58–90° Brix श्रेणीचा रिफ्रॅक्टोमीटर / 28–62° Brix or 58–90° Brix range Refractometer", "फक्त 0–10° Brix / Only 0–10° Brix", "फक्त 0–5° Brix / Only 0–5° Brix", "थर्मामीटर / Thermometer"], ans: 0 },
+                { q: "पेयातील आम्लता (Acidity) मोजण्यासाठी कोणते रासायनिक परीक्षण केले जाते? / Which chemical test is performed to determine the acidity of fruit beverages?", options: ["0.1 N NaOH द्रावणासोबत टायट्रेशन (Titration using Phenolphthalein indicator) / Titration with 0.1 N NaOH solution using Phenolphthalein indicator", "आयोडीन चाचणी / Iodine test", "बेनेडिक्ट चाचणी / Benedict's test", "क्लोरीन चाचणी / Chlorine test"], ans: 0 },
+                { q: "फळांच्या पेयांमध्ये (Squash, RTS, Nectar) अंतिम आम्लता (Final Acidity) साधारण किती टक्के ठेवली जाते? / What is the general final acidity percentage maintained in fruit beverages like Squash, RTS, and Nectar?", options: ["RTS व नेक्टरमध्ये सुमारे 0.3%, तर स्क्वॅश व सिरपमध्ये सुमारे 1.0% ते 1.5% / Around 0.3% in RTS & Nectar, and 1.0% to 1.5% in Squash & Syrup", "15% / 15%", "25% / 25%", "0% / 0%"], ans: 0 },
+                { q: "फळांच्या रसाची नैसर्गिक आम्लता मोजल्यानंतर पेयामध्ये सायट्रिक ॲसिड टाकण्याचे प्रमाण कसे ठरवले जाते? / How is the amount of Citric Acid to be added in a beverage calculated after testing the natural juice acidity?", options: ["आवश्यक एकूण आम्लतेमधून फळांच्या रसात आधीच असलेली नैसर्गिक आम्लता वजा करून उर्वरित सायट्रिक ॲसिड टाकले जाते / By subtracting the natural acidity already present in the juice from the total required acidity", "रसाची आम्लता न मोजता अंदाजे टाकले जाते / Added roughly without testing", "नेहमी १ किलो सायट्रिक ॲसिड टाकतात / Always add 1 kg", "सायट्रिक ॲसिड कधीच वापरत नाहीत / Never used"], ans: 0 },
+                { q: "पेयाची आम्लता मोजताना टायट्रेशनचा अंतिम बिंदू (End Point) कोणता असतो? / What is the end point of acidity titration?", options: ["फिकट गुलाबी रंग (Light Pink color) येणे / Appearance of a faint light pink color", "गडद निळा रंग येणे / Deep blue color", "पांढरा साका तयार होणे / White precipitate", "रंग नाहीसा होणे / Color disappearing"], ans: 0 },
+                { q: "ताज्या फळांच्या रसाचे मूळ TSS (Initial TSS) मोजणे का आवश्यक असते? / Why is measuring the Initial TSS of fresh fruit juice necessary?", options: ["अंतिम पेयाचे इच्छित TSS (उदा. 40° किंवा 65° Brix) गाठण्यासाठी नेमकी किती साखर टाकावी लागेल हे मोजण्यासाठी / To calculate the exact weight of sugar needed to reach the desired final TSS (e.g., 40° or 65° Brix)", "मशीनचा वेग मोजण्यासाठी / To measure machine speed", "पाण्याचे तापमान मोजण्यासाठी / To measure water temperature", "झाकणाचा आकार मोजण्यासाठी / To measure cap size"], ans: 0 },
+                { q: "जर द्रावणाचे तापमान 20°C पेक्षा जास्त असेल, तर रिफ्रॅक्टोमीटरच्या रीडिंगवर काय परिणाम होतो? / If the sample temperature is higher than 20°C, how does it affect the refractometer reading?", options: ["रीडिंग थोडे कमी दिसते, त्यामुळे तापमान दुरुस्ती तक्त्यानुसार (Temperature Correction Table) सुधारणा करावी लागते / The reading appears slightly lower, requiring adjustment using a Temperature Correction Table", "रीडिंग दुप्पट होते / Reading doubles", "रिफ्रॅक्टोमीटर फुटतो / Refractometer breaks", "काहीच परिणाम होत नाही / No effect"], ans: 0 },
+                { q: "आम्लता गणनेच्या सूत्रात (Acidity Formula) १० मिली नमुन्यासाठी 0.1 N NaOH वापरल्यास सायट्रिक ॲसिडचा गुणांक (Factor) काय असतो? / In the acidity formula using 0.1 N NaOH, what is the milliequivalent factor for Anhydrous Citric Acid?", options: ["0.0064 / 0.0064", "0.64 / 0.64", "6.4 / 6.4", "0.064 / 0.064"], ans: 0 },
+                { q: "'Brix-Acid Ratio' सुधारल्यामुळे पेयाच्या गुणवत्तेवर काय परिणाम होतो? / How does balancing the 'Brix-Acid Ratio' affect beverage quality?", options: ["पेय अतिगोड किंवा अतिआंबट न लागता चविष्ट व संतुलित बनते / The beverage becomes palatable and well-balanced rather than overly sweet or too sour", "पेय कडू होते / Beverage becomes bitter", "पेयाचा रंग जातो / Color fades", "पेय गोठते / Beverage freezes"], ans: 0 }
+            ],
+                     "Set 4: Formulation & Calculations for Beverages (31-40)": [
+                { q: "जर तुम्हाला १० किलो आंबा स्क्वॅश (25% रस आणि 45% TSS) बनवायचा असेल, तर किती किलो आंब्याचा गर/रस लागेल? / If you want to prepare 10 kg of Mango Squash (25% juice and 45% TSS), how much mango pulp/juice is required?", options: ["2.5 किलो (10 × 25 / 100 = 2.5 kg) / 2.5 kg", "4.5 किलो / 4.5 kg", "1.0 किलो / 1.0 kg", "5.0 किलो / 5.0 kg"], ans: 0 },
+                { q: "वरील प्रश्नात (१० किलो आंबा स्क्वॅश, 45% TSS) एकूण किती किलो विद्राव्य घन पदार्थ (Total Solids) असतील? / In the above question (10 kg Mango Squash at 45% TSS), what is the total weight of soluble solids required?", options: ["4.5 किलो (10 × 45 / 100 = 4.5 kg) / 4.5 kg", "2.5 किलो / 2.5 kg", "10 किलो / 10 kg", "0.45 किलो / 0.45 kg"], ans: 0 },
+                { q: "जर २.५ किलो आंब्याच्या रसाचे मूळ TSS 20% असेल, तर त्या रसातून किती साखर (Solids) मिळेल? / If 2.5 kg of mango juice has an initial TSS of 20%, how much solids come from the juice itself?", options: ["0.5 किलो (2.5 × 20 / 100 = 0.5 kg) / 0.5 kg", "2.0 किलो / 2.0 kg", "1.0 किलो / 1.0 kg", "2.5 किलो / 2.5 kg"], ans: 0 },
+                { q: "जर १० किलो स्क्वॅशसाठी एकूण ४.५ किलो सॉलिड्स हवे असतील आणि रसातून ०.५ किलो सॉलिड्स मिळाले, तर बाहेरून किती साखर टाकावी लागेल? / If 4.5 kg total solids are needed for 10 kg squash and 0.5 kg comes from juice, how much sugar must be added?", options: ["4.0 किलो (4.5 - 0.5 = 4.0 kg) / 4.0 kg", "4.5 किलो / 4.5 kg", "5.0 किलो / 5.0 kg", "2.5 किलो / 2.5 kg"], ans: 0 },
+                { q: "१० किलो स्क्वॅशमध्ये २.५ किलो रस आणि ४.० किलो साखर (आणि ०.१ किलो सायट्रिक ॲसिड) टाकल्यास उरलेले पाणी किती लागेल? / In 10 kg squash, if juice is 2.5 kg, sugar is 4.0 kg, and citric acid is 0.1 kg, how much water is needed?", options: ["3.4 किलो/लिटर (10 - [2.5 + 4.0 + 0.1] = 3.4 kg) / 3.4 kg/liter", "5.0 लिटर / 5.0 liters", "1.0 लिटर / 1.0 liter", "6.6 लिटर / 6.6 liters"], ans: 0 },
+                { q: "१० लिटर RTS पेय (10% रस आणि 12% TSS) बनवण्यासाठी किती लिटर फळांचा रस लागेल? / How much fruit juice is needed to prepare 10 liters of RTS beverage (10% juice and 12% TSS)?", options: ["1.0 लिटर / 1.0 liter", "2.5 लिटर / 2.5 liters", "5.0 लिटर / 5.0 liters", "0.5 लिटर / 0.5 liter"], ans: 0 },
+                { q: "साखरेचा पाक (Sugar Syrup) तयार करताना साखर, पाणी आणि सायट्रिक ॲसिड एकत्र का उकळले जातात? / Why are sugar, water, and citric acid boiled together when preparing sugar syrup?", options: ["साखर पूर्ण विरघळण्यासाठी, साखरेतील मळी (Scum) वर येऊन साफ करण्यासाठी आणि साखरेचे स्फटिक (Crystallization) बनू नयेत म्हणून / To dissolve sugar completely, skim off impurities (scum), and invert sugar to prevent crystallization", "पाक काळा करण्यासाठी / To blacken the syrup", "पाक गोठवण्यासाठी / To freeze the syrup", "साखर जाळण्यासाठी / To burn sugar"], ans: 0 },
+                { q: "तयार केलेला साखरेचा पाक रसात मिसळण्यापूर्वी काय करणे आवश्यक आहे? / What must be done to the boiled sugar syrup before mixing it with fruit juice?", options: ["मलमलच्या कापडाने गाळून घ्यावे आणि थंड किंवा कोमट होऊ द्यावे / Strain through muslin cloth and allow it to cool down", "उकळता पाक थेट रसात ओतावा / Pour boiling syrup directly into juice", "न गाळता तसेच टाकावे / Add without straining", "फ्रिजमध्ये गोठवावे / Freeze it"], ans: 0 },
+                { q: "स्क्वॅश आणि सिरपमध्ये कोणते परिरक्षक (Preservative) वापरले जातात? / Which preservatives are used in Squash and Syrup?", options: ["फिकट रंगाच्या पेयांसाठी पोटॅशियम मेटाबायसल्फाईट (KMS - 350 ppm SO2) आणि गडद रंगीत पेयांसाठी सोडियम बेंझोएट (600 ppm Benzoic acid) / KMS (350 ppm SO2) for light-colored beverages and Sodium Benzoate (600 ppm Benzoic acid) for dark-colored beverages", "ब्लिचिंग पावडर / Bleaching powder", "खाण्याचा सोडा / Baking soda", "फक्त मीठ / Only salt"], ans: 0 },
+                { q: "'स्क्वॅश' आणि 'सिरप' यांतील मुख्य फरक कोणता आहे? / What is the main difference between 'Squash' and 'Syrup'?", options: ["स्क्वॅशमध्ये किमान ४०% TSS असते (रासायनिक परिरक्षक लागते), तर सिरपमध्ये किमान ६५% TSS असते (जास्त साखरेमुळे ते स्वतःच टिकते) / Squash has at least 40% TSS (needs preservative), while Syrup has at least 65% TSS (preserved mainly by high sugar concentration)", "स्क्वॅशमध्ये साखर नसते / Squash has no sugar", "सिरपमध्ये फळे नसतात / Syrup has no fruit", "दोन्ही एकच आहेत / Both are identical"], ans: 0 }
+            ],
+                   "Set 5: Machines Used in Beverage Processing (41-50)": [
+                { q: "आंबा, पेरू आणि टोमॅटो यांसारख्या फळांचा एकसंध गर (Pulp) काढण्यासाठी कोणते यंत्र वापरतात? / Which machine is used to extract smooth pulp from fruits like mango, guava, and tomato?", options: ["फ्रुट पल्पर (Fruit Pulper) / Fruit Pulper", "ऑटोक्लेव्ह / Autoclave", "रिफ्रॅक्टोमीटर / Refractometer", "ओव्हन / Oven"], ans: 0 },
+                { q: "'ऑटोक्लेव्ह' (Autoclave) हे यंत्र फूड प्रोसेसिंग लॅबमध्ये कशासाठी वापरले जाते? / What is an 'Autoclave' used for in a food processing lab?", options: ["उच्च दाब आणि वाफेच्या (Steam under pressure - 121°C) साहाय्याने बाटल्या, डबे आणि उपकरणांचे पूर्ण निर्जंतुकीकरण (Sterilization) करण्यासाठी / Sterilizing bottles, cans, and equipment using steam under pressure (121°C)", "फळांचा रस काढण्यासाठी / Extracting fruit juice", "साखर मोजण्यासाठी / Measuring sugar", "बाटलीवर लेबल चिकटवण्यासाठी / Labeling bottles"], ans: 0 },
+                { q: "ऑटोक्लेव्ह कोणत्या तत्त्वावर कार्य करतो? / On which principle does an Autoclave work?", options: ["दाबाखालील ओलसर उष्णता / वाफ (Moist heat / Steam under pressure) / Moist heat / Steam under pressure", "कोरडी हवा / Dry air", "अतिथंड हवा / Freezing air", "किरणोत्सर्ग / Radiation"], ans: 0 },
+                { q: "ऑटोक्लेव्हमध्ये पाणी टाकताना कोणती काळजी घेणे आवश्यक असते? / Which precaution must be taken while filling water in an Autoclave?", options: ["हीटिंग कॉईल पूर्णपणे पाण्यात बुडतील इतकेच (ठराविक पातळीपर्यंत) ऊर्ध्वपातित किंवा स्वच्छ पाणी भरावे / Fill clean/distilled water up to the marked level so the heating coil is completely submerged", "ऑटोक्लेव्ह काठोकाठ पाण्याने भरावा / Fill completely to the brim", "पाणी न टाकताच चालू करावा / Run without water", "पाण्यात साखर टाकावी / Add sugar to water"], ans: 0 },
+                { q: "काचेच्या बाटल्यांना धातूच्या क्राऊन कॅप्स (Crown Caps) हवाबंद बसवण्यासाठी कोणते यंत्र वापरतात? / Which machine is used to fix metal crown caps airtight onto glass bottles?", options: ["क्राऊन कॉर्किंग मशीन (Crown Corking Machine) / Crown Corking Machine", "ज्यूस एक्सट्रॅक्टर / Juice extractor", "पल्पर / Pulper", "पेनेट्रोमीटर / Penetrometer"], ans: 0 },
+                { q: "'रोप कॅपिंग मशीन' (ROPP Capping Machine) कशासाठी वापरले जाते? / What is an 'ROPP (Roll-On Pilfer-Proof) Capping Machine' used for?", options: ["बाटल्यांना अ‍ॅल्युमिनियमची स्क्रू-टाईप सीलबंद झाकणे बसवण्यासाठी / Sealing aluminum screw-type pilfer-proof caps onto bottles", "फळे कापण्यासाठी / Cutting fruits", "बाटल्या धुण्यासाठी / Washing bottles", "रस गरम करण्यासाठी / Heating juice"], ans: 0 },
+                { q: "मोठ्या प्रमाणात पेय तयार करताना साखर, रस आणि पाणी एकजीव करण्यासाठी कोणते यंत्र वापरतात? / Which equipment is used to mix sugar syrup, juice, and water uniformly in commercial production?", options: ["स्टेनलेस स्टील मिक्सिंग टँक विथ अ‍ॅजिटेटर (Mixing Tank with Agitator) किंवा होमोजेनायझर / Stainless Steel Mixing Tank with Agitator or Homogenizer", "कॅन सीमर / Can seamer", "हॉट एअर ओव्हन / Hot air oven", "ड्रायर / Dryer"], ans: 0 },
+                { q: "'होमोजेनायझेशन' (Homogenization) प्रक्रियेचा गरयुक्त पेयांमध्ये (उदा. मँगो नेक्टर) काय फायदा होतो? / What is the benefit of 'Homogenization' in pulpy beverages like mango nectar?", options: ["गराचे कण अतिशय सूक्ष्म व एकसमान होतात, ज्यामुळे बाटलीत गर तळाशी बसत नाही (Separation टळते) / Pulp particles become uniformly fine, preventing sedimentation/separation in the bottle", "पेय पारदर्शक पाण्यासारखे होते / Beverage becomes transparent like water", "साखर कमी लागते / Less sugar is needed", "रंग काळा होतो / Color turns black"], ans: 0 },
+                { q: "सिट्रस ज्यूस एक्सट्रॅक्टर (Citrus Juice Extractor) वापरताना फळ कसे कापून मशीनवर धरले जाते? / How is a citrus fruit cut and held on a Citrus Juice Extractor (Reamer)?", options: ["फळ आडवे (मधोमध दोन अर्ध्या भागांत) कापून फिरणाऱ्या कोनवर (Reamer) हलके दाबून धरले जाते / Cut horizontally into two halves and pressed gently against the rotating reamer cone", "उभे चार तुकडे करून / Cut vertically into four pieces", "अख्खे फळ न कापता / Whole uncut fruit", "साल न काढता तुकडे करून / Chopped with peel"], ans: 0 },
+                { q: "बाटल्या गरम पाण्यात निर्जंतुक करण्यासाठी आणि पाश्चरायझेशनसाठी कोणते उपकरण वापरले जाते? / Which equipment is used for hot water sterilization of bottles and in-bottle pasteurization?", options: ["स्टेनलेस स्टील पाश्चरायझर टँक किंवा स्टीम जॅकेटेड केटल / Stainless Steel Pasteurizer Tank or Steam-jacketed Kettle", "फ्रीझर / Freezer", "रिफ्रॅक्टोमीटर / Refractometer", "वजनकाटा / Weighing balance"], ans: 0 }
+            ],
+                   "Set 6: Bottling, Filling & Corking Operations (51-60)": [
+                { q: "पेय भरण्यापूर्वी काचेच्या बाटल्यांचे निर्जंतुकीकरण (Sterilization) का केले जाते? / Why are glass bottles sterilized before filling beverages?", options: ["बाटलीतील हानिकारक जिवाणू, यीस्ट आणि बुरशी नष्ट करून पेय खराब होण्यापासून वाचवण्यासाठी / To eliminate harmful bacteria, yeast, and mold inside the bottle to prevent spoilage", "बाटली रंगवण्यासाठी / To paint the bottle", "बाटलीचे वजन वाढवण्यासाठी / To increase bottle weight", "लेबल चिकटवण्यासाठी / To stick label"], ans: 0 },
+                { q: "निर्जंतुक बाटल्यांमध्ये पेय भरताना बाटलीच्या तोंडाशी किती मोकळी जागा (Headspace) ठेवावी? / How much Headspace should be left at the top when filling beverages into sterilized bottles?", options: ["१.५ ते २.५ सेंमी (सुमारे १ इंच) / 1.5 to 2.5 cm (about 1 inch)", "१० सेंमी / 10 cm", "अजिबात जागा ठेवू नये (काठोकाठ भरावे) / Zero headspace (fill to the brim)", "अर्धी बाटली रिकामी ठेवावी / Leave half bottle empty"], ans: 0 },
+                { q: "बाटलीत पेय भरताना 'हेडस्पेस' ठेवण्याचा मुख्य फायदा कोणता? / What is the main advantage of leaving 'Headspace' when filling a bottle?", options: ["पाश्चरायझेशनच्या वेळी द्रव प्रसरण पावल्यास बाटली फुटत नाही आणि थंड झाल्यावर निर्वात पोकळी (Vacuum) तयार होते / Prevents bottle breakage during thermal expansion in pasteurization and creates a vacuum upon cooling", "बाटली सुंदर दिसते / Bottle looks pretty", "ग्राहकाला कमी पेय मिळते / Customer gets less drink", "काहीच फायदा नाही / No advantage"], ans: 0 },
+                { q: "'हॉट फिलिंग' (Hot Filling) पद्धतीमध्ये पेय किती तापमानाला बाटलीत भरले जाते? / In the 'Hot Filling' method, at what temperature is the beverage filled into bottles?", options: ["सुमारे 80°C ते 85°C तापमानाला / Around 80°C to 85°C", "10°C तापमानाला / At 10°C", "0°C तापमानाला / At 0°C", "150°C तापमानाला / At 150°C"], ans: 0 },
+                { q: "RTS आणि नेक्टर सारख्या पेयांमध्ये (ज्यांत रासायनिक परिरक्षक नसते किंवा कमी असते) कोणती टिकवण पद्धत वापरली जाते? / Which preservation method is used for RTS and Nectar (which usually have no or minimal chemical preservatives)?", options: ["हॉट फिलिंग आणि इन-बॉटल पाश्चरायझेशन (80-85°C ला २०-२५ मिनिटे उष्णता प्रक्रिया) / Hot filling and In-bottle Pasteurization (heat treatment at 80-85°C for 20-25 minutes)", "फक्त उन्हात ठेवणे / Keeping in sunlight", "फक्त मीठ टाकणे / Adding only salt", "डीप फ्रीझिंग / Deep freezing"], ans: 0 },
+                { q: "स्क्वॅश आणि कॉर्डियल सारखी पेये बाटलीत कशी भरली जातात? / How are beverages like Squash and Cordial filled into bottles?", options: ["सामान्य तापमानाला (Cold Filling) निर्जंतुक बाटल्यांमध्ये भरून क्राऊन कॉर्कने हवाबंद सील केले जातात / Filled at room temperature (Cold Filling) into sterilized bottles and sealed airtight with crown corks", "उकळत्या तेलात / In boiling oil", "गोठवून / Frozen", "उघड्या बाटलीत / In open bottles"], ans: 0 },
+                { q: "क्राऊन कॅप (Crown Cap) च्या आतील बाजूला प्लास्टिक किंवा कॉर्कचे पातळ अस्तर (Liner) का असते? / Why does the inside of a metal crown cap have a plastic or cork liner?", options: ["बाटलीच्या तोंडावर हवाबंद (Airtight/Leak-proof) सील तयार करण्यासाठी आणि धातूचा पेयाशी संपर्क टाळण्यासाठी / To create an airtight leak-proof seal on the bottle rim and prevent direct contact between metal and beverage", "झाकण जड करण्यासाठी / To make cap heavy", "सजावटीसाठी / For decoration", "झाकण उघडू नये म्हणून / So cap cannot be opened"], ans: 0 },
+                { q: "बाटलीला कॉर्किंग केल्यानंतर ती उलटी करून तपासल्यास झाकणातून थेंब गळत असतील, तर काय करावे? / If liquid leaks from the cap when an inverted bottle is checked after corking, what should be done?", options: ["जुने झाकण काढून बाटलीचे तोंड तपासावे आणि नवीन क्राऊन कॅपने पुन्हा नीट सील करावे / Remove the faulty cap, inspect the bottle rim, and re-seal with a new crown cap", "तसेच विक्रीसाठी पाठवावे / Send for sale anyway", "चिकटपट्टी गुंडाळावी / Wrap adhesive tape", "वरून मेण टाकावे / Pour wax on top"], ans: 0 },
+                { q: "पाश्चरायझेशन झाल्यानंतर काचेच्या बाटल्या थंड पाण्यात बुडवून कशा थंड कराव्यात? / How should glass bottles be cooled after in-bottle pasteurization?", options: ["पाण्याचे तापमान हळूहळू कमी करून (कोमट ते थंड पाणी) ३५-४०°C पर्यंत थंड करावे / Cool gradually using warm to cold water down to 35-40°C to avoid thermal shock", "उकळत्या पाण्यातून काढून लगेच बर्फात टाकावे / Plunge directly from boiling water into ice", "गरम असतानाच पुठ्ठ्याच्या बॉक्समध्ये बंद करावे / Pack in cartons while hot", "थंड करण्याची गरज नसते / No cooling needed"], ans: 0 },
+                { q: "पेयाच्या बाटलीचे लेबलिंग (Labeling) करताना कोणती काळजी घ्यावी? / Which precaution should be taken while labeling beverage bottles?", options: ["बाटली पूर्णपणे स्वच्छ व कोरडी असावी, लेबल सरळ व मध्यभागी चिकटवलेले असावे आणि सर्व कायदेशीर माहिती स्पष्ट वाचावी / Bottle must be clean and dry, label aligned straight, and all mandatory details clearly legible", "ओल्या बाटलीवर लेबल लावावे / Apply label on wet bottle", "लेबल वाकडे-तिकडे चिकटवावे / Stick label crookedly", "एक्सपायरी तारीख लपवावी / Hide expiry date"], ans: 0 }
+            ],
+                   "Set 7: Safety Precautions with Machines & Equipment (61-70)": [
+                { q: "ऑटोक्लेव्ह (Autoclave) वापरताना सर्वात महत्त्वाची सुरक्षा काळजी कोणती? / What is the most important safety precaution while operating an Autoclave?", options: ["प्रेशर गेज शून्यावर (0 psi) येऊन वाफ पूर्णपणे बाहेर पडल्याशिवाय ऑटोक्लेव्हचे झाकण कधीही उघडू नये / Never open the autoclave lid until the pressure gauge drops to zero (0 psi) and all steam is released", "जास्त दाब असतानाच झाकण उघडावे / Open lid while under high pressure", "सेफ्टी व्हॉल्व्ह बंद करून ठेवावा / Block the safety valve", "पाण्याशिवाय ऑटोक्लेव्ह सुरू करावा / Run autoclave without water"], ans: 0 },
+                { q: "ऑटोक्लेव्हमधील सेफ्टी व्हॉल्व्ह (Safety Valve) चे कार्य काय असते? / What is the function of the Safety Valve on an Autoclave?", options: ["आतील वाफेचा दाब सुरक्षित मर्यादेपेक्षा जास्त झाल्यास अतिरिक्त वाफ आपोआप बाहेर सोडून स्फोट टाळणे / Automatically releases excess steam if internal pressure exceeds safe limits, preventing explosion", "पाणी गरम करणे / Heating water", "तापमान कमी करणे / Lowering temperature", "बाटल्या मोजणे / Counting bottles"], ans: 0 },
+                { q: "पल्पर (Pulper) किंवा ज्यूस एक्सट्रॅक्टर मशीन चालवताना कोणती वैयक्तिक सुरक्षा काळजी घ्यावी? / Which personal safety precaution must be taken while operating a Pulper or Juice Extractor?", options: ["चालू मशीनमध्ये हात किंवा कोणतीही धातूची वस्तू घालू नये; फळे ढकलण्यासाठी फक्त फूड-ग्रेड प्लंजर वापरावा / Never put hands or metal objects into the running machine; use only a food-grade plunger to push fruits", "हाताने फळे दाबून आत ढकलावीत / Push fruits with bare hands", "सेफ्टी कव्हर काढून काम करावे / Work with safety cover removed", "सैल स्कार्फ किंवा ओढणी घालून काम करावे / Wear loose scarf near moving parts"], ans: 0 },
+                { q: "क्राऊन कॉर्किंग मशीन (Crown Corking Machine) वापरताना हात व बोटांच्या सुरक्षिततेसाठी काय करावे? / What should be done for hand and finger safety while operating a Crown Corking Machine?", options: ["कॅप मॅग्नेटिक होल्डरमध्ये व्यवस्थित बसवून बाटली बेसवर ठेवावी आणि हँडल दाबताना दोन्ही हात बाटलीच्या तोंडापासून दूर ठेवावेत / Place cap in magnetic holder, center bottle on base, and keep hands away from bottle neck while pressing lever", "बोटाने कॅप धरून हँडल दाबावे / Hold cap with fingers while pressing lever", "तडकलेली बाटली दाबावी / Press cracked bottle", "जोरात झटक्याने हँडल मारावे / Slam the handle forcefully"], ans: 0 },
+                { q: "विद्युतचलित (Electric) पल्पर किंवा ज्यूसर मशीन साफ करण्यापूर्वी कोणती कृती अनिवार्य आहे? / Which action is mandatory before cleaning an electric pulper or juicer?", options: ["मुख्य स्विच बंद करून प्लग सॉकेटमधून बाहेर काढणे / Turn off the main switch and unplug the power cord from the socket", "मशीन चालू ठेवून पाणी मारणे / Spray water while running", "ओल्या हातांनी स्विच बंद करणे / Turn off switch with wet hands", "साफ करण्याची गरज नसते / No need to clean"], ans: 0 },
+                { q: "गरम पाश्चरायझेशन टँकमधून बाटल्या बाहेर काढताना कोणते सुरक्षा साहित्य वापरावे? / Which safety gear must be used while removing hot bottles from a pasteurization tank?", options: ["उष्णतारोधक हातमोजे (Heat-resistant gloves), बॉटल टॉन्ग्स आणि वॉटरप्रूफ अ‍ॅप्रन / Heat-resistant gloves, bottle tongs, and waterproof apron", "उघड्या हातांनी काढावे / Remove with bare hands", "साध्या कागदाने पकडावे / Hold with plain paper", "चप्पल न घालता काम करावे / Work barefoot"], ans: 0 },
+                { q: "लॅबमध्ये सायट्रिक ॲसिड किंवा NaOH यांसारखी रसायने हाताळताना कोणती काळजी घ्यावी? / Which precaution should be taken while handling chemicals like Citric Acid or NaOH in the lab?", options: ["रसायनांच्या बाटल्यांवर स्पष्ट लेबल असावे, हातमोजे वापरावेत आणि डोळ्यांपासून दूर ठेवावे / Ensure clear labels on bottles, wear gloves, and keep away from eyes", "रसायनांचा थेट वास घ्यावा / Smell chemicals directly", "बोटाने चव घ्यावी / Taste with finger", "उघड्या भांड्यात ठेवावे / Keep in open bowls"], ans: 0 },
+                { q: "लॅबच्या फरशीवर फळांचा रस किंवा साखरेचा पाक सांडल्यास तात्काळ काय करावे? / What should be done immediately if fruit juice or sugar syrup spills on the lab floor?", options: ["घसरून पडण्याचा अपघात आणि माश्या/कीटक टाळण्यासाठी लगेच स्वच्छ पाण्याने पुसून कोरडे करावे / Wipe immediately with clean water and dry to prevent slipping accidents and pests", "तसेच राहू द्यावे / Leave it as is", "त्यावर साखर टाकावी / Sprinkle sugar on it", "दिवसभरानंतर साफ करावे / Clean at end of day"], ans: 0 },
+                { q: "बाटली भरताना किंवा कॉर्किंग करताना एखादी काचेची बाटली फुटल्यास काय करावे? / What should be done if a glass bottle breaks during filling or corking?", options: ["जवळपास उघडे असलेले रस/पेय तपासावे (काचेचे सूक्ष्म कण पडले असल्यास ते पेय नष्ट करावे) आणि झाडू-सुपलीने काच सुरक्षितपणे गोळा करावी / Check nearby open juice (discard if glass splinters may have entered) and safely sweep up glass with brush and dustpan", "उघड्या हातांनी काच उचलावी / Pick up glass with bare hands", "तो रस गाळून बाटलीत भरावा / Strain and bottle that juice", "काचेचे तुकडे तसेच राहू द्यावेत / Leave glass pieces on floor"], ans: 0 },
+                { q: "स्टीम जॅकेटेड केटल (Steam Jacketed Kettle) वापरताना कोणती काळजी घ्यावी? / Which precaution should be taken when operating a Steam Jacketed Kettle?", options: ["वाफेचा दाब (Steam pressure) नियंत्रित ठेवावा, गरम पृष्ठभागाला स्पर्श करू नये आणि कंडेन्सेट व्हॉल्व्ह व्यवस्थित कार्यरत असल्याची खात्री करावी / Monitor steam pressure, avoid touching hot surfaces, and ensure condensate drain valve works properly", "केटलच्या कडेला हात लावून उष्णता तपासावी / Touch hot kettle rim to test heat", "प्रेशर गेजकडे दुर्लक्ष करावे / Ignore pressure gauge", "सैल कपडे घालून काम करावे / Wear loose clothes"], ans: 0 }
+            ],
+                 "Set 8: Quality Control & FSSAI Specifications (71-80)": [
+                { q: "FSSAI मानकांनुसार फळांच्या पेयांच्या बाटलीवरील लेबलवर कोणता लोगो असणे अनिवार्य आहे? / According to FSSAI standards, which logo must be present on packaged fruit beverage labels?", options: ["FSSAI लोगो व परवाना क्रमांक आणि हिरवा शाकाहारी बिंदू (Green Veg Dot) / FSSAI logo with license number and Green Vegetarian Dot", "लाल मांसाहारी चिन्ह / Red non-veg mark", "आयएसआय फक्त / Only ISI", "कोणताही लोगो नको / No logo needed"], ans: 0 },
+                { q: "'प्युअर फ्रुट ज्यूस' (100% Fruit Juice) आणि 'फ्रुट ड्रिंक' (Fruit Drink) यांतील मुख्य फरक काय? / What is the main difference between '100% Fruit Juice' and 'Fruit Drink'?", options: ["100% ज्यूसमध्ये पाणी किंवा साखर मिसळलेली नसते, तर फ्रुट ड्रिंकमध्ये १०% पेक्षा कमी (किमान ५%) फळांचा रस आणि पाणी-साखर असते / 100% juice has no added water/sugar, while a fruit drink contains less than 10% (min 5%) juice diluted with water and sugar", "दोन्ही सारखेच आहेत / Both are identical", "फ्रुट ड्रिंकमध्ये १००% रस असतो / Fruit drink has 100% juice", "ज्यूसमध्ये फळे नसतात / Juice has no fruit"], ans: 0 },
+                { q: "लिंबू स्क्वॅशमध्ये कोणते रासायनिक परिरक्षक वापरले जाते आणि त्याची कमाल मर्यादा किती असते? / Which chemical preservative is used in Lime Squash and what is its maximum permissible limit?", options: ["पोटॅशियम मेटाबायसल्फाईट (KMS) — कमाल 350 ppm सल्फर डायऑक्साइड (SO2) / Potassium Metabisulphite (KMS) — maximum 350 ppm Sulfur Dioxide (SO2)", "सोडियम बेंझोएट 5000 ppm / Sodium Benzoate 5000 ppm", "फॉर्मॅलिन / Formalin", "क्लोरीन 1000 ppm / Chlorine 1000 ppm"], ans: 0 },
+                { q: "जांभूळ स्क्वॅश किंवा कोकम सिरपमध्ये कोणते रासायनिक परिरक्षक वापरले जाते आणि त्याची कमाल मर्यादा किती असते? / Which chemical preservative is used in Jamun Squash or Kokum Syrup and what is its maximum limit?", options: ["सोडियम बेंझोएट — कमाल 600 ppm बेंझोईक ॲसिड (Benzoic Acid) / Sodium Benzoate — maximum 600 ppm Benzoic Acid", "पोटॅशियम मेटाबायसल्फाईट 350 ppm / KMS 350 ppm", "बोरिक ॲसिड / Boric acid", "सल्फ्युरिक ॲसिड / Sulfuric acid"], ans: 0 },
+                { q: "पेयांमध्ये कृत्रिम गोडवा देणारे पदार्थ (Artificial Sweeteners) वापरल्यास लेबलवर काय लिहिणे कायद्याने बंधनकारक आहे? / If artificial sweeteners are used in beverages, what declaration is mandatory on the label?", options: ["वापरलेल्या कृत्रिम स्वीटनरचे नाव आणि 'Contains Artificial Sweetener' अशी स्पष्ट सूचना / Name of the artificial sweetener used and a clear declaration 'Contains Artificial Sweetener'", "काहीही लिहू नये / No declaration needed", "'१००% नैसर्गिक मध' असे लिहावे / Write '100% Natural Honey'", "गुप्त ठेवावे / Keep secret"], ans: 0 },
+                { q: "फळांच्या पेयांची संवेदी गुणवत्ता (Sensory Evaluation) तपासताना कोणते घटक तपासले जातात? / Which parameters are checked during sensory evaluation of fruit beverages?", options: ["रंग व दिखावा (Color & Appearance), सुगंध (Aroma), चव (Taste/Flavor) आणि पोत/घट्टपणा (Consistency/Mouthfeel) / Color & Appearance, Aroma, Taste/Flavor, and Consistency/Mouthfeel", "फक्त बाटलीची किंमत / Only bottle price", "फक्त क्रेटचा रंग / Only crate color", "मशीनचा आवाज / Machine noise"], ans: 0 },
+                { q: "तयार झालेल्या पेयाचा प्रत्येक बॅच (Batch) विक्रीस पाठवण्यापूर्वी 'In-house Quality Lab' मध्ये काय तपासले जाते? / What is tested in the In-house Quality Lab for every batch of beverage before dispatch?", options: ["TSS (°Brix), आम्लता (% Acidity), pH, निर्वात पोकळी (Vacuum), सूक्ष्मजीव चाचणी आणि संवेदी गुणवत्ता / TSS (°Brix), Acidity %, pH, vacuum/seal check, microbial test, and sensory quality", "फक्त बाटलीची उंची / Only bottle height", "काहीच तपासत नाहीत / Nothing is tested", "फक्त ट्रान्सपोर्ट बिल / Only transport bill"], ans: 0 },
+                { q: "साठवलेल्या स्क्वॅश किंवा सिरपच्या बाटलीमध्ये तळाशी साखरेचे स्फटिक (Sugar Crystals) जमा झाल्यास कारण काय? / What causes sugar crystals to settle at the bottom of stored squash or syrup bottles?", options: ["साखरेचा पाक बनवताना सायट्रिक ॲसिड न टाकल्यामुळे साखरेचे इन्व्हर्जन (Inversion) न होणे / Failure to invert sugar due to not boiling with citric acid during syrup preparation", "बाटली धुतल्यामुळे / Washing the bottle", "थंडीमुळे फक्त / Only cold weather", "लेबल लावल्यामुळे / Applying label"], ans: 0 },
+                { q: "बाटलीमध्ये पेय भरल्यानंतर 'Neck Ring' (मान व तळाशी गाळ जमा होणे) टाळण्यासाठी काय केले जाते? / What is done to prevent 'Neck Ring' (oily or pulpy ring at the bottle neck) in bottled citrus beverages?", options: ["योग्य होमोजेनायझेशन आणि पेक्टिन एन्झाईम निष्क्रिय करण्यासाठी पाश्चरायझेशन करणे / Proper homogenization and pasteurization to inactivate pectin enzymes", "बाटली न धुणे / Not washing bottle", "साखर न टाकणे / Not adding sugar", "बाटली उन्हात ठेवणे / Keeping bottle in sun"], ans: 0 },
+                { q: "फूड प्रोसेसिंग युनिटमध्ये 'Batch Code' बाटलीवर छापण्याचा मुख्य उद्देश काय असतो? / What is the main purpose of printing a 'Batch Code' on every beverage bottle?", options: ["उत्पादनाचा मागोवा घेणे (Traceability) — कोणत्या दिवशी व कोणत्या कच्च्या मालापासून बॅच बनला हे समजण्यासाठी / Product traceability — to track production date, raw materials used, and recall if any defect occurs", "बाटली सुंदर दिसण्यासाठी / To make bottle look pretty", "किंमत वाढवण्यासाठी / To increase price", "जागा भरण्यासाठी / To fill space"], ans: 0 }
+            ],
+                 "Set 9: Troubleshooting & Defects in Fruit Beverages (81-90)": [
+                { q: "स्क्वॅशच्या बाटलीत वरच्या बाजूला दाट गर तरंगतो आणि खाली स्वच्छ पाणी दिसते (Separation), याचे कारण काय? / In a squash bottle, thick pulp floats at the top while clear liquid settles at the bottom; what is the cause?", options: ["कमी TSS (साखर कमी असणे) किंवा पेक्टिन एन्झाईम सक्रिय राहिल्यामुळे / Low TSS (insufficient sugar) or active pectin enzymes", "बाटली जास्त भरल्यामुळे / Overfilling bottle", "झाकण घट्ट बसल्यामुळे / Tight cap", "लेबल लावल्यामुळे / Applying label"], ans: 0 },
+                { q: "साठवलेल्या पेयाचा गडद तपकिरी रंग होणे (Non-enzymatic Browning) कशामुळे होते? / What causes dark brown discoloration (Non-enzymatic Browning) in stored fruit beverages?", options: ["जास्त तापमानाला साठवणूक केल्यामुळे जीवनसत्त्व 'क' चे विघटन आणि साखर व अमीनो आम्ल यांच्यातील अभिक्रिया (Maillard reaction) / Storage at high temperature causing Vitamin C degradation and Maillard reaction", "थंड जागी ठेवल्यामुळे / Storing in cool place", "सायट्रिक ॲसिडमुळे / Due to citric acid", "बाटली धुतल्यामुळे / Washing bottle"], ans: 0 },
+                { q: "कॉर्डियल (Cordial) गढूळ (Cloudy) दिसू लागल्यास काय चूक झाली आहे? / If a Cordial appears cloudy instead of sparkling clear, what mistake occurred?", options: ["रसाचे गाळण (Clarification & Filtration) नीट झालेले नाही किंवा सूक्ष्मजीवांची वाढ झाली आहे / Incomplete clarification/filtration of juice or microbial growth", "बाटली पारदर्शक आहे / Bottle is transparent", "साखर स्वच्छ होती / Sugar was clean", "थंडी जास्त आहे / Too cold"], ans: 0 },
+                { q: "पेय तयार करताना साखरेचा पाक उकळल्यावर त्यावर येणारा काळसर फेस (Scum) कसा काढला जातो? / How is the dark scum formed on top when boiling sugar syrup removed?", options: ["उकळत्या पाकात थोडे दूध किंवा सायट्रिक ॲसिड टाकून वर आलेली मळी चाळणीने/चमच्याने काढून टाकतात / By adding a little milk or citric acid during boiling and skimming off the scum with a ladle/strainer", "पाक तसाच रसात ओततात / Pour directly into juice", "हाताने काढतात / Remove with bare hands", "माती टाकतात / Add soil"], ans: 0 },
+                { q: "क्राऊन कॉर्किंग मशीनने बाटली सील करताना बाटलीचे तोंड तुटत असल्यास कारण काय असू शकते? / If bottle necks break while capping with a Crown Corking Machine, what could be the reason?", options: ["मशीनच्या प्लॅटफॉर्मची उंची चुकीची सेट केली आहे किंवा बाटली मध्यभागी ठेवलेली नाही / Incorrect platform height adjustment or the bottle is not centered properly", "पेय खूप गोड आहे / Beverage is too sweet", "लेबल ओले आहे / Label is wet", "बाटली रिकामी आहे / Bottle is empty"], ans: 0 },
+                { q: "पेयांमध्ये परिरक्षक टाकल्यानंतरही बुरशी आल्यास कोणती चूक झाली असावी? / If mold still grows in a preserved beverage, what mistake likely occurred?", options: ["बाटलीचे निर्जंतुकीकरण नीट झाले नसावे, झाकण सैल राहिले असावे किंवा परिरक्षकाचे प्रमाण कमी पडले असावे / Improper bottle sterilization, loose cap seal, or insufficient preservative dosage", "परिरक्षक जास्त झाले / Excess preservative", "साखर जास्त झाली / Excess sugar", "तापमान खूप थंड होते / Temperature was very cold"], ans: 0 },
+                { q: "संत्र्याच्या स्क्वॅशला नैसर्गिक सुगंध अधिक खुलवण्यासाठी काय मिसळले जाते? / What is commonly added to enhance the natural aroma of orange squash?", options: ["फूड-ग्रेड ऑरेंज इसेन्स किंवा सिट्रस पील ऑइल इमल्शन (Orange Essence / Peel Oil Emulsion) / Food-grade Orange Essence or Citrus Peel Oil Emulsion", "लवंग तेल / Clove oil", "मोहरीचे तेल / Mustard oil", "व्हिनेगर / Vinegar"], ans: 0 },
+                { q: "कोणत्या फळांचा स्क्वॅश किंवा RTS बनवताना रासायनिक रंग वापरण्याची सहसा गरज नसते? / For which fruits is there usually no need to add synthetic colors when making squash or RTS?", options: ["हापूस आंबा, जांभूळ, डाळिंब आणि कोकम (कारण त्यांचा नैसर्गिक रंगच अत्यंत आकर्षक असतो) / Alphonso mango, jamun, pomegranate, and kokum (as their natural color is already vibrant)", "फक्त लिंबू / Only lemon", "आवळा / Amla", "केळी / Banana"], ans: 0 },
+                { q: "ऑटोक्लेव्हमधून वाफ बाहेर सोडण्यासाठी (Exhausting/Venting) कोणता व्हॉल्व्ह वापरला जातो? / Which valve is used to release air and steam from an Autoclave?", options: ["स्टीम रिलीज / एअर व्हेंट व्हॉल्व्ह (Steam Release / Air Vent Valve) / Steam Release / Air Vent Valve", "वॉटर इनलेट / Water inlet", "ड्रेन पाईप / Drain pipe", "फ्युज / Fuse"], ans: 0 },
+                { q: "फळांच्या पेयांच्या बाटल्या साठवताना 'FIFO' पद्धत का वापरली जाते? / Why is the 'FIFO' (First In, First Out) method used when storing bottled fruit beverages?", options: ["आधी तयार झालेला बॅच आधी विक्रीस पाठवला जावा आणि कोणताही माल एक्सपायर होऊ नये म्हणून / So the earliest manufactured batch is dispatched first and no stock expires in storage", "नवीन माल आधी विकण्यासाठी / To sell newest stock first", "बाटल्या मोजण्यासाठी / To count bottles", "जागा भरण्यासाठी / To fill space"], ans: 0 }
+            ],
+                        "Set 10: Complete Practical Revision & Calculations (91-100)": [
+                { q: "तुम्हाला २० लिटर लिंबू RTS (10% रस आणि 12% TSS) बनवायचे आहे, तर किती लिटर लिंबाचा रस आणि किती किलो साखर लागेल? (लिंबाच्या रसाचे मूळ TSS 8% आहे) / You need to make 20 L of Lime RTS (10% juice, 12% TSS; initial juice TSS is 8%). How much juice and sugar are required?", options: ["2.0 लिटर लिंबाचा रस आणि 2.24 किलो साखर (एकूण सॉलिड्स 2.4 kg - रसातील 0.16 kg = 2.24 kg) / 2.0 L lime juice and 2.24 kg sugar", "5.0 लिटर रस आणि 5.0 किलो साखर / 5.0 L juice and 5.0 kg sugar", "1.0 लिटर रस आणि 1.0 किलो साखर / 1.0 L juice and 1.0 kg sugar", "10 लिटर रस आणि 10 किलो साखर / 10 L juice and 10 kg sugar"], ans: 0 },
+                { q: "पेये तयार करण्याच्या प्रक्रियेचा योग्य क्रम (Correct Sequence) कोणता आहे? / What is the correct sequence of steps in fruit beverage preparation?", options: ["फळे निवडणे ➔ धुणे व रस काढणे ➔ रस मोजणे ➔ TSS व आम्लता तपासणे ➔ गणना करून पाक व रस मिसळणे ➔ परिरक्षक/पाश्चरायझेशन ➔ निर्जंतुक बाटलीत भरणे ➔ कॉर्किंग ➔ लेबलिंग / Select fruits ➔ Wash & extract juice ➔ Measure juice ➔ Check TSS & acidity ➔ Calculate & mix syrup/juice ➔ Preserve/Pasteurize ➔ Fill sterilized bottle ➔ Corking ➔ Labeling", "बाटलीत भरणे ➔ कॉर्किंग ➔ फळे निवडणे ➔ रस काढणे / Fill bottle ➔ Corking ➔ Select fruits ➔ Extract", "लेबलिंग ➔ पाश्चरायझेशन ➔ साखर मोजणे / Labeling ➔ Pasteurize ➔ Weigh sugar", "कोणताही क्रम चालतो / Any order is fine"], ans: 0 },
+                { q: "'NOS:FIC/N0103' अंतर्गत Chapter 6 मध्ये कोणकोणत्या पेयांचा समावेश आहे? / Which fruit beverages are included in Chapter 6 under 'NOS:FIC/N0103'?", options: ["स्क्वॅश (Squash), RTS, नेक्टर (Nectar), कॉर्डियल (Cordial), क्रश (Crush) आणि सिरप (Syrup) / Squashes, RTS, Nectar, Cordial, Crush, and Syrup", "फक्त चहा आणि कॉफी / Only tea and coffee", "फक्त वाईन आणि बिअर / Only wine and beer", "फक्त दूध आणि ताक / Only milk and buttermilk"], ans: 0 },
+                { q: "कोणत्या पेयामध्ये फळांच्या रसाचे प्रमाण सर्वात कमी (किमान १०%) असते? / Which of these beverages has the lowest minimum fruit juice content (minimum 10%)?", options: ["RTS (Ready-To-Serve) / RTS (Ready-To-Serve)", "स्क्वॅश (Squash - 25%) / Squash (25%)", "नेक्टर (Nectar - 20%) / Nectar (20%)", "प्युअर ज्यूस (100%) / Pure juice (100%)"], ans: 0 },
+                { q: "कोणत्या पेयामध्ये साखरेचे (TSS) प्रमाण सर्वाधिक (किमान ६५%) असते? / Which of these beverages has the highest minimum TSS percentage (minimum 65%)?", options: ["सिरप (Syrup) / Syrup", "RTS (10%) / RTS (10%)", "नेक्टर (15%) / Nectar (15%)", "कॉर्डियल (30%) / Cordial (30%)"], ans: 0 },
+                { q: "'क्रश' (Crush) आणि 'स्क्वॅश' (Squash) यांतील मुख्य फरक काय? / What is the main difference between 'Crush' and 'Squash'?", options: ["दोन्हीमध्ये किमान २५% फळांचा भाग असतो, परंतु क्रशमध्ये किमान ५५% TSS असते, तर स्क्वॅशमध्ये किमान ४०% TSS असते / Both have at least 25% fruit content, but Crush has min 55% TSS while Squash has min 40% TSS", "क्रशमध्ये फळे नसतात / Crush has no fruit", "स्क्वॅशमध्ये साखर नसते / Squash has no sugar", "क्रश गोठवलेला असतो / Crush is frozen"], ans: 0 },
+                { q: "बाटल्या निर्जंतुक करण्यासाठी ऑटोक्लेव्ह वापरताना तापमान व दाब साधारण किती ठेवला जातो? / What is the standard temperature and pressure maintained in an Autoclave for sterilization?", options: ["121°C तापमान आणि 15 psi दाब (१५-२० मिनिटांसाठी) / 121°C temperature and 15 psi pressure (for 15-20 minutes)", "50°C आणि 1 psi / 50°C and 1 psi", "200°C आणि 100 psi / 200°C and 100 psi", "0°C आणि 0 psi / 0°C and 0 psi"], ans: 0 },
+                { q: "फळांचे पेय तयार करताना स्वच्छता (Hygiene) आणि सुरक्षा (Safety) पाळल्यास कोणता दुहेरी फायदा होतो? / What dual benefit is achieved by maintaining hygiene and safety during fruit beverage production?", options: ["कामगारांचे अपघातांपासून रक्षण होते आणि ग्राहकांना सुरक्षित, जंतूविरहित व दर्जेदार पेय मिळते / Workers are protected from accidents and consumers receive safe, contamination-free, high-quality beverages", "खर्च वाढतो / Cost increases", "काम थांबते / Work stops", "चव बिघडते / Taste spoils"], ans: 0 },
+                { q: "लिंबू कॉर्डियल तयार करताना कोणते परिरक्षक वापरले जाते? / Which preservative is used in preparing Lime Cordial?", options: ["पोटॅशियम मेटाबायसल्फाईट (KMS) / Potassium Metabisulphite (KMS)", "सोडियम बेंझोएट / Sodium Benzoate", "हळद / Turmeric", "ब्लिचिंग पावडर / Bleaching powder"], ans: 0 },
+                { q: "हंगामी फळांपासून स्क्वॅश, सिरप आणि नेक्टर बनवण्याचा सर्वात मोठा आर्थिक फायदा काय आहे? / What is the biggest economic benefit of processing seasonal fruits into Squash, Syrup, and Nectar?", options: ["हंगामात स्वस्त व मुबलक असणारी फळे वाया न जाता वर्षभर उपलब्ध होतात आणि मूल्यवर्धन (Value Addition) होऊन चांगला नफा मिळतो / Abundant seasonal fruits are saved from spoilage, made available year-round, and generate higher profit through value addition", "फळे फेकून द्यावी लागतात / Fruits have to be thrown away", "शेतकऱ्यांचे नुकसान होते / Farmers suffer losses", "काहीच फायदा नाही / No benefit"], ans: 0 }
+            ]
+        };
+           let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+                                                    

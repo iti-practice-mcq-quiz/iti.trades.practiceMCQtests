@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 9 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 9</h1>
+        <p>Prepare, preserve and store jam, jelly and marmalades and determine acidity, TSS & pectin test</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const chSets = {
+            "Set 1: Hygiene Standards, Safety & Basic Concepts (1-10)": [
+                { q: "'जॅम' (Jam) म्हणजे नेमके काय? / What is 'Jam'?", options: ["फळांचा गर (Pulp) साखर आणि आम्लासोबत घट्ट होईपर्यंत उकळून तयार केलेला पदार्थ / Product prepared by boiling fruit pulp with sugar and acid to a thick consistency", "फक्त फळांचा पातळ रस / Only thin fruit juice", "मीठ लावून वाळवलेली फळे / Salted dried fruits", "तेलात तळलेले फळांचे काप / Deep-fried fruit slices"], ans: 0 },
+                { q: "'जेली' (Jelly) आणि 'जॅम' यांतील मुख्य फरक कोणता? / What is the main difference between 'Jelly' and 'Jam'?", options: ["जेली पारदर्शक असून गाळलेल्या पेक्टिनयुक्त फळांच्या रसापासून बनते, तर जॅम फळांच्या गरापासून (Pulp) बनतो / Jelly is transparent and made from strained pectin-rich fruit juice, while jam is made from whole fruit pulp", "जेली मीठ घालून बनवतात / Jelly is made with salt", "जॅम पारदर्शक असतो / Jam is transparent", "दोन्ही पूर्णपणे एकच आहेत / Both are identical"], ans: 0 },
+                { q: "'मार्मालेड' (Marmalade) म्हणजे काय? / What is 'Marmalade'?", options: ["लिंबूवर्गीय फळांच्या (Citrus fruits) पारदर्शक जेलीमध्ये त्या फळांच्या सालीचे पातळ काप (Shreds) तरंगत असलेला पदार्थ / Clear citrus fruit jelly in which thin slices or shreds of peel are suspended", "फक्त बटाट्यापासून बनवलेली चटणी / Chutney made only from potato", "दुधापासून बनवलेला पदार्थ / Milk-based product", "वाळवलेल्या भाज्यांची पावडर / Dried vegetable powder"], ans: 0 },
+                { q: "जॅम, जेली व मार्मालेड बनवण्यापूर्वी कोणती वैयक्तिक स्वच्छता (Hygiene standard) पाळणे अनिवार्य आहे? / Which personal hygiene standard is mandatory before preparing jam, jelly, and marmalades?", options: ["स्वच्छ अ‍ॅप्रन, हेअरनेट, हातमोजे परिधान करणे आणि नखे कापलेली व हात निर्जंतुक ठेवणे / Wearing clean apron, hairnet, gloves, keeping nails trimmed, and sanitizing hands", "दागिने घालून काम करणे / Wearing jewelry while working", "अस्वच्छ कपड्यांवर काम करणे / Working in dirty clothes", "केस मोकळे सोडणे / Leaving hair untied"], ans: 0 },
+                { q: "जॅम व जेलीची भांडी व बाटल्या निर्जंतुक (Sterilize) का केल्या जातात? / Why are utensils and jars sterilized in jam and jelly processing?", options: ["बुरशी (Mold), यीस्ट आणि सूक्ष्मजीवांची वाढ रोखून उत्पादनाची टिकवणक्षमता वाढवण्यासाठी / To prevent mold, yeast, and microbial growth and extend shelf life", "बाटलीचा रंग बदलण्यासाठी / To change jar color", "फक्त वजन वाढवण्यासाठी / Only to increase weight", "साखर विरघळवण्यासाठी / To dissolve sugar"], ans: 0 },
+                { q: "प्रक्रियेदरम्यान काचेची बाटली फुटल्यास कोणती सुरक्षा काळजी घ्यावी? / What safety precaution should be taken if a glass jar breaks during processing?", options: ["तात्काळ काम थांबवून काचेचे सर्व तुकडे साफ करावेत आणि बाजूचे उघडे अन्न सुरक्षिततेसाठी टाकून द्यावे / Stop work immediately, clean all glass pieces, and discard nearby exposed food for safety", "तुकडे बाजूला सारून काम चालू ठेवावे / Push pieces aside and continue", "काच पाण्यात धुवून परत वापरावी / Wash broken glass and reuse", "दुर्लक्ष करावे / Ignore it"], ans: 0 },
+                { q: "जॅम, जेली व मार्मालेड तयार करण्यासाठी कोणते तीन मुख्य घटक योग्य प्रमाणात असणे आवश्यक आहे? / Which three main ingredients must be in proper balance to prepare jam, jelly, and marmalades?", options: ["पेक्टिन (Pectin), साखर (Sugar) आणि आम्ल (Acid) / Pectin, Sugar, and Acid", "मीठ, तेल आणि हळद / Salt, Oil, and Turmeric", "दूध, तूप आणि मैदा / Milk, Ghee, and Flour", "पाणी, बर्फ आणि सोडा / Water, Ice, and Soda"], ans: 0 },
+                { q: "FSSAI मानकांनुसार जॅममध्ये किमान एकूण विद्राव्य घन पदार्थ (TSS) किती असावेत? / According to FSSAI standards, what is the minimum Total Soluble Solids (TSS) required in jam?", options: ["६८% (68° Brix)", "२०% (20° Brix)", "३५% (35° Brix)", "१०% (10° Brix)"], ans: 0 },
+                { q: "FSSAI मानकांनुसार जेलीमध्ये किमान एकूण विद्राव्य घन पदार्थ (TSS) किती असावेत? / According to FSSAI standards, what is the minimum TSS required in jelly?", options: ["६५% (65° Brix)", "२५% (25° Brix)", "४०% (40° Brix)", "१५% (15° Brix)"], ans: 0 },
+                { q: "जॅम, जेली व मार्मालेडमध्ये साखर प्रामुख्याने कोणते काम करते? / What is the primary role of sugar in jam, jelly, and marmalades?", options: ["परिरक्षक (Preservative) म्हणून काम करते, पेक्टिनचे जाळे घट्ट करण्यास मदत करते आणि गोडवा देते / Acts as a preservative, helps form the pectin gel network, and provides sweetness", "फक्त रंग देते / Only gives color", "आंबटपणा वाढवते / Increases sourness", "फळे मऊ करते / Softens raw fruits"], ans: 0 }
+            ],
+                        "Set 2: Selection & Preparation of Fruits (11-20)": [
+                { q: "जेली (Jelly) बनवण्यासाठी फळांची निवड करताना कोणता गुणधर्म सर्वात महत्त्वाचा असतो? / Which property is most important when selecting fruits for making jelly?", options: ["फळांमध्ये नैसर्गिक पेक्टिन (Pectin) आणि आम्ल (Acid) मुबलक प्रमाणात असावे / Fruits must be rich in natural pectin and acid", "फळे पूर्णपणे पेक्टिनमुक्त असावीत / Fruits must be pectin-free", "फळे अतिपिकलेली व कुजलेली असावीत / Fruits must be over-ripe and rotten", "फळांमध्ये अजिबात रस नसावा / Fruits must have no juice"], ans: 0 },
+                { q: "जेली बनवण्यासाठी पक्वतेच्या कोणत्या अवस्थेतील फळे निवडणे सर्वोत्तम असते? / Which stage of maturity is best when selecting fruits for jelly making?", options: ["पूर्ण वाढलेली पण किंचित कच्ची (Firm, slightly under-ripe) फळे, कारण त्यात पेक्टिन सर्वाधिक असते / Fully grown but slightly under-ripe firm fruits, as they contain maximum pectin", "अतिपिकलेली मऊ फळे / Over-ripe soft fruits", "खूप लहान कच्ची फळे / Very tiny raw fruits", "सुकलेली फळे / Shriveled fruits"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या फळांमध्ये नैसर्गिक पेक्टिन आणि आम्ल दोन्ही भरपूर प्रमाणात असतात? / Which of the following fruits are rich in both natural pectin and acid?", options: ["पेरू (Guava), आंबट सफरचंद (Sour Apple), संत्री, लिंबू व करवंद / Guava, sour apple, orange, lemon, and karonda", "केळी आणि पपई / Banana and papaya", "कलिंगड आणि खरबूज / Watermelon and muskmelon", "काकडी आणि टोमॅटो / Cucumber and tomato"], ans: 0 },
+                { q: "पपई, केळी किंवा अननस यांसारख्या कमी पेक्टिन असलेल्या फळांपासून जेली बनवताना काय करावे लागते? / What must be done when making jelly from low-pectin fruits like papaya, banana, or pineapple?", options: ["व्यावसायिक पेक्टिन पावडर (Commercial Pectin) किंवा जास्त पेक्टिन असलेला फळांचा रस (उदा. सफरचंद/पेरू) मिसळावा लागतो / Commercial pectin powder or high-pectin fruit juice (like apple/guava) must be added", "फक्त पाणी वाढवावे / Only add more water", "साखर अजिबात घालू नये / Add no sugar", "मीठ घालावे / Add salt"], ans: 0 },
+                { q: "मार्मालेड बनवण्यासाठी प्रामुख्याने कोणत्या फळांचा वापर केला जातो? / Which fruits are primarily used to prepare marmalades?", options: ["संत्री, मोसंबी, लिंबू, ग्रेपफ्रूट यांसारखी लिंबूवर्गीय (Citrus) फळे / Citrus fruits such as orange, sweet lime, lemon, and grapefruit", "केळी आणि आंबा / Banana and mango", "चिकू आणि सीताफळ / Sapota and custard apple", "बटाटा आणि गाजर / Potato and carrot"], ans: 0 },
+                { q: "मार्मालेड तयार करताना लिंबूवर्गीय फळांच्या सालीचा पांढरा भाग (Albedo / Pith) का काढून टाकला जातो? / Why is the white inner pith (albedo) of citrus peel removed while preparing marmalade?", options: ["पांढऱ्या भागामुळे मार्मालेडला कडवटपणा (Bitterness) येऊ नये म्हणून / To prevent excessive bitterness in the marmalade", "साल हिरवी करण्यासाठी / To make peel green", "साखर वाचवण्यासाठी / To save sugar", "रंग काळा करण्यासाठी / To darken the color"], ans: 0 },
+                { q: "मार्मालेडमध्ये वापरल्या जाणाऱ्या सालीचे पातळ काप (Shreds) मऊ करण्यासाठी काय केले जाते? / How are the thin peel shreds softened before adding to marmalade?", options: ["ते पाण्यात उकळून (Boiling) मऊ केले जातात आणि अतिरिक्त कडवट पाणी काढून टाकले जाते / They are boiled in water until tender and the bitter water is drained off", "ते उन्हात वाळवले जातात / They are sun-dried", "ते तेलात तळले जातात / They are fried in oil", "ते बर्फात ठेवले जातात / They are kept in ice"], ans: 0 },
+                { q: "फळांची पूर्वतयारी (Preparation of fruit) करताना कोणत्या पायऱ्या क्रमाने केल्या जातात? / Which sequence of steps is followed during fruit preparation?", options: ["निवड व वर्गीकरण (Sorting) -> स्वच्छ धुणे (Washing) -> साल व बिया काढणे (Peeling & Coring) -> काप करणे (Slicing/Chopping) / Sorting -> Washing -> Peeling & Coring -> Slicing/Chopping", "कापणे -> धुणे -> निवडणे / Chopping -> Washing -> Sorting", "उकळणे -> धुणे -> साल काढणे / Boiling -> Washing -> Peeling", "पॅकिंग -> कापणे -> धुणे / Packing -> Slicing -> Washing"], ans: 0 },
+                { q: "सफरचंद किंवा पेरू कापल्यानंतर त्यांचा रंग तपकिरी पडू नये म्हणून ते कशात बुडवून ठेवतात? / In what are sliced apples or guavas dipped to prevent browning after cutting?", options: ["२% मिठाच्या पाण्यात किंवा ०.१% सायट्रिक ॲसिडच्या द्रावणात / In 2% salt water or 0.1% citric acid solution", "गरम तेलात / In hot oil", "साखरेच्या पावडरमध्ये / In dry sugar powder", "उघड्या हवेत / In open air"], ans: 0 },
+                { q: "जॅम तयार करण्यासाठी फळांचा गर (Pulp) आणि साखर यांचे सर्वसाधारण प्रमाण किती असते? / What is the general ratio of fruit pulp to sugar for preparing jam?", options: ["१ : १ (प्रत्येक १ किलो फळांच्या गरासाठी सुमारे ०.७५ ते १ किलो साखर) / 1 : 1 (about 0.75 to 1 kg sugar per 1 kg fruit pulp)", "१ : ५ (१ किलो गरात ५ किलो साखर) / 1 : 5", "१० : १ (१० किलो गरात १ किलो साखर) / 10 : 1", "फक्त साखर (फळ नाही) / Only sugar, no fruit"], ans: 0 }
+            ],
+                        "Set 3: Preparation of Fruit Juice for Jelly & Pulper Use (21-30)": [
+                { q: "जेली बनवण्यासाठी पेरू किंवा सफरचंद यांसारख्या कठीण फळांपासून पेक्टिनयुक्त रस (Pectin extract) कसा काढला जातो? / How is pectin-rich juice extracted from firm fruits like guava or apple for jelly?", options: ["फळांचे काप थोडे पाणी व सायट्रिक ॲसिड घालून २०-३० मिनिटे मंद आचेवर उकळून आणि नंतर गाळून / By simmering sliced fruit with a little water and citric acid for 20–30 minutes and then straining", "कच्ची फळे हाताने पिळून / By squeezing raw fruits by hand", "फळे उन्हात वाळवून / By sun-drying fruits", "फळे डीप फ्रीझ करून / By deep-freezing fruits"], ans: 0 },
+                { q: "जेलीसाठी फळांचा रस गाळताना तो कापडातून (Jelly bag) जोरात पिळून का काढू नये? / Why should fruit juice for jelly NOT be squeezed forcefully through the jelly bag?", options: ["पिळल्यामुळे गराचे बारीक कण रसात येऊन जेली गढूळ (Cloudy / Turbid) होते / Squeezing forces fine pulp particles into the juice, making the jelly cloudy", "कापड फाटते म्हणून / Because the cloth tears", "रस आंबट होतो म्हणून / Because juice turns sour", "साखर विरघळत नाही म्हणून / Because sugar won't dissolve"], ans: 0 },
+                { q: "जेलीसाठी स्वच्छ व पारदर्शक रस (Clear Juice) मिळवण्यासाठी गाळणीसाठी कोणते कापड वापरतात? / Which cloth is best suited for straining clear juice for jelly making?", options: ["मलमलचे कापड (Muslin cloth) किंवा फ्लानेलची जेली बॅग (Flannel jelly bag) / Muslin cloth or flannel jelly bag", "जाड तागपट्टी (Jute sack) / Thick jute sack", "प्लॅस्टिक शीट / Plastic sheet", "मेटल जाळी / Coarse metal mesh"], ans: 0 },
+                { q: "फळांमधून पेक्टिन जास्तीत जास्त प्रमाणात रसात उतरण्यासाठी उकळताना कोणते आम्ल थोड्या प्रमाणात घालतात? / Which acid is added in small quantity during boiling to maximize pectin extraction from fruit?", options: ["सायट्रिक ॲसिड (Citric Acid) किंवा टार्टारिक ॲसिड / Citric acid or tartaric acid", "सल्फ्युरिक ॲसिड / Sulfuric acid", "हायड्रोक्लोरिक ॲसिड / Hydrochloric acid", "नायट्रिक ॲसिड / Nitric acid"], ans: 0 },
+                { q: "पेरू किंवा सफरचंदाच्या लगद्याचा दुसरा आणि तिसरा अर्क (2nd & 3rd Extraction) का काढला जातो? / Why are second and third extractions taken from guava or apple pulp?", options: ["लगद्यात शिल्लक राहिलेले उर्वरित पेक्टिन पूर्णपणे काढून घेण्यासाठी / To recover the remaining pectin left in the fruit pulp", "फक्त पाणी वाढवण्यासाठी / Only to increase water", "रंग पांढरा करण्यासाठी / To whiten the color", "बिया वेगळ्या करण्यासाठी / To separate seeds"], ans: 0 },
+                { q: "जेलीच्या रसातील पारदर्शकता वाढवण्यासाठी रस रात्रभर का शांत ठेवला जातो (Sedimentation)? / Why is extracted jelly juice allowed to stand undisturbed overnight?", options: ["रसातील जड निलंबित कण (Suspended particles) तळाशी बसून वरचा नितळ रस वेगळा करता यावा म्हणून / So heavy suspended particles settle at the bottom, allowing clear supernatant juice to be decanted", "रस थंड होऊन बर्फ बनावा म्हणून / So juice freezes into ice", "रस आंबवण्यासाठी / For fermentation", "पाणी आटवण्यासाठी / To evaporate water"], ans: 0 },
+                { q: "जेलीसाठी रस काढताना फळे जास्त वेळ उकळल्यास काय नुकसान होते? / What happens if fruits are boiled for too long during juice extraction for jelly?", options: ["पेक्टिनचे विघटन (Hydrolysis) होऊन त्याची जेली बनवण्याची क्षमता (Gel strength) कमी होते / Pectin undergoes hydrolysis and loses its gel-forming strength", "पेक्टिन दुप्पट होते / Pectin doubles", "रस गोड होतो / Juice becomes sweeter", "फळे कच्ची राहतात / Fruits remain raw"], ans: 0 },
+                { q: "लिंबूवर्गीय फळांचा रस काढताना बिया चिरडल्या जाऊ नयेत याची काळजी का घेतली जाते? / Why must seeds not be crushed while extracting juice from citrus fruits?", options: ["चिरडलेल्या बियांमुळे रसात कडवटपणा (Limonin bitterness) उतरतो / Crushed seeds release bitter compounds (limonin) into the juice", "बियांमुळे रस निळा होतो / Seeds turn juice blue", "बियांमुळे साखर खराब होते / Seeds spoil sugar", "मशीन बंद पडते / Machine stops"], ans: 0 },
+                { q: "फळांचा रस किंवा गर काढण्यासाठी वापरल्या जाणाऱ्या 'पल्पर' (Pulper) मशीनचे मुख्य कार्य काय आहे? / What is the main function of a 'Pulper' machine used in fruit processing?", options: ["शिजवलेल्या किंवा मऊ फळांमधून बिया, साली व चोथा वेगळा करून एकसमान गर (Pulp) तयार करणे / Separating seeds, skin, and coarse fiber from softened fruits to produce smooth pulp", "बाटल्यांना झाकण लावणे / Sealing bottles", "साखरेचे वजन करणे / Weighing sugar", "तापमान मोजणे / Measuring temperature"], ans: 0 },
+                { q: "पल्पर मशीन चालवताना कोणती सुरक्षा काळजी (Safety precaution) घेणे आवश्यक आहे? / Which safety precaution must be followed while operating a pulper machine?", options: ["मशीन चालू असताना हॉपरमध्ये (Hopper) हात न घालता लाकडी दांड्याचा (Wooden plunger) वापर करणे / Never put hands inside the hopper while running; always use a wooden plunger", "चाळणी काढून मशीन चालवणे / Run machine without sieve", "ओल्या हाताने इलेक्ट्रिक स्विच हाताळणे / Touch electric switch with wet hands", "मशीन उघडे ठेवून साफ करणे / Clean machine while running"], ans: 0 }
+            ],
+                        "Set 4: Pectin Test, Acidity & TSS Determination (31-40)": [
+                { q: "फळांच्या रसातील पेक्टिनचे प्रमाण (Pectin content) तपासण्यासाठी कोणती चाचणी केली जाते? / Which test is performed to determine the pectin content in fruit juice?", options: ["अल्कोहोल चाचणी (Alcohol Test) आणि जेलमीटर चाचणी (Jelmeter Test) / Alcohol Test and Jelmeter Test", "आयोडीन चाचणी / Iodine Test", "लिटमस पेपर चाचणी / Litmus Paper Test", "फ्लेम चाचणी / Flame Test"], ans: 0 },
+                { q: "पेक्टिनच्या 'अल्कोहोल चाचणी'मध्ये (Alcohol Test) १ चमचा थंड फळांच्या रसात काय मिसळले जाते? / In the 'Alcohol Test' for pectin, what is mixed with 1 teaspoon of cooled fruit juice?", options: ["३ चमचे मिथायलेटेड स्पिरिट किंवा इथाईल अल्कोहोल (95% Alcohol) / 3 teaspoons of methylated spirit or ethyl alcohol (95% alcohol)", "३ चमचे खोबरेल तेल / 3 teaspoons of coconut oil", "३ चमचे मीठ / 3 teaspoons of salt", "३ चमचे दूध / 3 teaspoons of milk"], ans: 0 },
+                { q: "अल्कोहोल चाचणीत रसामध्ये एकच घट्ट व एकसंध गोळा (Single firm clot) तयार झाल्यास काय समजायचे? / In the alcohol test, if a single firm, coherent clot forms in the juice, what does it indicate?", options: ["रसात पेक्टिनचे प्रमाण भरपूर (Rich in Pectin) आहे आणि १ : १ प्रमाणात साखर घालावी / The juice is rich in pectin and requires a 1:1 ratio of sugar", "रसात अजिबात पेक्टिन नाही / The juice has no pectin", "रस खराब झाला आहे / The juice is spoiled", "साखर घालू नये / Do not add sugar"], ans: 0 },
+                { q: "अल्कोहोल चाचणीत अनेक लहान तुकडे (Small fragmented clots) तयार झाल्यास ते कशाचे लक्षण असते? / If several small fragmented clots form in the alcohol test, what does it indicate?", options: ["रसात पेक्टिनचे प्रमाण मध्यम (Moderate pectin) आहे आणि १ कप रसासाठी सुमारे ०.७५ कप साखर घालावी / Moderate pectin content; add about 0.75 cup sugar per cup of juice", "रसात पेक्टिन जास्त आहे / High pectin", "रसात आम्ल नाही / No acid", "रस गोठला आहे / Juice is frozen"], ans: 0 },
+                { q: "अल्कोहोल चाचणीत कोणताही गोळा तयार न होता केवळ पातळ गढूळपणा (Thin flocculent precipitate) दिसल्यास काय करावे? / If no clot forms and only a thin flocculent precipitate appears in the alcohol test, what should be done?", options: ["रसात पेक्टिन खूप कमी आहे; त्यास एकतर आटवून घट्ट करावे किंवा बाहेरून पेक्टिन पावडर घालावी / Very poor pectin; either concentrate the juice by boiling or add commercial pectin", "दुप्पट साखर घालावी / Add double sugar", "लगेच पॅक करावे / Pack immediately", "पाणी मिसळावे / Add water"], ans: 0 },
+                { q: "'जेलमीटर' (Jelmeter) या उपकरणाचा उपयोग कशासाठी केला जातो? / What is a 'Jelmeter' used for?", options: ["फळांच्या रसाची स्निग्धता (Viscosity) मोजून त्यासाठी किती साखर लागेल हे ठरवण्यासाठी / Measuring the viscosity of fruit juice to determine the exact amount of sugar needed", "रसाचे तापमान मोजण्यासाठी / Measuring juice temperature", "रसाचा रंग मोजण्यासाठी / Measuring juice color", "बाटलीचे वजन मोजण्यासाठी / Measuring bottle weight"], ans: 0 },
+                { q: "जॅम आणि जेलीचे एकूण विद्राव्य घन पदार्थ (TSS - Total Soluble Solids) मोजण्यासाठी कोणते उपकरण वापरतात? / Which instrument is used to measure the Total Soluble Solids (TSS) of jam and jelly?", options: ["हँड रिफ्रॅक्टोमीटर (Hand Refractometer) / Hand Refractometer", "थर्मामीटर (Thermometer) / Thermometer", "बॅरोमीटर (Barometer) / Barometer", "अ‍ॅनिमोमीटर (Anemometer) / Anemometer"], ans: 0 },
+                { q: "रिफ्रॅक्टोमीटरवर (Refractometer) TSS मोजण्याचे एकक कोणते असते? / What is the unit of TSS measurement on a refractometer?", options: ["डिग्री ब्रिक्स (°Brix) / Degree Brix (°Brix)", "डिग्री सेल्सिअस (°C) / Degree Celsius", "किलोग्रॅम (kg) / Kilogram", "व्होल्ट (Volt) / Volt"], ans: 0 },
+                { q: "उत्तम जेली सेट होण्यासाठी (Gel formation) रसाचा आदर्श pH किती असावा लागतो? / What is the ideal pH range of juice for proper jelly gel formation?", options: ["३.१ ते ३.४ (3.1 to 3.4)", "७.० ते ८.५ (7.0 to 8.5)", "९.० ते १०.० (9.0 to 10.0)", "१.० ते १.५ (1.0 to 1.5)"], ans: 0 },
+                { q: "फळांच्या रसातील आम्लता (Acidity) मोजण्यासाठी कोणती प्रयोगशाळा पद्धत वापरली जाते? / Which laboratory method is used to determine the acidity of fruit juice?", options: ["प्रमाणित सोडिअम हायड्रॉक्साईड (0.1 N NaOH) आणि फिनॉल्फथॅलीन इंडिकेटर वापरून टायट्रेशन (Titration) करणे / Titration using standard Sodium Hydroxide (0.1 N NaOH) and phenolphthalein indicator", "फक्त चव घेऊन तपासणे / Only tasting by tongue", "चुंबक फिरवून तपासणे / Using a magnet", "उन्हात ठेवून मोजणे / Keeping in sunlight"], ans: 0 }
+            ],
+                        "Set 5: Cooking Process, End Point Determination & Consistency (41-50)": [
+                { q: "जॅम आणि जेली शिजवताना (Cooking) उकळण्याची क्रिया जलद (Rapid boiling) का केली जाते? / Why is rapid boiling preferred while cooking jam and jelly?", options: ["जास्त वेळ उकळल्यास पेक्टिनचे विघटन होते, रंग गडद होतो आणि नैसर्गिक सुगंध नष्ट होतो, ते टाळण्यासाठी / To prevent pectin breakdown, darkening of color, and loss of natural flavor caused by prolonged boiling", "गॅस वाया घालवण्यासाठी / To waste fuel", "साखर करपवण्यासाठी / To burn sugar", "भांडे काळे करण्यासाठी / To blacken the pan"], ans: 0 },
+                { q: "जॅम आणि जेली शिजवण्यासाठी कोणते भांडे किंवा केटल वापरणे सर्वोत्तम असते? / Which vessel or kettle is best suited for cooking jam and jelly?", options: ["स्टेनलेस स्टील (SS 304/316) स्टीम जॅकेटेड केटल (Steam Jacketed Kettle) / Stainless steel (SS 304/316) steam-jacketed kettle", "लोखंडी कढई / Cast iron pan", "पितळेचे कल्हई नसलेले भांडे / Un-tinned brass vessel", "प्लॅस्टिकचा डबा / Plastic container"], ans: 0 },
+                { q: "जॅम किंवा जेली तयार झाल्याचा अंतिम बिंदू (End Point) तपासण्यासाठी कोणत्या चाचण्या केल्या जातात? / Which tests are performed to determine the end point of jam or jelly?", options: ["शीट/फ्लेक टेस्ट (Sheet/Flake test), ड्रॉप/प्लेट टेस्ट (Drop/Plate test), तापमान चाचणी आणि रिफ्रॅक्टोमीटर TSS चाचणी / Sheet/Flake test, Drop/Plate test, Temperature test, and Refractometer TSS test", "फक्त रंग पाहणे / Only looking at color", "वास घेणे / Smelling only", "आवाज ऐकणे / Listening to sound"], ans: 0 },
+                { q: "'शीट टेस्ट' किंवा 'फ्लेक टेस्ट' (Sheet / Flake Test) कशी केली जाते? / How is the 'Sheet or Flake Test' performed?", options: ["उकळती जेली लाकडी चमच्यात घेऊन थोडी थंड झाल्यावर ओतल्यास थेंब वेगळे न पडता पातळ पापुद्र्यासारखी (Sheet) एकत्र खाली पडते / Cooled jelly poured from a wooden spoon falls off as a single broad sheet/flake rather than separate drops", "जेली पाण्यात विरघळवली जाते / Jelly is dissolved in water", "जेली कागदावर पसरवली जाते / Jelly is spread on paper", "जेली उन्हात ठेवली जाते / Jelly is kept in sun"], ans: 0 },
+                { q: "समुद्रसपाटीला (Sea level) जॅम आणि जेलीचा अंतिम बिंदू (End Point) कोणत्या तापमानाला येतो? / At sea level, at what temperature is the end point of jam and jelly reached?", options: ["१०५°C (२२१°F) / 105°C (221°F)", "५०°C (१२२°F) / 50°C (122°F)", "८०°C (१७६°F) / 80°C (176°F)", "१५०°C (३०२°F) / 150°C (302°F)"], ans: 0 },
+                { q: "'ड्रॉप टेस्ट' किंवा 'कोल्ड प्लेट टेस्ट' (Drop / Cold Plate Test) मध्ये अंतिम बिंदू कसा ओळखला जातो? / How is the end point identified in the 'Drop or Cold Plate Test'?", options: ["थंड पाण्याने भरलेल्या प्लेटमध्ये उकळत्या जॅम/जेलीचा थेंब टाकल्यास तो पाण्यात न विरघळता तळाशी घट्ट गोळा होऊन बसतो / A drop of boiling jam/jelly placed in a plate of cold water settles at the bottom as a firm mass without dispersing", "थेंब पाण्यात पूर्ण विरघळतो / Drop dissolves completely", "थेंब पाण्यावर तरंगतो / Drop floats on water", "पाण्याचा रंग निळा होतो / Water turns blue"], ans: 0 },
+                { q: "उकळताना जॅम किंवा जेलीच्या पृष्ठभागावर येणारा फेस (Scum) का काढून टाकला जातो? / Why is the foam (scum) forming on the surface during boiling skimmed off?", options: ["फेस काढल्यामुळे उत्पादनाला स्वच्छ, पारदर्शक व आकर्षक देखावा मिळतो आणि हवा अडकून राहत नाही / Skimming gives a clear, attractive appearance and prevents trapped air bubbles", "चव खारट करण्यासाठी / To make taste salty", "वजन कमी करण्यासाठी / To reduce weight", "साखर कमी करण्यासाठी / To reduce sugar"], ans: 0 },
+                { q: "जॅम किंवा जेलीमध्ये सायट्रिक ॲसिड (Citric Acid) कोणत्या टप्प्यावर घालणे योग्य ठरते? / At which stage should citric acid be added during jam or jelly cooking?", options: ["शिजण्याची प्रक्रिया संपण्याच्या काही मिनिटे आधी (अंतिम टप्प्यावर) / A few minutes before the end of the cooking process", "फळे धुताना / While washing fruits", "बाटली बंद केल्यानंतर / After sealing jars", "रस गाळल्यानंतर थंड अवस्थेत / When juice is cold"], ans: 0 },
+                { q: "मार्मालेडमध्ये सालीचे काप (Peel shreds) बाटलीत भरताना सर्वत्र एकसमान पसरलेले राहावेत यासाठी काय करतात? / What is done so that peel shreds remain evenly distributed throughout the jar in marmalade?", options: ["जेली अंतिम बिंदूपर्यंत शिजवल्यानंतर बाटलीत भरण्यापूर्वी किंचित थंड (सुमारे ८२°C - ८५°C पर्यंत) होऊ दिली जाते / After reaching the end point, marmalade is cooled slightly (to about 82°C–85°C) before filling into jars", "खूप उकळत्या स्थितीत भरतात / Filled while boiling vigorously", "पूर्ण बर्फासारखे थंड झाल्यावर भरतात / Filled when ice cold", "जास्त पाणी घालतात / Extra water is added"], ans: 0 },
+                { q: "चांगल्या दर्जाच्या जेलीची सुसंगतता (Consistency) कशी असावी? / What should be the consistency of a good quality jelly?", options: ["स्वच्छ, पारदर्शक, चमकदार, चमच्याने कापल्यास धारदार कडा राहणारी पण सहज पसरवता येण्याजोगी मऊ / Clear, transparent, sparkling, holding sharp edges when cut with a spoon yet tender enough to spread easily", "दगडासारखी कठीण / Hard like a stone", "पाण्यासारखी पातळ / Watery and runny", "काळी व चिकट / Black and gummy"], ans: 0 }
+            ],
+                       "Set 6: Machines - Pulper, Autoclave, Sealer & Safety (51-60)": [
+                { q: "'ऑटोक्लेव्ह' (Autoclave / Retort) मशीनचा वापर अन्न प्रक्रिया उद्योगात कशासाठी केला जातो? / What is the use of an 'Autoclave' (Retort) in food processing?", options: ["दाबाखालील वाफेचा (Pressurized steam) वापर करून काचेच्या बाटल्या, डबे आणि उपकरणे पूर्णपणे निर्जंतुक (Sterilize) करण्यासाठी / Sterilizing jars, cans, and equipment using steam under pressure", "फळांची साल काढण्यासाठी / Peeling fruits", "फळांचा रस गाळण्यासाठी / Filtering fruit juice", "साखर दळण्यासाठी / Grinding sugar"], ans: 0 },
+                { q: "ऑटोक्लेव्ह (Autoclave) वापरताना कोणती सुरक्षा काळजी घेणे अत्यंत आवश्यक आहे? / Which safety precaution is critical when operating an autoclave?", options: ["प्रेशर गेज (Pressure gauge) शून्यावर आल्याशिवाय आणि वाफ पूर्ण बाहेर पडल्याशिवाय झाकण उघडू नये / Never open the lid until the pressure gauge drops to zero and all steam is released", "दाब जास्त असताना झाकण उघडावे / Open lid under high pressure", "पाण्याशिवाय ऑटोक्लेव्ह सुरू करावा / Operate without water", "सेफ्टी व्हॉल्व्ह बंद करून ठेवावा / Block the safety valve"], ans: 0 },
+                { q: "टिन कॅन किंवा बाटल्या हवाबंद करण्यासाठी वापरल्या जाणाऱ्या 'सीलर' (Sealer / Double Seamer / Capper) मशीनचे मुख्य कार्य काय आहे? / What is the main function of a 'Sealer / Capper' machine?", options: ["कॅन किंवा बाटलीचे झाकण हवाबंद (Hermetic seal) बसवून बाहेरील हवा व सूक्ष्मजीवांचा प्रवेश रोखणे / Forming an airtight (hermetic) seal on cans or jars to prevent air and microbial entry", "बाटलीवर लेबल चिकटवणे / Pasting labels on jars", "फळांचे काप करणे / Slicing fruits", "जॅम थंड करणे / Cooling jam"], ans: 0 },
+                { q: "सीलर मशीन चालवताना कोणती सुरक्षा काळजी पाळावी? / Which safety precaution should be followed while operating a sealer machine?", options: ["फिरणाऱ्या चक (Chuck) आणि रोलर्सजवळ बोटे किंवा सैल कपडे जाऊ देऊ नयेत आणि सुरक्षितता गार्ड लावलेला असावा / Keep fingers and loose clothing away from rotating chucks and rollers, and ensure safety guards are in place", "मशीन चालू असताना रोलरला हात लावावा / Touch rollers while running", "फुट पेडलवर सतत पाय ठेवावा / Keep foot constantly on pedal", "ऑइलिंग करताना मशीन चालू ठेवावी / Keep machine running while oiling"], ans: 0 },
+                { q: "स्टीम जॅकेटेड केटल (Steam Jacketed Kettle) चालवताना सुरक्षिततेसाठी कोणते उपकरण तपासले पाहिजे? / Which safety device must be checked while operating a steam-jacketed kettle?", options: ["प्रेशर गेज (Pressure gauge), सेफ्टी व्हॉल्व्ह (Safety valve) आणि स्टीम ट्रॅप / Pressure gauge, safety valve, and steam trap", "फक्त चमचा / Only ladle", "वजन काटा / Weighing scale", "रिफ्रॅक्टोमीटर / Refractometer"], ans: 0 },
+                { q: "गरम जॅम बाटलीत भरताना (Hot Filling) अंगावर गरम जॅम उडू नये म्हणून कोणती सुरक्षा साधने (PPE) वापरावीत? / Which PPE should be worn during hot filling of jam to prevent burns?", options: ["उष्णतारोधक हातमोजे (Heat-resistant gloves), अ‍ॅप्रन आणि फेस शिल्ड/गॉगल / Heat-resistant gloves, apron, and safety goggles", "फक्त सुती रुमाल / Only cotton handkerchief", "उघड्या हाताने काम करावे / Work barehanded", "प्लॅस्टिक पिशवी हाताला बांधावी / Tie plastic bag on hands"], ans: 0 },
+                { q: "पल्पर मशीनमधील चाळणीची (Sieve) निवड कशावर अवलंबून असते? / What does the selection of sieve mesh size in a pulper depend on?", options: ["फळाच्या गराचा आवश्यक पोत (Fine or coarse pulp) आणि बियांच्या आकारावर / Desired fineness of fruit pulp and size of seeds", "मशीनच्या रंगावर / Color of the machine", "विजेच्या बिलावर / Electricity bill", "बाटलीच्या उंचीवर / Height of the jar"], ans: 0 },
+                { q: "वापरानंतर पल्पर आणि केटल स्वच्छ न ठेवल्यास काय धोका निर्माण होतो? / What hazard occurs if pulper and kettle are not cleaned after use?", options: ["अन्नाचे उरलेले कण सडून बुरशी व बॅक्टेरिया वाढतात आणि पुढील बॅच दूषित (Cross-contamination) होते / Leftover food residues ferment/mold and cause microbial cross-contamination in the next batch", "मशीनचा वेग वाढतो / Machine speed increases", "पुढचा जॅम जास्त गोड होतो / Next jam becomes sweeter", "काहीच परिणाम होत नाही / No effect"], ans: 0 },
+                { q: "प्रक्रिया कक्षातील फरशी निसरडी होऊ नये आणि अपघात टळावेत यासाठी काय करावे? / What should be done to prevent slippery floors and accidents in the processing area?", options: ["सांडलेला साखरेचा पाक किंवा जॅम तात्काळ गरम पाण्याने स्वच्छ पुसून फरशी कोरडी ठेवावी आणि अँटी-स्किड शूज वापरावेत / Clean spilled syrup or jam immediately with hot water, keep floor dry, and wear anti-skid footwear", "त्यावर कोरडी साखर टाकावी / Sprinkle dry sugar on spills", "पाणी साचून राहू द्यावे / Let water accumulate", "चप्पल न घालता चालावे / Walk barefoot"], ans: 0 },
+                { q: "रिफ्रॅक्टोमीटर वापरल्यानंतर त्याचा प्रिझम (Prism) कसा स्वच्छ करावा? / How should the prism of a refractometer be cleaned after use?", options: ["डिस्टिल्ड पाण्याने ओल्या केलेल्या मऊ टिश्यू पेपर किंवा कापसाने हळुवार पुसून कोरडा करावा / Gently wipe with a soft tissue or cotton dampened with distilled water and dry it", "लोखंडी घासणीने घासावा / Scrub with steel wool", "चाकूने खरवडावा / Scrape with a knife", "अ‍ॅसिडने धुवावा / Wash with strong acid"], ans: 0 }
+            ],
+                        "Set 7: Filling, Cooling, Labeling & Storage (61-70)": [
+                { q: "तयार झालेला गरम जॅम किंवा जेली निर्जंतुक काचेच्या बाटलीत किती तापमानाला भरला जातो (Hot Filling)? / At what minimum temperature is hot jam or jelly filled into sterilized glass jars?", options: ["किमान ८२°C ते ८५°C (180°F - 185°F) तापमानाला / At least 82°C to 85°C (180°F - 185°F)", "१०°C तापमानाला / At 10°C", "२५°C तापमानाला / At 25°C", "०°C तापमानाला / At 0°C"], ans: 0 },
+                { q: "काचेच्या बाटलीत जॅम भरताना वरच्या बाजूला किती मोकळी जागा (Headspace) ठेवणे आवश्यक असते? / How much headspace should be left at the top when filling jam into glass jars?", options: ["सुमारे ६ मिमी ते १० मिमी (१/४ ते ३/८ इंच) / About 6 mm to 10 mm (1/4 to 3/8 inch)", "अर्धी बाटली मोकळी ठेवावी / Leave half jar empty", "अजिबात जागा ठेवू नये / Leave zero space", "५ सेंटीमीटर जागा ठेवावी / Leave 5 cm space"], ans: 0 },
+                { q: "गरम जॅम बाटलीत भरून झाकण लावल्यानंतर बाटलीत निर्वात पोकळी (Vacuum) कशी तयार होते? / How is a vacuum formed inside the jar after hot filling and sealing?", options: ["जॅम थंड होताना आकुंचन पावतो आणि हेडस्पेसमधील वाफ थंड होऊन झाकण घट्ट ओढले जाते / As the hot product cools and contracts, steam in the headspace condenses, pulling the lid tight", "हवा आत भरली जाते / Air is pumped in", "साखर फुगते / Sugar expands", "काच वितळते / Glass melts"], ans: 0 },
+                { q: "बाटलीत गरम जॅम भरताना थंड काचेची बाटली तडकू (Thermal shock) नये म्हणून काय करावे? / What should be done so cold glass jars do not crack from thermal shock during hot filling?", options: ["बाटल्या गरम पाण्यातून काढून कोमट असतानाच (Pre-warmed) त्यामध्ये गरम जॅम भरावा / Fill hot jam into pre-warmed jars straight from hot water sterilization", "फ्रिजमधून काढलेल्या बाटलीत लगेच गरम जॅम भरावा / Pour boiling jam into chilled jars", "बर्फाच्या पाण्यात बाटली ठेवावी / Keep jar in ice water", "कोरड्या थंड बाटलीत भरावे / Fill in dry cold jars"], ans: 0 },
+                { q: "बाटली बंद केल्यानंतर तिला थंड हवेत संथगतीने का थंड होऊ द्यावे (Air Cooling)? / Why should sealed jam/jelly jars be cooled gradually in air?", options: ["पेक्टिनचे जाळे (Gel network) न तुटता व्यवस्थित सेट व्हावे म्हणून / So the pectin gel network sets properly without breaking", "रंग बदलण्यासाठी / To change color", "साखर खाली बसण्यासाठी / For sugar to settle", "झाकण सैल होण्यासाठी / To loosen the lid"], ans: 0 },
+                { q: "जेली सेट होत असताना बाटल्या हालवल्यास किंवा हलक्या हाताने न हाताळल्यास काय होते? / What happens if jelly jars are moved or disturbed while the gel is setting?", options: ["पेक्टिनची रचना तुटून जेली पातळ राहते किंवा त्यातून पाणी सुटते (Syneresis) / The pectin structure breaks, causing weak gel or weeping (syneresis)", "जेली जास्त घट्ट होते / Jelly becomes firmer", "जेली गोड होते / Jelly becomes sweeter", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "जॅम, जेली व मार्मालेडच्या बाटल्या साठवण्यासाठी (Storage) कोणती जागा सर्वोत्तम असते? / Which storage condition is best for jam, jelly, and marmalade jars?", options: ["थंड, कोरडी आणि थेट सूर्यप्रकाशापासून दूर असलेली हवाशीर जागा / A cool, dry, well-ventilated place away from direct sunlight", "उष्ण व दमट जागा / Hot and humid place", "थेट उन्हात / In direct sunlight", "ओल्या फरशीवर / On wet floor"], ans: 0 },
+                { q: "प्रत्येक तयार उत्पादनाच्या बाटलीवर लेबल (Labeling) लावताना कोणती माहिती असणे आवश्यक आहे? / Which information must be included on the label of finished jam/jelly jars?", options: ["उत्पादनाचे नाव, घटक (Ingredients), निव्वळ वजन, उत्पादन तारीख, एक्सपायरी तारीख आणि बॅच क्रमांक / Product name, ingredients, net weight, manufacturing date, expiry date, and batch number", "फक्त दुकानदाराचे नाव / Only shopkeeper name", "काहीही लिहू नये / Leave blank", "फक्त चित्र असावे / Only a picture"], ans: 0 },
+                { q: "पाश्चराइज्ड जॅम व जेली हवाबंद बाटलीत योग्य रीतीने साठवल्यास साधारणपणे किती काळ टिकतात? / How long do properly sealed and stored jam and jelly typically last?", options: ["सुमारे १२ महिने (१ वर्ष) किंवा त्याहून अधिक काळ / About 12 months (1 year) or longer", "फक्त २ दिवस / Only 2 days", "फक्त १ आठवडा / Only 1 week", "१० तास / 10 hours"], ans: 0 },
+                { q: "साठवणुकीदरम्यान बाटलीचे झाकण फुगलेले (Bulging lid) दिसल्यास ते कशाचे लक्षण असते? / If a jar lid appears bulged during storage, what does it indicate?", options: ["आत सूक्ष्मजीवांची वाढ होऊन वायू तयार झाला आहे (अन्न खराब झाले आहे) / Microbial spoilage with gas production inside the jar", "जॅम उत्तम तयार झाला आहे / Jam is perfectly preserved", "व्हॅक्यूम वाढला आहे / Vacuum has increased", "साखर जास्त झाली आहे / Excess sugar"], ans: 0 }
+            ],
+                        "Set 8: Defects & Troubleshooting in Jam & Jelly (71-80)": [
+                { q: "जेलीमधून पाणी बाहेर सुटण्याच्या दोषाला तांत्रिक भाषेत काय म्हणतात? / What is the technical term for the defect where liquid oozes out of jelly?", options: ["विपिंग जेली किंवा सिनेरेसिस (Weeping Jelly / Syneresis) / Weeping Jelly or Syneresis", "कॅरमलायझेशन (Caramelization) / Caramelization", "ब्लँचिंग (Blanching) / Blanching", "पल्परिंग (Pulping) / Pulping"], ans: 0 },
+                { q: "जेलीमधून पाणी सुटण्याचे (Weeping / Syneresis) मुख्य कारण कोणते असते? / What is the main cause of weeping jelly (syneresis)?", options: ["रसामध्ये आम्लाचे प्रमाण जास्त असणे (Excess acid) किंवा पेक्टिन कमी असणे / Excess acid in the juice or insufficient pectin", "साखर जास्त असणे / Excess sugar", "बाटली लहान असणे / Small jar size", "रंग फिका असणे / Pale color"], ans: 0 },
+                { q: "जॅम किंवा जेलीमध्ये साखरेचे स्फटिक (Crystallization) तयार होण्याचे मुख्य कारण काय? / What is the main cause of sugar crystallization in jam or jelly?", options: ["साखरेचे प्रमाण खूप जास्त असणे (TSS > 70%) किंवा आम्लाचे प्रमाण खूप कमी असणे / Excess sugar concentration (TSS > 70%) or insufficient acid (lack of sugar inversion)", "फळे कच्ची असणे / Raw fruits", "बाष्पीभवन न होणे / No evaporation", "मीठ घातल्यामुळे / Adding salt"], ans: 0 },
+                { q: "जॅम किंवा जेली सेट न होता पातळ राहण्याचे (Failure to set) मुख्य कारण कोणते? / What is the main reason for failure of jam or jelly to set?", options: ["पेक्टिन, साखर आणि आम्ल यांपैकी एकाचे असंतुलन किंवा जास्त वेळ उकळल्यामुळे पेक्टिन नष्ट होणे / Imbalance of pectin, sugar, and acid, or destruction of pectin due to over-boiling", "बाटली स्वच्छ असणे / Clean jar", "रिफ्रॅक्टोमीटर वापरणे / Using refractometer", "स्टेनलेस स्टील केटल वापरणे / Using SS kettle"], ans: 0 },
+                { q: "जेली गढूळ (Cloudy / Turbid) दिसण्याची मुख्य कारणे कोणती आहेत? / What are the main causes of cloudy or turbid jelly?", options: ["रस नीट न गाळणे, गाळणीचे कापड जोरात पिळणे किंवा कच्च्या फळांतील स्टार्च रसात उतरणे / Improper straining, squeezing the jelly bag forcefully, or starch from unripe fruit", "जास्त साखर घालणे / Adding extra sugar", "काचेची बाटली वापरणे / Using glass jar", "लवकर उकळणे / Rapid boiling"], ans: 0 },
+                { q: "जॅम किंवा जेलीचा रंग गडद काळा/तपकिरी पडण्याचे (Darkening) कारण काय? / What causes darkening of color in jam or jelly?", options: ["खूप जास्त वेळ संथ आचेवर उकळणे (Over-cooking / Caramelization) किंवा लोखंडी/तांब्याच्या भांड्याचा संपर्क / Prolonged slow boiling (over-cooking/caramelization) or contact with iron/copper utensils", "थंड पाण्यात धुणे / Washing in cold water", "सायट्रिक ॲसिड घालणे / Adding citric acid", "अंधारात साठवणे / Storing in dark"], ans: 0 },
+                { q: "जॅम किंवा जेली खूप कठीण व रबरासारखी (Tough / Stiff jelly) केव्हा होते? / When does jam or jelly become tough and rubbery?", options: ["पेक्टिनचे प्रमाण खूप जास्त असणे आणि साखरेचे प्रमाण कमी असणे किंवा जास्त आटवणे / Excess pectin with insufficient sugar or over-concentration", "पाणी जास्त असणे / Excess water", "आम्ल अजिबात नसणे / Zero acid", "कमी तापमान असणे / Low temperature"], ans: 0 },
+                { q: "साठवणुकीत जॅमच्या पृष्ठभागावर बुरशी (Mold growth) येण्याचे मुख्य कारण काय आहे? / What is the main cause of mold growth on the surface of jam during storage?", options: ["कमी साखर (TSS < 65%), अपुरी निर्जंतुकीकरण प्रक्रिया किंवा बाटली हवाबंद नसणे / Low sugar content (TSS < 65%), improper sterilization, or faulty/non-airtight seal", "जास्त सायट्रिक ॲसिड / Excess citric acid", "थंड हवामान / Cold weather", "जाड काचेची बाटली / Thick glass jar"], ans: 0 },
+                { q: "जॅममध्ये आम्ल (Acid) घातल्यामुळे साखरेचे कोणते रासायनिक रूपांतर (Inversion) होते ज्यामुळे स्फटिक तयार होत नाहीत? / What chemical change in sugar is caused by adding acid in jam to prevent crystallization?", options: ["सुक्रोजचे रूपांतर ग्लुकोज आणि फ्रुक्टोजमध्ये (Invert sugar) होते / Sucrose partially hydrolyzes into glucose and fructose (invert sugar)", "साखरेचे मीठ बनते / Sugar turns into salt", "साखरेचे स्टार्च बनते / Sugar turns into starch", "साखरेचे तेल बनते / Sugar turns into oil"], ans: 0 },
+                { q: "अकाली जेलिंग (Premature setting) टाळण्यासाठी कोणती काळजी घ्यावी? / What precaution should be taken to prevent premature setting of jelly?", options: ["रस, साखर आणि आम्ल योग्य क्रमाने मिसळून झटपट शिजवावे आणि अंतिम बिंदू येताच लगेच बाटलीत भरावे / Mix ingredients in proper sequence, boil rapidly, and fill immediately upon reaching the end point", "मिश्रण तासभर थंड ठेवावे / Leave mixture cold for an hour", "मंद आचेवर ३ तास शिजवावे / Simmer for 3 hours", "अजिबात ढवळू नये / Do not stir at all"], ans: 0 }
+            ],
+            
+                        "Set 9: Specific Fruit Products & Recipes (81-90)": [
+                { q: "मिक्स फ्रूट जॅम (Mixed Fruit Jam) तयार करताना कोणती फळे एकत्र वापरता येतात? / Which fruits can be combined to prepare Mixed Fruit Jam?", options: ["आंबा, अननस, केळी, पपई, सफरचंद आणि द्राक्षे / Mango, pineapple, banana, papaya, apple, and grapes", "कांदा, लसूण आणि आले / Onion, garlic, and ginger", "बटाटा, वांगी आणि भेंडी / Potato, brinjal, and okra", "मेथी, पालक आणि कोथिंबीर / Fenugreek, spinach, and coriander"], ans: 0 },
+                { q: "सफरचंदाचा जॅम किंवा जेली बनवताना कोणते नैसर्गिक गुणधर्म फायदेशीर ठरतात? / Which natural properties of apples are advantageous for making jam or jelly?", options: ["सफरचंदात नैसर्गिक पेक्टिन आणि मॅलिक ॲसिड दोन्ही योग्य प्रमाणात असतात / Apples naturally contain good amounts of both pectin and malic acid", "सफरचंदात अजिबात पाणी नसते / Apples have no water", "सफरचंदात तेल असते / Apples contain oil", "सफरचंद खारट असते / Apples are salty"], ans: 0 },
+                { q: "पेरूची जेली (Guava Jelly) अत्यंत लोकप्रिय असण्याचे मुख्य कारण काय आहे? / Why is Guava Jelly very popular in India?", options: ["पेरूमध्ये उच्च दर्जाचे नैसर्गिक पेक्टिन मुबलक असते आणि त्याची जेली अत्यंत पारदर्शक व सुगंधित बनते / Guava is rich in high-grade natural pectin and produces a very clear, aromatic jelly", "पेरूमध्ये साखर नसते / Guava has no sugar", "पेरू शिजवावा लागत नाही / Guava needs no cooking", "पेरू निळा असतो / Guava is blue"], ans: 0 },
+                { q: "लिंबाचा मार्मालेड (Lemon / Orange Marmalade) बनवताना कोणते दोन मुख्य भाग वापरले जातात? / Which two main parts are used to make orange or lemon marmalade?", options: ["फळाचा गाळलेला पारदर्शक रस आणि सालीचे बारीक पातळ काप (Shreds) / Strained clear fruit juice and thin shreds of fruit peel", "फक्त बिया आणि पाने / Only seeds and leaves", "फक्त मुळे आणि देठ / Only roots and stems", "फक्त सालीचा पांढरा चोथा / Only white pith"], ans: 0 },
+                { q: "स्टेनलेस स्टीलच्या उपकरणांचा वापर जॅम व जेली उद्योगात का केला जातो? / Why is stainless steel equipment used in the jam and jelly industry?", options: ["फळांतील आम्लाची (Acid) धातूशी रासायनिक अभिक्रिया होत नाही आणि गंज लागत नाही / It does not react with fruit acids and is corrosion-resistant", "ते खूप स्वस्त असते / It is very cheap", "ते प्लॅस्टिकसारखे मऊ असते / It is soft like plastic", "ते उष्णता रोखते / It blocks heat"], ans: 0 },
+                { q: "केळीपासून जॅम तयार करताना अतिरिक्त आम्ल (Citric acid) का घालावे लागते? / Why must extra citric acid be added when preparing banana jam?", options: ["केळीमध्ये नैसर्गिक आम्लता (Acidity) खूप कमी असते, त्यामुळे जेलिंग व टिकवणक्षमतेसाठी आम्ल आवश्यक असते / Bananas have very low natural acidity, so acid is needed for gel formation and preservation", "केळी आंबट असतात म्हणून / Because bananas are sour", "केळी काळी करण्यासाठी / To blacken bananas", "पाणी वाढवण्यासाठी / To increase water"], ans: 0 },
+                { q: "जॅम व जेलीमध्ये परवानगी असलेले कृत्रिम रंग किंवा स्वाद (Permitted colors & flavors) केव्हा घातले जातात? / When are permitted colors and flavors added during jam or jelly preparation?", options: ["शिजण्याची प्रक्रिया पूर्ण झाल्यावर गॅस/स्टीम बंद केल्यानंतर लगेच / Immediately after turning off heat at the end of cooking", "फळे धुताना / While washing fruits", "कच्च्या रसात / In raw juice", "बाटली थंड झाल्यावर / After jar cools completely"], ans: 0 },
+                { q: "फळांचा लगदा किंवा रस साठवण्यासाठी तात्पुरते रासायनिक परिरक्षक वापरायचे असल्यास कोणते रसायन वापरतात? / Which chemical preservative is used if fruit pulp or juice needs temporary storage?", options: ["पोटॅशियम मेटाबायसल्फाईट (KMS) किंवा सोडिअम बेंझोएट / Potassium Metabisulphite (KMS) or Sodium Benzoate", "युरिया / Urea", "बेकिंग सोडा / Baking soda", "व्हिनेगर तेल / Vinegar oil"], ans: 0 },
+                { q: "गडद रंगाच्या फळांसाठी (उदा. काळी द्राक्षे, जांभूळ, स्ट्रॉबेरी) पोटॅशियम मेटाबायसल्फाईट (KMS) ऐवजी कोणते परिरक्षक वापरतात? / Which preservative is preferred over KMS for dark-colored fruits like black grapes, jamun, or strawberry?", options: ["सोडिअम बेंझोएट (Sodium Benzoate), कारण सल्फर डायऑक्साईडमुळे नैसर्गिक रंग फिका (Bleach) होतो / Sodium Benzoate, because sulfur dioxide bleaches natural anthocyanin pigments", "ब्लीचिंग पावडर / Bleaching powder", "कॉस्टिक सोडा / Caustic soda", "तुरटी / Alum"], ans: 0 },
+                { q: "अननसाचा जॅम बनवताना अननसाच्या मध्यभागातील कठीण दांडा (Core) का काढून टाकला जातो? / Why is the hard central core removed when preparing pineapple jam?", options: ["तो भाग खूप तंतुमय व कठीण असल्यामुळे जॅमचा पोत खराब होतो / Because the core is tough and fibrous, spoiling the smooth texture of jam", "त्यात विष असते / It is poisonous", "तो गोड असतो / It is sweet", "रंग निळा होतो / Color turns blue"], ans: 0 }
+            ],
+                       "Set 10: Quality Control, Testing & Practical Revision (91-100)": [
+                { q: "रिफ्रॅक्टोमीटरने जॅमचा TSS मोजण्यापूर्वी गरम नमुन्याचे (Sample) काय करणे आवश्यक आहे? / What must be done to a hot jam sample before measuring its TSS with a hand refractometer?", options: ["नमुना खोलीच्या तापमानापर्यंत (Room temperature - सुमारे २०°C-२५°C) थंड करावा / Cool the sample to room temperature (about 20°C–25°C)", "नमुना अधिक गरम करावा / Heat the sample further", "नमुन्यात पाणी मिसळावे / Dilute sample with water", "नमुना फ्रीझरमध्ये गोठवावा / Freeze the sample"], ans: 0 },
+                { q: "जॅमच्या अंतिम उत्पादनात आम्लता (Acidity) साधारणपणे किती टक्के असावी? / What is the ideal percentage of acidity in finished jam?", options: ["०.५% ते ०.७५% (0.5% to 0.75%)", "५.०% ते ८.०% (5.0% to 8.0%)", "०.०१% (0.01%)", "१५% (15%)"], ans: 0 },
+                { q: "जेलीच्या अंतिम उत्पादनात आम्लता (Acidity) साधारणपणे किती टक्के असावी? / What is the ideal percentage of acidity in finished jelly?", options: ["०.५% ते ०.७५% (0.5% to 0.75%)", "१०% ते १२% (10% to 12%)", "०% (0%)", "२०% (20%)"], ans: 0 },
+                { q: "अल्कोहोल चाचणीत (Alcohol Test) जेव्हा इथाईल अल्कोहोल रसात मिसळले जाते, तेव्हा पेक्टिन कसे दिसते? / In the alcohol test, how does pectin appear when ethyl alcohol is mixed with fruit juice?", options: ["पेक्टिन अल्कोहोलमध्ये अविद्राव्य असल्यामुळे ते घट्ट जेलीसारख्या गोळ्याच्या स्वरूपात अवक्षेपित (Precipitate) होते / Pectin is insoluble in alcohol and precipitates out as a firm jelly-like clot", "पेक्टिन वायू बनून उडून जाते / Pectin evaporates as gas", "पेक्टिन काळे पडते / Pectin turns black", "काहीच बदल होत नाही / No change occurs"], ans: 0 },
+                { q: "FSSAI नियमांनुसार जॅम तयार करताना फळांचा किमान भाग (Minimum fruit content) किती टक्के असणे आवश्यक आहे? / According to FSSAI rules, what is the minimum fruit content required in regular jam?", options: ["किमान ४५% (45%) फळांचा भाग / At least 45% fruit content", "फक्त ५% (5%)", "फक्त १०% (10%)", "९५% (95%)"], ans: 0 },
+                { q: "प्रक्रिया उद्योगात 'FIFO' (First In, First Out) पद्धतीचा वापर कशासाठी केला जातो? / Why is the 'FIFO' (First In, First Out) method used in food storage?", options: ["आधी तयार झालेला माल आधी विक्रीस पाठवून साठवणुकीत माल जुना किंवा खराब होऊ न देण्यासाठी / To dispatch older batches first so stored products do not expire or spoil", "मशीन बंद करण्यासाठी / To turn off machines", "साखर मोजण्यासाठी / To weigh sugar", "पाणी गरम करण्यासाठी / To heat water"], ans: 0 },
+                { q: "जॅम व जेलीच्या उत्पादनात स्वच्छता आणि अन्न सुरक्षा सुनिश्चित करण्यासाठी कोणती प्रणाली पाळली जाते? / Which food safety management system is followed in processing units to ensure hygiene and safety?", options: ["GMP (Good Manufacturing Practices) आणि HACCP / GMP (Good Manufacturing Practices) and HACCP", "GPS आणि Wi-Fi / GPS and Wi-Fi", "ATM आणि PIN / ATM and PIN", "LED आणि LCD / LED and LCD"], ans: 0 },
+                { q: "काचेच्या बाटल्यांचे निर्जंतुकीकरण (Sterilization) ऑटोक्लेव्ह किंवा उकळत्या पाण्यात किती वेळ केले जाते? / For how long are glass jars sterilized in boiling water or an autoclave before filling?", options: ["किमान १० ते १५ मिनिटे / At least 10 to 15 minutes", "फक्त २ सेकंद / Only 2 seconds", "५ तास / 5 hours", "निर्जंतुकीकरण आवश्यक नसते / Sterilization is not needed"], ans: 0 },
+                { q: "जेलीच्या गुणधर्मांमध्ये 'सिनेरेसिस' (Syneresis) टाळण्यासाठी कोणता समतोल राखणे अत्यंत महत्त्वाचे आहे? / Maintaining which balance is essential to prevent syneresis in jelly?", options: ["पेक्टिन (१%), साखर (६०-६५%) आणि आम्ल (pH ३.२) यांचा अचूक समतोल / Exact balance of Pectin (1%), Sugar (60–65%), and Acid (pH 3.2)", "मीठ आणि मिरचीचा समतोल / Balance of salt and chili", "तेल आणि पाण्याचा समतोल / Balance of oil and water", "दुधाचा आणि साखरेचा समतोल / Balance of milk and sugar"], ans: 0 },
+                { q: "जॅम, जेली व मार्मालेड निर्मितीच्या संपूर्ण प्रक्रियेचा योग्य क्रम कोणता आहे? / What is the correct overall sequence for manufacturing jam, jelly, and marmalades?", options: ["फळांची निवड व धुणे -> पूर्वतयारी व रस/गर काढणे -> पेक्टिन व आम्ल तपासणी -> साखर घालून उकळणे -> अंतिम बिंदू (TSS) तपासणी -> गरम भरणे, सीलिंग व थंड करणे / Selection & Washing -> Preparation & Extraction -> Pectin & Acidity Test -> Boiling with Sugar -> End Point (TSS) Check -> Hot Filling, Sealing & Cooling", "पॅकिंग -> उकळणे -> धुणे / Packing -> Boiling -> Washing", "सीलिंग -> पेक्टिन चाचणी -> निवड / Sealing -> Pectin test -> Selection", "थंड करणे -> कापणे -> विक्री / Cooling -> Cutting -> Selling"], ans: 0 }
+            ]
+        };
+                  let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 13 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 13</h1>
+        <p>Prepare preserve (murabba), candy, crystallized and fruit bar & determine TSS contents</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Preserve (Murabba) Basics": [
+                { q: "1. संपूर्ण फळे किंवा फळांचे मोठे तुकडे घट्ट साखरेच्या पाकात शिजवून पारदर्शक व मऊ बनवण्याच्या उत्पादनास काय म्हणतात? (What is the product made by cooking whole fruit or large pieces in heavy sugar syrup until tender and transparent called?)", options: ["प्रिझर्व्ह / मुरब्बा (Preserve / Murabba)", "जेली (Jelly)", "स्क्वॅश (Squash)", "व्हिनेगर (Vinegar)"], ans: 0 },
+                { q: "2. मुरब्ब्यामध्ये अंतिम साखरेचे प्रमाण (TSS - Total Soluble Solids) किमान किती असावे? (What should be the minimum TSS percentage in a finished preserve/murabba?)", options: ["68% (°Brix)", "25%", "40%", "90%"], ans: 0 },
+                { q: "3. मुरब्बा बनवण्यासाठी फळे आणि साखर यांचे सामान्य प्रमाण (Ratio) किती घेतले जाते? (What is the standard ratio of fruit to sugar used for preparing preserve?)", options: ["1 : 1 (समान प्रमाण / Equal parts)", "1 : 5", "5 : 1", "1 : 10"], ans: 0 },
+                { q: "4. भारतात सर्वात लोकप्रिय मुरब्बा कोणत्या फळापासून बनवला जातो? (Which fruit is most popularly used to make murabba in India?)", options: ["आवळा (Amla / Indian Gooseberry)", "केळी (Banana)", "टरबूज (Watermelon)", "लिंबू (Lemon)"], ans: 0 },
+                { q: "5. मुरब्बा बनवण्यासाठी निवडलेली फळे कशी असावीत? (How should the fruits selected for preserve making be?)", options: ["पूर्ण वाढलेली, कडक व डागरहित (Fully mature, firm, and free from blemishes)", "जास्त पिकलेली व मऊ (Overripe and mushy)", "कुजलेली (Rotten)", "अत्यंत कच्ची व कडू (Very raw and bitter)"], ans: 0 },
+                { q: "6. आवळा किंवा पेठा यांसारख्या फळांमध्ये साखरेचा पाक आतपर्यंत मुरण्यासाठी काय केले जाते? (What is done to fruits like amla or ash gourd so that sugar syrup penetrates deep inside?)", options: ["काटेरी चमच्याने टोचे मारणे - प्रिकिंग (Pricking with stainless steel fork/needle)", "तळणे (Frying)", "वाळवणे (Drying)", "दळणे (Grinding)"], ans: 0 },
+                { q: "7. मुरब्बा बनवताना सुरुवातीलाच खूप घट्ट पाक वापरल्यास काय होते? (What happens if very thick sugar syrup is used right at the beginning of preserve making?)", options: ["फळे आकसतात आणि कडक होतात (Fruits shrink and become tough/hard)", "फळे विरघळतात (Fruits dissolve)", "पाक पातळ होतो (Syrup becomes watery)", "रंग पांढरा होतो (Color turns white)"], ans: 0 },
+                { q: "8. मुरब्बा बनवताना साखरेचे स्फटिकीकरण (Crystallization) टाळण्यासाठी पाकात काय मिसळले जाते? (What is added to syrup during preserve preparation to prevent crystallization of sugar?)", options: ["सायट्रिक ॲसिड किंवा लिंबाचा रस (Citric acid or lemon juice)", "खाण्याचा सोडा (Baking soda)", "मीठ (Salt)", "तेल (Oil)"], ans: 0 },
+                { q: "9. पाकात सायट्रिक ॲसिड टाकून उकळल्यास सुक्रोजचे रूपांतर कशामध्ये होते? (What is sucrose converted into when boiled with citric acid?)", options: ["इनव्हर्ट शुगर - ग्लुकोज व फ्रुक्टोज (Invert sugar - glucose and fructose)", "स्टार्च (Starch)", "अल्कोहोल (Alcohol)", "चरबी (Fat)"], ans: 0 },
+                { q: "10. मुरब्बा टिकवण्याचे मुख्य तत्त्व कोणते आहे? (What is the main principle of preservation in murabba?)", options: ["साखरेच्या उच्च संहतीमुळे (68%+) सूक्ष्मजीवांची वाढ रोखणे (High sugar concentration creating osmotic pressure to inhibit microbes)", "गोठवणे (Freezing)", "आंबवणे (Fermentation)", "धुरी देणे (Smoking)"], ans: 0 }
+            ],
+            "Set 2: Fruit & Vegetable Preparation": [
+                { q: "11. पेठा (Agra Petha) मुरब्बा किंवा कँडी कोणत्या भाजीपासून बनवली जाते? (From which vegetable is Agra Petha preserve/candy made?)", options: ["कोहळा (Ash gourd / White pumpkin)", "बटाटा (Potato)", "वांगे (Brinjal)", "भेंडी (Ladyfinger)"], ans: 0 },
+                { q: "12. कोहळ्याचे (Ash gourd) तुकडे कडक होण्यासाठी व त्यातील तुरटपणा जाण्यासाठी कशाच्या पाण्यात भिजवले जातात? (In which solution are ash gourd pieces soaked to make them firm and remove acridity?)", options: ["चुन्याच्या निवळीत - कॅल्शियम हायड्रॉक्साइड (Lime water - Calcium hydroxide)", "व्हिनेगरमध्ये (Vinegar)", "तेलात (Oil)", "दुधात (Milk)"], ans: 0 },
+                { q: "13. आवळ्याचा तुरटपणा कमी करण्यासाठी आणि मऊ करण्यासाठी कोणती प्रक्रिया केली जाते? (Which process is done to reduce astringency and soften amla before making murabba?)", options: ["मिठाच्या पाण्यात (2% Brine) भिजवून नंतर ब्लँचिंग करणे (Soaking in 2% brine solution followed by blanching)", "उन्हात सुकवणे (Sun drying)", "तेलात तळणे (Frying in oil)", "फ्रीजमध्ये ठेवणे (Freezing)"], ans: 0 },
+                { q: "14. गाजराचा मुरब्बा बनवताना गाजराची साल कशाने काढली जाते? (How are carrots peeled while preparing carrot preserve?)", options: ["स्टेनलेस स्टील पीलर किंवा लाय पीलिंगने (Stainless steel peeler or lye peeling)", "लोखंडी चाकूने (Iron knife)", "दगडाने (Stone)", "साल काढत नाहीत (Not peeled)"], ans: 0 },
+                { q: "15. फळे कापण्यासाठी किंवा टोचे मारण्यासाठी लोखंडी साधने का वापरू नयेत? (Why should iron tools NOT be used for cutting or pricking fruits?)", options: ["लोखंडाचा फळातील टॅनिनशी संपर्क होऊन काळा रंग येतो (Iron reacts with fruit tannins causing blackening/discoloration)", "फळे गोड होतात (Fruits become sweet)", "फळे फुगतात (Fruits swell)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "16. ब्लँचिंग केल्यानंतर फळे लगेच थंड पाण्यात का टाकली जातात? (Why are fruits cooled immediately in cold water after blanching?)", options: ["अतिशिजणे (Overcooking) थांबवण्यासाठी आणि नैसर्गिक रंग टिकवण्यासाठी (To stop further cooking and retain natural color)", "फळे गोठवण्यासाठी (To freeze fruits)", "साखर विरघळवण्यासाठी (To dissolve sugar)", "वजन वाढवण्यासाठी (To increase weight)"], ans: 0 },
+                { q: "17. आल्याची (Ginger) कँडी बनवताना आल्याचा तिखटपणा कमी करण्यासाठी काय करतात? (What is done to reduce excessive pungency while making ginger candy?)", options: ["पाण्यात उकळून (Boiling in water 2-3 times and discarding water)", "मीठ लावून वाळवणे (Salting and drying)", "तेलात तळणे (Frying in oil)", "साखर चोळणे (Rubbing sugar)"], ans: 0 },
+                { q: "18. संत्र्याच्या सालीची कँडी (Orange Peel Candy) बनवताना सालीतील कडूपणा कसा काढला जातो? (How is bitterness removed from orange peels while making peel candy?)", options: ["पाण्यात उकळून पाणी फेकून देऊन (Boiling in water multiple times and draining)", "साखरेत ठेवून (Keeping in sugar)", "फ्रीजमध्ये ठेवून (Keeping in fridge)", "उन्हात ठेवून (Keeping in sun)"], ans: 0 },
+                { q: "19. ब्लँचिंगच्या पाण्यात थोडी तुरटी (Alum) टाकण्याचा काय फायदा होतो? (What is the benefit of adding a pinch of alum in blanching water for fruits like amla?)", options: ["फळांचा पांढरा/पिवळसर रंग स्वच्छ राहतो व फळे कडक राहतात (Helps retain bright color and keeps fruit firm)", "फळे काळी पडतात (Fruits turn black)", "फळे विरघळतात (Fruits dissolve)", "चव आंबट होते (Taste becomes sour)"], ans: 0 },
+                { q: "20. फळे धुण्यासाठी पाण्यात किती पीपीएम (ppm) क्लोरीन वापरले जाते? (How much chlorine in ppm is used in wash water for sanitizing fruits?)", options: ["50 – 100 ppm", "5000 ppm", "10000 ppm", "0 ppm"], ans: 0 }
+            ],
+                        "Set 3: Syrup Preparation & TSS": [
+                { q: "21. मुरब्बा बनवताना सुरुवातीला साखरेचा पाक किती ब्रिक्सचा (°Brix) तयार केला जातो? (What is the initial sugar syrup concentration used at the start of preserve making?)", options: ["30° – 40° Brix", "75° – 80° Brix", "5° – 10° Brix", "95° Brix"], ans: 0 },
+                { q: "22. मुरब्बा प्रक्रियेत दररोज पाकाची संहती (TSS) किती टक्क्यांनी वाढवली जाते? (By how much percentage is the syrup concentration increased daily during slow syrup process?)", options: ["दररोज सुमारे 5% ने (About 5% daily until it reaches 70%)", "50% ने (50% daily)", "1% ने (1% daily)", "वाढवली जात नाही (Not increased)"], ans: 0 },
+                { q: "23. मुरब्बा निर्मितीच्या शेवटी पाकाचा अंतिम TSS किती असावा? (What should be the final TSS of syrup at the end of preserve making?)", options: ["68% – 70%", "30% – 35%", "45% – 50%", "90% – 95%"], ans: 0 },
+                { q: "24. पाकाचा TSS (Total Soluble Solids) मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to measure the TSS of sugar syrup?)", options: ["हँड रिफ्रॅक्टोमीटर (Hand Refractometer)", "लॅक्टोमीटर (Lactometer)", "ॲनिमोमीटर (Anemometer)", "बॅरोमीटर (Barometer)"], ans: 0 },
+                { q: "25. रिफ्रॅक्टोमीटरने रीडिंग घेण्यापूर्वी त्याचे कॅलिब्रेशन कशाने केले जाते? (What is used to calibrate/zero-set a hand refractometer before use?)", options: ["डिस्टिल्ड वॉटर - शुद्ध पाणी (Distilled water at 20°C)", "मीठ पाणी (Brine)", "साखरेचा पाक (Sugar syrup)", "तेल (Oil)"], ans: 0 },
+                { q: "26. साखरेचा पाक स्वच्छ व पारदर्शक करण्यासाठी त्यात काय मिसळून मळी काढली जाते? (What clarifying agent is added while boiling sugar syrup to remove scum/impurities?)", options: ["सायट्रिक ॲसिड किंवा थोडे दूध/पाणी (Citric acid or a little milk/water)", "हळद (Turmeric)", "मीठ (Salt)", "व्हिनेगर (Vinegar)"], ans: 0 },
+                { q: "27. पाकाचा TSS ठरवलेल्या पातळीपेक्षा कमी असल्यास तो कसा वाढवला जातो? (How is syrup TSS increased if it is lower than required?)", options: ["अधिक साखर मिसळून व उकळून (By adding calculated sugar and boiling)", "पाणी टाकून (By adding water)", "बर्फ टाकून (By adding ice)", "गाळून (By filtering)"], ans: 0 },
+                { q: "28. पाकाचा TSS खूप जास्त झाल्यास तो कसा कमी केला जातो? (How is syrup TSS adjusted if it becomes too high?)", options: ["थोडे गरम शुद्ध पाणी मिसळून (By adding a small amount of hot potable water)", "अधिक साखर टाकून (By adding more sugar)", "मीठ टाकून (By adding salt)", "वाळवून (By drying)"], ans: 0 },
+                { q: "29. मुरब्बा बनवण्याच्या तीन मुख्य पद्धती कोणत्या आहेत? (What are the three main methods of syrup cooking in preserve making?)", options: ["रॅपिड प्रोसेस, स्लो प्रोसेस आणि व्हॅक्यूम कुकिंग प्रोसेस (Rapid process, Slow process, and Vacuum cooking process)", "फ्रीझिंग, फ्रायिंग आणि बेकिंग (Freezing, Frying, and Baking)", "स्मोकिंग, सॉल्टिंग आणि पिक्लिंग (Smoking, Salting, and Pickling)", "ग्राइंडिंग, मिक्सिंग आणि पॅकिंग (Grinding, Mixing, and Packing)"], ans: 0 },
+                { q: "30. अत्यंत नाजूक फळांसाठी (उदा. स्ट्रॉबेरी) मुरब्बा बनवण्याची सर्वोत्तम पद्धत कोणती? (Which is the best method for making preserves from delicate fruits like strawberries?)", options: ["व्हॅक्यूम कुकिंग प्रोसेस - कमी तापमानाला शिजवणे (Vacuum cooking process at low temperature)", "उच्च तापमानाला उकळणे (High heat open boiling)", "उन्हात वाळवणे (Sun drying)", "भाजणे (Roasting)"], ans: 0 }
+            ],
+            "Set 4: Candy & Crystallized Fruits": [
+                { q: "31. घट्ट साखरेच्या पाकात मुरवलेली फळे पाकातून बाहेर काढून सुकवल्यानंतर तयार होणाऱ्या उत्पादनास काय म्हणतात? (What is the product obtained when fruits impregnated with heavy sugar syrup are drained and dried?)", options: ["फ्रुट कँडी (Fruit Candy)", "स्क्वॅश (Squash)", "प्युरी (Puree)", "केचप (Ketchup)"], ans: 0 },
+                { q: "32. कँडी बनवण्यासाठी अंतिम साखरेचे प्रमाण (TSS) किती टक्के असते? (What is the final sugar concentration / TSS required for making candy?)", options: ["75% (°Brix)", "35%", "50%", "20%"], ans: 0 },
+                { q: "33. फ्रुट कँडीच्या तुकड्यांवर पांढऱ्या साखरेच्या बारीक स्फटिकांचा (Sugar crystals) थर चढवलेल्या उत्पादनास काय म्हणतात? (What is candied fruit coated with fine crystals of pure white sugar called?)", options: ["क्रिस्टलाइज्ड फ्रुट (Crystallized fruit)", "ग्लेझ्ड फ्रुट (Glazed fruit)", "मुरब्बा (Murabba)", "जॅम (Jam)"], ans: 0 },
+                { q: "34. कँडीच्या तुकड्यांवर पातळ व चमकदार साखरेच्या पाकाचा पारदर्शक थर दिल्यास त्यास काय म्हणतात? (What is candied fruit covered with a thin transparent glossy coating of sugar syrup called?)", options: ["ग्लेझ्ड फ्रुट (Glazed fruit)", "पल्प (Pulp)", "ब्राइन फ्रुट (Brined fruit)", "प्युरी (Puree)"], ans: 0 },
+                { q: "35. टूटी-फ्रुटी (Tutti-Frutti) प्रामुख्याने कोणत्या कच्च्या फळापासून बनवली जाते? (From which raw fruit is Tutti-Frutti primarily manufactured?)", options: ["कच्ची पपई (Raw green papaya)", "पिकलेले आंबे (Ripe mangoes)", "द्राक्षे (Grapes)", "केळी (Bananas)"], ans: 0 },
+                { q: "36. कँडी सुकवल्यानंतर त्यामध्ये आर्द्रतेचे (Moisture) प्रमाण किती असले पाहिजे? (What should be the final moisture content in dried fruit candy?)", options: ["15% – 20% पेक्षा कमी (Around 15% - 20% or less, non-sticky)", "60% – 70%", "80% – 90%", "0%"], ans: 0 },
+                { q: "37. क्रिस्टलाइज्ड फ्रुट बनवण्यासाठी कँडीचे तुकडे कशामध्ये घोळवले जातात? (In what are drained candy pieces rolled to make crystallized fruit?)", options: ["बारीक दाणेदार शुद्ध साखरेमध्ये (Finely powdered/granulated white sugar)", "मीठामध्ये (Salt)", "मैद्यामध्ये (Maida)", "हळदीमध्ये (Turmeric)"], ans: 0 },
+                { q: "38. कँडी बनवताना उरलेला साखरेचा पाक कशासाठी पुन्हा वापरता येतो? (How can the leftover sugar syrup from candy making be utilized?)", options: ["पुढील बॅचच्या कँडीसाठी, सरबत किंवा सिरप बनवण्यासाठी (Reused for next candy batch or making syrups/beverages)", "फेकून दिला जातो (Discarded)", "मशीन साफ करण्यासाठी (For cleaning machines)", "काहीच उपयोग नाही (No use)"], ans: 0 },
+                { q: "39. कँडी सुकवताना तापमान खूप जास्त ठेवल्यास काय होते? (What happens if the drying temperature is too high while drying candy?)", options: ["साखर जळते (Caramelization) व कँडी काळी व कडक होते (Sugar caramelizes, turning candy dark and overly hard)", "कँडी पांढरी होते (Candy turns white)", "कँडी गोठते (Candy freezes)", "ओलावा वाढतो (Moisture increases)"], ans: 0 },
+                { q: "40. मुरब्बा आणि कँडी यांतील मुख्य फरक कोणता? (What is the main difference between preserve/murabba and candy?)", options: ["मुरब्बा पाकात बुडवलेला असतो (68% TSS), तर कँडी पाकातून काढून सुकवलेली असते (75% TSS) (Preserve is stored in syrup at 68% TSS, while candy is drained and dried at 75% TSS)", "मुरब्बा खारट असतो (Preserve is salty)", "कँडी पातळ असते (Candy is liquid)", "काहीच फरक नाही (No difference)"], ans: 0 }
+            ],
+                      "Set 5: Fruit Bar / Fruit Leather": [
+                { q: "41. फळांचा गर (Pulp), साखर व सायट्रिक ॲसिड मिसळून पातळ थरात वाळवून तयार केलेल्या चविष्ट उत्पादनास काय म्हणतात? (What is the chewy dried sheet/bar made from fruit pulp, sugar, and citric acid called?)", options: ["फ्रुट बार / फ्रुट लेदर (Fruit bar / Fruit leather)", "स्क्वॅश (Squash)", "वाईन (Wine)", "लोणचे (Pickle)"], ans: 0 },
+                { q: "42. भारतात सर्वात प्रसिद्ध फ्रुट बार कोणता आहे? (Which is the most famous traditional fruit bar in India?)", options: ["मँगो बार / आंबा पोळी / आम पापड (Mango bar / Aam papad)", "लिंबू बार (Lemon bar)", "कांदा बार (Onion bar)", "बटाटा बार (Potato bar)"], ans: 0 },
+                { q: "43. फ्रुट बार बनवण्यासाठी कोणती फळे सर्वाधिक योग्य असतात? (Which types of fruits are most suitable for making fruit bars?)", options: ["जास्त गर असलेली फळे उदा. आंबा, पेरू, केळी, पपई, सफरचंद (Pulpy fruits like mango, guava, banana, papaya, apple)", "फक्त लिंबू व संत्री (Only lemon and orange)", "सुका मेवा (Dry nuts)", "नारळ (Coconut)"], ans: 0 },
+                { q: "44. फ्रुट बार बनवताना ट्रेमध्ये गर ओतण्यापूर्वी ट्रेला कशाचा पातळ थर लावला जातो? (What is lightly smeared on drying trays before pouring fruit pulp for making fruit bars?)", options: ["तूप, तेल किंवा ग्लिसरीन (Ghee, vegetable oil, or glycerin)", "मीठ (Salt)", "पाणी (Water)", "चुना (Lime)"], ans: 0 },
+                { q: "45. ट्रेला तेल किंवा तूप लावण्याचा मुख्य फायदा काय? (What is the purpose of smearing oil/ghee on trays before pouring pulp?)", options: ["वाळल्यानंतर फ्रुट बार ट्रेला न चिकटता सहज निघण्यासाठी (So dried fruit leather peels off easily without sticking to the tray)", "रंग काळा करण्यासाठी (To darken color)", "आंबवण्यासाठी (For fermentation)", "वजन वाढवण्यासाठी (To increase weight)"], ans: 0 },
+                { q: "46. फ्रुट बारचा रंग टिकवण्यासाठी आणि बुरशी रोखण्यासाठी कोणता प्रिझर्व्हेटिव्ह वापरला जातो? (Which preservative is added to fruit pulp to retain color and prevent spoilage during drying?)", options: ["पोटॅशियम मेटाबायसल्फाइट - KMS (Potassium metabisulfite - KMS)", "मीठ (Salt)", "व्हिनेगर (Vinegar)", "हळद (Turmeric)"], ans: 0 },
+                { q: "47. फ्रुट बार सुकवताना ट्रेमधील गराची जाडी साधारणतः किती ठेवली जाते? (What is the typical thickness of fruit pulp spread on trays for drying?)", options: ["3 ते 6 मिमी (3 to 6 mm)", "5 सेंमी (5 cm)", "10 सेंमी (10 cm)", "0.1 मिमी (0.1 mm)"], ans: 0 },
+                { q: "48. तयार फ्रुट बारमध्ये अंतिम आर्द्रता (Moisture content) किती टक्के असते? (What is the final moisture content of a finished fruit bar?)", options: ["15% – 20%", "50% – 60%", "75% – 80%", "1% – 2%"], ans: 0 },
+                { q: "49. कॅबिनेट ड्रायरमध्ये फ्रुट बार सुकवण्यासाठी आदर्श तापमान किती असते? (What is the ideal drying temperature for fruit bars in a cabinet drier?)", options: ["55°C – 60°C", "120°C – 150°C", "10°C – 20°C", "0°C"], ans: 0 },
+                { q: "50. फ्रुट बार पॅकिंगसाठी कोणते आवरण वापरले जाते? (Which packaging material is commonly used to wrap individual fruit bars?)", options: ["बटर पेपर, सेलोफेन किंवा फूड-ग्रेड पॉलीप्रॉपिलीन फिल्म (Butter paper, cellophane, or food-grade PP film)", "वर्तमानपत्र (Newspaper)", "कापड (Cloth)", "लोखंडी डबा (Iron box)"], ans: 0 }
+            ],
+            "Set 6: Drying Machines & Tools": [
+                { q: "51. सूर्यप्रकाशाच्या उष्णतेचा बंदिस्त जागेत वापर करून स्वच्छपणे अन्न सुकवणाऱ्या यंत्रास काय म्हणतात? (Which equipment uses trapped solar energy in an enclosed chamber for hygienic drying?)", options: ["सोलर ड्रायर (Solar drier)", "रेफ्रिजरेटर (Refrigerator)", "ऑटोक्लेव्ह (Autoclave)", "पल्पर (Pulper)"], ans: 0 },
+                { q: "52. खुल्या उन्हात वाळवण्यापेक्षा सोलर ड्रायरचा मुख्य फायदा कोणता? (What is the main advantage of a solar drier over open sun drying?)", options: ["धूळ, माशी, कीटक व पावसापासून संरक्षण आणि जलद वाळवण (Protection from dust, flies, insects, rain, and faster drying)", "वीज बिल जास्त येते (High electricity bill)", "अन्न जळते (Food burns)", "रंग काळा पडतो (Food turns black)"], ans: 0 },
+                { q: "53. कोणत्याही हवामानात (पावसाळ्यातही) नियंत्रित तापमानावर अन्न सुकवण्यासाठी कोणते यंत्र वापरतात? (Which drier is used to dry foods at controlled temperature in any weather condition?)", options: ["कॅबिनेट / ट्रे ड्रायर (Cabinet / Tray drier)", "सोलर ड्रायर (Solar drier)", "ज्यूसर (Juicer)", "सीमर (Seamer)"], ans: 0 },
+                { q: "54. कॅबिनेट ड्रायरमध्ये गरम हवा सर्व ट्रेवर सारखी पसरण्यासाठी काय बसवलेले असते? (What is fitted inside a cabinet drier to circulate hot air uniformly across all trays?)", options: ["ब्लोअर / फॅन (Blower / Exhaust fan)", "पाण्याचा पंप (Water pump)", "कंप्रेसर (Compressor)", "मिक्सर (Mixer)"], ans: 0 },
+                { q: "55. कॅबिनेट ड्रायरमधील ट्रे कोणत्या धातूचे बनलेले असावेत? (Of which material should the trays inside a cabinet drier be made?)", options: ["स्टेनलेस स्टील - SS 304 (Stainless Steel - SS 304)", "गंजणारे लोखंड (Mild steel / rusting iron)", "तांबे (Copper)", "पुठ्ठा (Cardboard)"], ans: 0 },
+                { q: "56. फळे, साखर आणि रसायने (उदा. सायट्रिक ॲसिड, KMS) अचूक मोजण्यासाठी कोणते साधन वापरले जाते? (Which tool is used to accurately weigh fruits, sugar, and preservatives?)", options: ["डिजिटल वेइंग बॅलन्स / तराजू (Digital weighing balance)", "रिफ्रॅक्टोमीटर (Refractometer)", "थर्मामीटर (Thermometer)", "हायड्रोमीटर (Hydrometer)"], ans: 0 },
+                { q: "57. डिजिटल वेइंग बॅलन्स वापरण्यापूर्वी काय तपासणे आवश्यक आहे? (What must be checked before weighing ingredients on a digital weighing balance?)", options: ["मशीन सपाट पृष्ठभागावर ठेवून रीडिंग '0.00' (Tare) सेट करणे (Placed on level surface and zeroed/tared properly)", "मशीन तिरकी ठेवणे (Keeping tilted)", "वजन पाण्यात टाकणे (Submerging in water)", "काहीही तपासू नये (No check needed)"], ans: 0 },
+                { q: "58. रिफ्रॅक्टोमीटर कोणत्या तत्त्वावर कार्य करतो? (On which optical principle does a refractometer work?)", options: ["प्रकाशाचे अपवर्तन (Refraction of light through liquid)", "गुरुत्वाकर्षण (Gravity)", "चुंबकत्व (Magnetism)", "ध्वनी लहरी (Sound waves)"], ans: 0 },
+                { q: "59. रिफ्रॅक्टोमीटर वापरल्यानंतर त्याचा प्रिझम (Prism) कशाने स्वच्छ करावा? (How should the prism of a refractometer be cleaned after use?)", options: ["स्वच्छ ओल्या मऊ कापडाने किंवा टिश्यू पेपरने पुसून कोरडे करावे (Wipe gently with damp soft cloth/tissue and dry)", "सँडपेपरने घासावे (Scrub with sandpaper)", "चाकूने खरवडावे (Scrape with knife)", "तसेच चिकट ठेवावे (Leave sticky)"], ans: 0 },
+                { q: "60. जास्त गरम पाकाचा TSS रिफ्रॅक्टोमीटरवर मोजताना काय काळजी घ्यावी? (What precaution should be taken when measuring TSS of very hot syrup on a refractometer?)", options: ["पाकाचा थेंब थोडा थंड होऊ द्यावा किंवा तापमान सुधारणा (Temperature correction) करावी (Cool the drop slightly or apply temperature correction)", "उकळता पाक प्रिझमवर ओतावा (Pour boiling syrup directly in bulk)", "रिफ्रॅक्टोमीटर पाण्यात बुडवावा (Dip refractometer in syrup)", "काहीही काळजी घेऊ नये (No precaution)"], ans: 0 }
+            ],
+                        "Set 7: Defects & Spoilage": [
+                { q: "61. मुरब्ब्यातील साखरेचा पाक आंबट होणे किंवा त्याला फेस येणे (Fermentation) कशामुळे होते? (What causes fermentation and foaming in preserve/murabba syrup?)", options: ["पाकाचा TSS 68% पेक्षा कमी राहिल्यास यीस्टची वाढ झाल्यामुळे (Yeast growth when syrup TSS falls below 68%)", "साखर जास्त झाल्यामुळे (Excess sugar)", "बाटली बंद ठेवल्यामुळे (Tight sealing)", "थंड जागेत ठेवल्यामुळे (Cool storage)"], ans: 0 },
+                { q: "62. मुरब्बा किंवा कँडीमध्ये साखरेचे कण (Graining / Sugar crystallization) जमा होण्याचे कारण काय? (What causes sugar crystallization/graining in preserve or candy?)", options: ["साखरेचे प्रमाण खूप जास्त होणे किंवा सायट्रिक ॲसिड कमी पडणे (Over-concentration of sugar or insufficient inversion/citric acid)", "पाणी जास्त होणे (Excess water)", "फळे कच्ची असणे (Raw fruits)", "मीठ टाकणे (Adding salt)"], ans: 0 },
+                { q: "63. कँडी चिकट आणि ओलसर (Sticky / Sweating) होण्याचे मुख्य कारण कोणते? (What is the main reason for candy becoming sticky and damp?)", options: ["इनव्हर्ट शुगरचे प्रमाण जास्त होणे किंवा आर्द्रतायुक्त हवेत उघडे ठेवणे (Excess invert sugar or exposure to humid air during storage)", "जास्त सुकवणे (Over-drying)", "साखर कमी असणे (Low sugar)", "थंड जागी ठेवणे (Cool place)"], ans: 0 },
+                { q: "64. मुरब्ब्यातील फळे चिवट व आकसलेली (Shriveled and tough) का होतात? (Why do fruit pieces in preserve become shriveled and tough?)", options: ["सुरुवातीलाच जास्त संहत (घट्ट) पाकात शिजवल्यामुळे (Cooking initially in heavy/concentrated sugar syrup)", "पातळ पाकात शिजवल्यामुळे (Cooking in thin syrup)", "टोचे मारल्यामुळे (Due to pricking)", "ब्लँचिंग केल्यामुळे (Due to blanching)"], ans: 0 },
+                { q: "65. मुरब्बा किंवा फ्रुट बारवर बुरशी (Mold growth) येण्याचे कारण काय? (What causes mold growth on preserve or fruit bar?)", options: ["अपुरे वाळवण (जास्त ओलावा) किंवा ओल्या चमच्याचा वापर (Inadequate drying/high moisture or using wet spoons/unsterilized jars)", "जास्त साखर (Excess sugar)", "हवाबंद पॅकिंग (Airtight packing)", "KMS वापरणे (Using KMS)"], ans: 0 },
+                { q: "66. फ्रुट बार खूप कडक आणि ठिसूळ (Hard and brittle) का होतो? (Why does a fruit bar become too hard and brittle?)", options: ["जास्त वेळ आणि जास्त तापमानाला सुकवल्यामुळे - ओलावा 10% पेक्षा कमी होणे (Over-drying at high temperature, moisture dropping below 10%)", "कमी सुकवल्यामुळे (Under-drying)", "तूप लावल्यामुळे (Smearing ghee)", "साखर न टाकल्यामुळे (No sugar)"], ans: 0 },
+                { q: "67. आवळ्याचा मुरब्बा साठवणुकीत काळपट पडण्याचे मुख्य कारण काय? (What causes browning/darkening of amla murabba during storage?)", options: ["नॉन-एन्झाईमॅटिक ब्राउनिंग (Maillard reaction) आणि लोखंडाचा संपर्क (Non-enzymatic browning and contact with iron/copper)", "फ्रीजमध्ये ठेवणे (Keeping in fridge)", "काचेच्या बरणीत भरणे (Using glass jar)", "साखर टाकणे (Adding sugar)"], ans: 0 },
+                { q: "68. कँडी सुकवताना मऊ राहण्यासाठी पाकात थोडे कोणते घटक मिसळतात? (Which ingredient is sometimes added to syrup to keep candy soft and prevent graining?)", options: ["लिक्विड ग्लुकोज किंवा कॉर्न सिरप (Liquid glucose or corn syrup)", "मीठ (Salt)", "चुना (Lime)", "स्टार्च (Starch)"], ans: 0 },
+                { q: "69. मुरब्ब्यात फळे पाकावर तरंगत राहून वरचा भाग सुका राहिल्यास काय होते? (What happens if fruit pieces float above the syrup level in murabba?)", options: ["वरच्या भागावर बुरशी येते आणि रंग बदलतो (Exposed upper portion develops mold and darkens)", "फळे गोड होतात (Fruits become sweeter)", "पाक वाढतो (Syrup increases)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "70. कँडी पाकातून काढल्यानंतर वाळवण्यापूर्वी गरम पाण्यातून पटकन बुडवून का काढतात? (Why are candied fruits dipped briefly in hot water after draining from heavy syrup before drying?)", options: ["पृष्ठभागावरील जास्तीचा चिकट पाक निघून जाण्यासाठी (To wash off excess surface syrup so candy dries non-sticky)", "साखर काढून टाकण्यासाठी (To remove all sugar)", "कँडी मऊ करण्यासाठी (To soften candy)", "रंग काढण्यासाठी (To remove color)"], ans: 0 }
+            ],
+            "Set 8: Packing & Storage": [
+                { q: "71. मुरब्बा भरण्यासाठी सर्वात योग्य पॅकेजिंग भांडे कोणते? (Which is the most suitable container for packing murabba/preserve?)", options: ["निर्जंतुक रुंद तोंडाच्या काचेच्या बरण्या किंवा फूड-ग्रेड PET जार (Sterilized wide-mouth glass jars or food-grade PET jars)", "साधे लोखंडी डबे (Plain iron tins)", "कागदी पिशवी (Paper bag)", "कापडी पिशवी (Cloth bag)"], ans: 0 },
+                { q: "72. मुरब्बा बरणीत भरताना फळांचे तुकडे पूर्णपणे कशात बुडालेले असले पाहिजेत? (In what must the fruit pieces be completely submerged when packed in a jar?)", options: ["साखरेच्या पाकात (In sugar syrup)", "पाण्यात (In plain water)", "तेलात (In oil)", "हवेत (In air)"], ans: 0 },
+                { q: "73. कँडी आणि क्रिस्टलाइज्ड फ्रुट्स पॅक करण्यासाठी कशा प्रकारचे पॅकेजिंग आवश्यक आहे? (What type of packaging is required for packing candy and crystallized fruits?)", options: ["हवाबंद व आर्द्रता-प्रतिरोधक पाऊच किंवा डबे (Airtight and moisture-barrier pouches/containers)", "सच्छिद्र कागद (Perforated paper)", "उघडे ट्रे (Open trays)", "जाळीदार पिशवी (Mesh bag)"], ans: 0 },
+                { q: "74. गरम मुरब्बा काचेच्या बरणीत भरण्यापूर्वी बरणी कशी असावी? (How should glass jars be prepared before hot-filling murabba?)", options: ["गरम पाण्याने निर्जंतुक करून कोरडी केलेली (Sterilized in hot water and completely dry)", "थंड व ओलसर (Cold and wet)", "बर्फासारखी थंड (Ice cold)", "तेलाने भरलेली (Filled with oil)"], ans: 0 },
+                { q: "75. फ्रुट बार एकमेकांना चिकटू नयेत म्हणून पॅकिंग करताना काय केले जाते? (What is done while packing fruit bars so layers do not stick together?)", options: ["प्रत्येक थरामध्ये बटर पेपर किंवा प्लास्टिक फिल्म ठेवली जाते (Interleaving each layer with butter paper or food-grade film)", "पाणी शिंपडले जाते (Sprinkling water)", "साखर टाकली जाते (Adding raw sugar)", "उन्हात ठेवले जाते (Keeping in sun)"], ans: 0 },
+                { q: "76. मुरब्बा आणि कँडी साठवण्यासाठी खोलीचे वातावरण कसे असावे? (What should be the storage room condition for preserve and candy?)", options: ["थंड, कोरडे आणि हवेशीर (Cool, dry, and well-ventilated)", "ओलसर व गरम (Damp and hot)", "थेट सूर्यप्रकाशात (Direct sunlight)", "बॉयलरजवळ (Near boiler)"], ans: 0 },
+                { q: "77. पॅकिंग मशीनमध्ये पाऊच सील करण्यासाठी कोणते उपकरण वापरले जाते? (Which equipment is used to seal plastic pouches of candy and fruit bar?)", options: ["हीट सीलर / बँड सीलर (Heat sealer / Continuous band sealer)", "रिफ्रॅक्टोमीटर (Refractometer)", "पल्पर (Pulper)", "पीलर (Peeler)"], ans: 0 },
+                { q: "78. पॅकिंग लेबलवर कोणती माहिती छापणे अनिवार्य आहे? (Which information is mandatory on retail food packaging labels?)", options: ["उत्पादनाचे नाव, घटक, निव्वळ वजन, उत्पादन तारीख, एक्सपायरी तारीख आणि FSSAI नंबर (Product name, ingredients, net weight, mfg date, expiry date, FSSAI no.)", "फक्त उत्पादनाचे नाव (Only product name)", "फक्त किंमत (Only price)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "79. मुरब्ब्याची शेल्फ लाईफ (टिकवण क्षमता) सामान्यतः किती असते? (What is the typical shelf life of properly prepared and packed murabba?)", options: ["१२ महिने (१ वर्ष) (About 12 months / 1 year)", "२ दिवस (2 days)", "१ आठवडा (1 week)", "१० वर्षे (10 years)"], ans: 0 },
+                { q: "80. पॅकिंग करताना धातूचे कण तपासण्यासाठी आधुनिक उद्योगात कोणते यंत्र वापरले जाते? (Which machine is used in modern food plants to detect metal contamination in packed products?)", options: ["मेटल डिटेक्टर (Metal detector)", "रिफ्रॅक्टोमीटर (Refractometer)", "हायड्रोमीटर (Hydrometer)", "थर्मामीटर (Thermometer)"], ans: 0 }
+            ],
+                        "Set 9: Hygiene & Safety Precautions": [
+                { q: "81. फळांना टोचे मारताना (Pricking) कोणती सुरक्षा काळजी घेणे अत्यंत आवश्यक आहे? (What safety precaution is essential while pricking fruits manually?)", options: ["बोटांना इजा होऊ नये म्हणून लक्षपूर्वक काम करणे व संरक्षक हातमोजे वापरणे (Work carefully and wear protective gloves to avoid hand/finger injury)", "डोळे बंद करून काम करणे (Working with eyes closed)", "गंजलेला काटा वापरणे (Using rusted fork)", "वेगाने फेकून काम करणे (Working carelessly)"], ans: 0 },
+                { q: "82. उकळता साखरेचा पाक हाताळताना कोणती काळजी घ्यावी? (What safety precaution must be taken while handling boiling sugar syrup?)", options: ["उष्णता-प्रतिरोधक हातमोजे व ॲप्रन घालणे; पाकात पाणी शिंपडू नये (Wear heat-resistant gloves and apron; avoid splashing water into hot syrup)", "हाताने पाक ढवळणे (Stir with bare hands)", "अनवाणी पायाने काम करणे (Work barefoot)", "पातेले तोंडाजवळ धरणे (Hold face close to boiling pan)"], ans: 0 },
+                { q: "83. कॅबिनेट ड्रायरमधून गरम ट्रे बाहेर काढताना काय वापरावे? (What should be used while removing hot trays from a cabinet drier?)", options: ["उष्णता-प्रतिरोधक हातमोजे (Heat-resistant gloves / mittens)", "ओले हात (Wet bare hands)", "कागद (Thin paper)", "प्लास्टिक पिशवी (Plastic bag)"], ans: 0 },
+                { q: "84. कॅबिनेट ड्रायर किंवा इलेक्ट्रिक तराजू वापरताना कोणती विद्युत सुरक्षा पाळावी? (What electrical safety must be followed while operating a cabinet drier or digital balance?)", options: ["ओल्या हातांनी स्विचला स्पर्श करू नये आणि अर्थिंग (Earthing) तपासणे (Do not touch switches with wet hands and ensure proper earthing)", "मशीनवर पाणी ओतणे (Pour water on machine)", "तुटलेल्या वायर्स वापरणे (Use damaged wires)", "स्विच चालू ठेवून दुरुस्ती करणे (Repair while switched on)"], ans: 0 },
+                { q: "85. प्रक्रिया कक्षात वैयक्तिक स्वच्छतेसाठी (Personal Hygiene) काय अनिवार्य आहे? (What is mandatory for personal hygiene in the food processing area?)", options: ["स्वच्छ ॲप्रन, हेअरनेट (टोपी), मास्क आणि हात धुवून सॅनिटाईज करणे (Clean apron, hairnet, mask, and hand washing/sanitizing)", "अंगठ्या व बांगड्या घालणे (Wearing rings and bangles)", "खोकताना तोंडावर हात न ठेवणे (Coughing openly)", "गुटखा/तंबाखू खाणे (Chewing tobacco)"], ans: 0 },
+                { q: "86. उकळत्या साखरेच्या पाकामुळे त्वचा भाजल्यास प्रथम काय प्रथमोपचार करावा? (What is the immediate first aid if boiling sugar syrup burns the skin?)", options: ["भाजलेल्या भागावर १०-१५ मिनिटे थंड स्वच्छ पाणी ओतणे (Pour cool clean running water over the burn for 10-15 minutes)", "बटर किंवा टूथपेस्ट लावणे (Apply butter or toothpaste)", "फोड फोडणे (Pop blisters)", "गरम कपडा बांधणे (Wrap with hot cloth)"], ans: 0 },
+                { q: "87. प्रक्रिया केंद्रातील फरशी कशी ठेवावी जेणेकरून पाक सांडल्यास अपघात होणार नाही? (How should the floor be maintained so spilled syrup does not cause accidents?)", options: ["ताबडतोब गरम पाण्याने धुवून कोरडी व स्वच्छ ठेवणे (Clean spilled syrup immediately with hot water and keep floor dry and non-slippery)", "तसेच चिकट राहू देणे (Leave sticky)", "माती टाकणे (Throw soil)", "तेल टाकणे (Pour oil)"], ans: 0 },
+                { q: "88. रसायने (KMS, सायट्रिक ॲसिड) मोजल्यानंतर कशी ठेवावीत? (How should chemicals like KMS and citric acid be stored after weighing?)", options: ["हवाबंद डब्यात, स्पष्ट लेबल लावून कोरड्या व सुरक्षित जागी (In airtight, clearly labeled containers in a dry, secure place)", "उघड्यावर (Openly)", "पाण्यात भिजवून (Wet)", "फळांच्या टोपलीत (Inside fruit basket)"], ans: 0 },
+                { q: "89. वाळवण्याच्या ट्रेवर माशी किंवा धूळ बसू नये म्हणून काय करावे? (How to prevent flies and dust from settling on drying trays?)", options: ["बंदिस्त कॅबिनेट/सोलर ड्रायर वापरावा किंवा जाळीदार मस्लिन कापडाने झाकावे (Use enclosed cabinet/solar drier or cover with fine muslin cloth)", "उघड्या जमिनीवर ठेवावे (Keep open on ground)", "फॅन बंद ठेवावा (Turn off fan)", "काहीही करू नये (Do nothing)"], ans: 0 },
+                { q: "90. काम संपल्यानंतर सर्व उपकरणे व भांडी कशी ठेवावीत? (How should all tools and utensils be kept after finishing work?)", options: ["गरम पाण्याने व फूड-ग्रेड डिटर्जंटने धुवून, निर्जंतुक करून कोरडी ठेवावीत (Wash with hot water & food-grade detergent, sanitize, and dry)", "तशीच पाक लागलेली ठेवावीत (Leave sticky overnight)", "दुसऱ्या दिवशी धुवावीत (Wash next day)", "मातीने घासावीत (Scrub with mud)"], ans: 0 }
+            ],
+            "Set 10: Revision & NOS Based Questions": [
+                { q: "91. FSSAI मानकांनुसार प्रिझर्व्ह (मुरब्बा) मध्ये फळांचे प्रमाण (Fruit content) किमान किती असावे? (According to FSSAI standards, what should be the minimum fruit content in a preserve?)", options: ["55%", "10%", "25%", "90%"], ans: 0 },
+                { q: "92. FSSAI मानकांनुसार कँडी आणि क्रिस्टलाइज्ड फ्रुट्समध्ये एकूण विद्राव्य घन पदार्थ (TSS) किमान किती असावेत? (According to FSSAI standards, what is the minimum TSS required in candied and crystallized fruits?)", options: ["70% (सामान्यतः 75%)", "30%", "45%", "50%"], ans: 0 },
+                { q: "93. फळांचा गर काढण्यासाठी कोणते यंत्र वापरले जाते? (Which machine is used to extract smooth pulp from fruits for making fruit bars?)", options: ["फ्रुट पल्पर (Fruit pulper)", "डबल सीमर (Double seamer)", "कॅबिनेट ड्रायर (Cabinet drier)", "बॉटल वॉशर (Bottle washer)"], ans: 0 },
+                { q: "94. आवळ्यामध्ये कोणते जीवनसत्त्व मुबलक प्रमाणात असते जे योग्य प्रक्रियेने टिकवून ठेवले जाते? (Which vitamin is abundantly present in Amla and needs to be preserved during processing?)", options: ["जीवनसत्त्व क (Vitamin C / Ascorbic acid)", "जीवनसत्त्व ड (Vitamin D)", "जीवनसत्त्व ब१२ (Vitamin B12)", "जीवनसत्त्व के (Vitamin K)"], ans: 0 },
+                { q: "95. फ्रुट बारला आंबट-गोड चव येण्यासाठी गरात काय मिसळले जाते? (What is added to fruit pulp to give a balanced sweet-sour taste to fruit bars?)", options: ["साखर आणि सायट्रिक ॲसिड (Sugar and citric acid)", "मीठ आणि मिरची (Salt and chili)", "तेल आणि हळद (Oil and turmeric)", "व्हिनेगर आणि सोडा (Vinegar and soda)"], ans: 0 },
+                { q: "96. 'ऑस्मॉसिस' (Osmosis) प्रक्रिया मुरब्बा व कँडी निर्मितीत कशी कार्य करते? (How does osmosis work in preserve and candy preparation?)", options: ["फळातील पाणी बाहेर पडते आणि बाहेरील साखरेचा पाक फळाच्या पेशींमध्ये शोषला जातो (Water moves out of fruit cells and sugar syrup enters into the fruit)", "फळात हवा भरते (Air enters fruit)", "साखर पाण्यात रूपांतरित होते (Sugar turns into water)", "फळ फुटते (Fruit bursts)"], ans: 0 },
+                { q: "97. सोलर ड्रायरमध्ये उष्णता शोषून घेण्यासाठी आतील पृष्ठभाग कोणत्या रंगाचा असतो? (What color is the interior absorber surface of a solar drier to trap maximum heat?)", options: ["काळा रंग (Matte black color)", "पांढरा रंग (White color)", "पिवळा रंग (Yellow color)", "निळा रंग (Blue color)"], ans: 0 },
+                { q: "98. पॅकिंग केलेला माल साठवताना 'FIFO' पद्धतीचा अर्थ काय? (What does the 'FIFO' principle mean while storing packed fruit bars and preserves?)", options: ["प्रथम तयार झालेला माल प्रथम विक्रीस काढणे (First-In, First-Out)", "शेवटी आलेला माल प्रथम काढणे (Last-In, First-Out)", "माल साठवून ठेवणे (Hold forever)", "माल फेकून देणे (Discard stock)"], ans: 0 },
+                { q: "99. मुरब्बा तयार झाला आहे हे तपासण्याची घरगुती किंवा पारंपारिक पद्धत कोणती? (What is the traditional/sheet test to check the end point of sugar syrup in preserve making?)", options: ["एक थेंब बोटांमध्ये घेऊन ताणल्यास १ ते २ तारा (Thread test) तयार होणे (One-thread or two-thread consistency test between fingers)", "पाक पूर्ण काळा होणे (Syrup turning black)", "पाक गोठणे (Syrup freezing)", "पाक वास येणे (Syrup smelling)"], ans: 0 },
+                { q: "100. या पाठाचे मुख्य कौशल्य कोड (NOS Codes) कोणते आहेत? (What are the NOS codes for this module?)", options: ["FIC/N0202 आणि FIC/N0122", "FIC/N9408 आणि FIC/N0204", "SSC/N0501", "AGR/N1102"], ans: 0 }
+            ]
+        };
+                  let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

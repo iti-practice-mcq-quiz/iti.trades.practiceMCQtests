@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 8 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 8</h1>
+        <p>Prepare, dry & store fruits and vegetables and determine moisture content</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const chSets = {
+                    "Set 1: Basics of Drying & Hygiene Standards (1-10)": [
+                { q: "'निर्जलीकरण / वाळवणे' (Drying / Dehydration) म्हणजे नेमके काय? / What is 'Drying / Dehydration' of fruits and vegetables?", options: ["फळे आणि भाज्यांमधील पाण्याचे प्रमाण नियंत्रित पद्धतीने काढून टाकून त्यांची टिकवणक्षमता वाढवणे / Controlled removal of moisture from fruits and vegetables to extend their shelf life", "फळांमध्ये जास्त पाणी भरणे / Adding excess water to fruits", "फळे गोठवून बर्फ बनवणे / Freezing fruits into ice", "फळे तेलात तळणे / Deep frying fruits in oil"], ans: 0 },
+                { q: "'सन ड्रायिंग' (Sun Drying) आणि 'डिहायड्रेशन' (Dehydration) यांतील मुख्य फरक कोणता? / What is the main difference between 'Sun Drying' and 'Dehydration'?", options: ["सन ड्रायिंग नैसर्गिक सूर्यप्रकाशात होते (तापमानावर नियंत्रण नसते), तर डिहायड्रेशन कृत्रिम उष्णतेने नियंत्रित तापमान व आर्द्रतेत केले जाते / Sun drying uses natural sunlight without temperature control, while dehydration uses artificial heat under controlled temperature and humidity", "सन ड्रायिंग अंधारात होते / Sun drying happens in dark", "डिहायड्रेशन पाण्यात होते / Dehydration happens in water", "दोन्ही एकच आहेत / Both are identical"], ans: 0 },
+                { q: "फळे व भाज्या वाळवण्याची प्रक्रिया सुरू करण्यापूर्वी कोणती स्वच्छता काळजी (Hygiene standard) पाळणे अनिवार्य आहे? / Which hygiene standard is mandatory before starting the drying of fruits and vegetables?", options: ["अ‍ॅप्रन, हेअरनेट व हातमोजे परिधान करणे आणि सर्व ट्रे, चाकू व उपकरणे स्वच्छ व निर्जंतुक ठेवणे / Wearing apron, hairnet, and gloves, and keeping all trays, knives, and equipment clean and sanitized", "फक्त हाथ पुसून काम करणे / Just wiping hands", "अस्वच्छ ट्रे वापरणे / Using dirty trays", "केसांना मोकळे सोडणे / Leaving hair loose"], ans: 0 },
+                { q: "वाळवण्यासाठी (Drying) फळे व भाज्या निवडताना कोणता निकष महत्त्वाचा असतो? / Which criterion is important when selecting fruits and vegetables for drying?", options: ["ताजी, पूर्ण पक्व (अतिपिकलेली नसलेली), कीडमुक्त आणि जास्त घन पदार्थ (High solid content) असलेली फळे व भाज्या / Fresh, mature (not over-ripe), pest-free produce with high solid content", "कुजलेली व बुरशी लागलेली फळे / Rotten and moldy fruits", "अतिपिकलेला लगदा / Over-ripe mushy fruits", "खूप जुन्या व निब्बर भाज्या / Very old fibrous vegetables"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या फळे व भाज्या वाळवून साठवण्यासाठी अत्यंत लोकप्रिय आहेत? / Which of the following fruits and vegetables are most commonly dried for preservation?", options: ["द्राक्षे (मनुका), अंजीर, आंबा, केळी, कांदा, लसूण, बटाटा, गाजर आणि मेथी / Grapes (raisins), figs, mango, banana, onion, garlic, potato, carrot, and fenugreek leaves", "कलिंगड / Watermelon", "काकडी / Cucumber", "स्ट्रॉबेरी ज्यूस / Strawberry juice"], ans: 0 },
+                { q: "अन्नपदार्थांतील पाण्याचे प्रमाण कमी केल्यास सूक्ष्मजीवांची वाढ का थांबते? / Why does reducing moisture content in food stop microbial growth?", options: ["सूक्ष्मजीवांच्या वाढीसाठी आणि एन्झाईम्सच्या कार्यासाठी आवश्यक असलेले मुक्त पाणी (Water Activity) उपलब्ध राहत नाही / Free water (Water Activity) required for microbial growth and enzyme activity becomes unavailable", "अन्न गोठते / Food freezes", "अन्न आंबट होते / Food turns sour", "अन्नात मीठ तयार होते / Salt forms in food"], ans: 0 },
+                { q: "'वॉटर ॲक्टिव्हिटी' (Water Activity - aw) म्हणजे काय? / What is 'Water Activity' (aw)?", options: ["अन्नपदार्थातील सूक्ष्मजीवांच्या वाढीसाठी उपलब्ध असलेल्या मुक्त पाण्याचे प्रमाण / The amount of unbound/free water in food available for microbial growth", "अन्नाचे एकूण वजन / Total weight of food", "पाण्याचे तापमान / Temperature of water", "पाण्याची चव / Taste of water"], ans: 0 },
+                { q: "वाळवलेल्या फळे आणि भाज्यांचे मुख्य फायदे कोणते आहेत? / What are the main benefits of dried fruits and vegetables?", options: ["वजन आणि आकारमान खूप कमी होते (वाहतूक व साठवणूक सोपी होते) आणि रेफ्रिजरेशनशिवाय दीर्घकाळ टिकतात / Weight and volume are greatly reduced (easy transport/storage) and they last long without refrigeration", "वजन दुप्पट होते / Weight doubles", "किंमत शून्य होते / Cost becomes zero", "रंग नेहमी काळा होतो / Color always turns black"], ans: 0 },
+                { q: "पालेभाज्या वाळवण्यापूर्वी निवडताना कोणत्या प्रकारची पाने काढून टाकावीत? / Which leaves should be discarded while sorting leafy vegetables before drying?", options: ["पिवळी पडलेली, सुकलेली, कुजलेली पाने आणि जाड देठ / Yellowed, wilted, rotten leaves, and thick woody stems", "हिरवी कोवळी पाने / Green tender leaves", "ताजी पाने / Fresh leaves", "सर्व पाने / All leaves"], ans: 0 },
+                { q: "वाळवण्यासाठी निवडलेली फळे व भाज्या स्वच्छ पाण्याने धुण्याचा मुख्य उद्देश काय असतो? / What is the main purpose of washing fruits and vegetables before drying?", options: ["माती, धूळ, कीटकनाशकांचे अवशेष आणि पृष्ठभागावरील सूक्ष्मजीव काढून टाकणे / Removing soil, dust, pesticide residues, and surface microorganisms", "वजन वाढवणे / Increasing weight", "साल कठीण करणे / Hardening skin", "गोडवा कमी करणे / Reducing sweetness"], ans: 0 }
+            ],
+                        "Set 2: Preparation & Pre-treatments for Drying (11-20)": [
+                { q: "फळे व भाज्या वाळवण्यापूर्वी त्यांचे एकसमान आकाराचे पातळ काप (Uniform Slicing / Dicing) करणे का आवश्यक असते? / Why is uniform slicing or dicing necessary before drying fruits and vegetables?", options: ["सर्व तुकडे एकाच वेळी आणि एकसमान वाळावेत (काही कच्चे आणि काही करपलेले राहू नयेत) म्हणून / So that all pieces dry evenly at the same rate without some remaining wet and others over-drying", "फक्त दिसायला छान दिसावे म्हणून / Only for good looks", "वजन कमी करण्यासाठी / To reduce weight", "चाकू तपासण्यासाठी / To test knife"], ans: 0 },
+                { q: "भाज्या वाळवण्यापूर्वी केली जाणारी 'ब्लँचिंग' (Blanching) प्रक्रिया म्हणजे काय? / What is 'Blanching' performed on vegetables before drying?", options: ["भाज्यांचे तुकडे उकळत्या पाण्यात किंवा वाफेत २ ते ५ मिनिटे बुडवून लगेच थंड पाण्यात थंड करणे / Dipping vegetable pieces in boiling water or steam for 2–5 minutes and immediately cooling in cold water", "भाज्या तेलात तळणे / Frying vegetables in oil", "भाज्या डीप फ्रीझ करणे / Deep freezing vegetables", "भाज्या मीठ लावून ठेवणे / Salting vegetables"], ans: 0 },
+                { q: "भाज्या वाळवण्यापूर्वी 'ब्लँचिंग' (Blanching) करण्याचे मुख्य फायदे कोणते? / What are the main benefits of blanching vegetables before drying?", options: ["एन्झाईम्स निष्क्रिय होतात, नैसर्गिक हिरवा/केशरी रंग टिकून राहतो, सूक्ष्मजीव कमी होतात आणि वाळण्याचा व पुन्हा शिजण्याचा वेळ कमी होतो / Inactivates enzymes, preserves natural color, reduces microbes, and speeds up drying and rehydration", "भाज्या पूर्ण शिजून लगदा होतात / Vegetables turn into mush", "भाज्या काळ्या पडतात / Vegetables turn black", "सर्व जीवनसत्त्वे नष्ट होतात / All vitamins are destroyed"], ans: 0 },
+                { q: "बटाटा, सफरचंद किंवा केळीचे काप वाळवताना तपकिरी पडू नयेत (Browning टाळण्यासाठी) कोणती पूर्वप्रक्रिया केली जाते? / Which pre-treatment is done on potato, apple, or banana slices to prevent browning during drying?", options: ["सल्फरिंग / पोटॅशियम मेटाबायसल्फाईट (KMS) द्रावणात बुडवणे किंवा सायट्रिक ॲसिड / लिंबाच्या रसात बुडवणे / Sulfuring / dipping in Potassium Metabisulphite (KMS) solution or Citric Acid / lemon juice", "उघड्या हवेत तासभर ठेवणे / Leaving uncovered in air", "गरम तेलात बुडवणे / Dipping in hot oil", "मातीत ठेवणे / Keeping in soil"], ans: 0 },
+                { q: "'सल्फरिंग' (Sulfuring) आणि 'सल्फायटिंग' (Sulfiting) यांतील फरक काय आहे? / What is the difference between 'Sulfuring' and 'Sulfiting'?", options: ["सल्फरिंगमध्ये जळत्या गंधकाच्या (Sulfur) धुराची प्रक्रिया देतात, तर सल्फायटिंगमध्ये KMS किंवा सोडियम मेटाबायसल्फाईटच्या पाण्याच्या द्रावणात तुकडे बुडवतात / Sulfuring exposes produce to burning sulfur fumes, while sulfiting dips pieces in an aqueous solution of KMS or sodium metabisulphite", "दोन्ही पाण्यात होतात / Both happen in water", "सल्फरिंग थंड हवेत होते / Sulfuring happens in cold air", "काहीच फरक नाही / No difference"], ans: 0 },
+                { q: "द्राक्षांपासून मनुका (Raisins) बनवताना द्राक्षे उकळत्या कॉस्टिक सोडा (NaOH - 0.3% ते 0.5%) द्रावणात काही सेकंद का बुडवतात? / Why are grapes dipped briefly in boiling dilute caustic soda (0.3–0.5% NaOH) solution before drying into raisins?", options: ["सालीवरील मेणाचा थर निघून जातो आणि सालीवर सूक्ष्म भेगा (Checking) पडून पाणी लवकर बाष्पीभवन होते / Removes waxy bloom and creates tiny cracks (checking) on the skin for faster moisture evaporation", "द्राक्षे गोड करण्यासाठी / To sweeten grapes", "द्राक्षे काळी करण्यासाठी / To blacken grapes", "द्राक्षे गोठवण्यासाठी / To freeze grapes"], ans: 0 },
+                { q: "'ऑस्मोटिक डिहायड्रेशन' (Osmotic Dehydration) म्हणजे काय? / What is 'Osmotic Dehydration'?", options: ["फळांचे तुकडे साखरेच्या घट्ट पाकात (किंवा भाज्या मिठाच्या द्रावणात) बुडवून त्यातील ५०% पर्यंत पाणी बाहेर काढणे / Immersing fruit pieces in concentrated sugar syrup (or vegetables in brine) to remove up to 50% moisture before final drying", "फक्त उन्हात वाळवणे / Only sun drying", "वाफेवर शिजवणे / Steaming", "बर्फात ठेवणे / Keeping in ice"], ans: 0 },
+                { q: "अननस, आंबा किंवा पपईचे कॅन्डीसारखे मऊ वाळवलेले तुकडे बनवण्यासाठी कोणती पद्धत उत्तम ठरते? / Which method is best for making soft, candy-like dried slices of pineapple, mango, or papaya?", options: ["ऑस्मोटिक डिहायड्रेशन आणि त्यानंतर कॅबिनेट ड्रायिंग / Osmotic dehydration followed by cabinet drying", "थेट उघड्या जमिनीवर वाळवणे / Drying directly on open ground", "डीप फ्रीझिंग / Deep freezing", "फक्त मीठ लावणे / Only salting"], ans: 0 },
+                { q: "कांदा आणि लसूण वाळवण्यापूर्वी ब्लँचिंग का केले जात नाही? / Why are onions and garlic NOT blanched before drying?", options: ["ब्लँचिंग केल्यास त्यांचा तीव्र नैसर्गिक सुगंध आणि चव (Pungency / Volatile oils) नष्ट होते / Blanching destroys their characteristic pungent aroma and volatile flavoring compounds", "ते पाण्यात विरघळतात / They dissolve in water", "ते निळे होतात / They turn blue", "काहीच कारण नाही / No reason"], ans: 0 },
+                { q: "सफरचंद किंवा बटाट्याचे काप तयार केल्यानंतर ते लगेच पाण्यात किंवा अँटी-ब्राउनिंग द्रावणात का टाकले जातात? / Why are sliced apples or potatoes immediately placed in water or anti-browning solution after cutting?", options: ["हवेतील ऑक्सिजनशी संपर्क येऊन होणारे एन्झायमॅटिक ब्राउनिंग (काळे पडणे) रोखण्यासाठी / To prevent enzymatic browning caused by exposure to atmospheric oxygen", "त्यांना भिजवण्यासाठी / To soak them", "वजन वाढवण्यासाठी / To increase weight", "साखर विरघळवण्यासाठी / To dissolve sugar"], ans: 0 }
+            ],
+                       "Set 3: Drying Methods (Sun, Solar & Cabinet Drying) (21-30)": [
+                { q: "'सन ड्रायिंग' (Sun Drying) पद्धतीसाठी कोणत्या हवामानाची आवश्यकता असते? / What weather conditions are required for the 'Sun Drying' method?", options: ["प्रखर सूर्यप्रकाश, उच्च तापमान (35°C पेक्षा जास्त) आणि कमी सापेक्ष आर्द्रता (कोरडे हवामान) / Bright sunshine, high temperature (above 35°C), and low relative humidity (dry weather)", "पावसाळी व ढगाळ हवामान / Rainy and cloudy weather", "कडाक्याची थंडी / Severe winter cold", "रात्रीची वेळ / Night time"], ans: 0 },
+                { q: "पारंपारिक 'सन ड्रायिंग' (उघड्यावर सूर्यप्रकाशात वाळवणे) पद्धतीचे मुख्य तोटे कोणते आहेत? / What are the main disadvantages of traditional open 'Sun Drying'?", options: ["धूळ, माती, कीटक, पक्षी यांचा संसर्ग होतो, पावसामुळे माल खराब होऊ शकतो आणि वाळण्यास जास्त दिवस लागतात / Contamination from dust, dirt, insects, and birds; risk of rain spoilage; and slower drying time", "वीज बिल खूप येते / Very high electricity bill", "महागड्या मशीन लागतात / Requires expensive machines", "काहीच तोटे नाहीत / No disadvantages"], ans: 0 },
+                { q: "'सोलर ड्रायर' (Solar Dryer) कसे कार्य करतो? / How does a 'Solar Dryer' work?", options: ["बंद पारदर्शक काचेच्या किंवा पॉलीथिनच्या चेंबरमध्ये सूर्याची उष्णता साठवून (Greenhouse effect) गरम हवेच्या प्रवाहाने अन्न स्वच्छ व वेगाने वाळवले जाते / Traps solar heat inside an enclosed transparent chamber (greenhouse effect) to dry food hygienically and faster via warm airflow", "विजेच्या हीटरवर चालतो / Runs on electric heater", "बर्फ तयार करतो / Makes ice", "कोळशावर चालतो / Runs on coal"], ans: 0 },
+                { q: "उघड्या सन ड्रायिंगपेक्षा 'सोलर ड्रायिंग' (Solar Drying) का श्रेष्ठ मानले जाते? / Why is 'Solar Drying' superior to open Sun Drying?", options: ["धूळ, कीटक आणि पावसापासून अन्न सुरक्षित राहते, तापमान जास्त मिळाल्याने माल लवकर वाळतो आणि नैसर्गिक रंग व जीवनसत्त्वे चांगली टिकतात / Protects food from dust, insects, and rain; achieves higher temperature for faster drying; and retains better color and vitamins", "अन्न कच्चे राहते / Food stays raw", "सूर्यप्रकाशाची गरज नसते / Does not need sunlight", "रात्रीही वाळवते / Dries at night too"], ans: 0 },
+                { q: "'कॅबिनेट ड्रायर' (Cabinet Dryer / Tray Dryer) म्हणजे काय? / What is a 'Cabinet Dryer' (Tray Dryer)?", options: ["बंद इन्सुलेटेड चेंबरमध्ये जाळीदार ट्रेवर फळे-भाज्या ठेवून विजेच्या किंवा वाफेच्या हीटरने व पंख्याच्या साहाय्याने नियंत्रित तापमानाला वाळवणारे यंत्र / An insulated enclosed chamber with perforated trays where produce is dried using controlled heated air circulated by a blower/fan", "कपडे ठेवण्याचे कपाट / Clothes cupboard", "कोल्ड स्टोरेज / Cold storage", "ज्यूस एक्सट्रॅक्टर / Juice extractor"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमध्ये गरम हवा एकसमान फिरवण्यासाठी कोणता भाग बसवलेला असतो? / Which component inside a Cabinet Dryer ensures uniform circulation of hot air over all trays?", options: ["ब्लोअर / एअर सर्क्युलेशन फॅन (Blower / Air Circulation Fan) / Blower / Air Circulation Fan", "वॉटर पंप / Water pump", "कॉम्प्रेसर / Compressor", "ग्राइंडर / Grinder"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमध्ये फळे व भाज्या वाळवण्यासाठी सामान्यतः किती तापमान ठेवले जाते? / What is the usual temperature range maintained in a Cabinet Dryer for drying fruits and vegetables?", options: ["55°C ते 65°C (सुरुवातीला थोडे जास्त व शेवटी 55°C च्या आसपास) / 55°C to 65°C", "150°C ते 200°C / 150°C to 200°C", "10°C ते 15°C / 10°C to 15°C", "0°C / 0°C"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमध्ये ट्रे (Trays) कोणत्या धातूचे असावेत? / Which material is best for trays inside a Cabinet Dryer?", options: ["फूड-ग्रेड स्टेनलेस स्टील (SS) जाळीदार ट्रे (तांबे किंवा लोखंडाचे ट्रे वापरू नयेत) / Food-grade Stainless Steel (SS) perforated trays (avoid copper or iron trays)", "गंजलेले लोखंडी पत्रे / Rusted iron sheets", "तांब्याचे ट्रे / Copper trays", "वर्तमानपत्राचे पुठ्ठे / Newspaper cardboards"], ans: 0 },
+                { q: "'केस हार्डनिंग' (Case Hardening) म्हणजे काय आणि ते कशामुळे होते? / What is 'Case Hardening' during drying and what causes it?", options: ["सुरुवातीला तापमान खूप जास्त ठेवल्याने पदार्थाचा बाहेरील पृष्ठभाग कठीण व कोरडा होऊन आतील ओलावा आतच अडकून राहणे / High initial drying temperature hardens the outer skin, trapping moisture inside the food piece", "पदार्थ पूर्ण वाळून कुरकुरीत होणे / Food drying completely crisp", "पदार्थ गोठणे / Food freezing", "पदार्थ वितळणे / Food melting"], ans: 0 },
+                { q: "'फ्रीझ ड्रायिंग' (Freeze Drying / Lyophilization) पद्धतीत अन्न कसे वाळवले जाते? / How is food dried in 'Freeze Drying' (Lyophilization)?", options: ["अन्न प्रथम गोठवून नंतर उच्च निर्वात पोकळीत (Vacuum) बर्फाचे थेट वाफेत रूपांतर (Sublimation) करून / Food is first frozen and then ice is converted directly into vapor under high vacuum (Sublimation)", "कडक उन्हात वाळवून / Drying in hot sun", "तेलात तळून / Frying in oil", "वाफेवर शिजवून / Steaming"], ans: 0 }
+            ],
+                        "Set 4: Moisture Determination & Calculations (31-40)": [
+                { q: "वाळवलेल्या फळांमध्ये (Dried Fruits) सुरक्षित साठवणुकीसाठी ओलाव्याचे प्रमाण (Moisture Content) साधारण किती टक्के असावे? / What should be the safe final moisture content in dried fruits for storage?", options: ["सुमारे १५% ते २०% / Around 15% to 20%", "५०% ते ६०% / 50% to 60%", "८०% / 80%", "०% / 0%"], ans: 0 },
+                { q: "वाळवलेल्या भाज्यांमध्ये (Dehydrated Vegetables) सुरक्षित साठवणुकीसाठी ओलाव्याचे प्रमाण किती टक्क्यांपेक्षा कमी असावे? / What should be the safe final moisture content in dehydrated vegetables?", options: ["५% ते ८% (कमाल ८% पेक्षा कमी) / 5% to 8% (below 8%)", "२५% ते ३०% / 25% to 30%", "५०% / 50%", "७५% / 75%"], ans: 0 },
+                { q: "अन्नपदार्थातील ओलावा (Moisture Content %) मोजण्याची मानक प्रयोगशाळा पद्धत कोणती? / What is the standard laboratory method for determining Moisture Content % in food?", options: ["हॉट एअर ओव्हन पद्धत (Hot Air Oven Drying Method — 100–105°C ला स्थिर वजन येईपर्यंत वाळवून) / Hot Air Oven Drying Method (drying at 100–105°C until constant weight)", "रिफ्रॅक्टोमीटर पद्धत / Refractometer method", "टायट्रेशन पद्धत / Titration method", "लॅक्टोमीटर पद्धत / Lactometer method"], ans: 0 },
+                { q: "ओव्हन पद्धतीने ओलावा मोजताना गरम डिश (Petri dish / Moisture dish) ओव्हनमधून बाहेर काढल्यानंतर वजन करण्यापूर्वी कोठे थंड केली जाते? / Where is a hot moisture dish cooled before weighing after removing it from the Hot Air Oven?", options: ["डेसिकेटरमध्ये (Desiccator — जेणेकरून बाहेरील हवेतील ओलावा शोषला जाऊ नये) / Inside a Desiccator (to prevent absorption of atmospheric moisture during cooling)", "उघड्या टेबलावर / On an open table", "पाण्याच्या भांड्यात / In a water bowl", "पंख्याखाली / Under a fan"], ans: 0 },
+                { q: "डेसिकेटरमध्ये (Desiccator) हवेतील ओलावा शोषून घेण्यासाठी कोणता पदार्थ ठेवलेला असतो? / Which desiccant material is placed inside a Desiccator to absorb moisture?", options: ["सिलिका जेल (Silica Gel) किंवा निर्जल कॅल्शियम क्लोराईड / Silica Gel or Anhydrous Calcium Chloride", "मीठ / Common salt", "साखर / Sugar", "वाळू / Sand"], ans: 0 },
+                { q: "ओलावा टक्केवारी (Moisture Content %) काढण्याचे अचूक सूत्र कोणते आहे? / What is the correct formula to calculate Moisture Content %?", options: ["[(सुरुवातीचे वजन − वाळवल्यानंतरचे वजन) ÷ सुरुवातीचे वजन] × 100 / [(Initial Weight − Final Dry Weight) ÷ Initial Weight] × 100", "(वाळवल्यानंतरचे वजन ÷ सुरुवातीचे वजन) × 100 / (Final Weight ÷ Initial Weight) × 100", "सुरुवातीचे वजन + अंतिम वजन / Initial Weight + Final Weight", "काहीच नाही / None"], ans: 0 },
+                { q: "जर १० ग्रॅम नमुना ओव्हनमध्ये वाळवल्यानंतर त्याचे वजन २ ग्रॅम राहिले, तर त्या नमुन्यात किती टक्के ओलावा होता? (Calculation) / If a 10 g sample weighs 2 g after oven drying, what was its Moisture Content %?", options: ["80% [(10 - 2) ÷ 10 × 100 = 80%] / 80%", "20% / 20%", "8% / 8%", "50% / 50%"], ans: 0 },
+                { q: "जर वाळवलेल्या भाज्यांच्या ५ ग्रॅम नमुन्याचे ओव्हनमध्ये पूर्ण वाळवल्यानंतर वजन ४.७ ग्रॅम आले, तर त्यात किती टक्के ओलावा आहे? / If a 5 g sample of dehydrated vegetable weighs 4.7 g after complete oven drying, what is its moisture percentage?", options: ["6% [(5.0 - 4.7) ÷ 5.0 × 100 = 0.3 ÷ 5 × 100 = 6%] / 6%", "3% / 3%", "94% / 94%", "15% / 15%"], ans: 0 },
+                { q: "झटपट ओलावा मोजण्यासाठी उद्योगांमध्ये कोणते आधुनिक उपकरण वापरले जाते? / Which modern instrument is used in food industries for rapid moisture determination?", options: ["इन्फ्रारेड / हॅलोजन मॉइश्चर ॲनालायझर (Infrared / Halogen Moisture Analyzer) / Infrared / Halogen Moisture Analyzer", "बॅरोमीटर / Barometer", "थर्मामीटर / Thermometer", "पीएच मीटर / pH meter"], ans: 0 },
+                { q: "'ड्रायिंग रेशो' (Drying Ratio) म्हणजे काय? / What is 'Drying Ratio'?", options: ["तयार झालेल्या वाळलेल्या उत्पादनाच्या तुलनेत लागलेल्या ताज्या कच्च्या मालाचे गुणोत्तर (उदा. 10:1 म्हणजे १० किलो ताज्या मालापासून १ किलो सुका माल) / The ratio of weight of fresh raw material entering the dryer to the weight of dried product obtained (e.g., 10:1)", "पाण्याची किंमत / Price of water", "विजेचा वापर / Electricity usage", "मशीनचा वेग / Machine speed"], ans: 0 }
+            ],
+                        "Set 5: Packaging & Storage of Dried Produce (41-50)": [
+                { q: "वाळवलेले फळे व भाज्या पॅक करण्यापूर्वी कोणती महत्त्वाची प्रक्रिया केली जाते? (Conditioning / Equilibration) / What important step is done after drying and before final packing of dried fruits?", options: ["कंडिशनिंग (Conditioning) आणि थंड करणे — सर्व तुकड्यांतील ओलावा एकसमान होण्यासाठी मोठ्या डब्यात काही दिवस ठेवून थंड करणे / Conditioning and cooling — holding in bulk bins so residual moisture equalizes among all pieces", "गरम असतानाच प्लॅस्टिक पिशवीत सील करणे / Sealing in plastic while piping hot", "पाण्यात भिजवणे / Soaking in water", "उन्हात टाकणे / Leaving in sun"], ans: 0 },
+                { q: "गरम वाळवलेले पदार्थ थेट पॅकेजिंग पिशवीत भरल्यास काय नुकसान होते? / What happens if hot dried food is packed directly into sealed pouches without cooling?", options: ["आतील उष्णतेमुळे पिशवीच्या आत वाफ (Condensation) जमा होते आणि उत्पादनाला बुरशी लागते / Heat causes moisture condensation inside the pouch, leading to mold growth", "पिशवी थंड होते / Pouch cools down", "रंग चमकदार होतो / Color brightens", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "वाळवलेल्या फळे आणि भाज्यांच्या पॅकेजिंगसाठी कोणते मटेरियल सर्वात योग्य असते? / Which packaging material is best suited for dried fruits and vegetables?", options: ["ओलावा व हवा न जाऊ देणारे लॅमिनेटेड फॉइल पाऊच (Aluminium foil laminate / HDPE / Metalized polyester pouches) / Moisture-barrier laminated foil pouches (Aluminium foil laminate / HDPE / Metalized polyester)", "साधे वर्तमानपत्र / Plain newspaper", "छिद्रे असलेल्या जाळीदार पिशव्या / Perforated mesh bags", "ओले कापड / Wet cloth"], ans: 0 },
+                { q: "वाळवलेल्या बटाटा चिप्स किंवा कांदा पावडरसारख्या नाजूक उत्पादनांसाठी पॅकेजिंगमध्ये कोणता वायू भरला जातो? (Nitrogen Flushing) / Which gas is flushed into packages of crispy dried products or powders to prevent rancidity and crushing?", options: ["नायट्रोजन वायू (Nitrogen Gas - N2) / Nitrogen Gas (N2)", "ऑक्सिजन वायू (O2) / Oxygen Gas (O2)", "कार्बन मोनॉक्साइड / Carbon monoxide", "अमोनिया / Ammonia"], ans: 0 },
+                { q: "वाळवलेले अन्नपदार्थ कोठे आणि कसे साठवावेत? / Where and how should packaged dried fruits and vegetables be stored?", options: ["थंड, कोरड्या, अंधाऱ्या (थेट सूर्यप्रकाश नसलेल्या) आणि कीटकमुक्त गोदामात / In a cool, dry, dark (away from direct sunlight), and pest-free warehouse", "ओलसर भिंतीजवळ / Near damp walls", "कडक उन्हात / In direct sunlight", "उघड्यावर जमिनीवर / Uncovered on floor"], ans: 0 },
+                { q: "वाळवलेल्या भाज्यांवर थेट सूर्यप्रकाश पडल्यास काय परिणाम होतो? / What happens if dried vegetables are exposed to direct sunlight during storage?", options: ["त्यांचा नैसर्गिक रंग उडून जातो (Bleaching) आणि जीवनसत्त्वे 'अ' व 'क' नष्ट होतात / Their natural color fades/bleaches and Vitamins A and C are destroyed", "त्या अधिक ताज्या होतात / They become fresher", "त्या गोड होतात / They become sweet", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "वाळवलेल्या पदार्थांमध्ये कीड किंवा अळ्या होऊ नयेत म्हणून मोठ्या गोदामांमध्ये कोणती प्रक्रिया करतात? / Which process is used in commercial warehouses to prevent insect infestation in stored dried produce?", options: ["फ्युमिगेशन (Fumigation) किंवा हर्मेटिक (हवाबंद) साठवणूक / Fumigation or Hermetic (airtight) storage", "पाणी शिंपडणे / Sprinkling water", "उघडे ठेवणे / Keeping uncovered", "साखर टाकणे / Adding sugar"], ans: 0 },
+                { q: "वाळवलेले पदार्थ वापरण्यापूर्वी पुन्हा पाण्यात भिजवून मूळ मऊ स्वरूपात आणण्याच्या क्रियेला काय म्हणतात? / What is the process of soaking dried foods in water before cooking to restore their original texture called?", options: ["रीहायड्रेशन / रीकन्स्टिट्यूशन (Rehydration / Reconstitution) / Rehydration / Reconstitution", "डिहायड्रेशन / Dehydration", "पाश्चरायझेशन / Pasteurization", "फर्मेंटेशन / Fermentation"], ans: 0 },
+                { q: "'रीहायड्रेशन रेशो' (Rehydration Ratio) म्हणजे काय? / What is 'Rehydration Ratio'?", options: ["रीहायड्रेट (भिजवल्यानंतर) झालेल्या उत्पादनाचे वजन आणि वाळवलेल्या उत्पादनाचे सुरुवातीचे वजन यांचे गुणोत्तर / The ratio of weight of rehydrated (soaked) product to the initial weight of dried product", "साखरेचे प्रमाण / Sugar percentage", "तेलाचे प्रमाण / Oil percentage", "विजेचे बिल / Electricity bill"], ans: 0 },
+                { q: "वाळवलेल्या फळे व भाज्यांच्या पॅकेटवर लेबलिंग करताना कोणती माहिती आवश्यक असते? / Which information is essential on the label of dried fruits and vegetables?", options: ["उत्पादनाचे नाव, निव्वळ वजन, पॅकिंग तारीख, बेस्ट बिफोर तारीख, परिरक्षक माहिती (असल्यास) आणि FSSAI क्रमांक / Product name, net weight, packing date, best before date, preservative declaration (if any), and FSSAI number", "फक्त रंग / Only color", "काहीच नको / Nothing needed", "फक्त झाडाचे नाव / Only tree name"], ans: 0 }
+            ],
+                        "Set 6: Solar & Cabinet Dryer Operations & Maintenance (51-60)": [
+                { q: "सोलर ड्रायर बसवताना तो कोणत्या दिशेला तोंड करून ठेवावा जेणेकरून दिवसभर जास्तीत जास्त सूर्यप्रकाश मिळेल? (उत्तर गोलार्धात / भारतात) / In which direction should a Solar Dryer face in India (Northern Hemisphere) to capture maximum sunlight throughout the day?", options: ["दक्षिणेकडे (South-facing) / South-facing", "उत्तरेकडे (North-facing) / North-facing", "जमिनीकडे / Facing ground", "भिंतीच्या सावलीत / In wall shadow"], ans: 0 },
+                { q: "सोलर ड्रायरमधील आतील पृष्ठभाग आणि कलेक्टर प्लेट कोणत्या रंगाने रंगवलेली असते? / Which color is painted on the inner absorber plate of a Solar Dryer?", options: ["गडद काळा रंग (Matte Black — कारण काळा रंग सूर्याची जास्तीत जास्त उष्णता शोषून घेतो) / Matte Black (as black absorbs maximum solar heat)", "पांढरा रंग / White color", "चंदेरी रंग / Silver color", "पिवळा रंग / Yellow color"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमध्ये फळे-भाज्या ट्रेवर पसरवताना कशा प्रकारे ठेवाव्यात? / How should fruit or vegetable pieces be arranged on trays in a Cabinet Dryer?", options: ["एकाच पातळ थरात (Single layer) एकमेकांवर न चढता मोकळे पसरवावेत जेणेकरून गरम हवा सर्व बाजूंनी फिरेल / Spread evenly in a single layer without overlapping so hot air circulates freely around every piece", "जाड ढीग करून भरावेत / Piled in thick heaps", "दाबून घट्ट करावेत / Pressed tightly", "ट्रेच्या खाली ठेवावेत / Placed under trays"], ans: 0 },
+                { q: "कॅबिनेट ड्रायर चालवताना ट्रेची अदलाबदल (Tray Rotation) का केली जाते? / Why are trays rotated/swapped periodically during Cabinet Drying?", options: ["सर्व ट्रेवरील माल एकसमान वाळावा (कारण हीटरजवळचे ट्रे लवकर वाळतात) म्हणून / To ensure uniform drying across all trays (as trays closer to the heater/inlet dry faster)", "वेळ घालवण्यासाठी / To pass time", "ट्रे मोजण्यासाठी / To count trays", "वीज बंद करण्यासाठी / To turn off power"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमधील 'एअर व्हेंट / डॅम्पर' (Air Vent / Exhaust Damper) चे कार्य काय असते? / What is the function of the 'Air Vent / Exhaust Damper' in a Cabinet Dryer?", options: ["आतील ओलसर दमट हवा बाहेर सोडणे आणि ताजी कोरडी हवा आत घेणे / Exhausting moist humid air from inside and allowing fresh dry air intake", "पाणी भरणे / Filling water", "हीटर बंद करणे / Turning off heater", "आवाज वाढवणे / Increasing noise"], ans: 0 },
+                { q: "जर कॅबिनेट ड्रायरचा एक्झॉस्ट व्हेंट पूर्णपणे बंद ठेवला, तर काय होईल? / What happens if the exhaust vent of a Cabinet Dryer is kept completely closed?", options: ["आतील आर्द्रता बाहेर जाणार नाही, हवा संपृक्त (Saturated) होईल आणि पदार्थ वाळण्याऐवजी वाफवले जातील / Moisture will not escape, air becomes saturated, and produce will steam/cook instead of drying", "माल लगेच वाळेल / Produce dries instantly", "थंडी वाढेल / Cold increases", "काहीच होणार नाही / No effect"], ans: 0 },
+                { q: "सोलर ड्रायरचे पारदर्शक काचेचे किंवा पॉलीकार्बोनेटचे आवरण नियमित स्वच्छ का पुसावे? / Why should the transparent glass or polycarbonate cover of a Solar Dryer be wiped clean regularly?", options: ["धूळ साचल्यास सूर्यप्रकाश आत जाण्यात अडथळा येतो आणि ड्रायरचे तापमान कमी होते / Dust accumulation blocks sunlight transmission and reduces internal drying temperature", "काच रंगीत करण्यासाठी / To color the glass", "वजन कमी करण्यासाठी / To reduce weight", "काहीच गरज नाही / No need"], ans: 0 },
+                { q: "पालेभाज्या वाळवताना कॅबिनेट ड्रायरचे तापमान किती ठेवावे जेणेकरून त्यांचा हिरवा रंग टिकून राहील? / At what temperature should leafy vegetables be dried in a Cabinet Dryer to retain their green color?", options: ["कमी तापमानाला (सुमारे 45°C ते 55°C) / At low temperature (around 45°C to 55°C)", "120°C तापमानाला / At 120°C", "200°C तापमानाला / At 200°C", "0°C तापमानाला / At 0°C"], ans: 0 },
+                { q: "वाळवण्याच्या प्रक्रियेदरम्यान पदार्थाची गुणवत्ता खराब होण्यामागे 'सल्फर डायऑक्साइड' (SO2) चे प्रमाण कमी होणे हे कोणते कारण दर्शवते? / Loss of Sulfur Dioxide (SO2) during drying and storage leads to which defect?", options: ["उत्पादनाचा नैसर्गिक रंग काळपट होणे (Browning) आणि किडीचा प्रादुर्भाव वाढणे / Darkening/browning of the product and increased susceptibility to insect attack", "उत्पादनाचा आकार वाढणे / Increase in size", "उत्पादनाला बर्फ लागणे / Freezing of product", "काहीच परिणाम नाही / No effect"], ans: 0 },
+                { q: "कॅबिनेट ड्रायर वापरून झाल्यावर ट्रे कसे स्वच्छ करावेत? / How should dryer trays be cleaned after use?", options: ["कोमट पाणी आणि फूड-ग्रेड डिटर्जंटने चिकटलेले कण घासून स्वच्छ करावेत, सॅनिटाइज करून कोरडे करावेत / Scrub off stuck particles with warm water and food-grade detergent, sanitize, and dry", "कधीच धुऊ नयेत / Never wash", "वाळूने घासावेत / Scrub with sand", "तेलाने पुसावेत / Wipe with oil"], ans: 0 }
+            ],
+                        "Set 7: Safety Precautions in Drying & Moisture Lab (61-70)": [
+                { q: "कॅबिनेट ड्रायरमधून गरम ट्रे बाहेर काढताना कोणती सुरक्षा काळजी घेणे अत्यावश्यक आहे? / Which safety precaution is essential while removing hot trays from a Cabinet Dryer?", options: ["उष्णतारोधक हातमोजे (Heat-resistant gloves) वापरावेत आणि ट्रे दोन्ही हातांनी समतोल धरून बाहेर काढावा / Wear heat-resistant gloves and pull the tray out steadily using both hands", "उघड्या हातांनी गरम ट्रे ओढावा / Pull hot tray with bare hands", "एका हाताने झटक्याने खेचावा / Yank with one hand", "चेहरा ट्रेच्या अगदी जवळ न्यावा / Bring face close to tray"], ans: 0 },
+                { q: "हॉट एअर ओव्हन (Hot Air Oven) मध्ये ओलावा मोजताना कोणती सुरक्षा काळजी घ्यावी? / Which safety precaution should be taken while determining moisture in a Hot Air Oven?", options: ["गरम मॉइश्चर डिश पकडण्यासाठी मेटल टॉन्ग्स (Tongs) आणि हीट-प्रूफ हातमोजे वापरावेत व ओव्हनमध्ये ज्वलनशील पदार्थ ठेवू नयेत / Use metal tongs and heat-proof gloves to handle hot dishes, and never place flammable items in the oven", "बोटाने डिश उचलावी / Pick up dish with bare fingers", "ओव्हनमध्ये प्लास्टिकच्या पिशव्या ठेवाव्यात / Put plastic bags inside oven", "ओव्हनचे दार उघडे ठेवून काम करावे / Work with door open"], ans: 0 },
+                { q: "सल्फरिंग चेंबरमध्ये (Sulfur Box) गंधक जाळताना कामगारांनी कोणती सुरक्षा काळजी घ्यावी? / Which safety precaution must workers take while burning sulfur in a sulfuring chamber?", options: ["सल्फर डायऑक्साइड (SO2) वायू डोळे व श्वसनमार्गास तीव्र त्रासदायक असल्याने मास्क व सुरक्षा चष्मा वापरावा आणि मोकळ्या हवेशीर जागी काम करावे / Wear respirator mask and safety goggles, and operate in a well-ventilated area as SO2 fumes irritate eyes and lungs", "धुराचा थेट श्वास घ्यावा / Inhale fumes directly", "बंद खोलीत काम करावे / Work in an unventilated closed room", "काहीच काळजी घेऊ नये / Take no precaution"], ans: 0 },
+                { q: "ब्लँचिंगसाठी उकळते पाणी किंवा वाफ वापरताना भाजण्याचा अपघात टाळण्यासाठी काय करावे? / What should be done to prevent scalding/burns while using boiling water or steam for blanching?", options: ["जाळीदार बास्केट (Blanching basket) वापरून हळुवारपणे भाज्या पाण्यात सोडाव्यात, वॉटरप्रूफ अ‍ॅप्रन व हातमोजे घालावेत / Use a wire-mesh blanching basket to lower vegetables gently, and wear waterproof apron and heat-resistant gloves", "उंचावरून भाज्या पाण्यात फेकाव्यात (जेणेकरून गरम पाणी अंगावर उडेल) / Toss vegetables from a height causing hot splashes", "उघड्या हाताने गरम पाण्यात हात घालावा / Put bare hands into boiling water", "सैल कपडे घालून शेगडीवर झुकावे / Lean over stove in loose clothes"], ans: 0 },
+                { q: "फळे व भाज्या कापण्यासाठी स्लायसर मशीन (Slicer) किंवा धारदार चाकू वापरताना कोणती काळजी घ्यावी? / Which precaution should be taken when using a slicing machine or sharp knives?", options: ["स्लायसर मशीनला सेफ्टी पुशर (Safety pusher) वापरावा, ब्लेडला कधीही स्पर्श करू नये आणि स्वच्छ करण्यापूर्वी प्लग काढावा / Use the safety pusher on slicers, never touch blades, and unplug before cleaning", "हाताने बटाटा दाबून ब्लेडवर धरावा / Press potato against blade with bare fingers", "चालू मशीन साफ करावे / Clean running machine", "चाकू पाण्याच्या टबात लपवून ठेवावा / Hide knives inside soapy water tub"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरच्या विद्युत सुरक्षिततेसाठी कोणती तपासणी आवश्यक आहे? / What electrical safety check is necessary for a Cabinet Dryer?", options: ["योग्य अर्थिंग (Earthing), थर्मोस्टॅट व तापमान नियंत्रक अचूक कार्यरत असणे आणि वायरिंग सुरक्षित असणे / Proper earthing, properly functioning thermostat/temperature controller, and intact wiring", "ओल्या हातांनी स्विच चालू करणे / Turning on switch with wet hands", "वायर पाण्यात ठेवणे / Keeping wire in water", "अर्थिंग काढून टाकणे / Removing earthing"], ans: 0 },
+                { q: "सोलर ड्रायर उघड्यावर ठेवताना प्राणी, पक्षी आणि वादळी वाऱ्यापासून सुरक्षिततेसाठी काय करावे? / How should an outdoor Solar Dryer be secured against animals, birds, and strong winds?", options: ["ड्रायर मजबूत स्टँडवर जमिनीत घट्ट बसवलेला असावा आणि सर्व हवेच्या छिद्रांना बारीक जाळी (Insect mesh) बसवलेली असावी / Mount firmly on a sturdy stand anchored to the ground and cover all vents with fine insect mesh", "जमिनीवर तसेच ठेवावे / Leave loose on ground", "जाळ्या काढून टाकाव्यात / Remove all mesh screens", "झाडाखाली सावलीत ठेवावे / Keep under tree shade"], ans: 0 },
+                { q: "कॉस्टिक सोडा (NaOH) द्रावणात द्राक्षे बुडवताना (Lye Dipping) कोणती वैयक्तिक सुरक्षा साधने (PPE) वापरावीत? / Which PPE must be worn during lye dipping (hot NaOH solution) of grapes?", options: ["रसायनरोधक हातमोजे, सुरक्षा चष्मा (Goggles) आणि रासायनिक अ‍ॅप्रन / Chemical-resistant gloves, safety goggles, and chemical apron", "साधे सुती कपडे फक्त / Only thin cotton clothes", "उघड्या हातांनी काम करावे / Work with bare hands", "चप्पल न घालता काम करावे / Work barefoot"], ans: 0 },
+                { q: "डेसिकेटरचे झाकण (Lid) उघडण्याची योग्य व सुरक्षित पद्धत कोणती? / What is the proper and safe way to open the lid of a glass Desiccator?", options: ["झाकण सरळ वर न ओढता बाजूला सरकवून (Sliding sideways) उघडावे आणि घट्ट पकडावे जेणेकरून ते निसटून फुटू नये / Slide the lid sideways rather than pulling straight up, and hold firmly so it doesn't slip and break", "जोर लावून सरळ वर खेचावे / Pull straight up forcefully", "हातोड्याने ठोकावे / Tap with hammer", "झाकण उलटे टेबलावर आपटावे / Bang lid upside down on table"], ans: 0 },
+                { q: "लॅबमध्ये वाळवण्याच्या प्रक्रियेनंतर कचरा व सालींची विल्हेवाट कशी लावावी? / How should peels and organic waste be disposed of after drying preparation?", options: ["झाकण असलेल्या कचराकुंडीत गोळा करून रोजच्या रोज योग्य कंपोस्टिंग किंवा कचरा विल्हेवाट जागी टाकावे / Collect in covered bins and dispose of daily at designated composting/waste disposal sites", "ड्रायरच्या मागे ढीग करून ठेवावे / Pile behind the dryer", "गटारात टाकावे / Dump in drain", "उघड्यावर फेकावे / Throw in open"], ans: 0 }
+            ],
+                        "Set 8: Troubleshooting & Quality Defects in Dried Foods (71-80)": [
+                { q: "वाळवलेल्या फळे व भाज्यांमध्ये साठवणुकीदरम्यान बुरशी (Mold) वाढण्याचे मुख्य कारण काय? / What is the primary cause of mold growth in dried fruits and vegetables during storage?", options: ["अपुरे वाळवणे (अंतिम ओलावा सुरक्षित पातळीपेक्षा जास्त राहणे) किंवा पॅकेजिंगला छिद्र पडल्याने बाहेरील आर्द्रता आत जाणे / Incomplete drying (final moisture above safe limit) or moisture ingress through damaged packaging", "जास्त थंडीमुळे / Too cold", "नायट्रोजन भरल्यामुळे / Nitrogen flushing", "अंधारात ठेवल्यामुळे / Keeping in dark"], ans: 0 },
+                { q: "वाळवलेल्या बटाटा चिप्स किंवा कांदा फ्लेक्सचा रंग तपकिरी-काळपट होणे (Scorching / Browning) कशामुळे होते? / What causes dark brown or black discoloration (scorching) in dried potato chips or onion flakes?", options: ["ड्रायरचे तापमान खूप जास्त ठेवल्यामुळे (Overheating) किंवा ब्लँचिंग/सल्फायटिंग न केल्यामुळे / Excessive drying temperature (overheating) or omission of blanching/sulfiting", "तापमान खूप कमी ठेवल्यामुळे / Very low temperature", "अंधारामुळे / Darkness", "सिलिका जेलमुळे / Silica gel"], ans: 0 },
+                { q: "वाळवलेल्या भाज्या पाण्यात भिजवल्यावर (Rehydration) त्या मऊ न होता कठीणच राहिल्यास काय चूक झाली आहे? / If dried vegetables remain tough and fail to soften properly upon rehydration, what mistake occurred?", options: ["वाळवण्यापूर्वी भाज्यांचे ब्लँचिंग केले गेले नाही किंवा वाळवताना 'केस हार्डनिंग' (Case hardening) झाले आहे / Vegetables were not blanched before drying or 'Case hardening' occurred due to high initial heat", "भाज्या जास्त धुतल्या गेल्या / Washed too much", "पाण्यात भिजवले नाही / Not soaked in water", "पॅकेट रंगीत होते / Packet was colorful"], ans: 0 },
+                { q: "पालेभाज्या उन्हात थेट वाळवल्यास त्यांचा हिरवा रंग फिका पडून त्या पिवळसर-पांढऱ्या का दिसतात? / Why do leafy vegetables turn pale yellowish-white when dried directly in harsh sunlight?", options: ["सूर्याच्या अतिनील किरणांमुळे (UV rays) पानांतील क्लोरोफिल (Chlorophyll) नष्ट होते / Solar UV rays degrade the green chlorophyll pigment in leaves", "पानांमध्ये साखर तयार होते / Sugar forms in leaves", "पानांचे वजन वाढते / Leaf weight increases", "थंडीमुळे / Cold weather"], ans: 0 },
+                { q: "वाळवलेल्या फळांमध्ये (उदा. मनुका किंवा अंजीर) साठवणुकीदरम्यान पृष्ठभागावर साखरेचे पांढरे कण जमा होणे (Sugaring) कशामुळे होते? / What causes white sugar crystals to appear on the surface of dried fruits (Sugaring) during storage?", options: ["साठवणुकीच्या जागेत तापमान व आर्द्रतेत वारंवार बदल झाल्याने फळांतील साखर पृष्ठभागावर येऊन स्फटिक बनते / Fluctuations in storage temperature and humidity cause fruit sugars to migrate to the surface and crystallize", "फळांना बुरशी लागल्यामुळे (जरी दिसायला सारखे असले तरी शुगरिंग गोड लागते) / Mold growth", "मीठ टाकल्यामुळे / Adding salt", "अंधारामुळे / Darkness"], ans: 0 },
+                { q: "वाळवलेल्या बटाट्याचे तुकडे मऊ आणि लवचिक राहिले असतील (कटकन तुटत नसतील), तर काय करावे? / If dried potato slices feel flexible/leathery instead of snapping crisply, what should be done?", options: ["ते अद्याप पूर्ण वाळलेले नाहीत; ओलावा ५-६% पर्यंत येईपर्यंत पुन्हा ड्रायरमध्ये वाळवावेत / They are not fully dry yet; return them to the dryer until moisture drops to 5–6%", "तसेच हवाबंद डब्यात भरावेत / Pack immediately in airtight jar", "त्यावर पाणी शिंपडावे / Sprinkle water on them", "फ्रिजमध्ये गोठवावेत / Freeze them"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमध्ये वाळवताना वरच्या आणि खालच्या ट्रेमधील माल वेगवेगळ्या गतीने वाळत असल्यास काय उपाय करावा? / What corrective action should be taken if trays in a Cabinet Dryer dry at uneven rates?", options: ["दर १ ते २ तासांनी ट्रेची जागा अदलाबदल करावी (Tray rotation) आणि हवा खेळती राहण्यासाठी ट्रे जास्त भरू नयेत / Rotate tray positions every 1–2 hours and avoid overloading trays", "पंखा बंद करावा / Turn off fan", "तापमान 200°C करावे / Set temperature to 200°C", "काहीच करू नये / Do nothing"], ans: 0 },
+                { q: "वाळवलेल्या उत्पादनांमध्ये 'इन्सेक्ट इन्फेस्टेशन' (किडे किंवा भुंगे लागणे) कसे ओळखले जाते? / How is insect infestation detected in stored dried produce?", options: ["पॅकेटमध्ये बारीक जाळी (Webbing), पावडरचा भुसा, तुकड्यांना लहान छिद्रे आणि जिवंत किंवा मृत अळ्या दिसणे / Presence of fine webbing, powder dust, tiny bore holes in pieces, and live or dead larvae", "पॅकेट चमकदार दिसणे / Shiny packet", "गोड सुगंध येणे / Sweet aroma", "रंग गडद होणे / Dark color"], ans: 0 },
+                { q: "वाळवलेल्या कांद्याच्या पावडरमध्ये गुठळ्या (Caking) होऊ नयेत म्हणून कोणते अ‍ॅडिटिव्ह अल्प प्रमाणात मिसळले जाते? / Which additive is mixed in small amounts into dried onion/garlic powder to prevent caking?", options: ["अँटी-केकिंग एजंट (Anti-caking Agent - उदा. सिलिकॉन डायऑक्साइड / ट्राय-कॅल्शियम फॉस्फेट) / Anti-caking Agent (e.g., Silicon dioxide / Tri-calcium phosphate)", "साखर / Sugar", "पाणी / Water", "तेल / Oil"], ans: 0 },
+                { q: "ओव्हन पद्धतीने ओलावा मोजताना जर नमुना ओव्हनमध्ये १०५°C पेक्षा खूप जास्त तापमानाला (उदा. 160°C) तापवला, तर काय चूक होईल? / What error occurs if a food sample is heated at too high a temperature (e.g., 160°C instead of 105°C) during oven moisture testing?", options: ["पाण्यासोबतच अन्नातील साखर आणि इतर बाष्पनशील घटक जळून वजन अधिक घटेल आणि ओलाव्याचे रीडिंग चुकीचे (जास्त) येईल / Sugars and volatile compounds burn/decompose along with water, giving an inaccurately high moisture reading", "पाणी बाष्पीभवन होणार नाही / Water will not evaporate", "वजन वाढेल / Weight will increase", "काहीच चूक होणार नाही / No error"], ans: 0 }
+            ],
+                        "Set 9: Advanced Drying Technologies & Value-Added Products (81-90)": [
+                { q: "'आमचूर पावडर' (Amchur / Dry Mango Powder) कशी तयार केली जाते? / How is 'Amchur' (Dry Mango Powder) prepared?", options: ["कच्च्या हिरव्या आंब्याची साल काढून, पातळ काप करून, वाळवून आणि बारीक दळून / Peeling unripe green mangoes, slicing thinly, drying, and grinding into fine powder", "पिकलेल्या आंब्याचा रस गोठवून / Freezing ripe mango juice", "आंब्याचे लोणचे वाळवून / Drying mango pickle", "आंब्याच्या कोयी दळून / Grinding mango stones"], ans: 0 },
+                { q: "'आंबा पोळी / मँगो लेदर' (Mango Leather / Aam Papad) तयार करण्यासाठी कोणती पद्धत वापरतात? / How is 'Mango Leather' (Aam Papad) prepared?", options: ["पिकलेल्या आंब्याचा गर साखर व सायट्रिक ॲसिडसह शिजवून, ट्रेवर पातळ थरात पसरवून सोलर किंवा कॅबिनेट ड्रायरमध्ये वाळवले जाते / Ripe mango pulp is cooked with sugar and citric acid, spread in a thin layer on trays, and dried in a solar or cabinet dryer", "कच्च्या कैरीचे तुकडे उकळून / Boiling raw mango chunks", "आंबे डीप फ्रीझ करून / Deep freezing mangoes", "आंब्याच्या साली तळून / Frying mango peels"], ans: 0 },
+                { q: "'व्हॅक्यूम ड्रायिंग' (Vacuum Drying) चा मुख्य फायदा कोणता आहे? / What is the main advantage of 'Vacuum Drying'?", options: ["कमी दाबामुळे पाणी कमी तापमानाला (40–50°C) उकळते, त्यामुळे उष्णतेस संवेदनशील जीवनसत्त्वे, रंग आणि चव सुरक्षित राहतात / Reduced pressure allows water to evaporate at low temperatures (40–50°C), preserving heat-sensitive vitamins, color, and flavor", "खर्च अजिबात येत नाही / Zero cost", "उष्णता 300°C असते / Heat is 300°C", "फक्त मीठ वाळवता येते / Only dries salt"], ans: 0 },
+                { q: "'स्प्रे ड्रायिंग' (Spray Drying) तंत्रज्ञानाने कोणती फळे-भाज्या उत्पादने बनवली जातात? / Which fruit and vegetable products are manufactured using 'Spray Drying'?", options: ["इन्स्टंट फ्रुट ज्यूस पावडर (उदा. मँगो पावडर, टोमॅटो सूप पावडर, आवळा पावडर) / Instant fruit juice powders (e.g., Mango powder, Tomato soup powder, Amla powder)", "अख्खे सफरचंद / Whole apples", "बटाटा वेफर्स / Potato chips", "कैरीचे लोणचे / Mango pickle"], ans: 0 },
+                { q: "'फ्रीझ ड्राईड' (Freeze-dried) उत्पादने सर्वात महाग का असतात? / Why are 'Freeze-dried' food products the most expensive?", options: ["त्यासाठी उच्च निर्वात पोकळी व अतिथंड तापमानाची यंत्रसामग्री लागते व वीज खर्च जास्त असतो, परंतु उत्पादनाचा आकार, रंग आणि पोषक मूल्ये जवळपास १००% मूळ स्वरूपात टिकतात / Requires high-vacuum and sub-zero equipment with high energy cost, though shape, color, and nutrients are preserved nearly 100%", "ती खराब झालेली असतात / They are spoiled", "त्यांत पाणी जास्त असते / High water content", "काहीच कारण नाही / No reason"], ans: 0 },
+                { q: "वाळवलेल्या आवळ्याची सुपारी किंवा पावडर बनवताना कोणते जीवनसत्त्व टिकवून ठेवणे महत्त्वाचे असते? / Which vitamin is critical to preserve when drying Indian Gooseberry (Amla) slices or powder?", options: ["जीवनसत्त्व 'क' (Vitamin C / Ascorbic Acid) / Vitamin C (Ascorbic Acid)", "जीवनसत्त्व 'ड' (Vitamin D) / Vitamin D", "जीवनसत्त्व 'के' (Vitamin K) / Vitamin K", "जीवनसत्त्व 'ई' (Vitamin E) / Vitamin E"], ans: 0 },
+                { q: "कॅबिनेट ड्रायरमध्ये वाळवण्याचा वेग (Drying Rate) कोणत्या घटकांवर अवलंबून असतो? / On which factors does the Drying Rate in a Cabinet Dryer depend?", options: ["हवेचे तापमान, हवेचा वेग (Air velocity), सापेक्ष आर्द्रता आणि कापांची जाडी / Air temperature, air velocity, relative humidity, and slice thickness", "फक्त ट्रेचा रंग / Only tray color", "कामगाराचे नाव / Worker's name", "बाहेरील पाऊस / Outside rain"], ans: 0 },
+                { q: "वाळवण्याच्या प्रक्रियेच्या सुरुवातीच्या टप्प्याला (जेव्हा पृष्ठभागावरील मुक्त पाणी वेगाने बाष्पीभवन होते) काय म्हणतात? / What is the initial stage of drying (when free surface moisture evaporates rapidly at a steady rate) called?", options: ["कॉन्स्टंट रेट पिरियड (Constant Rate Period) / Constant Rate Period", "फॉलिंग रेट पिरियड / Falling Rate Period", "फ्रीझिंग पिरियड / Freezing Period", "कुलिंग पिरियड / Cooling Period"], ans: 0 },
+                { q: "फळांच्या वाळवलेल्या तुकड्यांमध्ये परिरक्षक म्हणून वापरल्या जाणाऱ्या सल्फर डायऑक्साइडची (SO2) FSSAI कमाल मर्यादा सामान्यतः किती असते? / What is the general FSSAI maximum permissible limit for Sulfur Dioxide (SO2) in dried fruits (like raisins, dried apricots)?", options: ["सामान्यतः 1500 ते 2000 ppm पर्यंत (प्रकारानुसार) / Generally up to 1500 to 2000 ppm (depending on fruit type)", "10 ppm / 10 ppm", "50,000 ppm / 50,000 ppm", "0 ppm / 0 ppm"], ans: 0 },
+                { q: "साठवलेल्या वाळवलेल्या मालाचा दर्जा तपासण्यासाठी 'FIFO' पद्धतीचा वापर कसा केला जातो? / How is the 'FIFO' principle applied in storing dried fruits and vegetables?", options: ["जुना वाळवलेला बॅच नवीन बॅचच्या पुढे ठेवून आधी वापरला किंवा विकला जातो / Older dried batches are placed in front of newer ones to be used or dispatched first", "जुना माल मागे लपवून ठेवतात / Hide old stock at back", "सर्व बॅच एकत्र मिसळतात / Mix all batches together", "काहीच नियम पाळत नाहीत / No rule followed"], ans: 0 }
+            ],
+                     "Set 10: Complete Practical Revision & Application (91-100)": [
+                { q: "एका विद्यार्थ्याला ५० किलो ताज्या गाजरांचे निर्जलीकरण (Dehydration) करायचे आहे; प्रक्रियेचा योग्य क्रम कोणता असेल? / A student wants to dehydrate 50 kg of fresh carrots; what is the correct sequence of steps?", options: ["स्वच्छता पाळणे ➔ ताजी गाजरे निवडणे व धुणे ➔ साल काढून एकसमान काप करणे ➔ ब्लँचिंग व थंड करणे ➔ ट्रेवर पसरवून कॅबिनेट ड्रायरमध्ये वाळवणे ➔ ओलावा (5–6%) तपासणे ➔ थंड करून हवाबंद लॅमिनेटेड पिशवीत पॅक व साठवणूक करणे / Maintain hygiene ➔ Select & wash carrots ➔ Peel & slice uniformly ➔ Blanch & cool ➔ Spread on trays & dry in cabinet dryer ➔ Check moisture (5–6%) ➔ Cool, pack in airtight pouches & store", "पॅक करणे ➔ वाळवणे ➔ गाजर धुणे ➔ कापणे / Pack ➔ Dry ➔ Wash ➔ Slice", "ओलावा तपासणे ➔ ब्लँचिंग करणे ➔ गाजर निवडणे / Check moisture ➔ Blanch ➔ Select", "कोणताही क्रम चालतो / Any order is fine"], ans: 0 },
+                { q: "'NOS:FIC/N0118' हा कोड अभ्यासक्रमात कशाशी संबंधित आहे? / In the curriculum, 'NOS:FIC/N0118' is related to what?", options: ["सन ड्रायिंग, कॅबिनेट ड्रायिंग व सोलर ड्रायिंग पद्धतींनी फळे व भाज्या तयार करणे, वाळवणे, सुरक्षित साठवणे आणि ओलावा मोजणे / Prepare, dry, and store fruits and vegetables using sun, cabinet, and solar drying with safety precautions and determine moisture", "आईस्क्रीम बनवणे / Making ice cream", "मांस प्रक्रिया / Meat processing", "ब्रेड बेकिंग / Bread baking"], ans: 0 },
+                { q: "५० किलो ताज्या पालेभाज्या वाळवल्यानंतर ५ किलो वाळलेली भाजी मिळाली, तर 'ड्रायिंग रेशो' (Drying Ratio) किती झाला? / If 50 kg of fresh leafy vegetables yield 5 kg of dried product, what is the 'Drying Ratio'?", options: ["10 : 1 (50 ÷ 5 = 10:1) / 10 : 1", "5 : 1 / 5 : 1", "1 : 10 / 1 : 10", "50 : 1 / 50 : 1"], ans: 0 },
+                { q: "२० ग्रॅम वाळवलेल्या आंब्याच्या तुकड्यांचे हॉट एअर ओव्हनमध्ये १०५°C ला पूर्ण वाळवल्यानंतर वजन १७.० ग्रॅम राहिले, तर त्या नमुन्यातील ओलावा किती टक्के आहे? / A 20 g sample of dried mango slices weighs 17.0 g after oven drying at 105°C. What is its moisture content %?", options: ["15% [(20.0 - 17.0) ÷ 20.0 × 100 = 3 ÷ 20 × 100 = 15%] / 15%", "3% / 3%", "85% / 85%", "30% / 30%"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या पद्धतीमध्ये नैसर्गिक सूर्यप्रकाशाचा वापर करून बंद काचेच्या चेंबरमध्ये धूळविरहित वाळवण केले जाते? / Which drying method uses natural sunlight inside an enclosed glass/polycarbonate chamber for dust-free drying?", options: ["सोलर ड्रायिंग (Solar Drying) / Solar Drying", "ओपन सन ड्रायिंग / Open Sun Drying", "फ्रीझ ड्रायिंग / Freeze Drying", "स्प्रे ड्रायिंग / Spray Drying"], ans: 0 },
+                { q: "भाज्या वाळवण्यापूर्वी 'ब्लँचिंग' केले आहे की नाही हे तपासण्यासाठी कोणती एन्झाईम चाचणी (Enzyme Test) प्रयोगशाळेत केली जाते? / Which enzyme test is performed in the lab to verify whether blanching of vegetables was adequate?", options: ["कॅटॅलेज किंवा पेरॉक्सिडेज चाचणी (Catalase or Peroxidase Test) / Catalase or Peroxidase Test", "आयोडीन चाचणी / Iodine test", "लिटमस चाचणी / Litmus test", "अल्कोहोल चाचणी / Alcohol test"], ans: 0 },
+                { q: "वाळवलेल्या भाज्यांमध्ये ओलावा ८% पेक्षा जास्त राहिल्यास साठवणुकीत कोणता मुख्य धोका निर्माण होतो? / What is the main storage risk if moisture content in dehydrated vegetables remains above 8%?", options: ["बुरशीची वाढ (Mold growth) आणि लवकर नासाडी / Mold growth and rapid spoilage", "भाज्या अधिक गोड होतात / Vegetables become sweeter", "रंग अधिक चमकदार होतो / Color brightens", "काहीच धोका नसतो / No risk"], ans: 0 },
+                { q: "कॅबिनेट ड्रायर चालवताना उष्णतारोधक हातमोजे, मास्क आणि स्वच्छता पाळल्यामुळे कोणता फायदा होतो? / What is achieved by wearing heat-resistant gloves, masks, and maintaining hygiene during drying operations?", options: ["भाजणे व श्वसन अपघात टळतात आणि स्वच्छ, निर्यातक्षम दर्जाची वाळलेली उत्पादने तयार होतात / Burns and respiratory hazards are prevented, and hygienic, export-quality dried products are produced", "उत्पादन खराब होते / Product spoils", "वेळ वाया जातो / Time is wasted", "खर्च वाढतो / Cost increases"], ans: 0 },
+                { q: "पॅकिंग करण्यापूर्वी वाळवलेले फळे व भाज्या थंड करणे (Cooling) का बंधनकारक आहे? / Why is cooling dried fruits and vegetables mandatory before packaging?", options: ["गरम माल पॅक केल्यास आत बाष्प जमा होऊन बुरशी लागू नये म्हणून / To prevent moisture condensation inside sealed packages, which causes mold growth", "वजन कमी करण्यासाठी / To reduce weight", "रंग बदलण्यासाठी / To change color", "पिशवी वितळवण्यासाठी / To melt pouch"], ans: 0 },
+                { q: "हंगामी फळे व भाज्या वाळवून (Drying/Dehydration) साठवल्यामुळे शेतकरी व उद्योगांना कोणता मुख्य फायदा होतो? / What is the major benefit of drying seasonal fruits and vegetables for farmers and food industries?", options: ["पिकांची काढणीनंतर होणारी नासाडी वाचते, वर्षभर पुरवठा करता येतो आणि मूल्यवर्धनामुळे अधिक नफा मिळतो / Post-harvest losses are prevented, year-round supply is ensured, and higher profits are earned through value addition", "अन्न कचऱ्यात जाते / Food goes to waste", "शेतकऱ्यांचे नुकसान होते / Farmers suffer losses", "काहीच फायदा नाही / No benefit"], ans: 0 }
+            ]
+        };
+           let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+        

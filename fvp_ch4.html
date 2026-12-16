@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 4 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 4</h1>
+        <p>Prepare and pack perishables & store under refrigerated conditions</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const chSets = {
+                    "Set 1: Basics of Perishables & Pre-Storage Preparation (1-10)": [
+                { q: "'नाशवंत अन्नपदार्थ' (Perishables) म्हणजे काय? / What are 'Perishable foods'?", options: ["उच्च आर्द्रतेमुळे सामान्य तापमानाला लवकर खराब होणारी ताजी फळे व भाज्या / Fresh fruits and vegetables that spoil quickly at room temperature due to high moisture content", "वर्षानुवर्षे टिकणारे धान्य / Grains that last for years", "सुके मसाले / Dry spices", "मीठ आणि साखर / Salt and sugar"], ans: 0 },
+                { q: "फळे व भाज्या रेफ्रिजरेशनसाठी तयार करण्यापूर्वीची पहिली पायरी कोणती? / What is the first step in preparing fruits and vegetables for refrigeration?", options: ["खराब, कुजलेली व जखमी फळे वेगळी काढणे (Sorting) / Sorting out spoiled, rotten, and damaged produce", "थेट प्लास्टिकमध्ये हवाबंद करणे / Sealing directly in airtight plastic", "उन्हात वाळवणे / Drying in sunlight", "गरम पाण्यात उकळणे / Boiling in hot water"], ans: 0 },
+                { q: "रेफ्रिजरेशनमध्ये ठेवण्यापूर्वी फळे व भाज्या धुतल्यानंतर काय करणे आवश्यक आहे? / What is essential after washing fruits and vegetables before placing them in refrigeration?", options: ["पृष्ठभागावरील अतिरिक्त पाणी पूर्णपणे निथळून कोरडे करणे (Drying/Draining) / Draining and drying excess surface moisture completely", "ओले असतानाच पिशवीत भरणे / Packing while dripping wet", "त्यावर तेल लावणे / Applying oil", "मीठ चोळणे / Rubbing salt"], ans: 0 },
+                { q: "रेफ्रिजरेशनमध्ये ठेवण्यापूर्वी फळे व भाज्यांवर अतिरिक्त पाणी राहिल्यास काय होते? / What happens if excess water remains on fruits and vegetables before refrigeration?", options: ["बुरशी आणि कुजण्याची क्रिया वेगाने सुरू होते / Mold growth and rotting start rapidly", "फळे अधिक गोड होतात / Fruits become sweeter", "फळांचा आकार वाढतो / Fruit size increases", "रंग सुधारतो / Color improves"], ans: 0 },
+                { q: "'प्रिकूलिंग' (Pre-cooling) म्हणजे काय? / What is 'Pre-cooling'?", options: ["काढणीनंतर लगेच फळे व भाज्यांमधील 'शेतातील उष्णता' (Field Heat) वेगाने काढून टाकणे / Rapidly removing 'Field Heat' from fruits and vegetables immediately after harvest", "अन्न गरम करणे / Heating food", "अन्न उन्हात ठेवणे / Keeping food in sun", "अन्न शिजवणे / Cooking food"], ans: 0 },
+                { q: "काढणी केलेल्या फळे व भाज्यांमधील 'फील्ड हीट' (Field Heat) काढून टाकणे का गरजेचे असते? / Why is removing 'Field Heat' from harvested produce necessary?", options: ["श्वसन क्रिया मंदावून ताजेपणा टिकवण्यासाठी आणि रेफ्रिजरेटरवरील ताण कमी करण्यासाठी / To slow down respiration, maintain freshness, and reduce load on the refrigerator", "फळे गोठवण्यासाठी / To freeze fruits", "साल कठीण करण्यासाठी / To harden skin", "वजन वाढवण्यासाठी / To increase weight"], ans: 0 },
+                { q: "खालीलपैकी कोणती 'प्रिकूलिंग'ची पद्धत आहे? / Which of the following is a method of 'Pre-cooling'?", options: ["हायड्रो-कूलिंग (थंड पाण्याने), फोर्स्ड-एअर कूलिंग आणि व्हॅक्यूम कूलिंग / Hydro-cooling (chilled water), Forced-air cooling, and Vacuum cooling", "डीप फ्रायिंग / Deep frying", "बेकिंग / Baking", "स्मोकिंग / Smoking"], ans: 0 },
+                { q: "पालेभाज्या आणि कोवळ्या भाज्या थंड करण्यासाठी कोणती प्रिकूलिंग पद्धत सर्वात उपयुक्त ठरते? / Which pre-cooling method is most suitable for leafy and tender vegetables?", options: ["हायड्रो-कूलिंग (Hydro-cooling) किंवा व्हॅक्यूम कूलिंग / Hydro-cooling or Vacuum cooling", "गरम हवा / Hot air", "वाफ देणे / Steaming", "सूर्यप्रकाश / Sunlight"], ans: 0 },
+                { q: "कोणत्या भाज्या रेफ्रिजरेशनमध्ये ठेवण्यापूर्वी धुऊ नयेत, तर फक्त ब्रशने किंवा कोरड्या कापडाने साफ कराव्यात? / Which vegetables should NOT be washed before refrigeration, but cleaned with a dry cloth or brush?", options: ["मशरूम (अळंबी), भेंडी आणि कांदा-लसूण / Mushrooms, okra, and onions/garlic", "गाजर / Carrot", "पालक / Spinach", "सफरचंद / Apple"], ans: 0 },
+                { q: "मुळा आणि गाजर साठवण्यापूर्वी त्यांची हिरवी पाने (Tops) का कापून टाकली जातात? / Why are the green leafy tops cut off from carrots and radishes before storage?", options: ["पाने मुळांमधील ओलावा व पोषक घटक शोषून घेतात आणि मुळे मऊ पडतात / Leaves draw moisture and nutrients from the roots, causing them to wilt and soften", "जागा वाचवण्यासाठी फक्त / Only to save space", "रंग बदलण्यासाठी / To change color", "चव वाढवण्यासाठी / To enhance taste"], ans: 0 }
+            ],
+                        "Set 2: Packaging Materials for Perishables (11-20)": [
+                { q: "ताजी फळे व भाज्या रेफ्रिजरेटेड स्टोरेजसाठी पॅक करताना कोणत्या प्रकारच्या पिशव्या वापरतात? / What type of bags are used when packing fresh fruits and vegetables for refrigerated storage?", options: ["सूक्ष्म छिद्रे असलेल्या पिशव्या (Perforated Polyethylene Bags) / Perforated Polyethylene Bags", "पूर्णपणे हवाबंद प्लॅस्टिक पिशव्या / Completely airtight plastic bags", "कागदी वर्तमानपत्रे / Old newspapers", "कापडी गोणी / Jute sacks"], ans: 0 },
+                { q: "ताज्या फळे व भाज्यांच्या पॅकेजिंग पिशव्यांना लहान छिद्रे (Perforations) का ठेवलेली असतात? / Why do packaging bags for fresh fruits and vegetables have tiny perforations?", options: ["श्वसनासाठी हवा खेळती राहण्यासाठी आणि आतील आर्द्रता व कार्बन डायऑक्साइड बाहेर जाण्यासाठी / To allow air circulation for respiration and let excess moisture and CO2 escape", "धूळ आत जाण्यासाठी / To let dust enter", "फळे बाहेर पडण्यासाठी / To let fruits fall out", "वजन कमी करण्यासाठी / To reduce weight"], ans: 0 },
+                { q: "नाजूक फळे (उदा. स्ट्रॉबेरी, द्राक्षे, चेरी) पॅक करण्यासाठी कोणते पॅकेजिंग वापरले जाते? / Which packaging is commonly used to pack delicate fruits like strawberries, grapes, and cherries?", options: ["छिद्रे असलेले पारदर्शक क्लॅमशेल बॉक्स किंवा पनेट्स (Ventilated Clamshell Boxes / Punnets) / Ventilated Clamshell Boxes / Punnets", "जड लाकडी खोके / Heavy wooden crates", "धातूचे डबे / Metal cans", "काचेच्या बाटल्या / Glass bottles"], ans: 0 },
+                { q: "'MAP' चा पॅकेजिंगमधील फुल फॉर्म काय आहे? / What is the full form of 'MAP' in food packaging?", options: ["Modified Atmosphere Packaging / Modified Atmosphere Packaging", "Maximum Air Pressure / Maximum Air Pressure", "Manual Application Process / Manual Application Process", "Mixed Agricultural Produce / Mixed Agricultural Produce"], ans: 0 },
+                { q: "'Modified Atmosphere Packaging' (MAP) मध्ये पॅकेटमधील हवेचे प्रमाण कसे बदलले जाते? / How is the gas composition altered inside a Modified Atmosphere Packaging (MAP) pack?", options: ["ऑक्सिजनचे (O2) प्रमाण कमी करून कार्बन डायऑक्साइड (CO2) आणि नायट्रोजन (N2) चे प्रमाण नियंत्रित केले जाते / Oxygen (O2) is reduced while Carbon Dioxide (CO2) and Nitrogen (N2) are controlled", "फक्त ऑक्सिजन भरला जातो / Only oxygen is filled", "पॅकेटमध्ये पाणी भरले जाते / Water is filled", "गरम हवा भरली जाते / Hot air is filled"], ans: 0 },
+                { q: "पॅकेजिंग मटेरियल निवडताना कोणता गुणधर्म अत्यंत महत्त्वाचा असतो? / Which property is most important when selecting packaging material for food?", options: ["ते 'फूड-ग्रेड' (Food-grade), बिनविषारी आणि ओलावा सहन करणारे असावे / It must be food-grade, non-toxic, and moisture-resistant", "स्वस्त आणि जुने वापरलेले असावे / Cheap and previously used", "गंजणारे असावे / Rust-prone", "तीव्र रासायनिक वास असणारे असावे / Having strong chemical odor"], ans: 0 },
+                { q: "सफरचंद किंवा नाशपाती बॉक्समध्ये पॅक करताना एकमेकांवर घासून खराब होऊ नयेत म्हणून काय वापरतात? / What is used to prevent apples or pears from bruising against each other inside boxes?", options: ["मोल्डेड पल्प ट्रे किंवा फोम नेट (Molded Pulp Trays or Foam Nets) / Molded Pulp Trays or Foam Nets", "दगड आणि वाळू / Stones and sand", "लोखंडी तारा / Iron wires", "ओला कापूस / Wet cotton"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये फळे व भाज्या ठेवण्यासाठी कोणते क्रेट (Crates) सर्वोत्तम मानले जातात? / Which crates are considered best for storing fruits and vegetables in cold storage?", options: ["हवा खेळती राहणारे फूड-ग्रेड प्लास्टिक क्रेट (Ventilated Food-Grade Plastic Crates) / Ventilated Food-Grade Plastic Crates", "बंद लोखंडी पेट्या / Closed iron boxes", "फाटलेली पोती / Torn gunny bags", "ओले पुठ्ठ्याचे खोके / Wet cardboard boxes"], ans: 0 },
+                { q: "'क्लिंग फिल्म' (Cling Film / Stretch Wrap) कशासाठी वापरली जाते? / What is 'Cling Film' (Stretch Wrap) used for?", options: ["कापलेली फळे किंवा ट्रेवरील भाज्या हवाबंद गुंडाळून ओलावा àqqqq / Wrapping cut fruits or produce trays tightly to retain moisture and prevent contamination", "अन्न शिजवण्यासाठी / Cooking food", "फळे सोलण्यासाठी / Peeling fruits", "वजन मोजण्यासाठी / Weighing food"], ans: 0 },
+                { q: "पॅकेजिंगमधील 'बफर मटेरियल' (Cushioning Material) चे कार्य काय असते? / What is the function of 'Cushioning Material' in packaging?", options: ["वाहतुकीदरम्यान धक्के आणि कंपने शोषून फळांचे भौतिक नुकसान टाळणे / Absorbing shocks and vibrations during transport to prevent mechanical injury", "फळांना उष्णता देणे / Heating fruits", "फळांचा रंग बदलणे / Changing fruit color", "फळे वाळवणे / Drying fruits"], ans: 0 }
+            ],
+                 "Set 3: Filling & Sealing Techniques (21-30)": [
+                { q: "पॅकेजिंग पिशवीत किंवा बॉक्समध्ये फळे भरताना किती जागा मोकळी ठेवावी? (Headspace) / How much space (Headspace) should be left when filling fruits into a bag or box?", options: ["पुरेशी मोकळी जागा ठेवावी जेणेकरून फळे दाबली जाणार नाहीत आणि सीलिंग व्यवस्थित होईल / Leave sufficient headspace so produce is not crushed and sealing is proper", "काठोकाठ दाबून भरावे / Overfill tightly to the brim", "पिशवी रिकामीच ठेवावी / Leave bag completely empty", "फक्त एकच फळ टाकावे / Put only one piece"], ans: 0 },
+                { q: "प्लास्टिक पिशव्या हवाबंद किंवा सुरक्षित सील करण्यासाठी कोणते यंत्र वापरतात? / Which machine is used to seal plastic pouches securely?", options: ["हीट सीलर / इम्पल्स सीलर (Heat Sealer / Impulse Sealer) / Heat Sealer / Impulse Sealer", "मिक्सर ग्राइंडर / Mixer grinder", "रिफ्रॅक्टोमीटर / Refractometer", "स्लायसर / Slicer"], ans: 0 },
+                { q: "पिशवी सील करण्यापूर्वी आतील अतिरिक्त हवा बाहेर काढणे (Deflating) का आवश्यक असते? / Why is removing excess air from a pouch before sealing important?", options: ["ऑक्सिडेशन कमी करण्यासाठी आणि पिशवी फुगून फाटू नये म्हणून / To reduce oxidation and prevent the pouch from bursting or taking extra space", "पिशवी जड होण्यासाठी / To make pouch heavy", "रंग बदलण्यासाठी / To change color", "हवा गरम करण्यासाठी / To heat air"], ans: 0 },
+                { q: "पॅकेजिंग करताना लेबलवर कोणती माहिती लिहिणे बंधनकारक व उपयुक्त असते? / Which information is mandatory and useful on the label during packaging?", options: ["उत्पादनाचे नाव, पॅकिंग तारीख, वजन, साठवणूक तापमान आणि बॅच क्रमांक / Product name, packing date, weight, storage temperature, and batch number", "फक्त पॅक करणाऱ्याचे आवडते गाणे / Only packer's favorite song", "फक्त क्रेटचा रंग / Only crate color", "काहीच लिहू नये / Write nothing"], ans: 0 },
+                { q: "हीट सीलिंग (Heat Sealing) करताना तापमान खूप जास्त झाल्यास काय होते? / What happens if the temperature is too high during Heat Sealing?", options: ["प्लास्टिक जळून वितळते आणि सील कमकुवत होऊन फाटते / The plastic burns/melts and the seal becomes weak or tears", "सील अधिक मजबूत होते / Seal becomes stronger", "पिशवी थंड होते / Pouch cools down", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "हीट सीलिंग करताना तापमान खूप कमी असल्यास काय समस्या येते? / What problem occurs if the temperature is too low during Heat Sealing?", options: ["पिशवी नीट चिकटत नाही आणि सील उघडे राहते / The plastic does not fuse properly and the seal remains open", "पिशवी जळून जाते / Pouch burns", "धूर निघतो / Smoke comes out", "पिशवी लहान होते / Pouch shrinks"], ans: 0 },
+                { q: "ताज्या भाज्या पॅक करण्यासाठी स्टॅपलर पिनांचा (Stapler pins) वापर का टाळावा? / Why should stapler pins be avoided when sealing fresh vegetable packets?", options: ["पिन अन्नात पडून शारीरिक धोका (Physical Hazard) निर्माण होऊ शकतो / Pins can fall into food and create a physical safety hazard", "पिना महाग असतात / Pins are expensive", "पिशवी सुंदर दिसते / Pouch looks pretty", "पिना गंजत नाहीत / Pins never rust"], ans: 0 },
+                { q: "व्हॅक्यूम सीलिंग (Vacuum Sealing) कोणत्या प्रकारच्या पदार्थांसाठी जास्त उपयुक्त आहे? / Vacuum sealing is most suitable for which type of food items?", options: ["सोललेल्या किंवा कापलेल्या भाज्या, मटार, स्वीट कॉर्न आणि प्रोसेस्ड उत्पादने / Peeled or cut vegetables, green peas, sweet corn, and processed products", "नाजूक स्ट्रॉबेरी आणि केळी / Delicate strawberries and bananas", "टोमॅटो / Tomatoes", "अंडी / Eggs"], ans: 0 },
+                { q: "पॅकेजिंग केल्यानंतर 'सील इंटिग्रिटी टेस्ट' (Seal Integrity Test) कशासाठी केली जाते? / Why is a 'Seal Integrity Test' performed after packaging?", options: ["पॅकेट कुठूनही गळत नाही किंवा उघडे राहिलेले नाही याची खात्री करण्यासाठी / To ensure the package has no leaks and is properly sealed", "पॅकेटचा रंग तपासण्यासाठी / To check packet color", "चव तपासण्यासाठी / To check taste", "वजन कमी करण्यासाठी / To reduce weight"], ans: 0 },
+                { q: "पॅकिंग टेबल आणि सीलिंग मशीन कामापूर्वी व कामानंतर कशाने स्वच्छ करावी? / How should the packing table and sealing machine be cleaned before and after work?", options: ["फूड-ग्रेड सॅनिटायझरने पुसून कोरडे करावे / Wipe with food-grade sanitizer and dry thoroughly", "गढूळ पाण्याने धुवावे / Wash with muddy water", "तेलाने पुसावे / Wipe with oil", "कधीच स्वच्छ करू नये / Never clean"], ans: 0 }
+            ],
+                        "Set 4: Refrigerated Storage Principles & Conditions (31-40)": [
+                { q: "रेफ्रिजरेशन (Refrigeration) अन्न कसे टिकवते? / How does Refrigeration preserve food?", options: ["तापमान कमी करून सूक्ष्मजीवांची वाढ आणि एन्झाईम्सची क्रिया मंदावते / By lowering temperature to slow down microbial growth and enzyme activity", "सर्व जिवाणू कायमचे मारून / By killing all bacteria permanently", "अन्न शिजवून / By cooking food", "अन्नात साखर टाकून / By adding sugar"], ans: 0 },
+                { q: "सामान्य घरगुती किंवा व्यावसायिक रेफ्रिजरेटरचे तापमान किती असते? / What is the standard temperature of a commercial or domestic refrigerator?", options: ["0°C ते 4°C (32°F ते 40°F) / 0°C to 4°C (32°F to 40°F)", "15°C ते 20°C / 15°C to 20°C", "-25°C / -25°C", "37°C / 37°C"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये बहुतांश ताज्या फळे व भाज्यांसाठी सापेक्ष आर्द्रता (Relative Humidity - RH) किती असावी? / What should be the Relative Humidity (RH) for most fresh fruits and vegetables in cold storage?", options: ["85% ते 95% / 85% to 95%", "10% ते 20% / 10% to 20%", "30% ते 40% / 30% to 40%", "0% / 0%"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये सापेक्ष आर्द्रता (RH) खूप कमी असल्यास फळे व भाज्यांवर काय परिणाम होतो? / What happens to fruits and vegetables if Relative Humidity (RH) is too low in cold storage?", options: ["त्यातील पाणी निघून जाते, त्या सुकतात आणि वजन कमी होते (Wilting & Shriveling) / They lose moisture, wilt, shrivel, and lose weight", "त्या फुगतात / They swell", "त्या गोठतात / They freeze", "त्या गोड होतात / They become sweet"], ans: 0 },
+                { q: "रेफ्रिजरेटरमध्ये 'थंड साखळी' (Cold Chain) राखणे म्हणजे काय? / What does maintaining the 'Cold Chain' mean?", options: ["काढणीपासून ते ग्राहकापर्यंत पोहोचेपर्यंत उत्पादने सतत नियंत्रित थंड तापमानात ठेवणे / Keeping produce continuously at controlled low temperatures from harvest to the consumer", "बर्फाची साखळी बनवणे / Making a chain of ice", "लोखंडी साखळी बांधणे / Tying with an iron chain", "फक्त रात्री फ्रिज चालू ठेवणे / Running fridge only at night"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये हवा खेळती राहणे (Air Circulation) का आवश्यक असते? / Why is proper air circulation necessary inside cold storage?", options: ["संपूर्ण खोलीत एकसमान तापमान राखण्यासाठी आणि 'हॉट स्पॉट्स' टाळण्यासाठी / To maintain uniform temperature throughout the room and prevent 'hot spots'", "आवाज करण्यासाठी / To make noise", "फळे सुकवण्यासाठी / To dry fruits", "वीज जास्त वापरण्यासाठी / To use more electricity"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये क्रेट रचताना भिंतीपासून आणि छतापासून किती अंतर ठेवावे? / How much clearance should be left from walls and ceiling when stacking crates in cold storage?", options: ["किमान १५ ते ३० सेंमी (६ ते १२ इंच) मोकळी जागा ठेवावी / Leave at least 15 to 30 cm (6 to 12 inches) of clearance", "भिंतीला पूर्ण चिकटवून ठेवावे / Push tightly against walls", "छताला टेकवून भरावे / Stack touching the ceiling", "काहीच अंतर ठेवू नये / No clearance needed"], ans: 0 },
+                { q: "कोल्ड स्टोरेजचे दार वारंवार उघडल्यास किंवा उघडे ठेवल्यास काय होते? / What happens if the cold storage door is opened frequently or left open?", options: ["बाहेरील उष्ण व दमट हवा आत येऊन तापमान वाढते आणि कॉम्प्रेसरवर ताण येतो / Warm humid air enters, raising inside temperature and overloading the compressor", "आत अधिक थंडी वाढते / Inside becomes colder", "वीज बचत होते / Electricity is saved", "काहीच परिणाम होत नाही / No effect"], ans: 0 },
+                { q: "कोल्ड स्टोरेजच्या दरवाजावर पारदर्शक प्लॅस्टिकचे पडदे (PVC Strip Curtains) का लावलेले असतात? / Why are transparent PVC Strip Curtains installed at cold storage doors?", options: ["दार उघडल्यावर थंड हवा बाहेर जाणे आणि उष्ण हवा आत येणे रोखण्यासाठी / To minimize loss of cold air and entry of warm air when the door opens", "सजावटीसाठी / For decoration", "प्रकाश अडवण्यासाठी / To block light", "आवाज बंद करण्यासाठी / To block sound"], ans: 0 },
+                { q: "'चिलिंग इंजुरी' (Chilling Injury) म्हणजे काय? / What is 'Chilling Injury'?", options: ["उष्णकटिबंधीय फळे व भाज्या गोठणबिंदूच्या वरच्या परंतु अतिथंड तापमानात ठेवल्याने पेशींना होणारी इजा / Physiological damage to tropical produce stored at low temperatures above freezing point", "गरम पाण्याने भाजणे / Burning by hot water", "चाकूने कापणे / Cutting with knife", "उन्हात सुकणे / Drying in sun"], ans: 0 }
+            ],
+                        "Set 5: Storage Temperature Requirements for Different Produce (41-50)": [
+                { q: "केळी (Banana) साठवण्यासाठी आदर्श तापमान किती असते? / What is the ideal storage temperature for Bananas?", options: ["13°C ते 14°C (त्यापेक्षा कमी तापमानात साल काळी पडते) / 13°C to 14°C (skin turns black below this)", "0°C / 0°C", "-5°C / -5°C", "35°C / 35°C"], ans: 0 },
+                { q: "आंबा (Ripe Mango) साठवण्यासाठी योग्य तापमान किती असते? / What is the suitable storage temperature for Mango?", options: ["10°C ते 13°C / 10°C to 13°C", "0°C / 0°C", "-10°C / -10°C", "30°C / 30°C"], ans: 0 },
+                { q: "सफरचंद आणि नाशपाती (Apple & Pear) साठवण्यासाठी आदर्श तापमान किती असते? / What is the ideal storage temperature for Apples and Pears?", options: ["0°C ते 2°C / 0°C to 2°C", "15°C / 15°C", "25°C / 25°C", "-18°C / -18°C"], ans: 0 },
+                { q: "पालेभाज्या (उदा. पालक, कोथिंबीर) साठवण्यासाठी योग्य तापमान व आर्द्रता किती असावी? / What is the ideal temperature and humidity for storing leafy vegetables (e.g., spinach, coriander)?", options: ["0°C ते 2°C तापमान आणि 95% सापेक्ष आर्द्रता / 0°C to 2°C temperature and 95% Relative Humidity", "20°C तापमान / 20°C temperature", "-10°C तापमान / -10°C temperature", "15°C तापमान / 15°C temperature"], ans: 0 },
+                { q: "कांदा आणि लसूण साठवण्यासाठी कोणते वातावरण योग्य असते? / Which storage condition is suitable for Onions and Garlic?", options: ["थंड आणि कोरडे वातावरण (0°C ते 4°C आणि कमी आर्द्रता 65-70%) / Cool and dry environment (0°C to 4°C and low humidity 65-70%)", "अतिशय दमट वातावरण (95% RH) / Very humid environment", "पाण्यात बुडवून / Submerged in water", "गरम भट्टीशेजारी / Next to a furnace"], ans: 0 },
+                { q: "बटाटा (Potato) फ्रिजमध्ये (4°C पेक्षा कमी तापमानात) का साठवू नये? / Why should Potatoes NOT be stored in a regular refrigerator (below 4°C)?", options: ["अतिथंडीमुळे बटाट्यातील स्टार्चचे रूपांतर साखरेत होते आणि चव गोड होते (Cold-induced sweetening) / Cold temperature converts starch into sugar, making them sweet and darkening on frying", "बटाटे हिरवे होतात / Potatoes turn green", "बटाटे फुटतात / Potatoes explode", "बटाटे काळे पडतात / Potatoes turn black immediately"], ans: 0 },
+                { q: "भेंडी आणि काकडी साठवण्यासाठी योग्य तापमान किती असते? / What is the recommended storage temperature for Okra and Cucumber?", options: ["7°C ते 10°C / 7°C to 10°C", "0°C / 0°C", "-5°C / -5°C", "28°C / 28°C"], ans: 0 },
+                { q: "पूर्ण पिकलेले लाल टोमॅटो साठवण्यासाठी योग्य तापमान किती असते? / What is the suitable storage temperature for fully ripe red tomatoes?", options: ["7°C ते 10°C / 7°C to 10°C", "-2°C / -2°C", "35°C / 35°C", "-18°C / -18°C"], ans: 0 },
+                { q: "इथिलीन वायू सोडणारी फळे (उदा. सफरचंद, केळी, आंबा) आणि इथिलीन संवेदनशील भाज्या (उदा. काकडी, पालेभाज्या, गाजर) एकत्र का ठेवू नयेत? / Why should ethylene-producing fruits (apple, banana) not be stored with ethylene-sensitive vegetables (cucumber, leafy greens, carrot)?", options: ["इथिलीनमुळे भाज्या पिवळ्या पडतात, कडू होतात आणि लवकर सडतात / Ethylene causes vegetables to turn yellow, become bitter, and spoil faster", "भाज्या गोड होतात / Vegetables become sweet", "तापमान कमी होते / Temperature drops", "काहीच परिणाम होत नाही / No effect"], ans: 0 },
+                { q: "कच्चे अन्न आणि शिजवलेले अन्न एकाच रेफ्रिजरेटरमध्ये कसे ठेवावे? / How should raw food and cooked/ready-to-eat food be stored in the same refrigerator?", options: ["शिजवलेले अन्न वरच्या कप्प्यात झाकून आणि कच्चे अन्न खालच्या कप्प्यात वेगळे ठेवावे / Covered cooked food on upper shelves and raw food separately on lower shelves", "दोन्ही एकाच भांड्यात मिसळून / Mixed in the same bowl", "कच्चे अन्न वर आणि शिजवलेले खाली उघडे / Raw on top and cooked uncovered below", "कसेही ठेवले तरी चालते / Anywhere is fine"], ans: 0 }
+            ],
+            "Set 6: Cold Storage Equipment & Monitoring (51-60)": [
+                { q: "रेफ्रिजरेशन प्रणालीतील चार मुख्य भाग कोणते आहेत? / Which are the four main components of a refrigeration system?", options: ["कॉम्प्रेसर, कंडेन्सर, एक्सपान्सन व्हॉल्व्ह आणि इव्हॅपोरेटर / Compressor, Condenser, Expansion Valve, and Evaporator", "मोटर, पंखा, दिवा आणि स्विच / Motor, fan, bulb, and switch", "बॉयलर, ओव्हन, मिक्सर आणि ग्राइंडर / Boiler, oven, mixer, and grinder", "पाईप, बादली, नळ आणि टाकी / Pipe, bucket, tap, and tank"], ans: 0 },
+                { q: "रेफ्रिजरेटरमधील कोणता भाग आतील उष्णता शोषून हवा थंड करतो? / Which component inside the refrigerator absorbs heat and cools the air?", options: ["इव्हॅपोरेटर कॉईल (Evaporator Coil) / Evaporator Coil", "हीटर / Heater", "थर्मामीटर / Thermometer", "बल्ब / Bulb"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमधील तापमान आणि आर्द्रता सतत मोजण्यासाठी कोणते उपकरण वापरले जाते? / Which instrument is used to continuously monitor temperature and humidity in cold storage?", options: ["डिजिटल थर्मा-हायग्रोमीटर किंवा डेटा लॉगर (Digital Thermo-hygrometer / Data Logger) / Digital Thermo-hygrometer or Data Logger", "बॅरोमीटर / Barometer", "रिफ्रॅक्टोमीटर / Refractometer", "लॅक्टोमीटर / Lactometer"], ans: 0 },
+                { q: "'डीफ्रॉस्टिंग' (Defrosting) म्हणजे काय आणि ते का आवश्यक असते? / What is 'Defrosting' and why is it necessary?", options: ["कुलिंग कॉईलवर साचलेला जाड बर्फ वितळवून काढणे, जेणेकरून कुलिंग क्षमता कमी होऊ नये / Melting and removing thick ice buildup on cooling coils so cooling efficiency is maintained", "फ्रिजमध्ये पाणी भरणे / Filling water in fridge", "फ्रिज गरम करणे / Heating the fridge", "बर्फ खाणे / Eating ice"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये फळांचे क्रेट थेट जमिनीवर न ठेवता कशावर ठेवावेत? / What should fruit crates be placed on inside cold storage instead of directly on the floor?", options: ["प्लास्टिक पॅलेट्स (Plastic Pallets) वर / On Plastic Pallets", "चिखलात / On mud", "कागदावर / On paper", "गवतावर / On grass"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये लाकडी पॅलेट्सऐवजी प्लास्टिक पॅलेट्स का पसंत केले जातात? / Why are plastic pallets preferred over wooden pallets in food cold storage?", options: ["प्लास्टिक पॅलेट्स धुण्यास सोपे असतात, ओलावा शोषत नाहीत आणि त्यांत कीटक किंवा बुरशी वाढत नाही / Plastic pallets are easy to wash, do not absorb moisture, and do not harbor pests or mold", "लाकूड खूप स्वस्त असते / Wood is very cheap", "प्लास्टिक वितळते / Plastic melts", "काहीच कारण नाही / No reason"], ans: 0 },
+                { q: "रेफ्रिजरेटरच्या तापमानाची नोंद (Temperature Log) दिवसातून किती वेळा घ्यावी? / How often should the refrigerator temperature log be recorded?", options: ["नियमित अंतराने (उदा. दिवसातून किमान २ ते ३ वेळा) / At regular intervals (e.g., at least 2 to 3 times a day)", "वर्षातून एकदा / Once a year", "महिन्यातून एकदा / Once a month", "कधीच नाही / Never"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये प्रकाश व्यवस्था (Lighting) कशी असावी? / How should the lighting be inside a cold storage room?", options: ["तुटल्यास काच अन्नात पडू नये म्हणून कव्हर असलेले एलईडी दिवे (Shatterproof LED lights) / Shatterproof covered LED lights so glass does not fall into food if broken", "उघडे काचेचे बल्ब / Uncovered glass bulbs", "मेणबत्ती / Candles", "अंधार असावा / Complete darkness"], ans: 0 },
+                { q: "वीज गेल्यास कोल्ड स्टोरेजचे तापमान टिकवून ठेवण्यासाठी कोणती व्यवस्था असावी? / What backup arrangement should be available to maintain cold storage temperature during power failure?", options: ["बॅकअप जनरेटर (DG Set) किंवा इन्व्हर्टर सुविधा, आणि दरवाजा बंद ठेवणे / Backup generator (DG Set) and keeping the door tightly closed", "दरवाजे उघडे ठेवणे / Opening all doors", "गरम पाणी टाकणे / Pouring hot water", "पंखे बंद करणे / Turning off fans"], ans: 0 },
+                { q: "'CA Storage' म्हणजे काय? / What does 'CA Storage' stand for?", options: ["Controlled Atmosphere Storage (नियंत्रित वातावरण साठवणूक) / Controlled Atmosphere Storage", "Cold Air Storage / Cold Air Storage", "Clean Area Storage / Clean Area Storage", "Central Agency Storage / Central Agency Storage"], ans: 0 }
+            ],
+                "Set 7: Safety Precautions in Refrigerated Storage (61-70)": [
+                { q: "कोल्ड स्टोरेज रूममध्ये काम करताना कामगारांनी कोणते सुरक्षा कपडे (PPE) परिधान करावेत? / Which Personal Protective Equipment (PPE) must workers wear when working inside a cold storage room?", options: ["थंडीरोधक जॅकेट (Insulated jacket), हातमोजे, टोपी आणि घसरणार नाहीत असे बूट (Non-slip boots) / Insulated jacket, thermal gloves, cap, and non-slip safety boots", "पातळ सुती कपडे आणि चप्पल / Thin cotton clothes and slippers", "फक्त अ‍ॅप्रन / Only apron", "काहीच गरज नाही / Nothing required"], ans: 0 },
+                { q: "कोल्ड स्टोरेजच्या आतील बाजूने कोणते अत्यावश्यक सुरक्षा उपकरण बसवलेले असते? / Which essential safety device is installed on the inside of a walk-in cold storage door?", options: ["आतून उघडता येणारी सुरक्षा कडी (Inside Safety Release) आणि आपत्कालीन अलार्म बेल / Inside safety release mechanism and emergency alarm bell", "कुलूप / Padlock", "आरसा / Mirror", "टीव्ही / TV"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये चुकून कोणी आत अडकल्यास काय करावे? / What should be done if someone accidentally gets locked inside a cold storage room?", options: ["आतील सेफ्टी रिलीज हँडल दाबून दरवाजा उघडावा आणि आपत्कालीन अलार्म वाजवावा / Push the internal safety release handle to open the door and press the emergency alarm", "शांत बसून राहावे / Sit quietly", "कुलिंग कॉईल तोडावी / Break cooling coils", "बेशुद्ध पडावे / Faint"], ans: 0 },
+                { q: "रेफ्रिजरेशन यंत्रामध्ये वापरल्या जाणाऱ्या रेफ्रिजरंट वायूची (उदा. अमोनिया किंवा फ्रेऑन) गळती झाल्यास कोणती काळजी घ्यावी? / What safety precaution should be taken if there is a refrigerant gas leak (e.g., Ammonia)?", options: ["तात्काळ सर्व कर्मचाऱ्यांनी बाहेर पडावे, वायुवीजन सुरू करावे आणि तज्ज्ञ तंत्रज्ञांना बोलवावे / Evacuate all personnel immediately, turn on ventilation, and call trained technicians", "काडीपेटी पेटवून गळती शोधावी / Light a matchstick to find leak", "आतच झोपावे / Sleep inside", "दरवाजे बंद करून आत थांबावे / Close doors and stay inside"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमधील फरशीवर बर्फ किंवा पाणी साचल्यास कोणता धोका निर्माण होतो? / What hazard occurs if ice or water accumulates on the floor of a cold storage room?", options: ["घसरून पडण्याचा आणि गंभीर दुखापतीचा धोका (Slip and Fall Hazard) / Slip and fall hazard causing serious injuries", "अन्न गोड होते / Food becomes sweet", "वीज बिल कमी येते / Electricity bill decreases", "काहीच धोका नसतो / No hazard"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये क्रेट खूप उंचावर रचल्यास कोणता धोका असतो? / What is the danger of stacking crates too high inside cold storage?", options: ["क्रेट कोसळून कामगारांना दुखापत होऊ शकते आणि हवा खेळती राहण्यात अडथळा येतो / Crates may collapse causing injury to workers and blocking airflow", "फळे लवकर पिकतात / Fruits ripen faster", "थंडी वाढते / Cold increases", "वजन कमी होते / Weight decreases"], ans: 0 },
+                { q: "जड क्रेट उचलताना पाठदुखी टाळण्यासाठी कोणती योग्य पद्धत वापरावी? / Which proper lifting technique should be used to avoid back injury when lifting heavy crates?", options: ["गुडघ्यांत वाकून क्रेट शरीराजवळ धरून उचलावा, कंबर वाकवू नये / Bend knees, keep the crate close to the body, and lift with legs—not the back", "फक्त कंबर वाकवून झटक्याने उचलावे / Bend only at the waist and jerk up", "एका हाताने ओढावे / Pull with one hand", "पायाने ढकलावे / Push with foot"], ans: 0 },
+                { q: "रेफ्रिजरेशन युनिटची स्वच्छता किंवा दुरुस्ती करण्यापूर्वी कोणती सुरक्षा कृती करणे अनिवार्य आहे? / Which safety action is mandatory before cleaning or repairing a refrigeration unit?", options: ["मुख्य वीज पुरवठा बंद करणे (Lockout/Tagout) / Switch off and isolate the main power supply (Lockout/Tagout)", "चालू मशीनमध्ये हात घालणे / Put hands inside running machine", "यंत्रावर पाणी मारणे / Spray water on live wires", "काहीच करू नये / Do nothing"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये कोणतीही रासायनिक कीटकनाशके किंवा स्वच्छतेची रसायने फळे व भाज्यांसोबत का ठेवू नयेत? / Why should cleaning chemicals or pesticides never be stored with fruits and vegetables in cold storage?", options: ["रसायनांची गळती होऊन अन्नात विषबाधा (Chemical Contamination) होऊ शकते / Leakage of chemicals can cause toxic chemical contamination of food", "रसायने गोठतात / Chemicals freeze", "वास छान येतो / Smells good", "जागा भरते / Fills space"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये आग लागण्याची शक्यता कशामुळे उद्भवू शकते? / What can cause a fire hazard in a cold storage facility?", options: ["विद्युत शॉर्ट सर्किट आणि इन्सुलेशन फोम (PUF) / Electrical short circuits and combustible insulation foam (PUF)", "थंड पाणी / Cold water", "बर्फ / Ice", "ताजी कोबी / Fresh cabbage"], ans: 0 }
+            ],
+            "Set 8: Inventory Management & Hygiene in Cold Storage (71-80)": [
+                { q: "कोल्ड स्टोरेजमधून माल बाहेर काढताना कोणता नियम पाळला जातो? / Which inventory rule is followed when removing stock from cold storage?", options: ["FIFO (First In, First Out) आणि FEFO (First Expired, First Out) / FIFO (First In, First Out) and FEFO (First Expired, First Out)", "LIFO (Last In, First Out) / LIFO", "Random order / Random order", "सर्वात नवीन माल आधी काढणे / Removing newest stock first"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमधील भिंती, छत आणि रॅक किती दिवसांनी स्वच्छ व निर्जंतुक करावेत? / How often should cold storage walls, ceilings, and racks be cleaned and sanitized?", options: ["नियमित वेळापत्रकानुसार (आठवड्यातून किंवा पंधरवड्यातून एकदा) / According to a regular sanitation schedule (weekly or fortnightly)", "पाच वर्षांतून एकदा / Once in five years", "कधीच नाही / Never", "फक्त पाण्याने शिंपडून / Just sprinkling water"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये उंदीर किंवा झुरळे होऊ नयेत म्हणून कोणती उपाययोजना करावी? / What measure should be taken to prevent rodents and cockroaches in cold storage?", options: ["दरवाजे आणि नाल्यांना जाळ्या बसवणे, स्वच्छता राखणे आणि नियमित पेस्ट कंट्रोल करणे / Seal gaps/drains with mesh, maintain cleanliness, and conduct regular pest control", "दरवाजे उघडे ठेवणे / Keep doors open", "खराब फळे कोपऱ्यात टाकणे / Dump spoiled fruits in corners", "अन्नाचे तुकडे जमिनीवर ठेवणे / Leave food scraps on floor"], ans: 0 },
+                { q: "रेफ्रिजरेटरमध्ये ठेवलेले अन्नपदार्थ झाकून का ठेवावेत? / Why should food items stored inside a refrigerator be kept covered?", options: ["वास एकमेकांत मिसळू नये (Odor transfer), ओलावा टिकून राहावा आणि संसर्ग होऊ नये म्हणून / To prevent odor transfer, retain moisture, and avoid cross-contamination", "रंग लपवण्यासाठी / To hide color", "वजन वाढवण्यासाठी / To increase weight", "थंडी लागू नये म्हणून / To prevent cooling"], ans: 0 },
+                { q: "कांदा आणि सफरचंद एकाच फ्रिजमध्ये ठेवल्यास काय घडते? / What happens if onions and apples are stored together in the same refrigerator?", options: ["सफरचंदाला कांद्याचा उग्र वास लागतो आणि त्याची चव बिघडते / Apples absorb the pungent odor of onions and lose their flavor", "कांदा गोड होतो / Onion becomes sweet", "सफरचंद मोठे होते / Apple grows bigger", "काहीच होत नाही / Nothing happens"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये साठवलेल्या मालाची दैनंदिन तपासणी करताना काय पाहिले जाते? / What is checked during daily inspection of stored produce in cold storage?", options: ["तापमान, आर्द्रता, बुरशीची सुरुवात, पॅकेजिंगची स्थिती आणि सडलेले नमुने / Temperature, humidity, early signs of mold, packaging condition, and spoiled pieces", "फक्त भिंतीचा रंग / Only wall paint", "कामगारांचे बूट / Workers' shoes", "बाहेरील हवामान / Outside weather"], ans: 0 },
+                { q: "जर कोल्ड स्टोरेजमध्ये एखाद्या क्रेटमध्ये एक फळ बुरशी लागलेले दिसले, तर काय करावे? / If one fruit in a crate inside cold storage shows mold growth, what should be done?", options: ["ते खराब फळ लगेच बाहेर काढून नष्ट करावे आणि क्रेट स्वच्छ करावा / Immediately remove and dispose of the moldy fruit and sanitize the crate", "तसेच राहू द्यावे / Leave it as is", "धुवून तिथेच ठेवावे / Wash and put back", "त्यावर बर्फ टाकावा / Put ice on it"], ans: 0 },
+                { q: "'ब्लँचिंग' करून नंतर रेफ्रिजरेट किंवा फ्रीझ केलेल्या भाज्यांचे मुख्य वैशिष्ट्य काय असते? / What is the main advantage of blanching vegetables before refrigerating or freezing?", options: ["एन्झाईम्स नष्ट झाल्यामुळे रंग, चव आणि जीवनसत्त्वे अधिक काळ टिकून राहतात / Enzymes are inactivated, preserving color, flavor, and vitamins longer", "भाज्या पूर्ण शिजून लगदा होतात / Vegetables turn completely mushy", "भाज्या काळ्या पडतात / Vegetables turn black", "वजन दुप्पट होते / Weight doubles"], ans: 0 },
+                { q: "रेफ्रिजरेशनमध्ये अन्न साठवल्यानंतर त्याची 'शेल्फ लाइफ' (Shelf Life) का वाढते? / Why does the 'Shelf Life' of food increase when stored under refrigeration?", options: ["कमी तापमानामुळे सूक्ष्मजीवांची पुनरुत्पादन क्रिया आणि रासायनिक बदल अत्यंत संथ होतात / Low temperature slows down microbial reproduction and chemical reactions", "अन्नात मीठ तयार होते / Salt forms in food", "अन्न कठीण दगडासारखे होते / Food becomes like stone", "प्रकाश मिळत नाही / No light is received"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये 'अमोनिया' (Ammonia) गॅस वापरला जात असल्यास दरवाजाबाहेर कोणता फलक लावलेला असावा? / If Ammonia gas is used as a refrigerant in cold storage, what sign should be displayed outside?", options: ["धोक्याचा इशारा फलक (Warning Sign - Ammonia Refrigerant) आणि सुरक्षा सूचना / Warning Sign (Ammonia Refrigerant) and emergency safety instructions", "स्वागताचा फलक / Welcome board", "जाहिरात फलक / Advertisement board", "काहीच नको / Nothing needed"], ans: 0 }
+            ],
+                 "Set 9: Packaging & Refrigeration Troubleshooting (81-90)": [
+                { q: "प्लास्टिक पिशवीत ठेवलेल्या पालेभाज्यांच्या आत खूप जास्त पाण्याचे थेंब (Fogging/Condensation) जमा झाले असतील, तर याचा अर्थ काय? / If excessive water droplets (fogging/condensation) form inside a plastic bag of leafy vegetables, what does it mean?", options: ["पिशवीत हवेसाठी पुरेशी छिद्रे (Perforations) नाहीत किंवा भाज्या ओल्या असतानाच पॅक केल्या आहेत / The bag lacks sufficient perforations or vegetables were packed while wet", "भाज्या खूप ताज्या आहेत / Vegetables are very fresh", "फ्रिज बंद आहे / Fridge is off", "तापमान -20°C आहे / Temperature is -20°C"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये ठेवलेल्या केळीची साल करड्या-काळ्या रंगाची झाली असल्यास काय चूक झाली आहे? / If banana skin turns grayish-black in cold storage, what mistake occurred?", options: ["तापमान 13°C पेक्षा खूप कमी ठेवले गेले आहे (Chilling Injury) / Storage temperature was set too low (below 13°C), causing chilling injury", "तापमान खूप जास्त होते / Temperature was too high", "केळीला साखर लावली होती / Sugar was applied", "केळी धुतली नव्हती / Bananas were not washed"], ans: 0 },
+                { q: "हीट सीलिंग मशीनची टेफ्लॉन पट्टी (Teflon Tape) जळालेली किंवा फाटलेली असल्यास काय होईल? / What happens if the Teflon tape on a heat sealing machine is burnt or torn?", options: ["प्लास्टिक पिशवी सीलिंग बारला चिकटेल आणि नीट सील होणार नाही / The plastic bag will stick to the sealing bar and fail to seal properly", "सील खूप छान होईल / Seal will be perfect", "मशीन थंड राहील / Machine stays cool", "काहीच फरक पडणार नाही / No effect"], ans: 0 },
+                { q: "रेफ्रिजरेटरमध्ये ठेवलेले गाजर मऊ आणि रबरासारखे वाकणारे झाले असल्यास कारण काय? / If carrots stored in the refrigerator become soft and rubbery, what is the reason?", options: ["कोल्ड स्टोरेजमध्ये आर्द्रता (Humidity) कमी असल्यामुळे गाजरातील पाणी कमी झाले आहे (Dehydration) / Moisture loss due to low humidity in storage", "गाजराला जास्त पाणी मिळाले आहे / Carrots got too much water", "गाजर गोठले आहे / Carrots froze", "गाजर पिकले आहे / Carrots ripened"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये ठेवलेली सफरचंदे कोमेजून त्यावर सुरकुत्या पडल्यास काय उपाय करावा? / What corrective action should be taken if apples stored in cold storage shrivel and wrinkle?", options: ["स्टोरेजमधील सापेक्ष आर्द्रता (RH) 90-95% पर्यंत वाढवावी आणि योग्य पॅकेजिंग वापरावे / Increase Relative Humidity (RH) to 90-95% and use proper moisture-barrier packaging", "तापमान 30°C करावे / Increase temperature to 30°C", "हवा बंद करावी / Stop air circulation", "सफरचंद उन्हात ठेवावीत / Put apples in sun"], ans: 0 },
+                { q: "ताज्या कट केलेल्या भाज्या (Fresh-cut / Minimally Processed Vegetables) रेफ्रिजरेशनमध्ये ठेवताना कोणती विशेष काळजी घ्यावी? / What special care is required when storing fresh-cut (minimally processed) vegetables under refrigeration?", options: ["पूर्ण स्वच्छता पाळून, अँटी-ब्राउनिंग द्रावणात बुडवून, हवाबंद पॅक करून 0°C ते 4°C तापमानाला ठेवावे / Maintain strict hygiene, treat with anti-browning solution, pack properly, and store at 0°C to 4°C", "उघड्यावर 25°C ला ठेवावे / Keep uncovered at 25°C", "ओल्या कापडात गुंडाळावे / Wrap in wet cloth", "धुवू नये / Do not wash"], ans: 0 },
+                { q: "कोल्ड स्टोरेजचे तापमान अचानक वाढल्याचे आढळल्यास सर्वात प्रथम काय तपासावे? / If the cold storage temperature suddenly rises, what should be checked first?", options: ["दरवाजा नीट बंद आहे का, वीज पुरवठा सुरू आहे का आणि कुलिंग कॉईलवर बर्फ साचला आहे का ते तपासावे / Check if the door is properly closed, power supply is on, and coils are free from heavy frost", "क्रेट मोजावेत / Count the crates", "लेबल बदलावेत / Change labels", "फरशी पुसावी / Mop the floor"], ans: 0 },
+                { q: "कोणत्या फळांना साठवणुकीपूर्वी 'क्युअरिंग' (Curing) करणे आवश्यक असते? / Which crops require 'Curing' before storage?", options: ["कांदा, लसूण आणि बटाटा (बाहेरील साल सुकवून जखमा भरून येण्यासाठी) / Onion, garlic, and potato (to dry outer skin and heal minor harvest wounds)", "स्ट्रॉबेरी आणि द्राक्षे / Strawberry and grapes", "पालक आणि मेथी / Spinach and methi", "केळी / Banana"], ans: 0 },
+                { q: "रेफ्रिजरेशनमध्ये ठेवलेल्या पॅकेटवर एक्सपायरी किंवा 'Use By' तारीख संपलेली आढळल्यास काय करावे? / What should be done if a refrigerated packet is found past its 'Use By' date?", options: ["ते पॅकेट तात्काळ स्टोरेजमधून काढून टाकावे आणि वापरू नये / Immediately remove the packet from storage and discard it", "नवीन तारीख लिहून पुन्हा ठेवावे / Write a new date and keep back", "गरम करून वापरावे / Heat and use", "स्वस्त दरात विकावे / Sell at discount"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये कामाच्या नोंदी ठेवण्यासाठी कोणते रजिस्टर ठेवले जातात? / Which registers are maintained in a cold storage facility?", options: ["इनवर्ड-आउटवर्ड स्टॉक रजिस्टर, तापमान-आर्द्रता लॉग बुक आणि स्वच्छता रजिस्टर / Inward-outward stock register, temperature-humidity logbook, and sanitation register", "फक्त हजेरी पत्रक / Only attendance sheet", "काहीच नोंदी ठेवत नाहीत / No records maintained", "फक्त बिलांचे पुस्तक / Only bill book"], ans: 0 }
+            ],
+                   "Set 10: Practical Application & Complete Revision (91-100)": [
+                { q: "तुम्हाला ५० किलो ताजी भेंडी ३ दिवसांसाठी साठवायची आहे, तर तुम्ही कोणती योग्य प्रक्रिया कराल? / You need to store 50 kg of fresh okra for 3 days; which proper procedure will you follow?", options: ["खराब भेंडी वेगळी करून, छिद्रे असलेल्या क्रेट किंवा पिशव्यांत भरून 7°C-10°C तापमानाला साठवाल / Sort out damaged okra, pack in perforated bags/crates, and store at 7°C-10°C", "पाण्यात भिजवून 0°C ला ठेवाल / Soak in water and store at 0°C", "हवाबंद डब्यात भरून उन्हात ठेवाल / Seal airtight and keep in sun", "डीप फ्रीझरमध्ये (-18°C) ठेवाल / Store in deep freezer (-18°C)"], ans: 0 },
+                { q: "पालक साठवण्यासाठी तुम्ही निवडलेले तापमान आणि पॅकेजिंग कोणते असेल? / Which temperature and packaging will you choose for storing spinach?", options: ["स्वच्छ धुवून, पाणी निथळून, छिद्रे असलेल्या पिशवीत भरून 0°C ते 2°C तापमानाला (95% RH) / Wash, drain water, pack in perforated bags, and store at 0°C to 2°C (95% RH)", "न धुता 25°C ला / Unwashed at 25°C", "हवाबंद काचेच्या बरणीत / In airtight glass jar", "15°C तापमानाला / At 15°C"], ans: 0 },
+                { q: "'NOS:FIC/N0203' अंतर्गत Chapter 4 मध्ये कोणत्या कौशल्यावर भर दिला आहे? / Under 'NOS:FIC/N0203', which skill is emphasized in Chapter 4?", options: ["सुरक्षा काळजी घेऊन नाशवंत पदार्थ तयार करणे, पॅक करणे आणि रेफ्रिजरेटेड स्थितीत साठवणे / Preparing, packing perishables for storage, and storing under refrigerated conditions with safety precautions", "लोणचे बनवणे / Making pickles", "जाम बनवणे / Making jam", "वाईन बनवणे / Making wine"], ans: 0 },
+                { q: "पॅकेजिंग करताना कामगाराने अ‍ॅप्रन, हेअरनेट आणि हातमोजे का घालावेत? / Why must workers wear an apron, hairnet, and gloves during packaging?", options: ["अन्नपदार्थांमध्ये केस, घाम किंवा हातावरील सूक्ष्मजीव जाऊ नयेत म्हणून (Food Hygiene) / To prevent hair, sweat, or hand microbes from contaminating food (Food Hygiene)", "थंडी वाजू नये म्हणून फक्त / Only to keep warm", "फोटो काढण्यासाठी / For taking photos", "कपडे मळू नयेत म्हणून फक्त / Only to keep clothes clean"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमध्ये क्रेट रचताना 'क्रॉस-स्टॅकिंग' किंवा 'इंटरलॉकिंग' पद्धत का वापरतात? / Why is cross-stacking or interlocking method used when stacking crates in cold storage?", options: ["क्रेटची रचना स्थिर राहून ते घसरून पडू नयेत आणि हवा खेळती राहावी म्हणून / To keep stacks stable so they do not topple and to allow airflow", "क्रेट मोजता येऊ नयेत म्हणून / So crates cannot be counted", "जागा अडवण्यासाठी / To block space", "वजन वाढवण्यासाठी / To increase weight"], ans: 0 },
+                { q: "फ्रीझिंग (Freezing) आणि रेफ्रिजरेशन (Refrigeration) यांतील मुख्य फरक काय? / What is the main difference between Freezing and Refrigeration?", options: ["रेफ्रिजरेशनमध्ये तापमान 0°C ते 4°C असते (अन्न गोठत नाही), तर फ्रीझिंगमध्ये तापमान -18°C किंवा त्यापेक्षा कमी असते (अन्नातील पाणी गोठते) / Refrigeration is at 0°C to 4°C (no freezing), while Freezing is at -18°C or below (water turns to ice)", "दोन्ही एकच आहेत / Both are the same", "रेफ्रिजरेशन जास्त थंड असते / Refrigeration is colder", "फ्रीझिंगमध्ये अन्न गरम असते / Food is hot in freezing"], ans: 0 },
+                { q: "रेफ्रिजरेशनमध्ये साठवलेल्या फळे व भाज्यांचे वजन कमी होणे (Weight Loss) कशामुळे होते? / What causes weight loss in fruits and vegetables stored under refrigeration?", options: ["बाष्पोत्सर्जन (Transpiration - पाण्याचे बाष्पीभवन) आणि श्वसन क्रियेमुळे / Transpiration (moisture loss) and respiration", "वजनकाटा बिघडल्यामुळे / Faulty weighing scale", "थंडीमुळे / Cold air", "प्रकाशाच्या कमतरतेमुळे / Lack of light"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमधून बाहेर काढलेला माल वाहतुकीसाठी नेण्यासाठी कोणती वाहने वापरली जातात? / Which vehicles are used to transport produce from cold storage to the market?", options: ["रेफ्रिजरेटेड व्हॅन / रीफर ट्रक्स (Refrigerated Vans / Reefer Trucks) / Refrigerated Vans / Reefer Trucks", "उघड्या बैलगाड्या / Open bullock carts", "साधी दुचाकी / Normal bike", "उघडे ट्रॅक्टर / Open tractor"], ans: 0 },
+                { q: "पॅकेजिंग करताना कटर किंवा सीलर वापरताना कोणती वैयक्तिक सुरक्षा काळजी घ्यावी? / Which personal safety precaution should be taken when using cutters or heat sealers during packaging?", options: ["गरम सीलिंग पट्टीला हाताने स्पर्श करू नये आणि कटर वापरल्यानंतर ब्लेड बंद करून सुरक्षित ठेवावे / Do not touch the hot sealing bar with bare hands and retract cutter blades safely after use", "गरम पट्टीवर बोट ठेवून तापमान तपासावे / Touch hot bar with finger to check heat", "कटर उघडेच टेबलावर टाकावे / Leave cutter open on table", "ओल्या हातांनी स्विच दाबावा / Press switch with wet hands"], ans: 0 },
+                { q: "नाशवंत फळे व भाज्यांचे योग्य पॅकेजिंग आणि रेफ्रिजरेशन केल्यामुळे शेतकरी व उद्योगांना कोणता सर्वात मोठा फायदा होतो? / What is the biggest benefit to farmers and industries from proper packaging and refrigeration of perishables?", options: ["काढणीनंतर होणारी नासाडी (Post-harvest losses) टळते, ताजेपणा टिकतो आणि चांगला बाजारभाव मिळतो / Post-harvest losses are prevented, freshness is preserved, and better market value is achieved", "मालाची गुणवत्ता घसरते / Quality deteriorates", "अन्न लवकर कुजते / Food rots quickly", "काहीच फायदा होत नाही / No benefit"], ans: 0 }
+            ]
+        };
+                       let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+            
+       

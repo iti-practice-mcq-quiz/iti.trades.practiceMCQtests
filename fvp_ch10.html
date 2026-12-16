@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 10 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 10</h1>
+        <p>Examine the tetra pack w.r.t to the materials of construction & dimension and its type</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const chSets = {
+            "Set 1: Introduction to Tetra Pack & Aseptic Packaging (1-10)": [
+                { q: "'टेट्रा पॅक' (Tetra Pak) म्हणजे नेमके काय आहे? / What is a 'Tetra Pak'?", options: ["द्रव अन्नपदार्थ (उदा. ज्यूस, दूध) रेफ्रिजरेशनशिवाय दीर्घकाळ सुरक्षित ठेवण्यासाठी वापरले जाणारे बहुस्तरीय निर्जंतुक कार्टन पॅकेजिंग / Multi-layered aseptic carton packaging used to preserve liquid foods (like juice, milk) long-term without refrigeration", "फक्त काचेची बाटली / Only a glass bottle", "लोखंडी डबा / Tin metal can", "फक्त कागदी पिशवी / Plain paper bag"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंग प्रामुख्याने कोणत्या प्रकारच्या अन्नपदार्थांसाठी वापरले जाते? / Which type of food products are primarily packed in Tetra Pak?", options: ["फळांचे रस (Fruit juices), UHT दूध, ताक, लस्सी, टोमॅटो प्युरी आणि पेये / Fruit juices, UHT milk, buttermilk, lassi, tomato puree, and beverages", "सुका मेवा आणि शेंगदाणे / Dry fruits and peanuts", "ताजी हिरवी पालेभाजी / Fresh leafy vegetables", "लोखंडी खिळे / Iron nails"], ans: 0 },
+                { q: "'असेप्टिक पॅकेजिंग' (Aseptic Packaging) म्हणजे काय? / What is 'Aseptic Packaging'?", options: ["निर्जंतुक केलेले अन्न आणि निर्जंतुक केलेले पॅकेजिंग साहित्य यांना जंतूविरहित (Sterile) वातावरणात एकत्र भरून हवाबंद करणे / Filling commercially sterilized food into sterilized packaging material inside a sterile environment and sealing hermetically", "उघड्या हवेत अन्न भरणे / Filling food in open air", "अन्न बर्फात गोठवणे / Freezing food in ice", "अन्नात जास्त मीठ टाकणे / Adding excess salt to food"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये पॅक केलेले फळांचे रस किंवा दूध रेफ्रिजरेशनशिवाय ६ ते १२ महिने का टिकतात? / Why do fruit juices or milk packed in Tetra Pak last 6 to 12 months without refrigeration?", options: ["कारण पॅकेजिंग प्रकाश, ऑक्सिजन आणि सूक्ष्मजीवांना पूर्णपणे रोखते आणि आतील अन्न निर्जंतुक असते / Because the packaging completely blocks light, oxygen, and microorganisms while the product inside is sterile", "त्यात खूप बर्फ असतो / It contains ice", "ते नेहमी उकळत राहते / It keeps boiling", "त्यात मीठ भरलेले असते / It is filled with salt"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनमध्ये एकूण किती मुख्य संरक्षणात्मक थर (Layers) असतात? / How many main protective layers are typically present in an aseptic Tetra Pak carton?", options: ["६ थर (6 Layers)", "१ थर (1 Layer)", "२ थर (2 Layers)", "१५ थर (15 Layers)"], ans: 0 },
+                { q: "टेट्रा पॅकच्या एकूण वजनामध्ये सुमारे ७०% ते ७५% वाटा कोणत्या घटकाचा असतो? / Which material makes up about 70% to 75% of the total weight of a Tetra Pak carton?", options: ["पेपरबोर्ड (Paperboard / कागद)", "अ‍ॅल्युमिनियम फॉइल (Aluminium foil)", "काच (Glass)", "लोखंड (Iron)"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंगचे प्रमुख फायदे कोणते आहेत? / What are the major advantages of Tetra Pak packaging?", options: ["वजनाने हलके, न फुटणारे, वाहतुकीस व रचण्यास सोपे, प्रकाश व हवेपासून संरक्षण देणारे आणि पर्यावरणपूरक / Lightweight, unbreakable, easy to transport and stack, protects against light and air, and recyclable", "खूप जड व सहज फुटणारे / Heavy and fragile", "फक्त फ्रिजमध्येच चालणारे / Works only in freezer", "हवा आणि प्रकाश आत जाऊ देणारे / Allows air and light inside"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये भरण्यापूर्वी फळांच्या रसावर कोणती उष्णता प्रक्रिया (Heat treatment) केली जाते? / Which heat treatment is given to fruit juice or milk before aseptic filling into Tetra Pak?", options: ["UHT (Ultra-High Temperature) प्रक्रिया — १३५°C ते १५०°C तापमानावर काही सेकंद गरम करून लगेच थंड करणे / UHT (Ultra-High Temperature) processing — heating to 135°C–150°C for a few seconds and rapid cooling", "२ तास मंद आचेवर उकळणे / Boiling slowly for 2 hours", "उन्हात वाळवणे / Sun drying", "गोठवणे / Freezing"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंग मटेरियल रोल (Roll) स्वरूपात कारखान्यात आल्यानंतर भरण्यापूर्वी कशाने निर्जंतुक केले जाते? / How is Tetra Pak packaging roll sterilized before filling in an aseptic filling machine?", options: ["हायड्रोजन पेरॉक्साईड (H2O2) द्रावण आणि गरम निर्जंतुक हवेच्या (Hot sterile air) साहाय्याने / Using Hydrogen Peroxide (H2O2) bath/spray followed by hot sterile air", "साबणाच्या पाण्याने / With soapy water", "केरोसीनने / With kerosene", "फक्त सुक्या कपड्याने पुसून / Wiping with dry cloth"], ans: 0 },
+                { q: "टेट्रा पॅकचा शोध आणि विकास सर्वप्रथम कोणत्या देशात झाला? / In which country was Tetra Pak originally invented and developed?", options: ["स्वीडन (Sweden — रुबेन राउजिंग यांच्याद्वारे) / Sweden (by Ruben Rausing)", "जपान (Japan) / Japan", "ब्राझील (Brazil) / Brazil", "ऑस्ट्रेलिया (Australia) / Australia"], ans: 0 }
+            ],
+            
+                    "Set 2: Materials of Construction & Functions of Layers (11-20)": [
+                { q: "टेट्रा पॅकच्या ६ थरांमध्ये प्रामुख्याने कोणते तीन मूलभूत पदार्थ (Materials of construction) वापरले जातात? / Which three primary materials are used in the construction of the 6 layers of a Tetra Pak?", options: ["पेपरबोर्ड (Paperboard), पॉलिथिलीन (Polyethylene - PE) आणि अ‍ॅल्युमिनियम फॉइल (Aluminium Foil) / Paperboard, Polyethylene (PE), and Aluminium Foil", "काच, रबर आणि तांबे / Glass, rubber, and copper", "लाकूड, लोखंड आणि कापड / Wood, iron, and cloth", "सिमेंट, प्लॅस्टिक आणि सोने / Cement, plastic, and gold"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनमध्ये 'पेपरबोर्ड' (Paperboard) या थराचे मुख्य कार्य काय असते? / What is the main function of the 'Paperboard' layer in a Tetra Pak carton?", options: ["पॅकेटला कडकपणा, आकार, यांत्रिक मजबुती (Strength/Stiffness) देणे आणि छपाईसाठी (Printing) पृष्ठभाग उपलब्ध करणे / Providing stiffness, shape, mechanical strength, and a smooth surface for printing", "हवा पूर्णपणे रोखणे / Blocking oxygen completely", "द्रवपदार्थ गळण्यापासून रोखणे / Preventing liquid leakage directly", "उष्णता निर्माण करणे / Generating heat"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये 'अ‍ॅल्युमिनियम फॉइल' (Aluminium Foil) चा पातळ थर का वापरला जातो? / Why is a thin layer of 'Aluminium Foil' used in a Tetra Pak?", options: ["ऑक्सिजन (हवा), सूर्यप्रकाश आणि बाहेरील वास (Odor) आत जाण्यापासून पूर्णपणे रोखण्यासाठी (Barrier layer) / Acting as a complete barrier against oxygen, light, and external odors", "पॅकेटला वजन देण्यासाठी / To add heavy weight", "कागद चिकटवण्यासाठी / To glue paper", "छपाई करण्यासाठी / For printing graphics"], ans: 0 },
+                { q: "टेट्रा पॅकच्या सर्वात आतील (अन्नाच्या थेट संपर्कात येणाऱ्या) थरासाठी कोणते साहित्य वापरले जाते? / Which material is used for the innermost layer (in direct contact with food) of a Tetra Pak?", options: ["फूड-ग्रेड पॉलिथिलीन (Food-grade Polyethylene - PE) / Food-grade Polyethylene (PE)", "कच्चा कागद / Raw paper", "उघडे अ‍ॅल्युमिनियम / Bare aluminium", "गंजलेले लोखंड / Rusted iron"], ans: 0 },
+                { q: "टेट्रा पॅकच्या सर्वात बाहेरील (Outer) थरावर पॉलिथिलीनचे (PE) आवरण का दिलेले असते? / Why is the outermost layer of a Tetra Pak coated with Polyethylene (PE)?", options: ["बाहेरील ओलावा, पाणी आणि दमटपणापासून पेपरबोर्डचे संरक्षण करण्यासाठी / To protect the paperboard from external moisture, water, and humidity", "पॅकेट जड करण्यासाठी / To make the pack heavy", "प्रकाश आत घेण्यासाठी / To let light pass in", "कागद फाडण्यासाठी / To tear the paper"], ans: 0 },
+                { q: "अ‍ॅल्युमिनियम फॉइल आणि पेपरबोर्ड यांना एकमेकांशी घट्ट चिकटवून ठेवण्यासाठी कोणता 'टाय लेयर' (Tie/Adhesive layer) वापरतात? / Which adhesive/tie layer is used to bond aluminium foil and paperboard together?", options: ["पॉलिथिलीन (Polyethylene / Lamination PE) / Polyethylene (Lamination PE)", "स्टार्च डिंक / Starch glue", "पाण्याची पेस्ट / Water paste", "मेण / Wax"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये कडा हवाबंद करण्यासाठी कोणती सीलिंग पद्धत (Sealing method) वापरली जाते? / Which sealing method is used to hermetically seal the edges of a Tetra Pak?", options: ["उष्णता सीलिंग (Heat Sealing / Induction Sealing) ज्यामुळे आतील पॉलिथिलीन थर वितळून एकमेकांना घट्ट चिकटतात / Heat / Induction sealing that melts the inner polyethylene layers together", "सुई-दोऱ्याने शिवणे / Stitching with thread", "स्टेपलर पिन मारणे / Stapling with metal pins", "चिकटपट्टी लावणे / Using cello tape"], ans: 0 },
+                { q: "टेट्रा पॅकच्या ६ थरांचा बाहेरून आत (Outside to Inside) असा अचूक क्रम कोणता आहे? / What is the correct sequence of the 6 layers of an aseptic Tetra Pak from outside to inside?", options: ["PE (ओलावा संरक्षण) -> पेपरबोर्ड (मजबुती व छपाई) -> PE (जोडणारा थर) -> अ‍ॅल्युमिनियम फॉइल (प्रकाश व हवा रोधक) -> PE (जोडणारा थर) -> फूड-ग्रेड PE (अन्न संपर्क व सीलिंग) / PE -> Paperboard -> PE -> Aluminium Foil -> PE -> Food-grade PE", "अ‍ॅल्युमिनियम -> कागद -> काच -> लोखंड / Aluminium -> Paper -> Glass -> Iron", "कागद -> कागद -> कागद -> अ‍ॅल्युमिनियम / Paper -> Paper -> Paper -> Aluminium", "फक्त प्लॅस्टिकचे ६ थर / Only 6 layers of plastic"], ans: 0 },
+                { q: "जर टेट्रा पॅकमधील अ‍ॅल्युमिनियम फॉइलच्या थराला सूक्ष्म छिद्र (Pinhole) पडले, तर आतील ज्यूसवर काय परिणाम होईल? / What happens to the juice inside if a pinhole occurs in the aluminium foil layer of a Tetra Pak?", options: ["ऑक्सिजन आणि प्रकाश आत गेल्यामुळे ऑक्सिडेशन होऊन ज्यूसचा रंग, चव आणि क जीवनसत्त्व (Vitamin C) खराब होते / Oxygen and light enter, causing oxidation that degrades color, flavor, and Vitamin C", "ज्यूस अधिक गोड होतो / Juice becomes sweeter", "ज्यूस गोठतो / Juice freezes", "काहीच परिणाम होत नाही / No effect at all"], ans: 0 },
+                { q: "रचनात्मक तपासणीत (Construction examination) टेट्रा पॅकचे थर वेगळे करून तपासण्यासाठी कोणते द्रावण वापरले जाते? / Which reagent is often used in quality labs to delaminate (separate) the layers of a Tetra Pak for inspection?", options: ["सौम्य अ‍ॅसिटिक ॲसिड किंवा फॉर्मिक ॲसिड द्रावण / Dilute acetic acid or formic acid solution", "साखरेचे पाणी / Sugar water", "खोबरेल तेल / Coconut oil", "दूध / Milk"], ans: 0 }
+            ],
+                        "Set 3: Types of Tetra Pack Cartons (21-30)": [
+                { q: "विटेसारखा आयताकृती आकार असलेल्या सर्वात लोकप्रिय टेट्रा पॅक प्रकाराला काय म्हणतात? / What is the most popular brick-shaped rectangular Tetra Pak carton called?", options: ["टेट्रा ब्रिक असेप्टिक (Tetra Brik Aseptic - TBA) / Tetra Brik Aseptic (TBA)", "टेट्रा क्लासिक (Tetra Classic) / Tetra Classic", "टेट्रा रेक्स (Tetra Rex) / Tetra Rex", "टेट्रा टॉप (Tetra Top) / Tetra Top"], ans: 0 },
+                { q: "त्रिकोणी पिरॅमिडसारखा (Tetrahedron / Triangle shape) आकार असलेल्या सर्वात पहिल्या टेट्रा पॅक प्रकाराचे नाव काय आहे? / What is the name of the original tetrahedron (pyramid-shaped) Tetra Pak?", options: ["टेट्रा क्लासिक / टेट्रा क्लासिक असेप्टिक (Tetra Classic / TCA) / Tetra Classic / Tetra Classic Aseptic (TCA)", "टेट्रा ब्रिक (Tetra Brik) / Tetra Brik", "टेट्रा प्रिझमा (Tetra Prisma) / Tetra Prisma", "टेट्रा जेमिना (Tetra Gemina) / Tetra Gemina"], ans: 0 },
+                { q: "आठ बाजू (Octagonal shape) असलेल्या आधुनिक व आकर्षक टेट्रा पॅक प्रकाराला काय म्हणतात? / What is the modern eight-sided (octagonal) Tetra Pak carton called?", options: ["टेट्रा प्रिझमा असेप्टिक (Tetra Prisma Aseptic - TPA) / Tetra Prisma Aseptic (TPA)", "टेट्रा क्लासिक (Tetra Classic) / Tetra Classic", "टेट्रा वेज (Tetra Wedge) / Tetra Wedge", "टेट्रा फिनो (Tetra Fino) / Tetra Fino"], ans: 0 },
+                { q: "उशीसारखा (Pillow-shaped) लवचिक आकार असलेल्या किफायतशीर टेट्रा पॅक प्रकाराला काय म्हणतात? / What is the economical pillow-shaped flexible Tetra Pak called?", options: ["टेट्रा फिनो असेप्टिक (Tetra Fino Aseptic - TFA) / Tetra Fino Aseptic (TFA)", "टेट्रा ब्रिक (Tetra Brik) / Tetra Brik", "टेट्रा प्रिझमा (Tetra Prisma) / Tetra Prisma", "टेट्रा रेक्स (Tetra Rex) / Tetra Rex"], ans: 0 },
+                { q: "घराच्या छपरासारखा वरचा भाग (Gable-top) असलेल्या कार्टन पॅक प्रकाराला काय म्हणतात? / What is the gable-top carton style called?", options: ["टेट्रा रेक्स (Tetra Rex) / Tetra Rex", "टेट्रा क्लासिक (Tetra Classic) / Tetra Classic", "टेट्रा फिनो (Tetra Fino) / Tetra Fino", "टेट्रा वेज (Tetra Wedge) / Tetra Wedge"], ans: 0 },
+                { q: "कमी आकारमानाचे ज्यूस किंवा पेये पिण्यासाठी स्ट्रॉ होल (Straw hole) असलेले छोटे टेट्रा पॅक सामान्यतः किती मिली क्षमतेचे असतात? / Single-serve Tetra Pak juice cartons with a straw hole are commonly available in which capacities?", options: ["१०० मिली, १२५ मिली, १६० मिली आणि २०० मिली / 100 ml, 125 ml, 160 ml, and 200 ml", "१० लिटर आणि २० लिटर / 10 L and 20 L", "५ मिली / 5 ml", "५० लिटर / 50 L"], ans: 0 },
+                { q: "कौटुंबिक वापरासाठी (Family pack) पुन्हा उघडता व बंद करता येणारे झाकण (Resealable screw cap / HeliCap) कोणत्या टेट्रा पॅकवर असते? / Resealable screw caps (like HeliCap) are commonly fitted on which capacity of Tetra Pak?", options: ["५०० मिली आणि १ लिटर (१००० मिली) कार्टनवर / 500 ml and 1 Liter (1000 ml) cartons", "१० मिली पॅकवर / 10 ml packs", "६५ मिली पॅकवर / 65 ml packs", "फक्त त्रिकोणी पॅकवर / Only triangle packs"], ans: 0 },
+                { q: "काटकोनी पिरॅमिड किंवा पाचरीसारखा (Wedge-shaped) आकार असलेल्या टेट्रा पॅक प्रकाराला काय म्हणतात? / What is the wedge-shaped Tetra Pak carton called?", options: ["टेट्रा वेज असेप्टिक (Tetra Wedge Aseptic - TWA) / Tetra Wedge Aseptic (TWA)", "टेट्रा ब्रिक (Tetra Brik) / Tetra Brik", "टेट्रा टॉप (Tetra Top) / Tetra Top", "टेट्रा रेक्स (Tetra Rex) / Tetra Rex"], ans: 0 },
+                { q: "दुग्धजन्य पदार्थ आणि थंड साखळीतील (Chilled products) उत्पादनांसाठी वर प्लॅस्टिकचे झाकण असलेला कोणता प्रकार वापरतात? / Which Tetra Pak style features a carton body with a plastic top/lid mainly used for chilled dairy and juice products?", options: ["टेट्रा टॉप (Tetra Top) / Tetra Top", "टेट्रा फिनो (Tetra Fino) / Tetra Fino", "टेट्रा क्लासिक (Tetra Classic) / Tetra Classic", "टेट्रा वेज (Tetra Wedge) / Tetra Wedge"], ans: 0 },
+                { q: "असेप्टिक टेट्रा पॅक (Aseptic) आणि नॉन-असेप्टिक / चिल्ड टेट्रा पॅक (Chilled/Gable-top) यांतील मुख्य रचनात्मक फरक कोणता? / What is the main structural difference between Aseptic Tetra Pak and Chilled (Non-aseptic) carton?", options: ["असेप्टिक पॅकमध्ये अ‍ॅल्युमिनियम फॉइलचा थर असतो (रेफ्रिजरेशनची गरज नसते), तर चिल्ड पॅकमध्ये अ‍ॅल्युमिनियम फॉइल नसते (फ्रिजमध्ये ठेवावे लागते) / Aseptic packs contain an aluminium foil layer (shelf-stable at room temp), while chilled packs lack aluminium foil (require refrigeration)", "चिल्ड पॅक लोखंडाचा असतो / Chilled pack is made of iron", "असेप्टिक पॅक कागदाचा नसतो / Aseptic pack has no paper", "काहीच फरक नसतो / No difference"], ans: 0 }
+            ],
+                        "Set 4: Measuring Thickness & Checking Dimensions (31-40)": [
+                { q: "टेट्रा पॅक मटेरियलची जाडी (Thickness) अचूक मोजण्यासाठी कोणते उपकरण वापरले जाते? / Which instrument is used to accurately measure the thickness of Tetra Pak sheet material?", options: ["डिजिटल मायक्रोमीटर (Digital Micrometer) किंवा डायल थिकनेस गेज (Dial Thickness Gauge) / Digital Micrometer or Dial Thickness Gauge", "थर्मामीटर (Thermometer) / Thermometer", "हायड्रोमीटर (Hydrometer) / Hydrometer", "बॅरोमीटर (Barometer) / Barometer"], ans: 0 },
+                { q: "टेट्रा पॅक शीटची जाडी सामान्यतः कोणत्या एककात (Unit) मोजली जाते? / In which unit is the thickness of Tetra Pak packaging material commonly measured?", options: ["मायक्रॉन (Microns / μm) किंवा मिलिमीटर (mm) / Microns (μm) or millimeters (mm)", "किलोग्रॅम (kg) / Kilograms (kg)", "लिटर (Liter) / Liters (L)", "डिग्री सेल्सिअस (°C) / Degree Celsius (°C)"], ans: 0 },
+                { q: "मानक टेट्रा ब्रिक असेप्टिक (Tetra Brik Aseptic) पॅकेजिंग शीटची एकूण जाडी साधारणपणे किती असते? / What is the typical overall thickness of standard Tetra Brik Aseptic packaging board?", options: ["सुमारे २५० ते ४०० मायक्रॉन (०.२५ ते ०.४० मिमी) / About 250 to 400 microns (0.25 to 0.40 mm)", "५ सेंटीमीटर (50 mm) / 5 centimeters", "५ मायक्रॉन / 5 microns", "२ इंच / 2 inches"], ans: 0 },
+                { q: "टेट्रा पॅकमधील अ‍ॅल्युमिनियम फॉइलच्या थराची जाडी साधारणपणे किती असते? / What is the approximate thickness of the aluminium foil layer inside a Tetra Pak?", options: ["सुमारे ६ ते ७ मायक्रॉन (६.३५ μm) / About 6 to 7 microns (6.35 μm)", "५०० मायक्रॉन / 500 microns", "२ मिलिमीटर / 2 mm", "१ सेंटीमीटर / 1 cm"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनची लांबी (Length), रुंदी (Width) आणि उंची (Height) ही परिमाणे (Dimensions) मोजण्यासाठी कोणते उपकरण वापरतात? / Which instrument is used to check the length, width, and height dimensions of a Tetra Pak carton?", options: ["व्हर्नियर कॅलिपर (Vernier Caliper) किंवा अचूक स्टील पट्टी (Calibrated Steel Scale) / Vernier Caliper or Calibrated Steel Rule", "लिटमस पेपर / Litmus paper", "रिफ्रॅक्टोमीटर / Refractometer", "स्टॉपवॉच / Stopwatch"], ans: 0 },
+                { q: "टेट्रा पॅकचे आकारमान (Volume / Capacity in ml) आणि परिमाणे (L × W × H) यांमध्ये काय संबंध असतो? / What is the relationship between the dimensions (L × W × H) and volume of a rectangular Tetra Pak?", options: ["लांबी × रुंदी × उंची (सेंमीमध्ये) मोजून त्यातील मोकळी जागा (Headspace) वजा केल्यास कार्टनची अचूक मिली क्षमता समजते / Length × Width × Height (in cm) minus headspace gives the exact net volume capacity in ml", "परिमाणे आणि क्षमता यांचा संबंध नसतो / No relation exists", "फक्त उंचीवरून क्षमता ठरते / Only height determines volume", "वजनावरून लांबी ठरते / Weight determines length"], ans: 0 },
+                { q: "टेट्रा पॅकच्या छपाई व कटिंगसाठी असलेल्या मार्गदर्शक खुणांना (Registration / Eye-mark) तपासणे का महत्त्वाचे असते? / Why is checking the 'Eye-mark' (registration mark) dimension important on Tetra Pak rolls?", options: ["फिलिंग मशीनमधील सेन्सर या खुणेवरून पॅकेट बरोबर योग्य जागी फोल्ड (Crease) आणि कट (Cut) करतो / The filling machine sensor uses this mark to fold and cut the carton at the exact position", "फक्त डिझाइन सुंदर दिसण्यासाठी / Only for decoration", "ज्यूसची चव तपासण्यासाठी / To check juice taste", "कागद जाड करण्यासाठी / To thicken paper"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनवरील घडीच्या रेषांचे (Creasing lines) परिमाण व खोली तपासणे का गरजेचे असते? / Why is checking the dimension and alignment of creasing lines on a Tetra Pak important?", options: ["घडीच्या रेषा अचूक असल्यासच पॅकेट चौकोनी आकारात नीट दुमडले जाते आणि कोपरे फाटत नाहीत / Accurate creasing lines ensure proper rectangular folding without cracking or corner leakage", "रंग बदलण्यासाठी / To change color", "वजन कमी करण्यासाठी / To reduce weight", "छपाई पुसण्यासाठी / To erase printing"], ans: 0 },
+                { q: "मायक्रोमीटरने जाडी मोजण्यापूर्वी कोणती प्राथमिक तपासणी (Zero error check) करणे आवश्यक असते? / Which initial check is mandatory before measuring thickness with a micrometer?", options: ["मायक्रोमीटरचे स्पिंडल व अ‍ॅन्व्हिल स्वच्छ करून झिरो एरर (Zero error) तपासणे / Cleaning the spindle and anvil and checking for zero error", "मायक्रोमीटर पाण्यात बुडवणे / Dipping micrometer in water", "मायक्रोमीटर गरम करणे / Heating the micrometer", "जोरात आपटणे / Tapping it hard"], ans: 0 },
+                { q: "जर टेट्रा पॅक कार्टनची परिमाणे (Dimensions) मानकापेक्षा जास्त किंवा कमी असतील तर काय समस्या येऊ शकते? / What problem can occur if the dimensions of a Tetra Pak carton deviate from standard tolerances?", options: ["फिलिंग मशीनमध्ये पॅकेट अडकू शकते, सील वाकडे होऊ शकते किंवा ट्रे/बॉक्समध्ये पॅकेट नीट बसत नाहीत / Cartons may jam in the filling machine, form misaligned seals, or fail to fit into secondary trays/cases", "ज्यूस अधिक गोड होतो / Juice becomes sweeter", "रंग चमकदार होतो / Color becomes brighter", "काहीच अडचण येत नाही / No problem occurs"], ans: 0 }
+            ],
+                       "Set 5: Checking Weight (Empty, Gross, Net) & Safety Precautions (41-50)": [
+                { q: "विविध प्रकारच्या टेट्रा पॅकचे वजन (Empty weight, Gross weight, Net weight) तपासण्यासाठी कोणते उपकरण वापरले जाते? / Which instrument is used to check the weight of various types of Tetra Pak?", options: ["अचूक इलेक्ट्रॉनिक डिजिटल वजन काटा (Calibrated Electronic Precision Weighing Balance) / Calibrated Electronic Precision Weighing Balance", "तराजू आणि दगड / Traditional stone balance", "मायक्रोमीटर / Micrometer", "थर्मामीटर / Thermometer"], ans: 0 },
+                { q: "टेट्रा पॅक पेपरबोर्डचे 'GSM' (Grams per Square Meter) मोजणे म्हणजे काय तपासणे होय? / What does measuring the 'GSM' (Grams per Square Meter) of Tetra Pak board determine?", options: ["प्रति चौरस मीटर पॅकेजिंग मटेरियलचे वजन (Basis weight), ज्यावरून कागदाची जाडी व मजबुती समजते / The weight per square meter of the packaging sheet, indicating board density and strength", "पॅकेटमधील साखरेचे वजन / Weight of sugar inside", "पॅकेटची उंची / Height of the pack", "पॅकेटचा रंग / Color of the pack"], ans: 0 },
+                { q: "टेट्रा पॅक उत्पादनाचे 'निव्वळ वजन / आकारमान' (Net Weight / Net Volume) कसे काढले जाते? / How is the 'Net Weight' of a filled Tetra Pak calculated?", options: ["भरलेल्या पॅकचे एकूण वजन (Gross Weight) वजा रिकाम्या पॅकचे वजन (Tare Weight) / Gross Weight (filled pack) minus Tare Weight (empty pack)", "एकूण वजन अधिक रिकामे वजन / Gross Weight plus Tare Weight", "फक्त रिकाम्या पॅकचे वजन / Only empty pack weight", "दोन पॅकच्या वजनाचा गुणाकार / Multiplication of two pack weights"], ans: 0 },
+                { q: "२०० मिली ज्यूस भरलेल्या टेट्रा ब्रिक कार्टनच्या रिकाम्या पॅकचे (Empty carton / Tare weight) वजन साधारणपणे किती असते? / What is the approximate empty weight (tare weight) of a 200 ml Tetra Brik juice carton?", options: ["सुमारे ८ ते १० ग्रॅम / About 8 to 10 grams", "२०० ग्रॅम / 200 grams", "१ किलोग्रॅम / 1 kilogram", "५० ग्रॅम / 50 grams"], ans: 0 },
+                { q: "१ लिटर (१००० मिली) क्षमतेच्या रिकाम्या टेट्रा ब्रिक असेप्टिक कार्टनचे वजन साधारणपणे किती असते? / What is the approximate empty weight of a 1 Liter (1000 ml) Tetra Brik Aseptic carton?", options: ["सुमारे २७ ते ३२ ग्रॅम / About 27 to 32 grams", "५०० ग्रॅम / 500 grams", "२ ग्रॅम / 2 grams", "१ किलोग्रॅम / 1 kilogram"], ans: 0 },
+                { q: "टेट्रा पॅकची तपासणी (Examination) आणि हाताळणी करताना कोणती सुरक्षा काळजी (Safety precaution) पाळावी? / Which safety precaution must be followed while examining and handling Tetra Pak materials?", options: ["तीक्ष्ण पेपरबोर्ड कडांपासून हात कापू नयेत म्हणून सुरक्षा हातमोजे (Gloves) वापरणे आणि हायड्रोजन पेरॉक्साईड (H2O2) हाताळताना गॉगल व अ‍ॅप्रन वापरणे / Wearing protective gloves to prevent paperboard cuts, and using goggles and apron when handling H2O2", "उघड्या हाताने रसायने हाताळणे / Handling chemicals barehanded", "कटर ब्लेड उघडे ठेवणे / Leaving cutter blades uncovered", "मशीन चालू असताना हात घालणे / Putting hands inside running machine"], ans: 0 },
+                { q: "टेट्रा पॅकच्या कडांवरील सील (Longitudinal & Transversal seals) मजबूत आहे की नाही हे तपासण्यासाठी कोणती चाचणी केली जाते? / Which test is performed to check the strength and integrity of Tetra Pak seals?", options: ["स्क्वीझ टेस्ट (Squeeze test), पील टेस्ट (Peel test) आणि डाई पेनिट्रेशन टेस्ट (Dye penetration test) / Squeeze test, Peel test, and Dye penetration test", "फ्लेम टेस्ट / Flame test", "आयोडीन टेस्ट / Iodine test", "चव चाचणी / Taste test"], ans: 0 },
+                { q: "साठवणूक व वाहतुकीदरम्यान टेट्रा पॅक कार्टन चिरडले जाऊ नयेत (Crushing टाळण्यासाठी) कोणती काळजी घ्यावी? / What precaution should be taken during storage and transport to prevent crushing of Tetra Pak cartons?", options: ["कार्टन योग्य आकाराच्या कोरुगेटेड बॉक्स/ट्रेमध्ये पॅक करावेत आणि शिफारस केलेल्या थरांपेक्षा जास्त उंचीवर रचू (Over-stacking) नयेत / Pack cartons in proper corrugated trays/boxes and do not exceed recommended stacking height", "पॅकवर जड लोखंडी वस्तू ठेवाव्यात / Place heavy iron objects on packs", "पॅक उघड्या पावसाखाली ठेवावेत / Keep packs in open rain", "पॅक फेकून लोड करावेत / Throw packs during loading"], ans: 0 },
+                { q: "जर तपासणीदरम्यान टेट्रा पॅक फुगलेला (Swollen / Bloated pack) आढळल्यास काय करावे? / What should be done if a Tetra Pak carton is found swollen or bloated during inspection?", options: ["तो पॅक तात्काळ वेगळा करून नाकारावा (Reject), कारण आत सूक्ष्मजीवांची वाढ होऊन वायू तयार झाला आहे / Immediately isolate and reject the pack, as gas formation indicates microbial spoilage inside", "दाबून हवा काढावी आणि विक्रीस पाठवावे / Squeeze out air and dispatch for sale", "फ्रिजमध्ये ठेवून विकावे / Chill and sell it", "त्यावर नवीन लेबल लावावे / Put a new label on it"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंग कचऱ्याचे व्यवस्थापन (Waste management & Recycling) कसे केले जाते? / How is used Tetra Pak packaging waste managed and recycled?", options: ["हायड्रोपल्पिंग (Hydropulping) प्रक्रियेद्वारे कागदाचे तंतू आणि पॉली-अ‍ॅल्युमिनियम (PolyAl) वेगळे करून पुनर्वापर केला जातो / Through hydropulping process, separating paper fibers and PolyAl for recycling into new products", "उघड्यावर जाळून टाकले जाते / Burned in open air", "नदीत फेकले जाते / Thrown into rivers", "पुनर्वापर होत नाही / Cannot be recycled"], ans: 0 }
+            ],
+                        "Set 6: Detailed Layer Analysis & Barrier Properties (51-60)": [
+                { q: "टेट्रा पॅकमधील 'पॉलिथिलीन' (Polyethylene - PE) हे रासायनिक दृष्ट्या कोणत्या वर्गातील साहित्य आहे? / Chemically, to which class of material does 'Polyethylene' (PE) used in Tetra Pak belong?", options: ["थर्मोप्लॅस्टिक पॉलिमर (Thermoplastic polymer), जे उष्णतेने वितळते व थंड झाल्यावर घट्ट चिकटते / A thermoplastic polymer that melts on heating and seals tightly upon cooling", "धातू (Metal) / Metal", "सिरॅमिक (Ceramic) / Ceramic", "काच (Glass) / Glass"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये वापरला जाणारा पेपरबोर्ड कोणत्या प्रकारच्या लाकडाच्या लगद्यापासून (Wood pulp) बनवला जातो? / From which type of wood pulp is the paperboard in a Tetra Pak manufactured?", options: ["लांब तंतू असलेल्या (Long-fiber softwood) व अल्प तंतू असलेल्या (Hardwood) उच्च दर्जाच्या व्हर्जिन पेपरबोर्डपासून / High-grade virgin paperboard made from long-fiber softwood and hardwood pulp", "जुन्या वृत्तपत्रांच्या लगद्यापासून / Old newspaper pulp", "कापसाच्या धाग्यांपासून / Cotton threads", "प्लॅस्टिकच्या कचऱ्यापासून / Plastic waste"], ans: 0 },
+                { q: "टेट्रा पॅकमधील अ‍ॅल्युमिनियम फॉइलचा थर अतिशय पातळ (सुमारे ६.३ मायक्रॉन) असूनही तो ऑक्सिजन कसा रोखतो? / How does the very thin aluminium foil layer (~6.3 microns) in Tetra Pak block oxygen effectively?", options: ["धातूची अणुरचना अत्यंत घट्ट असल्यामुळे त्यातून वायूचे रेणू (Gas molecules) आणि प्रकाशाचे किरण आरपार जाऊ शकत नाहीत / Its dense metallic crystal structure is impermeable to gas molecules and light rays", "त्यात छिद्रे असतात / It has holes", "तो कागद शोषून घेतो / It absorbs paper", "तो ऑक्सिजन तयार करतो / It produces oxygen"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये 'लो-डेन्सिटी पॉलिथिलीन' (LDPE) वापरण्याचे मुख्य कारण काय आहे? / What is the main reason for using Low-Density Polyethylene (LDPE) in Tetra Pak?", options: ["उत्तम लवचिकता (Flexibility), कमी तापमानाला सहज हीट-सीलिंग होण्याची क्षमता आणि पाण्याला पूर्णपणे रोखण्याचा गुणधर्म / High flexibility, easy heat-sealability at lower temperatures, and excellent moisture barrier", "कडक व ठिसूळ असणे / Hard and brittle nature", "पाण्यात विरघळणे / Dissolving in water", "गंज लागणे / Rusting easily"], ans: 0 },
+                { q: "अ‍ॅल्युमिनियम फॉइलच्या आतील बाजूस अन्नाशी थेट संपर्क येणाऱ्या पॉलिथिलीन थराचे दोन उप-थर (Double inner PE layers) का दिलेले असतात? / Why are two inner polyethylene layers (tie layer + food-contact layer) provided inside the aluminium foil?", options: ["एक थर फॉइलशी घट्ट चिकटण्यासाठी (Adhesion) आणि दुसरा थर गळतीविरहित मजबूत सीलिंग (Leak-proof sealing) व अन्न सुरक्षिततेसाठी असतो / One layer ensures strong adhesion to foil, while the inner layer provides leak-proof heat sealing and food safety", "फक्त खर्च वाढवण्यासाठी / Only to increase cost", "वजन दुप्पट करण्यासाठी / To double the weight", "रंग बदलण्यासाठी / To change color"], ans: 0 },
+                { q: "टेट्रा पॅकच्या बाहेरील बाजूला छपाई (Printing) पेपरबोर्डच्या कोणत्या पृष्ठभागावर केली जाते? / On which surface of the paperboard is graphics printing done in a Tetra Pak?", options: ["पांढऱ्या क्ले-कोटेड (Clay-coated white side) बाहेरील पृष्ठभागावर, ज्यावर नंतर संरक्षक पॉलिथिलीन थर लावला जातो / On the white clay-coated outer side, which is then covered by a protective PE coating", "अ‍ॅल्युमिनियमच्या आतील बाजूवर / On the inner aluminium side", "अन्नाला स्पर्श करणाऱ्या बाजूवर / On the food-contact side", "छपाई केली जात नाही / Printing is not done"], ans: 0 },
+                { q: "जर टेट्रा पॅकमध्ये बाहेरील पॉलिथिलीन (Outer PE) थर नसेल, तर फ्रिजमध्ये किंवा दमट हवामानात ठेवल्यास काय होईल? / What would happen in humid weather or a refrigerator if a Tetra Pak lacked the outer polyethylene layer?", options: ["बाहेरील ओलावा शोषून पेपरबोर्ड मऊ व ओलसर होऊन पॅकेट फाटेल किंवा आकार खराब होईल / The paperboard would absorb external moisture, become soggy, and lose structural strength", "पॅकेट अधिक मजबूत होईल / Pack becomes stronger", "आतील ज्यूस गोठेल / Juice freezes inside", "काहीच होणार नाही / Nothing happens"], ans: 0 },
+                { q: "टेट्रा पॅकमध्ये वापरले जाणारे सर्व साहित्य (Paperboard, PE, Aluminium) कोणत्या दर्जाचे असणे बंधनकारक आहे? / What grade of materials must be used in manufacturing a Tetra Pak?", options: ["१००% फूड-ग्रेड (Food-grade) व FSSAI / FDA प्रमाणित, जे अन्नात कोणतेही विषारी घटक (Migration) सोडत नाहीत / 100% food-grade and FSSAI/FDA compliant, free from harmful chemical migration into food", "औद्योगिक टाकाऊ दर्जाचे / Industrial scrap grade", "पेंट-ग्रेड / Paint-grade", "बांधकाम दर्जाचे / Construction-grade"], ans: 0 },
+                { q: "टेट्रा पॅकमधील 'ब्लिच्ड' (Bleached) आणि 'अनब्लिच्ड' (Unbleached / Brown) पेपरबोर्डमध्ये काय फरक आहे? / What is the difference between bleached and unbleached paperboard in Tetra Pak?", options: ["ब्लिच्ड बोर्ड पांढरा असतो (उत्तम रंगीत छपाईसाठी), तर अनब्लिच्ड बोर्ड नैसर्गिक तपकिरी (Natural brown kraft) असतो / Bleached board is white (for bright printing), while unbleached board retains natural brown kraft fibers", "अनब्लिच्ड बोर्ड लोखंडाचा असतो / Unbleached board is iron", "ब्लिच्ड बोर्ड प्लॅस्टिकचा असतो / Bleached board is plastic", "काहीच फरक नाही / No difference"], ans: 0 },
+                { q: "टेट्रा पॅकची 'ऑक्सिजन ट्रान्समिशन रेट' (OTR - Oxygen Transmission Rate) किती असते? / What is the Oxygen Transmission Rate (OTR) of an aseptic foil-lined Tetra Pak?", options: ["जवळपास शून्य (अत्यंत नगण्य — < 0.05 cc/m2/day), ज्यामुळे ऑक्सिजन आत शिरू शकत नाही / Nearly zero (extremely low — < 0.05 cc/m2/day), preventing oxygen ingress", "खूप जास्त (५०० cc/m2/day) / Very high", "उघड्या जाळीसारखी / Like an open mesh", "मोजता येत नाही / Cannot be measured"], ans: 0 }
+            ],
+                        "Set 7: Carton Dimensions, Capacities & Structural Parts (61-70)": [
+                { q: "मानक २०० मिली टेट्रा ब्रिक असेप्टिक (TBA 200 Slim / Base) कार्टनची उंची (Height) साधारणपणे किती असते? / What is the approximate height of a standard 200 ml Tetra Brik Aseptic carton?", options: ["सुमारे १०५ मिमी ते १२५ मिमी (१०.५ ते १२.५ सेंमी) / About 105 mm to 125 mm (10.5 to 12.5 cm)", "५० सेंमी / 50 cm", "२ सेंमी / 2 cm", "१ मीटर / 1 meter"], ans: 0 },
+                { q: "मानक १ लिटर (१००० मिली) टेट्रा ब्रिक असेप्टिक (TBA 1000 Base) कार्टनची परिमाणे (L × W × H) साधारणपणे किती असतात? / What are the approximate dimensions (L × W × H) of a standard 1 Liter (1000 ml) Tetra Brik Aseptic Base carton?", options: ["सुमारे ९५ मिमी × ६३ मिमी × १६८ मिमी / About 95 mm × 63 mm × 168 mm", "१० मिमी × १० मिमी × २० मिमी / 10 mm × 10 mm × 20 mm", "३०० मिमी × ३०० मिमी × ५०० मिमी / 300 mm × 300 mm × 500 mm", "५ मिमी × ५ मिमी × १० मिमी / 5 mm × 5 mm × 10 mm"], ans: 0 },
+                { q: "टेट्रा ब्रिक (Tetra Brik) कार्टनच्या बाजूला असलेला उभा सांधा (Vertical seam) कोणत्या नावाने ओळखला जातो? / What is the vertical seam running down the back/side of a Tetra Brik carton called?", options: ["लोंगिट्युडिनल सील (Longitudinal Seal - LS) / Longitudinal Seal (LS)", "ट्रान्सव्हर्सल सील (Transversal Seal) / Transversal Seal", "स्ट्रॉ होल (Straw Hole) / Straw Hole", "फ्लॅप (Flap) / Flap"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनच्या सर्वात वरच्या आणि सर्वात खालच्या बाजूला असलेल्या आडव्या सीलला काय म्हणतात? / What are the horizontal seals at the top and bottom of a Tetra Pak carton called?", options: ["ट्रान्सव्हर्सल सील (Transversal Seals - TS) / Transversal Seals (TS)", "लोंगिट्युडिनल सील / Longitudinal Seal", "व्हेंट होल / Vent Hole", "बारकोड / Barcode"], ans: 0 },
+                { q: "लोंगिट्युडिनल सील (Longitudinal Seal) मधील पेपरबोर्डच्या उघड्या कडेमधून (Raw paper edge) ज्यूस आत झिरपू नये म्हणून कोणती विशेष पट्टी वापरली जाते? / Which special strip is applied over the raw paper edge in the longitudinal seal to prevent liquid wicking/leakage?", options: ["लोंगिट्युडिनल सील स्ट्रिप (LS Strip — पातळ पॉलिथिलीन/बॅरियर पट्टी) / Longitudinal Seal Strip (LS Strip — thin PE/barrier tape)", "सुती कापडाची पट्टी / Cotton cloth strip", "लोखंडी तार / Iron wire", "कागदी चिकटपट्टी / Masking paper tape"], ans: 0 },
+                { q: "टेट्रा ब्रिक कार्टनच्या चारही कोपऱ्यांवर दुमडून चिकटवलेल्या त्रिकोणी भागांना काय म्हणतात? / What are the folded triangular corners tucked onto the top and bottom of a Tetra Brik carton called?", options: ["फ्लॅप्स (Top & Bottom Flaps / Ears) / Flaps (Top & Bottom Flaps / Ears)", "हँडल्स (Handles) / Handles", "व्हॉल्व्ह (Valves) / Valves", "स्क्रू (Screws) / Screws"], ans: 0 },
+                { q: "लहान टेट्रा पॅकच्या वरच्या बाजूला स्ट्रॉ (Straw) आत घालण्यासाठी तयार केलेल्या छिद्राच्या जागेवर कोणते आवरण असते? / What covers the pre-punched straw hole on top of single-serve Tetra Pak cartons?", options: ["केवळ पातळ पॉलिथिलीन आणि अ‍ॅल्युमिनियम फॉइलचा थर (कागदाचा थर तिथे कापलेला असतो), जेणेकरून स्ट्रॉ सहज आत जाईल / Only thin PE and aluminium foil layers (paperboard is pre-punched out), allowing easy piercing with a straw", "जाड लोखंडी झाकण / Thick iron lid", "काचेचा तुकडा / Glass piece", "लाकडी बूच / Wooden cork"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टन भरताना आत थोडी मोकळी जागा (Headspace) का ठेवली जाते? / Why is a small headspace left inside an aseptic Tetra Pak carton during filling?", options: ["पॅकेट उघडताना किंवा स्ट्रॉ टोचताना ज्यूस बाहेर सांडू नये आणि हलायला जागा मिळावी म्हणून / To prevent juice from spurting out when piercing with a straw or opening the cap, and to allow shaking", "ग्राहकांची फसवणूक करण्यासाठी / To cheat customers", "हवा भरण्यासाठी / To pump air", "वजन कमी करण्यासाठी / To reduce weight"], ans: 0 },
+                { q: "व्हर्नियर कॅलिपरने (Vernier Caliper) टेट्रा पॅकची परिमाणे मोजताना कमीत कमी किती अचूकता (Least count) मिळू शकते? / What is the typical least count (precision) of a standard Vernier Caliper used for checking carton dimensions?", options: ["०.०२ मिमी किंवा ०.०१ मिमी (डिजिटल कॅलिपरसाठी) / 0.02 mm or 0.01 mm (for digital caliper)", "५ सेंमी / 5 cm", "१ मीटर / 1 meter", "१० मिमी / 10 mm"], ans: 0 },
+                { q: "टेट्रा पॅक रोलची रुंदी (Web width) तपासणे का महत्त्वाचे असते? / Why is checking the web width of a Tetra Pak roll important?", options: ["जर रोलची रुंदी अचूक नसेल तर पॅकेटचा घेर (Circumference) आणि लोंगिट्युडिनल सीलचे ओव्हरलॅप (Overlap) चुकते / Incorrect web width alters carton circumference and longitudinal seal overlap, causing leaks", "फक्त रंग तपासण्यासाठी / Only to check color", "मशीनचा आवाज कमी करण्यासाठी / To reduce machine noise", "कागद पातळ करण्यासाठी / To thin paper"], ans: 0 }
+            ],
+                        "Set 8: Quality Control Tests on Tetra Pack (71-80)": [
+                { q: "टेट्रा पॅकच्या सीलमध्ये सूक्ष्म गळती (Micro-leaks) तपासण्यासाठी कोणती रंगीत द्रावण चाचणी केली जाते? / Which colored solution test is performed to detect micro-leaks in Tetra Pak seals?", options: ["मेथिलीन ब्लू / रोडामिन बी डाई पेनिट्रेशन चाचणी (Dye Penetration Test) / Methylene Blue / Rhodamine B Dye Penetration Test", "आयोडीन स्टार्च चाचणी / Iodine starch test", "फिनॉल्फथॅलीन चाचणी / Phenolphthalein test", "बेनेडिक्ट चाचणी / Benedict's test"], ans: 0 },
+                { q: "डाई पेनिट्रेशन टेस्ट (Dye Penetration Test) कशी केली जाते? / How is the Dye Penetration Test performed on an empty Tetra Pak?", options: ["पॅकेट कापून आतील अन्नाचे अवशेष स्वच्छ केल्यानंतर सीलच्या भागावर निळा/लाल रंग (Dye) टाकून दुसऱ्या बाजूने रंग झिरपतो का ते पाहिले जाते / The carton is cut open, cleaned, and dye solution is applied along the seals to check if it penetrates through any channel", "पॅकेट पाण्यात उकळले जाते / Pack is boiled in water", "पॅकेट जाळले जाते / Pack is burned", "पॅकेट फ्रिजमध्ये ठेवले जाते / Pack is kept in freezer"], ans: 0 },
+                { q: "टेट्रा पॅकच्या सांध्याची ताकद तपासण्यासाठी केलेल्या 'पील टेस्ट' (Peel Test) मध्ये काय तपासले जाते? / What is checked during the 'Peel Test' on a Tetra Pak seal?", options: ["सील केलेली पट्टी ओढून वेगळी करताना पॉलिथिलीन थर फाटून पेपरबोर्डचे तंतू उखडून निघतात का (Fiber tear) ते तपासले जाते / Pulling the sealed seam apart to verify strong fusion indicated by paperboard fiber tear", "पॅकेटचा रंग निघतो का ते पाहतात / Checking if ink rubs off", "सफरचंदाची साल काढतात / Peeling apple skin", "पॅकेटचे वजन करतात / Weighing the pack"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंगमध्ये 'फायबर टिअर' (Fiber Tear) होणे हे कशाचे लक्षण मानले जाते? / What does 'Fiber Tear' indicate when pulling apart a heat-sealed Tetra Pak seam?", options: ["हीट-सीलिंग अत्यंत मजबूत आणि योग्य तापमानाला झाले आहे याचे लक्षण / It indicates a strong, properly fused heat seal", "सील कच्चे व कमकुवत आहे / Weak and faulty seal", "कागद खराब आहे / Defective paper", "ज्यूस आंबट आहे / Sour juice"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनची दाब सहन करण्याची क्षमता (Compression Strength / Crush Test) कशाने मोजली जाते? / With which machine is the compression/crush resistance of a Tetra Pak carton measured?", options: ["बॉक्स कॉम्प्रेशन टेस्टर (Box Compression Tester - BCT) / Box Compression Tester (BCT)", "रिफ्रॅक्टोमीटर / Refractometer", "पीएच मीटर (pH Meter) / pH Meter", "लॅक्टोमीटर / Lactometer"], ans: 0 },
+                { q: "उत्पादन लाईनवर दर तासाला टेट्रा पॅकचे नमुने घेऊन कोणती नियमित तपासणी (Routine inline inspection) केली जाते? / Which routine inline checks are performed on Tetra Pak samples every hour on a production line?", options: ["वजन तपासणी, सील तपासणी, आकार तपासणी, फ्लॅप चिकटल्याची तपासणी आणि बॅच कोडिंग तपासणी / Weight check, seal integrity check, carton shape, flap adhesion, and batch date coding check", "फक्त बॉक्स मोजणे / Only counting boxes", "फक्त यंत्र पुसणे / Only wiping machine", "काहीही तपासले जात नाही / Nothing is checked"], ans: 0 },
+                { q: "टेट्रा पॅकवर इंकजेट प्रिंटरने (Inkjet Printer) छापलेली कोणती माहिती तपासणे अत्यंत महत्त्वाचे असते? / Which printed information applied by an inkjet coder on a Tetra Pak must be inspected carefully?", options: ["बॅच नंबर (Batch No.), उत्पादन तारीख (Mfg. Date), एक्सपायरी तारीख (Exp. Date / Use By) आणि MRP स्पष्ट वाचता येते का ते तपासणे / Legibility and accuracy of Batch No., Mfg. Date, Expiry/Use-By Date, and MRP", "फक्त कंपनीचे नाव / Only company name", "चित्रकाराचे नाव / Artist name", "मशीनचा वेग / Machine speed"], ans: 0 },
+                { q: "'इन्क्युबेशन टेस्ट' (Incubation Test) टेट्रा पॅक उत्पादनांवर का केली जाते? / Why is an 'Incubation Test' conducted on filled aseptic Tetra Pak samples?", options: ["पॅक केलेले नमुने ३५°C–३७°C तापमानाला ७ ते १४ दिवस ठेवून त्यांत सूक्ष्मजीवांची वाढ (फुगणे किंवा pH बदल) होते का ते तपासण्यासाठी / Storing filled packs at 35°C–37°C for 7–14 days to verify commercial sterility (checking for swelling or pH drop)", "पॅकेट थंड करण्यासाठी / To chill the packs", "रंग सुकवण्यासाठी / To dry ink", "वजन वाढवण्यासाठी / To increase weight"], ans: 0 },
+                { q: "टेट्रा पॅकमधील ज्यूस खराब झाल्यास त्याच्या pH मूल्यामध्ये काय बदल दिसून येतो? / What change in pH is observed if juice inside a Tetra Pak undergoes microbial spoilage?", options: ["सूक्ष्मजीवांमुळे आम्ल तयार होऊन ज्यूसचा pH कमी (More acidic) होतो / Microbial fermentation produces acids, causing a noticeable drop in pH", "pH १४ पर्यंत वाढतो / pH rises to 14", "pH नेहमी ७.० राहतो / pH stays 7.0", "काहीच बदल होत नाही / No change occurs"], ans: 0 },
+                { q: "टेट्रा पॅकवरील 'स्ट्रॉ' (Drinking Straw) कशामध्ये पॅक केलेला असतो आणि तो कार्टनला कसा जोडतात? / How is the drinking straw packed and attached to a single-serve Tetra Pak?", options: ["निर्जंतुक प्लॅस्टिक किंवा कागदी आवरणात पॅक केलेला स्ट्रॉ गरम वितळणाऱ्या गमने (Hot-melt glue) कार्टनच्या मागील बाजूस तिरपा चिकटवलेला असतो / Wrapped in hygienic film/paper and attached diagonally to the back of the carton using food-safe hot-melt adhesive", "पॅकेटच्या आत टाकलेला असतो / Placed inside the juice", "लोखंडी तारेने बांधलेला असतो / Tied with iron wire", "उघडाच चिकटवलेला असतो / Attached unwrapped"], ans: 0 }
+            ],
+                        "Set 9: Comparison with Other Packaging & Storage Norms (81-90)": [
+                { q: "काचेची बाटली (Glass Bottle) आणि टेट्रा पॅक (Tetra Pak) यांतील मुख्य फरक कोणता? / What is a major advantage of Tetra Pak over glass bottles?", options: ["टेट्रा पॅक वजनाने खूप हलका असतो, फुटत नाही आणि आयताकृती आकारामुळे साठवणुकीची जागा वाचवतो / Tetra Pak is much lighter, unbreakable, and its rectangular shape saves storage and transport space", "काचेची बाटली हलकी असते / Glass bottle is lighter", "टेट्रा पॅक सहज फुटतो / Tetra Pak breaks easily", "काचेची बाटली चौकोनी असते / Glass bottle is always brick-shaped"], ans: 0 },
+                { q: "टिन कॅन (Metal Tin Can) च्या तुलनेत टेट्रा पॅक वापरण्याचा कोणता फायदा आहे? / What is an advantage of Tetra Pak compared to metal tin cans?", options: ["टेट्रा पॅकला गंज लागत नाही, उघडण्यासाठी कॅन ओपनरची गरज नसते आणि अन्नाला धातूची चव (Metallic taste) येत नाही / It does not rust, requires no can opener, and imparts no metallic taste to food", "टिन कॅन कागदाचा असतो / Tin can is made of paper", "टेट्रा पॅकला गंज लागतो / Tetra Pak rusts", "टेट्रा पॅक जास्त जड असतो / Tetra Pak is heavier"], ans: 0 },
+                { q: "रिकामे टेट्रा पॅक पॅकेजिंग मटेरियल रोल (Packaging material reels) गोदामात कसे साठवावेत? / How should unused Tetra Pak packaging material reels be stored in a warehouse?", options: ["स्वच्छ, कोरड्या, कीटकमुक्त गोदामात पॅलेट्सवर (Pallets) आडवे किंवा उभे नियमानुसार, ओलावा व थेट सूर्यप्रकाशापासून दूर ठेवावेत / On pallets in a clean, dry, pest-free warehouse away from moisture and direct sunlight", "थेट ओल्या जमिनीवर / Directly on wet floor", "उघड्या पावसात / In open rain", "केमिकल ड्रमच्या शेजारी / Next to leaking chemical drums"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंग रोलवरील प्लॅस्टिकचे संरक्षक आवरण (Protective wrap) केव्हा काढावे? / When should the protective outer wrap of a Tetra Pak roll be removed?", options: ["रोल फिलिंग मशीनवर बसवण्यापूर्वी लगेच (Just before loading onto the filling machine) / Immediately before loading the reel onto the aseptic filling machine", "एक महिना आधी / One month earlier", "ट्रकमध्ये असताना / Inside the transport truck", "कधीही काढू नये / Never remove"], ans: 0 },
+                { q: "भरलेले टेट्रा पॅक कार्टन दुय्यम पॅकेजिंगमध्ये (Secondary packaging) कसे पॅक केले जातात? / How are filled Tetra Pak cartons packed into secondary packaging?", options: ["श्रिंक-रॅप ट्रे (Shrink-wrap trays) किंवा कोरुगेटेड फायबरबोर्ड बॉक्समध्ये (CFB cartons) घट्ट बसवले जातात / Packed tightly into shrink-wrapped trays or Corrugated Fiberboard (CFB) boxes", "गोणपाटाच्या पोत्यात भरतात / Dumped into gunny bags", "सुटे ट्रकमध्ये टाकतात / Loaded loose in trucks", "पाण्याच्या टाकीत ठेवतात / Kept in water tanks"], ans: 0 },
+                { q: "पॅलेटवर (Pallet) टेट्रा पॅकचे बॉक्स रचताना (Palletization) कोणती काळजी घ्यावी? / Which precaution should be observed during palletization of Tetra Pak cases?", options: ["बॉक्स पॅलेटच्या कडेच्या बाहेर लोंबकळणारे नसावेत (No overhang) आणि पॅलेट स्ट्रेच फिल्मने घट्ट गुंडाळलेला असावा / No overhang beyond pallet edges, and the load must be secured tightly with stretch film", "बॉक्स तिरपे रचावेत / Stack boxes crookedly", "पॅलेटशिवाय जमिनीवर ठेवावेत / Place directly on floor without pallets", "सर्वात जड वस्तू वर ठेवाव्यात / Place heaviest items on top"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनवर छापलेले 'FSC' (Forest Stewardship Council) चिन्ह काय दर्शवते? / What does the 'FSC' (Forest Stewardship Council) logo printed on a Tetra Pak signify?", options: ["कार्टनमध्ये वापरलेला पेपरबोर्ड जबाबदारीने व्यवस्थापित केलेल्या व पुनर्लागवड होणाऱ्या जंगलांमधून मिळवला आहे / The paperboard comes from responsibly managed, renewable forests", "पॅकेटमध्ये साखर नाही / Pack contains no sugar", "पॅकेट लोखंडाचे आहे / Pack is made of iron", "पॅकेट फक्त पाण्यासाठी आहे / Pack is only for water"], ans: 0 },
+                { q: "टेट्रा पॅक उत्पादने साठवण्यासाठी गोदामाचे आदर्श तापमान किती असावे? / What is the ideal warehouse storage temperature for finished aseptic Tetra Pak products?", options: ["खोलीचे तापमान (सुमारे २०°C ते ३०°C), थंड व कोरडी जागा (गोठवू नये किंवा अतिउष्णतेत ठेवू नये) / Ambient room temperature (around 20°C–30°C) in a cool, dry place (avoid freezing or extreme heat)", "-२०°C (डीप फ्रीझरमध्ये) / -20°C (deep freezer)", "६०°C तापमानाला / At 60°C", "थेट उन्हात / Direct sunlight"], ans: 0 },
+                { q: "जर टेट्रा पॅक कार्टनमध्ये भरलेले ज्यूस गोठवले (Freezing), तर कार्टनवर काय परिणाम होऊ शकतो? / What can happen to a filled Tetra Pak carton if the liquid inside is frozen?", options: ["द्रवाचे बर्फात रूपांतर होताना आकारमान वाढते, ज्यामुळे कार्टन फुगू शकते किंवा सील कमकुवत होऊन फाटू शकते / Liquid expands upon freezing, causing the carton to bulge or burst its seals", "कार्टन लहान होते / Carton shrinks", "कागद लोखंड बनतो / Paper turns to iron", "काहीच बदल होत नाही / Nothing happens"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंगमध्ये परिरक्षके (Chemical preservatives) न घालताही अन्न का सुरक्षित राहते? / Why does food in an aseptic Tetra Pak stay safe without added chemical preservatives?", options: ["UHT निर्जंतुकीकरण, हायड्रोजन पेरॉक्साईडने पॅकेट निर्जंतुक करणे आणि हवाबंद ६-स्तरीय संरक्षण यांमुळे / Due to UHT sterilization of food, H2O2 sterilization of packaging, and hermetic 6-layer barrier protection", "त्यात खूप मीठ असते / It has excess salt", "ते कच्चे असते / It is raw", "त्यात हवा भरलेली असते / It is filled with air"], ans: 0 }
+            ],
+                        "Set 10: Practical Examination, Safety & Revision (91-100)": [
+                { q: "असेप्टिक फिलिंग मशीनवर काम करताना हायड्रोजन पेरॉक्साईड (H2O2) रसायनापासून स्वतःचे रक्षण करण्यासाठी कोणती काळजी घ्यावी? / What safety precaution is essential when handling Hydrogen Peroxide (H2O2) near an aseptic Tetra Pak machine?", options: ["केमिकल-रेझिस्टंट हातमोजे, सुरक्षा गॉगल (Safety goggles) व अ‍ॅप्रन परिधान करणे आणि कक्षात पुरेसे वायुविजन (Ventilation) ठेवणे / Wear chemical-resistant gloves, safety goggles, and apron, and ensure proper ventilation", "रसायनाचा वास जवळून घेणे / Smell chemical directly", "उघड्या हाताने रसायन भरणे / Pour chemical barehanded", "रसायन पिऊन तपासणे / Taste chemical"], ans: 0 },
+                { q: "फिलिंग मशीनमधील हीट-सीलिंग जॉज (Heat-sealing jaws) किंवा इंडक्शन कॉइलजवळ काम करताना कोणता धोका असतो? / What hazard exists near the heat-sealing jaws or induction coils of a Tetra Pak machine?", options: ["उच्च तापमान (भाजण्याचा धोका) आणि यांत्रिक दाब (चिरडण्याचा धोका), म्हणून मशीन चालू असताना सुरक्षा दरवाजे (Safety interlocks) उघडू नयेत / High heat (burn hazard) and mechanical clamping pressure; never bypass safety interlock doors while running", "थंडी वाजण्याचा धोका / Frostbite hazard", "पाण्यात बुडण्याचा धोका / Drowning hazard", "कोणताही धोका नसतो / No hazard"], ans: 0 },
+                { q: "टेट्रा पॅकच्या रचनात्मक तपासणीत (Construction examination) कोणते चार मुख्य घटक तपासले जातात? / Which four key parameters are checked during the practical examination of a Tetra Pak?", options: ["थरांचे साहित्य (Materials of construction), वजन (Weight), जाडी (Thickness) आणि परिमाणे व प्रकार (Dimensions & Type) / Materials of construction, Weight, Thickness, and Dimensions & Type", "फक्त किंमत / Only price", "फक्त जाहिरात / Only advertisement", "फक्त दुकानाचे नाव / Only shop name"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टनचे थर वेगळे करून तपासताना कोणता थर चमकदार चंदेरी (Shiny metallic silver) दिसतो? / When delaminating the layers of a Tetra Pak, which layer appears as a shiny metallic silver sheet?", options: ["अ‍ॅल्युमिनियम फॉइलचा थर (Aluminium foil layer) / Aluminium foil layer", "पेपरबोर्ड / Paperboard", "पॉलिथिलीन / Polyethylene", "छपाईची शाई / Printing ink"], ans: 0 },
+                { q: "टेट्रा पॅक कार्टन जाळल्यास किंवा उष्णता दिल्यास पेपरबोर्ड जळल्यानंतर कोणता पातळ धातूचा अवशेष शिल्लक राहतो? / What thin metallic residue remains if the paperboard and plastic of an aseptic Tetra Pak are burned away?", options: ["अ‍ॅल्युमिनियम फॉइलची पातळ पत्र्यासारखी राखाडी/चंदेरी फिल्म / A thin metallic film of aluminium foil", "काचेचा गोळा / Glass bead", "लोखंडाचा तुकडा / Iron piece", "काहीच शिल्लक राहत नाही / Nothing remains"], ans: 0 },
+                { q: "टेट्रा ब्रिक असेप्टिक (TBA) कार्टन तळापासून किंवा बाजूने दाबून पाहिल्यास (Squeeze test) गळती असल्यास काय दिसून येते? / What is observed during a manual 'Squeeze Test' if a filled Tetra Pak has a faulty seal?", options: ["सीलच्या सांध्यातून द्रवाचे बारीक थेंब किंवा हवेचे बुडबुडे बाहेर येतात / Tiny droplets of liquid or air bubbles ooze out from the faulty seam", "पॅकेटचा रंग बदलतो / Pack changes color", "पॅकेट जड होते / Pack becomes heavier", "पॅकेट थंड होते / Pack becomes cold"], ans: 0 },
+                { q: "ज्यूस भरलेल्या २०० मिली टेट्रा पॅकचे एकूण वजन (Gross weight) साधारणपणे किती ग्रॅम असते? / What is the approximate gross weight of a filled 200 ml Tetra Pak fruit juice carton?", options: ["सुमारे २१५ ते २२५ ग्रॅम (ज्यूसचे वजन + पॅकेटचे वजन) / About 215 to 225 grams (juice weight + empty carton weight)", "५० ग्रॅम / 50 grams", "५०० ग्रॅम / 500 grams", "१० ग्रॅम / 10 grams"], ans: 0 },
+                { q: "'टेट्रा प्रिझमा' (Tetra Prisma) कार्टन हातामध्ये पकडायला अधिक सोयीस्कर का असतो? / Why is the 'Tetra Prisma' carton more ergonomic and comfortable to hold?", options: ["त्याच्या अष्टकोनी (८ बाजूंच्या) आकारामुळे हाताची बोटे त्यावर नैसर्गिकरीत्या घट्ट बसतात / Its octagonal (8-sided) shape fits naturally and comfortably in the hand", "त्याला लोखंडी हँडल असते / It has an iron handle", "तो गोल चेंडूसारखा असतो / It is round like a ball", "तो खूप पातळ असतो / It is paper-thin"], ans: 0 },
+                { q: "टेट्रा पॅक पॅकेजिंगमधील 'पॉलि-अ‍ॅल्युमिनियम' (PolyAl) म्हणजे काय? / What is 'PolyAl' in Tetra Pak recycling?", options: ["पेपरबोर्डचे तंतू वेगळे केल्यानंतर उरलेले पॉलिथिलीन (Polyethylene) आणि अ‍ॅल्युमिनियम (Aluminium) यांचे संमिश्र साहित्य, ज्यापासून छताचे पत्रे व फर्निचर बनवले जाते / The composite of Polyethylene and Aluminium left after separating paper fibers, used to make roofing sheets and furniture", "एक प्रकारचा ज्यूस / A type of juice", "एक प्रकारचा रोग / A type of disease", "पाण्याची टाकी / Water tank"], ans: 0 },
+                { q: "अन्न प्रक्रिया उद्योगात टेट्रा पॅक पॅकेजिंगची निवड करताना कोणते घटक तपासणे आवश्यक असते? / Which factors must be verified when selecting and examining a Tetra Pak for fruit juice packaging?", options: ["योग्य कार्टन प्रकार व क्षमता (ml), ६-स्तरीय असेप्टिक रचना, अचूक परिमाणे व जाडी, गळतीविरहित मजबूत सील आणि स्वच्छ व सुरक्षित हाताळणी / Suitable carton type & capacity (ml), 6-layer aseptic construction, accurate dimensions & thickness, leak-proof seals, and safe hygienic handling", "फक्त बॉक्सचा रंग / Only box color", "फक्त कार्टनची किंमत / Only price", "फक्त जाहिरातीचे चित्र / Only advertisement picture"], ans: 0 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 2 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 2</h1>
+        <p>Identify and select fresh fruits and vegetables with the help of checklist</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const chSets = {
+              "Set 1: Identification & Classification of Fruits (1-10)": [
+                { q: "वनस्पतीशास्त्रीयदृष्ट्या 'फळ' (Fruit) म्हणजे काय? / Botanically, what is a 'Fruit'?", options: ["फुलाच्या अंडाशयापासून (Ovary) विकसित झालेला आणि बिया असलेला भाग / Mature ovary of a flower containing seeds", "वनस्पतीचे मूळ / Root of a plant", "वनस्पतीचे पान / Leaf of a plant", "वनस्पतीचे खोड / Stem of a plant"], ans: 0 },
+                { q: "खालीलपैकी कोणती फळे 'लिंबूवर्गीय' (Citrus Fruits) गटात येतात? / Which of the following belong to the 'Citrus Fruits' group?", options: ["संत्री, मोसंबी, लिंबू आणि द्राक्षफळ / Orange, sweet lime, lemon, and grapefruit", "आंबा, चिकू आणि केळी / Mango, sapota, and banana", "सफरचंद आणि पेअर / Apple and pear", "कलिंगड आणि खरबूज / Watermelon and muskmelon"], ans: 0 },
+                { q: "'पोम फळे' (Pome Fruits) या गटात कोणत्या फळांचा समावेश होतो? / Which fruits are included in the 'Pome Fruits' group?", options: ["सफरचंद आणि नाशपाती (Pear) / Apple and Pear", "आंबा आणि पीच / Mango and peach", "स्ट्रॉबेरी आणि द्राक्षे / Strawberry and grapes", "पपई आणि अननस / Papaya and pineapple"], ans: 0 },
+                { q: "ज्या फळांच्या मध्यभागी एकच कठीण कोय किंवा बी असते, त्यांना काय म्हणतात? / Fruits having a single hard stone or pit in the center are called?", options: ["स्टोन फ्रुट्स / ड्रूप (Stone Fruits / Drupes) (उदा. आंबा, पीच, प्लम) / Stone Fruits / Drupes (e.g., Mango, Peach, Plum)", "बेरी फळे / Berries", "नट्स / Nuts", "कंदमुळे / Tubers"], ans: 0 },
+                { q: "खालीलपैकी कोणते उष्णकटिबंधीय फळ (Tropical Fruit) आहे? / Which of the following is a Tropical Fruit?", options: ["आंबा, केळी, अननस आणि पपई / Mango, Banana, Pineapple, and Papaya", "सफरचंद / Apple", "चेरी / Cherry", "प्लम / Plum"], ans: 0 },
+                { q: "टोमॅटो, वांगी आणि भेंडी यांना स्वयंपाकात भाजी म्हणून वापरले तरी वनस्पतीशास्त्रीयदृष्ट्या ते काय आहेत? / Although used as vegetables in cooking, botanically what are tomato, brinjal, and okra?", options: ["फळे (Fruits) / Fruits", "मुळे (Roots) / Roots", "पाने (Leaves) / Leaves", "फुले (Flowers) / Flowers"], ans: 0 },
+                { q: "'बेरी' (Berries) प्रकारच्या फळांचे उदाहरण कोणते? / Which is an example of 'Berries'?", options: ["स्ट्रॉबेरी, द्राक्षे आणि ब्लूबेरी / Strawberry, Grapes, and Blueberry", "नारळ आणि अक्रोड / Coconut and walnut", "आंबा आणि फणस / Mango and jackfruit", "सीताफळ / Custard apple"], ans: 0 },
+                { q: "फणस आणि अननस ही कोणत्या प्रकारची फळे आहेत? / Jackfruit and Pineapple are which type of fruits?", options: ["संयुक्त फळे (Multiple / Composite Fruits) / Multiple / Composite Fruits", "एकल फळे / Simple fruits", "सुका मेवा / Dry fruits", "कंदफळे / Tuber fruits"], ans: 0 },
+                { q: "कोणत्या फळांमध्ये पाण्याचे प्रमाण सर्वाधिक (सुमारे ९०% पेक्षा जास्त) असते? / Which fruits contain the highest percentage of water (over 90%)?", options: ["कलिंगड आणि खरबूज (Melons) / Watermelon and Muskmelon (Melons)", "खजूर / Dates", "अक्रोड / Walnut", "केळी / Banana"], ans: 0 },
+                { q: "काजू, बदाम आणि अक्रोड यांचा समावेश कोणत्या गटात होतो? / Cashew, almond, and walnut belong to which group?", options: ["नट्स (Nuts) / Nuts", "लिंबूवर्गीय फळे / Citrus fruits", "बेरी फळे / Berries", "पालेभाज्या / Leafy vegetables"], ans: 0 }
+            ],
+               "Set 2: Identification & Classification of Vegetables (11-20)": [
+                { q: "गाजर, मुळा आणि बीट हे वनस्पतीच्या कोणत्या भागापासून मिळणाऱ्या भाज्या आहेत? / Carrot, radish, and beetroot are vegetables obtained from which part of the plant?", options: ["मूळ (Root Vegetables) / Root Vegetables", "पान / Leaf", "फूल / Flower", "बिया / Seeds"], ans: 0 },
+                { q: "बटाटा, रताळे आणि सुरण यांचा समावेश कोणत्या प्रकारच्या भाज्यांमध्ये होतो? / Potato, sweet potato, and elephant foot yam belong to which type of vegetables?", options: ["कंदमुळे (Tubers / Corms) / Tubers / Corms", "पालेभाज्या / Leafy vegetables", "शेंगभाज्या / Pod vegetables", "फुलभाज्या / Flower vegetables"], ans: 0 },
+                { q: "कांदा आणि लसूण या कोणत्या प्रकारच्या भाज्या आहेत? / Onion and garlic are which type of vegetables?", options: ["बल्ब भाज्या (Bulb Vegetables) / Bulb Vegetables", "फुलभाज्या / Flower vegetables", "फळभाज्या / Fruit vegetables", "बियांच्या भाज्या / Seed vegetables"], ans: 0 },
+                { q: "फ्लॉवर (Cauliflower) आणि ब्रोकोली हे वनस्पतीचे कोणते भाग आहेत? / Cauliflower and broccoli are which parts of the plant?", options: ["फुले (Flower Vegetables) / Flower Vegetables", "मुळे / Roots", "खोड / Stem", "फळे / Fruits"], ans: 0 },
+                { q: "पालक, मेथी आणि कोथिंबीर यांचा समावेश कोणत्या गटात होतो? / Spinach, fenugreek (methi), and coriander belong to which group?", options: ["पालेभाज्या (Leafy Vegetables) / Leafy Vegetables", "कंदमुळे / Tubers", "शेंगा / Pods", "मुळे / Roots"], ans: 0 },
+                { q: "वाटाणा, घेवडा (French beans) आणि गवार या कोणत्या प्रकारच्या भाज्या आहेत? / Green peas, French beans, and cluster beans belong to which category?", options: ["शेंगवर्गीय भाज्या (Pods and Seeds / Legumes) / Pods and Seeds / Legumes", "बल्ब भाज्या / Bulb vegetables", "कंदमुळे / Tubers", "फुलभाज्या / Flower vegetables"], ans: 0 },
+                { q: "शेवग्याच्या शेंगा आणि बांबूचे कोंब किंवा शतावरी (Asparagus) हे कोणत्या गटात येतात? / Asparagus and bamboo shoots belong to which vegetable group?", options: ["खोड आणि कोंब (Stem and Shoots) / Stem and Shoots", "मुळे / Roots", "फुले / Flowers", "फळे / Fruits"], ans: 0 },
+                { q: "हिरव्या पालेभाज्यांमध्ये कोणते पोषक घटक मुबलक प्रमाणात असतात? / Which nutrients are abundantly found in green leafy vegetables?", options: ["लोह (Iron), कॅल्शियम, जीवनसत्त्व अ व क आणि तंतूमय पदार्थ / Iron, Calcium, Vitamins A & C, and dietary fiber", "फक्त चरबी / Only fat", "फक्त साखर / Only sugar", "फक्त मीठ / Only salt"], ans: 0 },
+                { q: "काकडी, भोपळा आणि दुधी भोपळा हे कोणत्या वनस्पती कुळातील (Family) आहेत? / Cucumber, pumpkin, and bottle gourd belong to which plant family?", options: ["कुकुरबिटेसी / वेलवर्गीय (Cucurbitaceae / Gourds) / Cucurbitaceae / Gourds", "लिंबूवर्गीय / Citrus", "शेंगवर्गीय / Legumes", "कंदवर्गीय / Tubers"], ans: 0 },
+                { q: "आल्याचा (Ginger) आणि हळदीचा कोणता भाग भाजी किंवा मसाला म्हणून वापरला जातो? / Which part of ginger and turmeric is used as a vegetable or spice?", options: ["जमिनीखालील खोड (Rhizome) / Underground stem (Rhizome)", "पान / Leaf", "फूल / Flower", "बी / Seed"], ans: 0 }
+            ],
+                "Set 3: Preparing Selection Criteria Checklist (21-30)": [
+                { q: "ताजी फळे आणि भाज्या निवडण्यासाठी 'चेकलिस्ट' (Checklist) तयार करण्याचा मुख्य उद्देश काय आहे? / What is the main purpose of preparing a 'Checklist' for selecting fresh fruits and vegetables?", options: ["सर्व गुणवत्ता निकष पद्धतशीरपणे तपासणे आणि कोणताही महत्त्वाचा घटक सुटू न देणे / To systematically check all quality parameters and avoid missing any criteria", "केवळ कागद वापरणे / Just to use paper", "खरेदीला उशीर करणे / To delay purchasing", "वजन कमी करणे / To reduce weight"], ans: 0 },
+                { q: "फळे व भाज्यांच्या निवड चेकलिस्टमध्ये कोणते मुख्य संवेदी निकष (Sensory Parameters) असतात? / Which main sensory parameters are included in the selection checklist?", options: ["रंग, आकार, पोत (कडकपणा), वास आणि चव / Color, shape, texture (firmness), odor, and taste", "फक्त किंमत / Only price", "फक्त दुकानाचे नाव / Only shop name", "फक्त पिशवीचा रंग / Only bag color"], ans: 0 },
+                { q: "निवड चेकलिस्ट तयार करताना 'भौतिक दोष' (Physical Defects) या रकान्यात काय तपासले जाते? / What is checked under 'Physical Defects' in a selection checklist?", options: ["कापलेले, चिरलेले, ठेचलेले (Bruising), डाग किंवा किटकांनी खाल्लेले भाग / Cuts, cracks, bruising, blemishes, or insect damage", "फळाची जात / Fruit variety", "शेतकऱ्याचे नाव / Farmer's name", "वाहनाचा नंबर / Vehicle number"], ans: 0 },
+                { q: "फळे व भाज्या निवडताना 'पक्वता' (Maturity / Ripeness) तपासणे चेकलिस्टमध्ये का महत्त्वाचे आहे? / Why is checking 'Maturity / Ripeness' important in the selection checklist?", options: ["प्रक्रियेच्या उद्देशानुसार (उदा. ज्यूस, लोणचे किंवा साठवणूक) योग्य टप्प्यावरील फळे मिळावीत म्हणून / To get fruits at the right stage according to processing needs (e.g., juice, pickle, or storage)", "फळे फेकून देण्यासाठी / To throw away fruits", "फळांचे वजन कमी करण्यासाठी / To reduce weight", "रंग काढून टाकण्यासाठी / To remove color"], ans: 0 },
+                { q: "चेकलिस्टमध्ये 'स्वच्छता आणि बाह्य घटक' (Cleanliness & Foreign Matter) या अंतर्गत काय तपासले जाते? / What is checked under 'Cleanliness & Foreign Matter' in the checklist?", options: ["माती, दगड, पालापाचोळा, कीटक आणि बुरशी नसल्याची खात्री करणे / Ensuring absence of soil, stones, leaves, insects, and mold", "फळांचा गोडवा / Sweetness of fruit", "बियांची संख्या / Number of seeds", "फळांची उंची / Height of fruit"], ans: 0 },
+                { q: "एकाच आकाराची आणि रंगाची फळे निवडण्याच्या निकषाला काय म्हणतात? / What is the criterion of selecting fruits of uniform size and color called?", options: ["एकसमानता / प्रतवारी (Uniformity / Grading) / Uniformity / Grading", "भेसळ / Adulteration", "निर्जलीकरण / Dehydration", "किण्वन / Fermentation"], ans: 0 },
+                { q: "निवड चेकलिस्टमध्ये 'वजन आणि घनता' (Weight & Density) हा निकष काय दर्शवतो? / What does the 'Weight & Density' criterion in a checklist indicate?", options: ["आकाराच्या मानाने जड असलेली फळे रसाळ आणि ताजी असतात / Fruits heavy for their size are juicy and fresh", "फळ आतून पोकळ आहे / Fruit is hollow inside", "फळ सुकलेले आहे / Fruit is dried", "फळ सडलेले आहे / Fruit is rotten"], ans: 0 },
+                { q: "निवड चेकलिस्टमध्ये 'रासायनिक अवशेष' (Chemical / Pesticide Residue) तपासणे का आवश्यक आहे? / Why is checking for 'Chemical / Pesticide Residue' necessary in the checklist?", options: ["ग्राहकांच्या आरोग्यास विषबाधा होऊ नये आणि अन्नसुरक्षा नियम पाळले जावेत म्हणून / To prevent poisoning to consumer health and comply with food safety rules", "फळे चमकदार दिसण्यासाठी / To make fruits shiny", "फळे गोड होण्यासाठी / To make fruits sweet", "वजन वाढवण्यासाठी / To increase weight"], ans: 0 },
+                { q: "चेकलिस्टमध्ये 'वाहतूक आणि पॅकेजिंग स्थिती' तपासताना काय पाहिले जाते? / What is observed while checking 'Transport & Packaging Condition' in the checklist?", options: ["क्रेट स्वच्छ आहेत का आणि फळे एकमेकांवर दाबली गेली नाहीत ना याची खात्री करणे / Ensuring crates are clean and fruits are not crushed under pressure", "ड्रायव्हरचा गणवेश / Driver's uniform", "ट्रकचा रंग / Truck color", "पेट्रोलची किंमत / Petrol price"], ans: 0 },
+                { q: "चेकलिस्टवर तपासणी केल्यानंतर 'स्वीकार किंवा नकार' (Accept / Reject) निर्णय केव्हा घेतला जातो? / When is the 'Accept / Reject' decision made after checklist inspection?", options: ["सर्व निकषांशी तुलना करून गुणवत्ता मानकांपेक्षा कमी असलेला माल नाकारला जातो / After comparing with all criteria, goods below quality standards are rejected", "तपासणी करण्यापूर्वीच / Even before inspection", "माल सडल्यानंतर / After goods rot", "बिल भरल्यानंतर / After paying the bill"], ans: 0 }
+            ],
+                "Set 4: Maturity Indices of Fruits (31-40)": [
+                { q: "फळ काढणीस किंवा प्रक्रियेस योग्य झाले आहे हे ओळखण्याच्या लक्षणांना काय म्हणतात? / Signs used to identify whether a fruit is ready for harvest or processing are called?", options: ["पक्वता निर्देशांक (Maturity Indices) / Maturity Indices", "नासाडी निर्देशांक / Spoilage indices", "किंमत निर्देशांक / Price index", "तापमान निर्देशांक / Temperature index"], ans: 0 },
+                { q: "आंबा पक्व झाला आहे हे ओळखण्याचा मुख्य निकष कोणता? / What is the main criterion to identify a mature mango?", options: ["देठाजवळचे खांदे (Shoulders) वर येणे आणि पाण्यात टाकल्यास बुडणे / Raised shoulders near stem and sinking when placed in water", "आंबा पूर्ण काळा पडणे / Mango turning completely black", "आंबा मऊ होऊन गळणे / Mango becoming mushy", "आंब्याला वास न येणे / No smell at all"], ans: 0 },
+                { q: "केळी काढणीस व प्रक्रियेस योग्य झाली आहेत हे कसे ओळखले जाते? / How is maturity identified in bananas?", options: ["केळीचे कोन (Angles/Ridges) नाहीसे होऊन ती गोलसर व भरलेली दिसतात / Angularity disappears and fingers become round and plump", "केळी पूर्ण काळी पडतात / Bananas turn completely black", "केळी आकुंचन पावतात / Bananas shrink", "केळी कडू लागतात / Bananas taste bitter"], ans: 0 },
+                { q: "कलिंगड (Watermelon) पक्व आणि गोड असल्याचे कसे ओळखले जाते? / How is a ripe and sweet watermelon identified?", options: ["बोटाने वाजवल्यावर भरभक्कम/खोल आवाज (Dull sound) येणे आणि जमिनीकडील पिवळा डाग (Ground spot) / Dull thumping sound when tapped and creamy yellow ground spot", "टणक धातूसारखा आवाज येणे / Metallic ringing sound", "साल पूर्ण पांढरी असणे / Completely white rind", "वजन खूप हलके असणे / Very light weight"], ans: 0 },
+                { q: "अननस (Pineapple) पक्व झाल्याचे मुख्य लक्षण कोणते? / What is the main sign of a mature pineapple?", options: ["तळाकडील डोळे (Eyes) पिवळे पडणे आणि गोड सुगंध येणे / Flattening and yellowing of eyes from the base and sweet aroma", "पाने पूर्ण सुकून गळणे / Leaves completely drying out", "अननस मऊ होणे / Pineapple becoming soft", "बुरशी येणे / Mold growth"], ans: 0 },
+                { q: "द्राक्षांची पक्वता अचूक मोजण्यासाठी कोणता घटक तपासला जातो? / Which parameter is measured to accurately determine grape maturity?", options: ["विद्राव्य घन पदार्थ (TSS / Brix) आणि आम्लता गुणोत्तर / Total Soluble Solids (TSS / Brix) and acid ratio", "द्राक्षांची लांबी / Length of grapes", "देठाचा रंग / Stem color", "पानांचा आकार / Leaf size"], ans: 0 },
+                { q: "पपई पक्व झाली आहे हे कसे ओळखतात? / How is maturity identified in papaya?", options: ["फळाच्या टोकाकडून पिवळ्या रंगाची छटा दिसू लागते / Yellowish tinge appears starting from the blossom end", "फळ पूर्ण काळे होते / Fruit turns completely black", "फळ खडकासारखे कठीण होते / Fruit becomes rock hard", "फळाला कोंब फुटतात / Fruit sprouts"], ans: 0 },
+                { q: "संत्री आणि मोसंबी निवडताना कोणता निकष महत्त्वाचा असतो? / Which criterion is important while selecting oranges and sweet limes?", options: ["पातळ, गुळगुळीत साल आणि आकाराच्या मानाने जड वजन (जास्त रस) / Thin, smooth skin and heavy weight for its size (high juice content)", "खूप जाड आणि खडबडीत साल / Very thick and rough skin", "हलके वजन / Light weight", "सुरकुतलेली साल / Wrinkled skin"], ans: 0 },
+                { q: "सफरचंद ताजे आणि कडक असल्याचे कसे ओळखले जाते? / How is a fresh and crisp apple identified?", options: ["दाबल्यावर कडक लागणे, चमकदार साल आणि सुरकुत्या नसणे / Firm to touch, bright skin, and free from wrinkles", "मऊ आणि पिठूळ लागणे / Soft and mealy feel", "काळे डाग असणे / Having dark spots", "आंबट वास येणे / Sour odor"], ans: 0 },
+                { q: "पेरू (Guava) पक्व झाल्यावर त्याच्या रंगात कोणता बदल होतो? / What color change occurs when guava matures?", options: ["गडद हिरव्या रंगाचे रूपांतर फिकट हिरव्या किंवा पिवळसर रंगात होते / Dark green color changes to light green or yellowish-green", "निळा रंग येतो / Turns blue", "काळा रंग येतो / Turns black", "रंग अजिबात बदलत नाही / Color never changes"], ans: 0 }
+            ],
+                   "Set 5: Selection Criteria for Fresh Vegetables (41-50)": [
+                { q: "ताजी भेंडी (Okra / Lady's finger) निवडण्याची सर्वात सोपी पद्धत कोणती? / What is the easiest way to select fresh okra (lady's finger)?", options: ["भेंडीचे टोक (Tip) बोटाने मोडल्यास सहज व कटकन तुटते / The tip snaps easily and crisply when bent", "भेंडी रबरासारखी वाकते / Okra bends like rubber", "भेंडी खूप मोठी आणि जाड असते / Okra is very large and thick", "भेंडीचा रंग पिवळा असतो / Okra is yellow in color"], ans: 0 },
+                { q: "ताजा फ्लॉवर (Cauliflower) निवडताना कोणता निकष पाहावा? / Which criterion should be checked when selecting fresh cauliflower?", options: ["गड्डा घट्ट, पांढराशुभ्र (किंवा क्रीम रंगाचा) आणि काळे डाग नसलेला असावा / Compact, creamy-white curd without dark spots or insect holes", "फुले पिवळी आणि सुटलेली असावीत / Yellow and loose florets", "पानांवर अळ्या असाव्यात / Worms on leaves", "गड्डा मऊ आणि काळा असावा / Soft and black curd"], ans: 0 },
+                { q: "ताजे बटाटे निवडताना कोणते बटाटे नाकारले पाहिजेत? / Which potatoes should be rejected while selecting fresh potatoes?", options: ["हिरवे पडलेले, कोंब आलेले आणि मऊ झालेले बटाटे / Green, sprouted, and soft potatoes", "मध्यम आकाराचे आणि कडक बटाटे / Medium-sized and firm potatoes", "गुळगुळीत सालीचे बटाटे / Smooth-skinned potatoes", "डाग नसलेले बटाटे / Blemish-free potatoes"], ans: 0 },
+                { q: "ताजा कांदा निवडताना कोणती वैशिष्ट्ये तपासावीत? / Which characteristics should be checked while selecting fresh onions?", options: ["कडक, कोरडी पापुद्रेदार साल, पातळ मान (Neck) आणि कोंब नसलेला / Firm, dry papery skin, thin neck, and free from sprouts", "ओलसर आणि मऊ कांदा / Wet and soft onion", "जाड आणि हिरवी मान असलेला / Thick green neck", "काळी बुरशी लागलेला / Having black mold"], ans: 0 },
+                { q: "कोबी (Cabbage) निवडताना ताजेपणा कसा ओळखला जातो? / How is freshness identified when selecting cabbage?", options: ["गड्डा घट्ट व जड असावा आणि पाने कुरकुरीत व चमकदार असावीत / Head should be firm and heavy with crisp, bright leaves", "गड्डा हलका आणि पोकळ असावा / Head is light and hollow", "बाहेरील पाने पिवळी व कुजलेली असावीत / Outer leaves are yellow and rotten", "गड्ड्याला तडे गेलेले असावेत / Cracked head"], ans: 0 },
+                { q: "गाजर आणि मुळा ताजे असल्याचे मुख्य लक्षण कोणते? / What is the main sign of fresh carrots and radishes?", options: ["कडक, सरळ, चमकदार रंग आणि तडे न गेलेले / Firm, straight, bright color, and free from cracks", "वाकलेले आणि रबरासारखे मऊ / Bendable and rubbery", "पांढरी बुरशी आलेले / White mold growth", "खूप जाड आणि लाकडी पोत असलेले / Very thick and woody texture"], ans: 0 },
+                { q: "ताजा हिरवा वाटाणा (Green Peas) निवडताना शेंगा कशा असाव्यात? / How should the pods be when selecting fresh green peas?", options: ["चमकदार हिरव्या, भरलेल्या आणि मखमली पोत असलेल्या / Bright green, well-filled, and velvety in texture", "पिवळ्या आणि सुकलेल्या / Yellow and dried", "फुगलेल्या पण आतून रिकाम्या / Puffy but empty inside", "कीड लागलेल्या / Insect-infested"], ans: 0 },
+                { q: "वांगी (Brinjal / Eggplant) निवडताना ताजेपणा कसा तपासावा? / How is freshness checked while selecting brinjal (eggplant)?", options: ["चमकदार गुळगुळीत साल, हिरवे ताजे देठ आणि हलके वजन (कमी बिया) / Glossy smooth skin, fresh green calyx, and light weight (fewer seeds)", "निस्तेज व सुरकुतलेली साल / Dull and wrinkled skin", "वाळलेले तपकिरी देठ / Dried brown calyx", "छिद्रे असलेली वांगी / Brinjals with holes"], ans: 0 },
+                { q: "ताज्या पालेभाज्या निवडताना कोणता निकष महत्त्वाचा आहे? / Which criterion is important when selecting fresh leafy vegetables?", options: ["कोवळी, हिरवीगार, कुरकुरीत पाने आणि पिवळेपणा किंवा कीड नसलेली / Tender, bright green, crisp leaves without yellowing or insect holes", "जाड आणि जून देठ / Thick and fibrous stems", "कोमेजलेली आणि चिकट पाने / Wilted and slimy leaves", "फुले आलेली भाजी / Flowering stems"], ans: 0 },
+                { q: "काकडी (Cucumber) निवडताना कोणती काळजी घ्यावी? / What should be looked for while selecting cucumbers?", options: ["गडद हिरवी, कडक, सरळ आणि लहान ते मध्यम आकाराची / Dark green, firm, straight, and small-to-medium sized", "पिवळी पडलेली आणि जाड / Yellowed and overgrown", "मऊ आणि वाकलेली / Soft and shriveled", "डाग पडलेली / Spotted"], ans: 0 }
+            ],
+               "Set 6: Selection Based on Processing Purpose (51-60)": [
+                { q: "टोमॅटो केचप किंवा प्युरी बनवण्यासाठी कोणत्या प्रकारचे टोमॅटो निवडावेत? / What type of tomatoes should be selected for making tomato ketchup or puree?", options: ["पूर्ण पिकलेले, गडद लाल रंगाचे, मांसल आणि जास्त गर (Pulp) असलेले / Fully ripe, deep red color, fleshy, and high pulp content", "कच्चे हिरवे टोमॅटो / Raw green tomatoes", "बुरशी लागलेले टोमॅटो / Moldy tomatoes", "फक्त बिया असलेले टोमॅटो / Seed-heavy watery tomatoes"], ans: 0 },
+                { q: "बटाट्याचे वेफर्स (Chips) बनवण्यासाठी कोणत्या प्रकारचे बटाटे निवडले जातात? / What type of potatoes are selected for making potato chips?", options: ["जास्त घन पदार्थ (High Dry Matter / Starch) आणि कमी साखर (Low Reducing Sugar) असलेले / High dry matter (starch) and low reducing sugar content", "कोल्ड स्टोरेजमधील अतिगोड बटाटे / Very sweet cold-stored potatoes", "हिरवे बटाटे / Green potatoes", "मऊ बटाटे / Soft potatoes"], ans: 0 },
+                { q: "जास्त साखर (Reducing Sugar) असलेल्या बटाट्यांचे वेफर्स तळल्यास काय होते? / What happens when potatoes with high reducing sugar are fried for chips?", options: ["वेफर्स करपून तपकिरी किंवा काळे पडतात / Chips turn dark brown or black upon frying", "वेफर्स पांढरे शुभ्र राहतात / Chips stay pure white", "वेफर्स फुगत नाहीत / Chips do not puff", "तेल लागत नाही / No oil is absorbed"], ans: 0 },
+                { q: "जेली (Jelly) बनवण्यासाठी कोणत्या प्रकारची फळे निवडणे योग्य ठरते? / Which type of fruits should be selected for making Jelly?", options: ["पेक्टिन (Pectin) आणि आम्ल (Acid) भरपूर असलेली अर्धपिकलेली/पक्व फळे (उदा. पेरू, सफरचंद) / Firm, slightly under-ripe/mature fruits rich in pectin and acid (e.g., Guava, Apple)", "अतिपिकलेली मऊ फळे / Over-ripe mushy fruits", "पेक्टिन नसलेली फळे / Fruits lacking pectin", "खारट फळे / Salty fruits"], ans: 0 },
+                { q: "जाम (Jam) बनवण्यासाठी कोणती फळे निवडली जातात? / Which fruits are selected for making Jam?", options: ["पूर्ण पिकलेली, सुगंधी आणि भरपूर गर असलेली फळे / Fully ripe, aromatic fruits with good pulp content", "एकदम कच्ची कडक फळे / Very raw hard fruits", "कुजलेली फळे / Rotten fruits", "सुकलेली फळे / Dried fruits"], ans: 0 },
+                { q: "फळांचा रस (Fruit Juice / Squash) काढण्यासाठी कोणती फळे निवडली जातात? / Which fruits are selected for extracting fruit juice or squash?", options: ["पूर्ण पिकलेली, रसाळ आणि ताजी फळे / Fully ripe, juicy, and fresh fruits", "कच्ची आणि आंबट फळे / Unripe sour fruits", "सुकलेली फळे / Shriveled fruits", "बुरशी आलेली फळे / Moldy fruits"], ans: 0 },
+                { q: "लोणचे (Pickle) बनवण्यासाठी आंबा किंवा लिंबू कोणत्या अवस्थेतील निवडावे? / At what stage should mango or lemon be selected for making pickles?", options: ["आंबा: कच्चा, कडक व आंबट; लिंबू: पूर्ण पिकलेले व पातळ सालीचे / Mango: raw, firm, and sour; Lemon: fully ripe with thin skin", "आंबा: अतिपिकलेला मऊ; लिंबू: कच्चे हिरवे / Mango: over-ripe soft; Lemon: raw green", "दोन्ही कुजलेले / Both rotten", "दोन्ही वाळलेले / Both dried"], ans: 0 },
+                { q: "निर्जलीकरण (Dehydration / Drying) करण्यासाठी भाज्या निवडताना कोणता निकष पाहिला जातो? / Which criterion is checked when selecting vegetables for dehydration?", options: ["ताज्या, कोवळ्या, डाग नसलेल्या आणि जास्त घन पदार्थ असलेल्या भाज्या / Fresh, tender, blemish-free vegetables with high solid content", "अतिजून आणि तंतूमय भाज्या / Over-mature fibrous vegetables", "पाणी सुटलेल्या भाज्या / Watery spoiled vegetables", "कीड लागलेल्या भाज्या / Pest-infested vegetables"], ans: 0 },
+                { q: "कॅनिंग (Canning) प्रक्रियेसाठी फळे व भाज्या निवडताना कोणती गोष्ट महत्त्वाची असते? / What is important when selecting fruits and vegetables for Canning?", options: ["एकसमान आकार, रंग आणि कडक पोत (जेणेकरून उष्णतेने लगदा होऊ नये) / Uniform size, color, and firm texture (so they do not turn mushy during heating)", "अतिपिकलेला लगदा / Over-ripe mush", "लहान-मोठा आकार / Mixed uneven sizes", "तडे गेलेली फळे / Cracked fruits"], ans: 0 },
+                { q: "कॅन्डी किंवा मुरंबा बनवण्यासाठी आवळा निवडताना कसा असावा? / How should Indian gooseberry (Amla) be selected for making candy or murabba?", options: ["मोठा, ताजा, डाग नसलेला आणि पूर्ण पक्व आवळा / Large, fresh, blemish-free, and fully mature amla", "लहान आणि काळे डाग असलेला / Small with black spots", "सुकलेला आवळा / Dried amla", "ठेचलेला आवळा / Bruised amla"], ans: 0 }
+            ],
+                    "Set 7: Physical & Mechanical Damage Identification (61-70)": [
+                { q: "फळांवर पडलेल्या 'ब्रुझिंग' (Bruising) चा अर्थ काय? / What does 'Bruising' on fruits mean?", options: ["आदळल्यामुळे किंवा दाबल्यामुळे सालीखालील पेशींना झालेली इजा व काळेपणा / Tissue damage and discoloration beneath the skin due to impact or pressure", "फळाची नैसर्गिक चमक / Natural shine of fruit", "फळाचा गोडवा / Sweetness of fruit", "फळाचा आकार वाढणे / Increase in fruit size"], ans: 0 },
+                { q: "'सनस्काल्ड' (Sunscald) म्हणजे काय? / What is 'Sunscald' in fruits and vegetables?", options: ["अतिप्रखर सूर्यप्रकाशामुळे फळांची साल जळणे किंवा पांढरट-पिवळे डाग पडणे / Burning or bleaching of fruit skin due to intense sunlight exposure", "थंडीमुळे गोठणे / Freezing due to cold", "पाण्यात भिजणे / Soaking in water", "कीटकांनी चावणे / Insect bite"], ans: 0 },
+                { q: "टोमॅटो किंवा गाजराला तडे जाण्याचे (Cracking / Splitting) मुख्य कारण काय असते? / What is the main cause of cracking or splitting in tomatoes or carrots?", options: ["जमिनीतील पाण्याचे प्रमाण अचानक कमी-जास्त होणे / Sudden fluctuations in soil moisture levels", "थंड हवा / Cold wind", "अंधार / Darkness", "मीठ / Salt"], ans: 0 },
+                { q: "कीटकांनी किंवा अळ्यांनी पोखरलेल्या भाज्या निवडल्यास काय धोका असतो? / What is the risk of selecting vegetables bored by insects or larvae?", options: ["आतून सडण्याची क्रिया सुरू झालेली असते आणि आरोग्यास अपायकारक ठरते / Internal rotting has started and it is unsafe for health", "चव सुधारते / Taste improves", "रंग चमकदार होतो / Color becomes bright", "वजन वाढते / Weight increases"], ans: 0 },
+                { q: "फळांचा देठ (Stem / Calyx) हिरवा आणि घट्ट असणे कशाचे प्रतीक आहे? / What does a green and firmly attached stem/calyx indicate?", options: ["फळ नुकतेच काढलेले आणि ताजे आहे / The fruit is freshly harvested and fresh", "फळ खूप जुने आहे / The fruit is very old", "फळ सडलेले आहे / The fruit is rotten", "फळ गोठवलेले आहे / The fruit is frozen"], ans: 0 },
+                { q: "पालेभाज्या कोमेजणे (Wilting) हे कशाचे लक्षण आहे? / Wilting of leafy vegetables is a sign of what?", options: ["पाण्याचे बाष्पीभवन होऊन ताजेपणा कमी होणे / Loss of moisture and freshness (turgidity)", "जास्त पाणी शोषणे / Absorbing excess water", "गोडवा वाढणे / Increased sweetness", "जीवनसत्त्वे वाढणे / Increased vitamins"], ans: 0 },
+                { q: "खरेदी करताना खराब व डागाळलेली फळे चांगल्या फळांपासून वेगळी का करावीत? (Sorting) / Why should damaged and blemished fruits be separated from good ones during selection (Sorting)?", options: ["चांगल्या फळांमध्ये संसर्ग पसरू नये आणि प्रक्रियेचा दर्जा उत्तम राहावा म्हणून / To prevent contamination of good fruits and maintain processing quality", "मोजणी सोपी होण्यासाठी / To make counting easy", "किंमत वाढवण्यासाठी / To increase price", "जागा भरण्यासाठी / To fill space"], ans: 0 },
+                { q: "'ग्रेडिंग' (Grading) आणि 'सॉर्टिंग' (Sorting) यांतील मुख्य फरक काय? / What is the main difference between Grading and Sorting?", options: ["सॉर्टिंगमध्ये खराब फळे वेगळी करतात, तर ग्रेडिंगमध्ये आकार, रंग व गुणवत्तेनुसार गट पाडतात / Sorting removes damaged items, while grading classifies items by size, color, and quality", "दोन्ही एकच क्रिया आहेत / Both are the same", "ग्रेडिंगमध्ये फळे धुतात / Grading washes fruits", "सॉर्टिंगमध्ये फळे शिजवतात / Sorting cooks fruits"], ans: 0 },
+                { q: "कंदमुळे (उदा. गाजर, मुळा) निवडताना त्यांना बारीक मुळे (Hairy roots) जास्त असल्यास काय समजते? / When root vegetables (e.g., carrot, radish) have excessive hairy roots, what does it indicate?", options: ["भाजी जुनी आणि निब्बर (Over-mature/Fibrous) झाली आहे / The vegetable is old and fibrous", "भाजी खूप कोवळी आहे / The vegetable is very tender", "भाजी गोड आहे / The vegetable is sweet", "भाजी ताजी आहे / The vegetable is fresh"], ans: 0 },
+                { q: "फळांचा रंग, चमक आणि टवटवीतपणा तपासण्यासाठी कोणती निरीक्षण पद्धत वापरली जाते? / Which inspection method is used to check color, gloss, and freshness of fruits?", options: ["दृश्य निरीक्षण (Visual Inspection) / Visual Inspection", "रासायनिक परीक्षण / Chemical testing", "सूक्ष्मदर्शक परीक्षण / Microscopic testing", "क्ष-किरण परीक्षण / X-ray testing"], ans: 0 }
+            ],
+                 "Set 8: Quality Testing Instruments & Sampling (71-80)": [
+                { q: "फळांचा कडकपणा (Firmness) मोजण्यासाठी कोणते उपकरण वापरले जाते? / Which instrument is used to measure the firmness of fruits?", options: ["पेनेट्रोमीटर (Penetrometer) / Penetrometer", "थर्मामीटर / Thermometer", "बॅरोमीटर / Barometer", "लॅक्टोमीटर / Lactometer"], ans: 0 },
+                { q: "फळांचा गोडवा (TSS - Total Soluble Solids) मोजण्यासाठी कोणते उपकरण वापरतात? / Which instrument is used to measure sweetness (TSS - Total Soluble Solids) of fruits?", options: ["हँड रिफ्रॅक्टोमीटर (Hand Refractometer) / Hand Refractometer", "हायग्रोमीटर / Hygrometer", "पॅच मीटर / Patch meter", "व्होल्टमीटर / Voltmeter"], ans: 0 },
+                { q: "मोठ्या लॉटमधून (Lot) फळे व भाज्या निवडताना 'रँडम सॅम्पलिंग' (Random Sampling) का केले जाते? / Why is 'Random Sampling' done while inspecting a large lot of fruits and vegetables?", options: ["संपूर्ण मालाच्या सरासरी गुणवत्तेचा अचूक अंदाज येण्यासाठी / To get an accurate idea of the average quality of the entire lot", "फक्त वरची चांगली फळे पाहण्यासाठी / To see only top good fruits", "वेळ घालवण्यासाठी / To pass time", "मजुरी वाचवण्यासाठी / To save labor"], ans: 0 },
+                { q: "विक्रेते बऱ्याचदा क्रेटच्या वरच्या थरात चांगली फळे आणि खाली खराब फळे ठेवतात, याला काय म्हणतात? / Vendors often place good fruits on top of the crate and poor ones at the bottom; what is this called?", options: ["टॉपिंग / फसवे पॅकिंग (Topping / Deceptive Packing) / Topping / Deceptive Packing", "ग्रेडिंग / Grading", "वॅक्सिंग / Waxing", "ब्लँचिंग / Blanching"], ans: 0 },
+                { q: "सेंद्रिय (Organic) फळे आणि भाज्या निवडताना कोणते प्रमाणपत्र तपासले जाते? / Which certification mark is checked when selecting Organic fruits and vegetables?", options: ["जैविक भारत (Jaivik Bharat) / India Organic लोगो / Jaivik Bharat / India Organic logo", "आयएसआय (ISI) / ISI mark", "हॉलमार्क (Hallmark) / Hallmark", "इकोमार्क / Ecomark"], ans: 0 },
+                { q: "भारतात कृषी उत्पादनांच्या गुणवत्ता प्रमाणनासाठी कोणते चिन्ह वापरले जाते? / Which certification mark is used for grading and quality of agricultural products in India?", options: ["ॲगमार्क (AGMARK) / AGMARK", "बीआयएस हॉलमार्क / BIS Hallmark", "एफपीओ (FPO) फक्त गाड्यांसाठी / FPO for vehicles", "आरटीओ / RTO"], ans: 0 },
+                { q: "फळे व भाज्या निवडताना त्यांची 'Specific Gravity' (विशिष्ट गुरुत्व) कशी तपासली जाते? / How is the 'Specific Gravity' of fruits checked during selection?", options: ["पाण्याच्या टाकीत टाकून बुडणारी (पक्व) आणि तरंगणारी (पोकळ/कच्ची) फळे वेगळी करून / By placing in water to separate sinking (mature) from floating (hollow/immature) fruits", "उन्हात वाळवून / By drying in sun", "कापून पाहून / By cutting", "वास घेऊन / By smelling"], ans: 0 },
+                { q: "फळे खरेदी करण्यासाठी दिवसाची कोणती वेळ सर्वोत्तम मानली जाते? / Which time of day is considered best for purchasing fresh fruits and vegetables?", options: ["सकाळची वेळ (कारण रात्रीच्या थंडाव्यामुळे फळे ताजी व टवटवीत असतात) / Early morning (as cool night temperatures keep produce fresh and crisp)", "भर दुपारची वेळ / Mid-afternoon", "रात्री उशिरा / Late night", "कधीही / Anytime"], ans: 0 },
+                { q: "भाज्यांवर कीटकनाशकांचा अंश असल्यास निवडल्यानंतर पहिली कृती काय असावी? / What should be the first action after selecting vegetables that may have pesticide residues?", options: ["स्वच्छ वाहत्या पाण्याने (किंवा मिठाच्या/हळदीच्या पाण्याने) नीट धुणे / Wash thoroughly with clean running water (or salt/turmeric water)", "न धुता कापणे / Cut without washing", "थेट फ्रिजमध्ये ठेवणे / Put directly in fridge", "कपड्याने पुसून खाणे / Wipe with cloth and eat"], ans: 0 },
+                { q: "निवड चेकलिस्ट दस्तऐवज (Checklist Document) जपून ठेवण्याचा फायदा काय? / What is the benefit of maintaining the selection checklist document?", options: ["पुरवठादाराच्या गुणवत्तेचा मागोवा (Traceability) घेता येतो आणि भविष्यातील खरेदी सुधारते / Helps in supplier traceability and improves future procurement decisions", "फक्त कपाट भरते / Only fills cupboard", "काहीच फायदा होत नाही / No benefit", "उत्पादन खर्च वाढतो / Increases production cost"], ans: 0 }
+            ],
+                "Set 9: Handling & Hygiene During Selection (81-90)": [
+                { q: "ताजी फळे व भाज्या हाताळताना नखे कशी असावीत? / How should fingernails be kept while handling fresh fruits and vegetables?", options: ["लहान कापलेली आणि स्वच्छ (जेणेकरून फळांच्या सालीला ओरखडे पडू नयेत) / Short and clean (to avoid scratching or puncturing fruit skin)", "लांब आणि टोकदार / Long and pointed", "नेलपॉलिश लावलेली / With nail polish", "अस्वच्छ / Dirty"], ans: 0 },
+                { q: "कोमल फळे (उदा. स्ट्रॉबेरी, द्राक्षे, पिकलेले आंबे) निवडताना कशी हाताळावीत? / How should delicate fruits (e.g., strawberries, grapes, ripe mangoes) be handled during selection?", options: ["अत्यंत हळुवारपणे हाताळावे आणि उथळ क्रेटमध्ये ठेवावे / Handle very gently and place in shallow crates", "मोठ्या गोणीत दाबून भरावे / Pack tightly in large sacks", "उंचावरून क्रेटमध्ये टाकावे / Drop from a height into crates", "जोरात दाबून तपासावे / Squeeze hard to check"], ans: 0 },
+                { q: "पालेभाज्या किंवा फळे निवडताना त्यावर पाणी शिंपडण्यासाठी कोणते पाणी वापरावे? / Which type of water should be used to sprinkle on leafy vegetables or fruits during selection/display?", options: ["स्वच्छ आणि पिण्यायोग्य पाणी (Potable Water) / Clean and potable water", "सांडपाणी / Drain water", "गढूळ पाणी / Muddy water", "रसायनयुक्त पाणी / Chemical water"], ans: 0 },
+                { q: "जमिनीवर पडलेली फळे किंवा भाज्या निवडताना कोणती काळजी घ्यावी? / What precaution should be taken regarding fruits or vegetables fallen on the ground?", options: ["त्यांना इजा झालेली असू शकते आणि मातीतील जंतू लागलेले असतात, त्यामुळे वेगळे तपासून स्वच्छ करावे / They may be bruised and contaminated with soil microbes, so inspect separately and clean thoroughly", "थेट चांगल्या क्रेटमध्ये मिसळावे / Mix directly in good crate", "न धुता प्रक्रियेसाठी वापरावे / Use directly for processing", "दुर्लक्ष करावे / Ignore them"], ans: 0 },
+                { q: "फळे व भाज्या निवडताना 'Cross-Contamination' (परस्पर संसर्ग) कसा टाळता येतो? / How can 'Cross-Contamination' be prevented while selecting fruits and vegetables?", options: ["स्वच्छ हातमोजे वापरून, स्वच्छ क्रेट वापरून आणि खराब माल दूर ठेवून / By using clean gloves, sanitized crates, and keeping spoiled items away", "सर्व फळे एकत्र जमिनीवर टाकून / By dumping all fruits together on floor", "अस्वच्छ पोत्यांमध्ये भरून / By packing in dirty sacks", "एकाच अस्वच्छ चाकूने सर्व कापून / By cutting everything with one dirty knife"], ans: 0 },
+                { q: "चेकलिस्टमध्ये 'तापमान' (Temperature) तपासणे केव्हा अत्यंत गरजेचे असते? / When is checking 'Temperature' in the checklist most critical?", options: ["रेफ्रिजरेटेड व्हॅनमधून किंवा कोल्ड स्टोरेजमधून येणारी फळे व भाज्या स्वीकारताना / When receiving fruits and vegetables from refrigerated vans or cold storage", "सुका मेवा घेताना / When buying dry nuts", "रिकामे डबे घेताना / When receiving empty cans", "साखर घेताना / When buying sugar"], ans: 0 },
+                { q: "फळे व भाज्या निवडताना त्यांचा सुगंध (Aroma) काय दर्शवतो? / What does the aroma of fruits and vegetables indicate during selection?", options: ["नैसर्गिक गोड सुगंध ताजेपणा व पक्वता दर्शवतो, तर आंबट/कुजलेला वास नासाडी दर्शवतो / Natural sweet aroma indicates freshness and ripeness, while sour/foul smell indicates spoilage", "वासावरून काहीच समजत नाही / Aroma tells nothing", "वास नसलेली फळे नेहमी चांगली असतात / Odorless fruits are always best", "आंबट वास चांगला असतो / Sour smell is good"], ans: 0 },
+                { q: "भोपळा, कलिंगड किंवा फणस यांसारखी मोठी फळे निवडताना कशी उचलावीत? / How should large fruits like pumpkin, watermelon, or jackfruit be lifted during selection?", options: ["दोन्ही हातांनी खालून आधार देऊन उचलावे, देठाला धरून उचलू नये / Lift with both hands supporting from underneath, never by the stem", "देठाला धरून ओढावे / Pull by the stem", "पायाने ढकलावे / Push with foot", "एका हाताने फेकून द्यावे / Toss with one hand"], ans: 0 },
+                { q: "निवडलेल्या ताज्या भाज्या प्रक्रियेसाठी नेण्यापूर्वी कोठे ठेवाव्यात? / Where should selected fresh vegetables be kept before taking them for processing?", options: ["स्वच्छ, हवेशीर आणि सावलीच्या जागेत स्वच्छ क्रेटमध्ये / In clean crates in a clean, ventilated, and shaded area", "कडक उन्हात जमिनीवर / On the ground in direct sunlight", "कचराकुंडीशेजारी / Next to the dustbin", "गरम बॉयलरजवळ / Near a hot boiler"], ans: 0 },
+                { q: "चेकलिस्ट भरताना विद्यार्थ्यांनी किंवा गुणवत्ता निरीक्षकांनी कोणती वृत्ती ठेवावी? / What attitude should students or quality inspectors maintain while filling the checklist?", options: ["प्रामाणिकपणा, अचूकता आणि अन्नसुरक्षा नियमांचे काटेकोर पालन / Honesty, accuracy, and strict adherence to food safety standards", "घाईघाईत अंदाजे टिक करणे / Ticking randomly in a hurry", "खराब मालाकडे दुर्लक्ष करणे / Ignoring poor quality goods", "चेकलिस्ट न वाचता सही करणे / Signing without reading"], ans: 0 }
+            ],
+                "Set 10: Practical Scenarios & Complete Revision (91-100)": [
+                { q: "बाजारातून आंबे खरेदी करताना तुम्हाला काही आंब्यांवर चिकट डिंक (Sap) आणि डाग दिसले, तर चेकलिस्टनुसार तुम्ही काय कराल? / While buying mangoes, you notice sticky sap burn and spots on some; according to the checklist, what will you do?", options: ["ते डागाळलेले आंबे नाकाराल (Reject) आणि स्वच्छ, डागविरहित आंबे निवडाल / Reject the sap-burned mangoes and select clean, blemish-free ones", "सर्व आंबे एकत्र घ्याल / Buy all together", "फक्त डागाळलेले आंबे घ्याल / Buy only spotted ones", "चेकलिस्ट फेकून द्याल / Throw away the checklist"], ans: 0 },
+                { q: "तुम्हाला एकाच वेळी ज्यूससाठी आणि लोणच्यासाठी आंबे निवडायचे आहेत, तर तुमची निवड कशी असेल? / You need to select mangoes for both juice and pickle at the same time; how will you select them?", options: ["ज्यूससाठी पूर्ण पिकलेले गोड आंबे आणि लोणच्यासाठी कच्चे व कडक आंबे निवडाल / Fully ripe sweet mangoes for juice, and raw firm mangoes for pickle", "दोन्हीसाठी कच्चे आंबे निवडाल / Raw mangoes for both", "दोन्हीसाठी पिकलेले आंबे निवडाल / Ripe mangoes for both", "कोणतेही आंबे चालतील / Any mangoes will do"], ans: 0 },
+                { q: "पालेभाज्यांच्या जुडीच्या मध्यभागी पाने पिवळी आणि चिकट झालेली दिसल्यास काय करावे? / If the inner leaves of a leafy vegetable bundle are yellow and slimy, what should be done?", options: ["ती जुडी नाकारावी, कारण आतून कुजण्याची प्रक्रिया सुरू झाली आहे / Reject that bundle, as internal rotting has started", "ती जुडी सर्वात आधी घ्यावी / Buy that bundle first", "ती जुडी पाण्यात बुडवून ठेवावी / Soak it in water", "काहीच करू नये / Do nothing"], ans: 0 },
+                { q: "कोणत्या भाज्या निवडताना त्यांचा आकार मध्यम असावा, कारण अतिमोठ्या भाज्या निब्बर आणि बियाळ असतात? / Which vegetables should be selected in medium size because oversized ones are fibrous and seedy?", options: ["भेंडी, काकडी, वांगी आणि दुधी भोपळा / Okra, cucumber, brinjal, and bottle gourd", "कलिंगड आणि फणस / Watermelon and jackfruit", "कोबी / Cabbage", "भोपळा / Pumpkin"], ans: 0 },
+                { q: "फळे व भाज्यांच्या निवड चेकलिस्टमध्ये 'NOS:FIC/N0203' कशाशी संबंधित आहे? / In the curriculum, 'NOS:FIC/N0203' is related to what?", options: ["चेकलिस्टच्या मदतीने ताजी फळे व भाज्या ओळखणे आणि निवडणे / Identify and select fresh fruits and vegetables with the help of a checklist", "संगणक दुरुस्ती / Computer repair", "कपडे शिवणे / Tailoring", "वेल्डिंग काम / Welding work"], ans: 0 },
+                { q: "गाजर निवडताना त्याचे हिरवे शेंडे (Tops) कसे असावेत? / How should the green tops be when selecting carrots with tops?", options: ["ताजे आणि हिरवेगार (वाळलेले किंवा पिवळे नसावेत) / Fresh and bright green (not wilted or yellow)", "काळे पडलेले / Blackened", "कुजलेले / Rotten", "बुरशी आलेले / Moldy"], ans: 0 },
+                { q: "लिंबू निवडताना कोणता निकष जास्त रस मिळवून देतो? / Which criterion ensures higher juice yield when selecting lemons?", options: ["पिवळा रंग, गुळगुळीत पातळ साल आणि दाबल्यावर किंचित लवचिकपणा / Bright yellow color, smooth thin skin, and slight yield when pressed", "गडद हिरवा रंग आणि दगडासारखा कडकपणा / Dark green color and rock-hard feel", "जाड आणि खडबडीत साल / Thick rough skin", "सुकलेला व कडक लिंबू / Dried hard lemon"], ans: 0 },
+                { q: "कोल्ड स्टोरेजमधून बाहेर काढलेल्या भाज्यांवर पाण्याचे थेंब (Condensation) जमा झाल्यास काय करावे? / What should be done if water droplets (condensation) form on vegetables taken out of cold storage?", options: ["हवा खेळती ठेवून ओलावा सुकवावा, अन्यथा बुरशी लागू शकते / Provide ventilation to dry moisture, otherwise mold may grow", "प्लास्टिक पिशवीत घट्ट बांधून ठेवावे / Seal tightly in plastic bags", "गरम पाण्यात टाकावे / Put in hot water", "उन्हात ठेवावे / Put in direct sunlight"], ans: 0 },
+                { q: "खालीलपैकी कोणता घटक ताज्या फळे व भाज्यांच्या गुणवत्तेचे 'आंतरिक वैशिष्ट्य' (Internal Quality) आहे? / Which of the following is an 'Internal Quality' parameter of fresh fruits and vegetables?", options: ["गोडवा (TSS), आम्लता, रसाचे प्रमाण आणि जीवनसत्त्वे / Sweetness (TSS), acidity, juice content, and vitamins", "बाहेरील आकार / External shape", "क्रेटचा रंग / Crate color", "लेबल / Label"], ans: 0 },
+                { q: "योग्य निवड चेकलिस्ट वापरल्यामुळे फूड प्रोसेसिंग उद्योगात कोणता मोठा फायदा होतो? / What is the major benefit of using a proper selection checklist in the food processing industry?", options: ["कच्च्या मालाची नासाडी कमी होते आणि अंतिम उत्पादनाचा दर्जा सर्वोत्तम राहतो / Raw material wastage is reduced and final product quality remains top-notch", "वीज बिल वाढते / Electricity bill increases", "कामगारांचा वेळ वाया जातो / Workers' time is wasted", "मालाची किंमत वाढते / Cost of goods increases"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        function showScreen(id) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => {
+                document.getElementById(s).classList.add("hidden");
+            });
+            document.getElementById(id).classList.remove("hidden");
+            if (id !== "quiz-screen") clearInterval(timerInterval);
+        }
+
+        function loadSets() {
+            const list = document.getElementById("set-list");
+            list.innerHTML = "";
+            Object.keys(chSets).forEach(setName => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(chSets[setName]);
+                list.appendChild(btn);
+            });
+        }
+
+        function startQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerText();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const review = document.getElementById("review-container");
+            review.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentQuestions.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.style.padding = "12px";
+                div.style.marginBottom = "12px";
+                div.style.borderRadius = "8px";
+                div.style.fontSize = "14px";
+                div.style.lineHeight = "1.5";
+                div.style.background = isCorrect ? "#f0fdf4" : "#fef2f2";
+                div.style.border = isCorrect ? "1px solid #bbf7d0" : "1px solid #fecaca";
+                div.style.borderLeft = isCorrect ? "6px solid #16a34a" : "6px solid #dc2626";
+
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "उत्तर दिले नाही / Not answered";
+
+                if (isCorrect) {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #16a34a; font-weight: bold;">तुमचे उत्तर: ${chosenText} ✅</span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <strong>Q${idx + 1}: ${item.q}</strong><br>
+                        <span style="color: #dc2626; font-weight: bold;">तुमचे उत्तर: ${chosenText} ❌</span><br>
+                        <span style="color: #16a34a; font-weight: bold;">बरोबर उत्तर: ${item.options[item.ans]} ✅</span>
+                    `;
+                }
+                review.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        loadSets();
+    </script>
+</body>
+</html>
+                                                                        

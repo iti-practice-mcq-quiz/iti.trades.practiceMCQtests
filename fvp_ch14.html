@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 14 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 14</h1>
+        <p>Prepare fruits/vegetables pickles with oil/salt/vinegar/spices & determine acidity content (NOS: FIC/N0204)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Pickling Basics & Principles": [
+                { q: "1. मीठ, व्हिनेगर, तेल आणि मसाल्यांचा वापर करून फळे व भाज्या दीर्घकाळ टिकवून ठेवण्याच्या प्रक्रियेस काय म्हणतात? (What is the process of preserving fruits and vegetables using salt, vinegar, oil, and spices called?)", options: ["पिकलिंग / लोणचे बनवणे (Pickling)", "कॅनिंग (Canning)", "फ्रीझिंग (Freezing)", "पाश्चरायझेशन (Pasteurization)"], ans: 0 },
+                { q: "2. मिठाच्या द्रावणात (Brine) फळे व भाज्या ठेवल्यास कोणते उपयुक्त जिवाणू वाढून लॅक्टिक ॲसिड तयार करतात? (Which beneficial bacteria grow in brine solution to produce lactic acid during fermentation pickling?)", options: ["लॅक्टिक ॲसिड बॅक्टेरिया - लॅक्टोबॅसिलस (Lactic acid bacteria - Lactobacillus)", "साल्मोनेला (Salmonella)", "ई. कोलाय (E. coli)", "क्लॉस्ट्रिडियम बोटुलिनम (Clostridium botulinum)"], ans: 0 },
+                { q: "3. लोणचे टिकवण्यासाठी मिठाचे प्रमाण (Salt concentration) किमान किती टक्के असावे लागते? (What minimum percentage of salt is required to preserve pickles effectively?)", options: ["15% – 20%", "2% – 3%", "5% – 6%", "50% – 60%"], ans: 0 },
+                { q: "4. मीठ अन्नाचे सूक्ष्मजीवांपासून संरक्षण कोणत्या तत्त्वावर करते? (By which principle does salt preserve food from spoilage microorganisms?)", options: ["ऑस्मॉसिस - फळांतील पाणी बाहेर काढून सूक्ष्मजीवांची वाढ रोखणे (Osmosis - drawing out water and creating high osmotic pressure)", "तापमान वाढवून (Increasing temperature)", "ऑक्सिजन पुरवून (Supplying oxygen)", "प्रकाश देऊन (Providing light)"], ans: 0 },
+                { q: "5. भारतात सर्वात लोकप्रिय लोणचे कोणत्या फळापासून बनवले जाते? (Which fruit is most popularly used for making pickles in India?)", options: ["कच्चा आंबा / कैरी (Raw green mango)", "पिकलेली केळी (Ripe banana)", "टरबूज (Watermelon)", "पपई (Papaya)"], ans: 0 },
+                { q: "6. लोणच्याचे मुख्य तीन प्रकार कोणते आहेत? (What are the three main types of pickles based on preservation medium?)", options: ["मिठाचे लोणचे, व्हिनेगरचे लोणचे आणि तेलाचे लोणचे (Salt pickle, Vinegar pickle, and Oil pickle)", "दुधाचे, तुपाचे आणि पाण्याचे लोणचे (Milk, ghee, and water pickle)", "गोड, तिखट आणि कडू लोणचे (Sweet, spicy, and bitter pickle)", "फक्त भाज्यांचे लोणचे (Only vegetable pickle)"], ans: 0 },
+                { q: "7. व्हिनेगर लोणचे टिकवण्याचे काम कसे करते? (How does vinegar act as a preservative in pickles?)", options: ["माध्यम आम्लयुक्त (Acidic, ॲसिटिक ॲसिडद्वारे) करून सूक्ष्मजीवांची वाढ थांबवते (By creating an acidic environment with acetic acid that inhibits microbes)", "गोडवा वाढवून (By adding sweetness)", "रंग बदलून (By changing color)", "हवा भरून (By adding air)"], ans: 0 },
+                { q: "8. तेलाच्या लोणच्यामध्ये तेल प्रामुख्याने कोणते कार्य करते? (What is the primary function of oil in oil-based pickles?)", options: ["लोणच्याचा हवेशी संपर्क तोडून बुरशी व ऑक्सिडेटिव्ह सूक्ष्मजीव रोखणे (Acts as an air barrier to prevent mold and aerobic microbes)", "लोणचे गोड करणे (Sweetening the pickle)", "रंग पांढरा करणे (Turning color white)", "पाणी वाढवणे (Increasing moisture)"], ans: 0 },
+                { q: "9. लोणचे बनवताना साखर वापरली तर तिला काय म्हणतात? (What are pickles made with sugar, vinegar, and spices called?)", options: ["स्वीट पिकल / चटणी (Sweet pickle / Chutney)", "ब्राइन पिकल (Brine pickle)", "सॉल्ट पिकल (Salt pickle)", "ड्राईड पिकल (Dried pickle)"], ans: 0 },
+                { q: "10. किण्वित (Fermented) लोणच्यामध्ये लॅक्टिक ॲसिडचे प्रमाण सामान्यतः किती असते? (What is the typical percentage of lactic acid in fermented pickles?)", options: ["0.8% – 1.5%", "10% – 15%", "25% – 30%", "0.01%"], ans: 0 }
+            ],
+            "Set 2: Selection & Preparation": [
+                { q: "11. लोणच्यासाठी निवडलेल्या कैऱ्या किंवा भाज्या कशा असाव्यात? (How should raw mangoes or vegetables selected for pickling be?)", options: ["ताज्या, कडक, पूर्ण वाढलेल्या व डागरहित (Fresh, firm, mature, and free from bruises or rot)", "जास्त पिकलेल्या व मऊ (Overripe and soft)", "किडलेल्या (Infested)", "सुकलेल्या (Wilted)"], ans: 0 },
+                { q: "12. लोणच्यासाठी फळे व भाज्या धुण्यासाठी पाण्यात किती पीपीएम (ppm) क्लोरीन वापरणे योग्य आहे? (What concentration of chlorine in ppm is used in wash water for sanitizing fruits and vegetables?)", options: ["50 – 100 ppm", "2000 ppm", "5000 ppm", "0 ppm"], ans: 0 },
+                { q: "13. धुतल्यानंतर आणि कापल्यानंतर फळे व भाज्यांचे तुकडे लोणचे घालण्यापूर्वी थोडे का वाळवले जातात? (Why are washed and cut fruit/vegetable pieces partially surface-dried before pickling?)", options: ["पृष्ठभागावरील अतिरिक्त ओलावा (Surface moisture) काढून बुरशी रोखण्यासाठी (To remove excess surface moisture and prevent mold growth)", "पूर्ण कडक करण्यासाठी (To make them rock hard)", "वजन कमी करण्यासाठी (To reduce weight)", "रंग काळा करण्यासाठी (To darken color)"], ans: 0 },
+                { q: "14. लोणच्यासाठी कैरी किंवा लिंबू कापण्यासाठी कोणत्या धातूचा चाकू/अडकित्ता वापरावा? (Which metal knife or cutter should be used to cut raw mangoes or lemons for pickling?)", options: ["स्टेनलेस स्टील - SS 304 (Stainless Steel - SS 304)", "साधे गंजणारे लोखंड (Plain rusting iron)", "तांबे (Copper)", "पितळ (Brass)"], ans: 0 },
+                { q: "15. लोखंडी चाकूने कैरी कापल्यास कोणता दोष निर्माण होतो? (What defect occurs if raw mangoes are cut with an iron knife?)", options: ["कैरीच्या फोडी काळ्या पडतात (Mango pieces turn black due to tannin-iron reaction)", "फोडी गोड होतात (Pieces become sweet)", "फोडी फुगतात (Pieces swell)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "16. गाजर, फ्लॉवर आणि सलगम यांसारख्या भाज्यांचे लोणचे बनवण्यापूर्वी कोणती पूर्वप्रक्रिया केली जाते? (Which pre-treatment is commonly given to cauliflower, carrot, and turnip before pickling?)", options: ["ब्लँचिंग - गरम पाण्यात २-३ मिनिटे बुडवून थंड करणे (Blanching in boiling water for 2-3 minutes and cooling)", "तेलात तळणे (Deep frying)", "भाजणे (Roasting)", "गोठवणे (Freezing)"], ans: 0 },
+                { q: "17. फळे व भाज्यांना मीठ चोळून (Curing / Dry salting) ठेवल्यास काय होते? (What happens when cut fruit/vegetable pieces are mixed with salt and kept aside for curing?)", options: ["त्यातील नैसर्गिक रस (पाणी) बाहेर सुटतो व तुकडे मऊ होतात (Natural moisture oozes out and pieces become tender)", "तुकडे गोठतात (Pieces freeze)", "साखर तयार होते (Sugar forms)", "रंग पांढरा होतो (Color turns white)"], ans: 0 },
+                { q: "18. लिंबाचे लोणचे बनवण्यापूर्वी लिंबांना मीठ लावून उन्हात का ठेवतात? (Why are lemons salted and kept in sunlight before adding spices?)", options: ["लिंबाची साल मऊ होण्यासाठी व कडूपणा कमी होण्यासाठी (To soften the peel and reduce bitterness)", "लिंबू सुकवण्यासाठी (To dry out lemons)", "रंग काळा करण्यासाठी (To darken color)", "वजन वाढवण्यासाठी (To increase weight)"], ans: 0 },
+                { q: "19. क्युअरिंग (Curing) प्रक्रियेदरम्यान भाज्या कडक राहण्यासाठी कशाचा वापर केला जातो? (Which firming agent is used during curing to keep vegetable pickles crisp?)", options: ["तुरटी किंवा कॅल्शियम क्लोराईड (Alum or Calcium chloride)", "खाण्याचा सोडा (Baking soda)", "साखर (Sugar)", "स्टार्च (Starch)"], ans: 0 },
+                { q: "20. लोणच्यासाठी कोणत्या प्रकारचे मीठ वापरणे सर्वोत्तम असते? (Which type of salt is best suited for pickling?)", options: ["शुद्ध, स्वच्छ व अयोडिनविरहित किंवा प्युअर रिफाइंड मीठ (Pure, clean, additive-free pickling/rock salt)", "मातीमिश्रित काळे मीठ (Dirty unrefined salt)", "खत म्हणून वापरणारे मीठ (Fertilizer grade salt)", "कोणतेही चालते (Any dirty salt)"], ans: 0 }
+            ],
+                        "Set 3: Spices Preparation for Pickle": [
+                { q: "21. लोणच्यामध्ये मसाले वापरण्याचा मुख्य उद्देश काय आहे? (What is the main purpose of adding spices in pickles?)", options: ["चव, सुगंध, रंग देणे आणि सूक्ष्मजीव विरोधी (Antimicrobial) संरक्षण करणे (To impart flavor, aroma, color, and antimicrobial preservation)", "लोणचे पातळ करणे (To dilute pickle)", "वजन कमी करणे (To reduce weight)", "आंबटपणा नष्ट करणे (To neutralize acidity)"], ans: 0 },
+                { q: "22. लोणच्यामध्ये प्रामुख्याने कोणते अख्खे किंवा भरडलेले मसाले वापरले जातात? (Which spices are commonly used in Indian pickles?)", options: ["मोहरीची डाळ, मेथी, बडीशेप, हळद, लाल तिखट आणि हिंग (Mustard splits, fenugreek, fennel, turmeric, red chili, and asafoetida)", "फक्त वेलची आणि केशर (Only cardamom and saffron)", "कोको पावडर आणि व्हॅनिला (Cocoa powder and vanilla)", "बेकिंग पावडर (Baking powder)"], ans: 0 },
+                { q: "23. लोणच्याच्या मसाल्यातील अख्खे मसाले (उदा. मेथी, बडीशेप, धणे) दळण्यापूर्वी हलके का भाजले जातात? (Why are whole spices lightly roasted before grinding for pickles?)", options: ["मसाल्यातील ओलावा काढून टाकण्यासाठी आणि सुगंध वाढवण्यासाठी (To remove moisture and enhance aroma/flavor)", "मसाले जाळण्यासाठी (To burn spices)", "रंग काळा करण्यासाठी (To blacken spices)", "वजन वाढवण्यासाठी (To increase weight)"], ans: 0 },
+                { q: "24. लोणच्यामध्ये मोहरीची डाळ (Mustard splits) वापरण्याचे वैशिष्ट्य काय आहे? (What is the specialty of using mustard splits in pickles?)", options: ["ती चव देते तसेच नैसर्गिक प्रिझर्व्हेटिव्ह म्हणून काम करते (Imparts pungent flavor and acts as a natural antimicrobial preservative)", "गोडवा देते (Adds sweetness)", "निळा रंग देते (Gives blue color)", "पाक घट्ट करते (Thickens syrup)"], ans: 0 },
+                { q: "25. लोणच्यात मेथी दाणे खूप जास्त प्रमाणात वापरल्यास लोणच्याची चव कशी होते? (What happens to pickle flavor if fenugreek seeds are added in excess?)", options: ["लोणचे कडू होते (Pickle becomes bitter)", "लोणचे खूप गोड होते (Pickle becomes very sweet)", "रंग पांढरा होतो (Color turns white)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "26. हळद (Turmeric) लोणच्यामध्ये कोणते दुहेरी कार्य करते? (What dual role does turmeric play in pickles?)", options: ["नैसर्गिक पिवळा रंग आणि जंतुनाशक (Antiseptic/Antibacterial) गुणधर्म (Natural yellow color and antiseptic/antibacterial property)", "आंबटपणा देणे (Adds sourness)", "तेल कमी करणे (Reduces oil)", "पाणी वाढवणे (Increases water)"], ans: 0 },
+                { q: "27. लोणच्याचे मसाले दळताना कशा स्वरूपात दळले जातात? (In what texture are pickle spices usually ground?)", options: ["किंचित जाडसर / भरड (Coarsely ground)", "एकदम पाण्यासारखे पातळ (Watery paste)", "अजिबात न दळता मोठे दगडासारखे (Unbroken hard lumps)", "पावडर न करता जाळून (Burned ash)"], ans: 0 },
+                { q: "28. मसाल्यांमध्ये बुरशी किंवा कीड लागू नये म्हणून साठवणूक कशी करावी? (How should spices be stored to prevent mold and insect infestation?)", options: ["कोरड्या, हवाबंद डब्यात थंड जागी (In dry, airtight containers in a cool place)", "ओल्या जमिनीवर (On damp floor)", "उघड्या टोपलीत (In open basket)", "फ्रिजमध्ये पाण्यात (In water)"], ans: 0 },
+                { q: "29. लोणच्याला आकर्षक लाल रंग येण्यासाठी कोणती मिरची पावडर वापरतात? (Which chili powder is preferred to give a bright red color without excessive pungency?)", options: ["काश्मिरी किंवा बेडगी लाल मिरची पावडर (Kashmiri or Byadagi red chili powder)", "हिरवी मिरची (Green chili)", "काळी मिरी (Black pepper)", "पांढरी मिरी (White pepper)"], ans: 0 },
+                { q: "30. लोणच्यातील मसाले ओलसर असल्यास काय नुकसान होते? (What happens if moist spices are used in pickle preparation?)", options: ["लोणच्याला लवकर बुरशी लागून ते खराब होते (Leads to rapid mold growth and spoilage of pickle)", "लोणचे अधिक टिकते (Increases shelf life)", "रंग चमकदार होतो (Brightens color)", "चव सुधारते (Improves taste)"], ans: 0 }
+            ],
+            "Set 4: Oil, Salt & Vinegar Pickling": [
+                { q: "31. लोणचे बनवण्यासाठी भारतात प्रामुख्याने कोणते खाद्यतेल वापरले जाते? (Which edible oils are predominantly used for preparing pickles in India?)", options: ["मोहरीचे तेल (Mustard oil), तिळाचे तेल (Sesame oil) किंवा शेंगदाणा तेल (Groundnut oil)", "खोबरेल तेल फक्त (Only coconut oil)", "एरंडेल तेल (Castor oil)", "खनिज तेल (Mineral oil)"], ans: 0 },
+                { q: "32. लोणच्यात वापरण्यापूर्वी मोहरीचे तेल धूर निघेपर्यंत (Smoking point) गरम करून पुन्हा थंड का केले जाते? (Why is mustard oil heated to smoking point and cooled before adding to pickles?)", options: ["तेलातील उग्र कच्चा वास व ओलावा नष्ट करण्यासाठी (To remove raw pungent odor and moisture, and sterilize oil)", "तेल गोठवण्यासाठी (To freeze oil)", "रंग निळा करण्यासाठी (To turn oil blue)", "तेल पातळ करण्यासाठी (To turn oil into water)"], ans: 0 },
+                { q: "33. बरणीत लोणचे भरल्यानंतर तेलाचा थर लोणच्याच्या किती वर असणे आवश्यक आहे? (How high should the oil layer be above the solid pickle pieces in a jar?)", options: ["किमान 1 ते 2 सेंमी (1/2 ते 1 इंच) वर (At least 1 to 2 cm or 1/2 to 1 inch above the pieces)", "फक्त तळाशी (Only at the bottom)", "अर्ध्या बरणीपर्यंत (Half jar)", "तेलाची गरज नसते (No oil layer needed)"], ans: 0 },
+                { q: "34. व्हिनेगर लोणच्यामध्ये सामान्यतः किती टक्के ॲसिडिटी असलेले व्हिनेगर वापरले जाते? (What acidity percentage of vinegar is typically used in vinegar pickles?)", options: ["4% ते 5% ॲसिटिक ॲसिड असलेले व्हिनेगर (4% to 5% acetic acid vinegar)", "0.5% व्हिनेगर", "50% ग्लेशियल ॲसिड", "25% व्हिनेगर"], ans: 0 },
+                { q: "35. व्हिनेगर लोणच्यामध्ये अंतिम उत्पादनाची ॲसिडिटी (Acidity) किमान किती असावी? (What should be the minimum final acidity in vinegar-preserved pickles?)", options: ["2.0% पेक्षा जास्त - ॲसिटिक ॲसिडच्या स्वरूपात (Above 2.0% expressed as acetic acid)", "0.1%", "15%", "25%"], ans: 0 },
+                { q: "36. व्हिनेगर लोणच्यात धातुची झाकणे (Metal lids) वापरताना कोणती काळजी घ्यावी? (What precaution is needed when using metal lids on vinegar pickle jars?)", options: ["झाकणाच्या आतून ॲसिड-प्रतिरोधक कोटिंग किंवा प्लास्टिक लाइनर असावे (Lids must have an acid-resistant coating or plastic liner to prevent corrosion)", "साधे लोखंडी झाकण वापरावे (Use plain iron lid)", "तांब्याचे झाकण वापरावे (Use copper lid)", "झाकण लावू नये (Do not use lid)"], ans: 0 },
+                { q: "37. उकळते गरम तेल थेट मसाल्यांवर ओतल्यास काय होते? (What happens if boiling hot oil is poured directly onto dry spices?)", options: ["मसाले जळून काळे पडतात आणि कडू चव येते (Spices burn, turn black, and develop a bitter taste)", "मसाले गोड होतात (Spices become sweet)", "तेल थंड होते (Oil freezes)", "रंग पांढरा होतो (Color turns white)"], ans: 0 },
+                { q: "38. लोणच्यात रासायनिक प्रिझर्व्हेटिव्ह वापरायचा असल्यास कोणता वापरला जातो? (Which chemical preservative is permitted in pickles if needed?)", options: ["सोडियम बेंझोएट (Sodium benzoate - कमाल 250 ppm पर्यंत)", "फॉर्मेलिन (Formalin)", "बोरिक ॲसिड (Boric acid)", "सल्फ्युरिक ॲसिड (Sulfuric acid)"], ans: 0 },
+                { q: "39. ब्राइन (Brine) द्रावण तयार करताना मिठाचे प्रमाण मोजण्यासाठी कोणते उपकरण वापरतात? (Which instrument is used to measure the salt concentration of a brine solution?)", options: ["सॅलिनोमीटर / ब्राइन हायड्रोमीटर (Salinometer / Brine hydrometer)", "लॅक्टोमीटर (Lactometer)", "ॲनिमोमीटर (Anemometer)", "व्होल्टमीटर (Voltmeter)"], ans: 0 },
+                { q: "40. लोणचे तयार झाल्यानंतर ते काही दिवस उन्हात ठेवण्याचे कारण काय? (Why are freshly prepared pickles kept in sunlight for a few days?)", options: ["सूर्यप्रकाशाच्या उष्णतेने फळे मऊ होतात, मसाले चांगले मुरतात आणि बुरशी रोखली जाते (Solar warmth softens pieces, helps spices infuse, and inhibits mold)", "लोणचे सुकवून पावडर करण्यासाठी (To turn into dry powder)", "रंग पांढरा करण्यासाठी (To bleach color)", "तेल आटवण्यासाठी (To evaporate oil)"], ans: 0 }
+            ],
+                       "Set 5: Testing Titrable Acidity": [
+                { q: "41. लोणच्याची टायट्रेबल ॲसिडिटी (Titrable Acidity) मोजण्यासाठी कोणते प्रमाणित अल्कली द्रावण वापरतात? (Which standard alkali solution is used to determine titrable acidity in pickles?)", options: ["0.1 N सोडियम हायड्रॉक्साइड - NaOH (0.1 N Sodium hydroxide)", "0.1 N हायड्रोक्लोरिक ॲसिड - HCl (0.1 N Hydrochloric acid)", "सोडियम क्लोराईड (Sodium chloride)", "पोटॅशियम आयोडाइड (Potassium iodide)"], ans: 0 },
+                { q: "42. टायट्रेशन प्रक्रियेत इंडिकेटर (Indicator) म्हणून कोणते रसायन वापरतात? (Which indicator is used during acid-base titration of pickle extract?)", options: ["फिनॉल्फथॅलीन (Phenolphthalein)", "मिथिल ऑरेंज (Methyl orange)", "स्टार्च (Starch)", "ब्रोमोथिमॉल ब्लू (Bromothymol blue)"], ans: 0 },
+                { q: "43. टायट्रेशनचा एंड पॉईंट (End point) आल्यावर द्रावणाला कोणता रंग येतो? (What color indicates the end point of titration using phenolphthalein?)", options: ["फिकट गुलाबी रंग जो किमान ३० सेकंद टिकतो (Faint permanent pink color persisting for 30 seconds)", "गडद हिरवा रंग (Dark green)", "काळा रंग (Black)", "निळा रंग (Blue)"], ans: 0 },
+                { q: "44. व्हिनेगर लोणच्यामध्ये टायट्रेबल ॲसिडिटी कोणत्या आम्लाच्या स्वरूपात मोजली जाते? (In vinegar pickles, titrable acidity is expressed in terms of which acid?)", options: ["ॲसिटिक ॲसिड (Acetic acid)", "सायट्रिक ॲसिड (Citric acid)", "टार्टारिक ॲसिड (Tartaric acid)", "ऑक्सॅलिक ॲसिड (Oxalic acid)"], ans: 0 },
+                { q: "45. आंबवलेल्या (Fermented) लोणच्यामध्ये ॲसिडिटी कोणत्या आम्लाच्या स्वरूपात मोजली जाते? (In fermented brine pickles, titrable acidity is expressed as which acid?)", options: ["लॅक्टिक ॲसिड (Lactic acid)", "सल्फ्युरिक ॲसिड (Sulfuric acid)", "नायट्रिक ॲसिड (Nitric acid)", "कार्बोनिक ॲसिड (Carbonic acid)"], ans: 0 },
+                { q: "46. लिंबू किंवा कैरीच्या लोणच्यात प्रामुख्याने कोणते नैसर्गिक आम्ल असते? (Which natural organic acid is predominantly present in lemon and raw mango pickles?)", options: ["सायट्रिक ॲसिड (Citric acid)", "ब्युटिरिक ॲसिड (Butyric acid)", "फॉर्मिक ॲसिड (Formic acid)", "युरिक ॲसिड (Uric acid)"], ans: 0 },
+                { q: "47. घट्ट किंवा तेलकट लोणच्याचा नमुना टायट्रेशनसाठी कसा तयार केला जातो? (How is a solid or oily pickle sample prepared for titration?)", options: ["नमुना बारीक वाटून, डिस्टिल्ड वॉटरमध्ये मिसळून गाळून घेतले जाते (Homogenized, diluted with distilled water, and filtered to get clear extract)", "थेट तेलाचे टायट्रेशन केले जाते (Titrated directly with oil)", "नमुना जाळून राख घेतली जाते (Burned to ash)", "नमुना गोठवला जातो (Frozen)"], ans: 0 },
+                { q: "48. ॲसिटिक ॲसिडचे सममूल्य वजन (Equivalent weight) किती असते? (What is the equivalent weight of acetic acid used in acidity calculation?)", options: ["60", "90", "64", "75"], ans: 0 },
+                { q: "49. लॅक्टिक ॲसिडचे सममूल्य वजन (Equivalent weight) किती असते? (What is the equivalent weight of lactic acid used in acidity calculation?)", options: ["90", "60", "64", "40"], ans: 0 },
+                { q: "50. लोणच्याचा सुरक्षित pH किती पेक्षा कमी असावा? (Below what pH value should a safe finished pickle be maintained to prevent Clostridium botulinum?)", options: ["4.6 पेक्षा कमी (उदा. 3.5 ते 4.2) (Below 4.6, typically 3.5 to 4.2)", "7.0 पेक्षा जास्त (Above 7.0)", "8.5 (8.5)", "10.0 (10.0)"], ans: 0 }
+            ],
+            "Set 6: Defects & Spoilage in Pickles": [
+                { q: "51. लोणच्यावर पांढरा थर किंवा बुरशी (Mold / Scum) येण्याचे मुख्य कारण काय? (What is the main cause of white scum or mold growth on the surface of pickles?)", options: ["मीठ किंवा ॲसिडचे प्रमाण कमी असणे आणि तेल लोणच्याच्या वर नसणे (Low salt/acid concentration and pickle pieces exposed above oil/brine)", "मीठ जास्त असणे (Excess salt)", "बरणी हवाबंद असणे (Airtight jar)", "हळद वापरणे (Using turmeric)"], ans: 0 },
+                { q: "52. लोणच्यातील फळे किंवा भाज्या आकसून चिवट होण्याला (Shriveling) कोणते कारण कारणीभूत आहे? (What causes shriveling of fruits/vegetables in pickles?)", options: ["सुरुवातीलाच खूप घट्ट मिठाचे पाणी, व्हिनेगर किंवा साखरेचा पाक वापरणे (Placing directly into very strong brine, strong vinegar, or heavy sugar syrup initially)", "पातळ द्रावण वापरणे (Using weak brine)", "उन्हात ठेवणे (Keeping in sun)", "मसाले टाकणे (Adding spices)"], ans: 0 },
+                { q: "53. लोणच्यातील फळांचे तुकडे खूप मऊ आणि गिळगिळीत (Soft and slippery spoilage) कशामुळे होतात? (What causes soft and slippery spoilage in pickles?)", options: ["पेक्टिनेज एन्झाईम तयार करणाऱ्या सूक्ष्मजीवांची वाढ (Growth of pectinolytic bacteria/molds that break down pectin)", "मीठ जास्त असणे (Excess salt)", "तुरटी वापरणे (Using alum)", "थंड जागेत ठेवणे (Cool storage)"], ans: 0 },
+                { q: "54. लोणच्याला काळपट रंग (Blackening) येण्याचे कारण कोणते? (What causes blackening of pickles?)", options: ["लोखंडाचा संपर्क किंवा लोहाचे प्रमाण जास्त असलेले पाणी/मीठ वापरणे (Contact with iron utensils or iron-rich water/salt reacting with tannins)", "हळद वापरणे (Using turmeric)", "मोहरी वापरणे (Using mustard)", "काचेची बरणी वापरणे (Using glass jar)"], ans: 0 },
+                { q: "55. ब्राइन लोणच्यामध्ये द्रावण गढूळ (Cloudy brine) होण्याचे कारण काय? (What causes cloudiness in brine pickles?)", options: ["लॅक्टिक ॲसिड जिवाणूंची वाढ किंवा यीस्ट/कठीण पाण्याचा वापर (Normal fermentation growth of lactic bacteria, yeast, or use of hard water)", "डिस्टिल्ड वॉटर वापरणे (Using distilled water)", "शुद्ध मीठ वापरणे (Using pure salt)", "काचेची बरणी वापरणे (Using glass jar)"], ans: 0 },
+                { q: "56. घरात किंवा दुकानात लोणचे काढताना ओला चमचा वापरल्यास काय होते? (What happens if a wet spoon is used to take out pickle from a jar?)", options: ["पाण्याचा अंश गेल्यामुळे बुरशी लागून लोणचे खराब होते (Moisture contamination leads to mold growth and spoilage)", "लोणचे ताजे राहते (Pickle stays fresh)", "तेल वाढते (Oil increases)", "चव सुधारते (Taste improves)"], ans: 0 },
+                { q: "57. लोणच्याला खवट वास (Rancidity) येण्याचे कारण काय? (What causes rancid odor in oil-based pickles?)", options: ["जुने किंवा निकृष्ट दर्जाचे तेल वापरणे आणि उष्णता/प्रकाशात साठवणूक (Use of old/poor quality oil and exposure to heat/sunlight causing oil oxidation)", "ताजे मोहरीचे तेल वापरणे (Fresh mustard oil)", "थंड जागी ठेवणे (Cool storage)", "मीठ वापरणे (Using salt)"], ans: 0 },
+                { q: "58. लोणच्यात कडू चव (Bitterness) येण्याचे कारण काय असू शकते? (What can cause bitterness in pickles?)", options: ["मेथी किंवा लिंबाच्या सालीचा पांढरा भाग जास्त असणे, किंवा मसाले करपणे (Excess fenugreek, white pith of citrus peel, or burnt spices)", "साखर टाकणे (Adding sugar)", "व्हिनेगर टाकणे (Adding vinegar)", "हळद टाकणे (Adding turmeric)"], ans: 0 },
+                { q: "59. पाण्यातून मीठ विरघळून बाहेर पडल्यामुळे फोडी पोकळ होण्याच्या (Hollow pickles) दोषाचे कारण काय? (What causes 'Hollow pickles' defect in cucumber/vegetable pickles?)", options: ["किण्वनादरम्यान वायू तयार होणे आणि अयोग्य क्युअरिंग तापमान (Gas formation during rapid fermentation and improper curing temperature)", "जास्त तेल (Excess oil)", "हळद (Turmeric)", "काचेची बरणी (Glass jar)"], ans: 0 },
+                { q: "60. लोणच्यात 'फिल्म यीस्ट' (Film yeast / Mycoderma) वाढल्यास काय परिणाम होतो? (What happens if film yeast grows on the surface of brine pickles?)", options: ["ते लॅक्टिक ॲसिड खाऊन ॲसिडिटी कमी करते व लोणचे सडण्यास सुरुवात होते (Consumes lactic acid, lowers acidity, and allows spoilage bacteria to grow)", "ॲसिडिटी वाढवते (Increases acidity)", "लोणचे गोड करते (Sweetens pickle)", "रंग लाल करते (Turns color red)"], ans: 0 }
+            ],
+                       "Set 7: Packing & Storage": [
+                { q: "61. लोणचे साठवण्यासाठी व पॅकिंग करण्यासाठी सर्वात उत्तम भांडे कोणते? (Which container is best suited for packing and storing pickles?)", options: ["निर्जंतुक काचेच्या बरण्या किंवा चिनीमातीच्या बरण्या / फूड-ग्रेड PET जार (Sterilized glass jars, ceramic jars, or food-grade PET jars)", "लोखंडी डबे (Iron tins)", "तांब्याची भांडी (Copper vessels)", "कागदी बॉक्स (Paper boxes)"], ans: 0 },
+                { q: "62. लोणचे भरण्यापूर्वी काचेच्या बरण्या कशा तयार कराव्यात? (How should glass jars be prepared before filling pickles?)", options: ["गरम पाण्याने स्वच्छ धुऊन, निर्जंतुक करून पूर्णपणे कोरड्या कराव्यात (Wash with hot water, sterilize, and dry completely)", "ओल्या ठेवाव्यात (Keep wet)", "मातीने पुसाव्यात (Wipe with soil)", "थेट बाजारतून आणून भराव्यात (Fill directly without washing)"], ans: 0 },
+                { q: "63. पॅकिंग करताना लोणच्याचे पाऊच (Pouches) बनवण्यासाठी कोणते मटेरियल वापरले जाते? (Which packaging material is used for making retail pickle pouches?)", options: ["मल्टी-लेयर लॅमिनेटेड फूड-ग्रेड प्लास्टिक फिल्म - PET/PE (Multi-layer laminated food-grade film - PET/PE)", "वर्तमानपत्र (Newspaper)", "पातळ साधी पिशवी (Thin single-layer polythene)", "सुती कापड (Cotton cloth)"], ans: 0 },
+                { q: "64. पॅकिंग पाऊचमध्ये तेल गळती (Oil leakage) रोखण्यासाठी कोणते मशीन वापरतात? (Which machine is used to prevent oil leakage by sealing pickle pouches strongly?)", options: ["बँड सीलर / इम्पल्स हीट सीलर (Continuous band sealer / Impulse heat sealer)", "रिफ्रॅक्टोमीटर (Refractometer)", "ज्यूसर (Juicer)", "ग्राइंडर (Grinder)"], ans: 0 },
+                { q: "65. बरणीत लोणचे भरताना हवाबंद सीलिंगसाठी झाकणाखाली काय लावले जाते? (What is placed on the mouth of a jar under the cap for leak-proof sealing?)", options: ["इंडक्शन सीलिंग फॉईल / वॅड (Induction sealing aluminum foil wad)", "कागद (Plain paper)", "कापड (Cloth)", "पान (Leaf)"], ans: 0 },
+                { q: "66. पॅक केलेले लोणचे साठवण्यासाठी आदर्श जागा कोणती? (What is the ideal storage condition for packed pickles?)", options: ["थंड, कोरडी आणि थेट सूर्यप्रकाशापासून दूर असलेली जागा (Cool, dry place away from direct sunlight)", "उष्ण बॉयलरजवळ (Near hot boiler)", "ओलसर तळघरात (In damp basement)", "उघड्यावर पावसात (Outdoors in rain)"], ans: 0 },
+                { q: "67. लोणच्याच्या बाटलीवरील लेबलवर कोणती माहिती असणे बंधनकारक आहे? (Which details are mandatory on a commercial pickle label?)", options: ["उत्पादनाचे नाव, घटक, निव्वळ वजन, उत्पादन व एक्सपायरी तारीख, बॅच नंबर आणि FSSAI नंबर (Product name, ingredients, net weight, mfg & expiry date, batch no., FSSAI no.)", "फक्त नाव (Only name)", "फक्त किंमत (Only price)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "68. योग्य पद्धतीने बनवलेल्या तेलाच्या लोणच्याची शेल्फ लाईफ (टिकवण क्षमता) किती असते? (What is the typical shelf life of properly prepared oil pickle?)", options: ["१२ ते १८ महिने (12 to 18 months)", "५ दिवस (5 days)", "२ आठवडे (2 weeks)", "१० वर्षे (10 years)"], ans: 0 },
+                { q: "69. लोणचे साठवताना डबे किंवा बरण्या जमिनीवर न ठेवता कशावर ठेवाव्यात? (On what should pickle cartons/jars be stored in a warehouse instead of directly on the floor?)", options: ["लाकडी किंवा प्लास्टिक पॅलेट्सवर (On wooden or plastic pallets)", "ओल्या मातीवर (On wet soil)", "गटाराजवळ (Near drain)", "कचऱ्याजवळ (Near garbage)"], ans: 0 },
+                { q: "70. गोदामात स्टॉक रोटेशनसाठी कोणते तत्त्व वापरले जाते? (Which inventory rule is followed for stock rotation in pickle storage?)", options: ["FIFO - फर्स्ट इन, फर्स्ट आउट (FIFO - First-In, First-Out)", "LIFO - लास्ट इन, फर्स्ट आउट (LIFO - Last-In, First-Out)", "साठवून ठेवणे (No rotation)", "रँडम डिस्पॅच (Random dispatch)"], ans: 0 }
+            ],
+            "Set 8: Hygiene Standards": [
+                { q: "71. लोणचे तयार करताना कामगारांनी कोणती वैयक्तिक स्वच्छता साधने (Personal Hygiene Gear) वापरणे गरजेचे आहे? (Which personal hygiene gear must workers wear during pickle processing?)", options: ["स्वच्छ ॲप्रन, हेअरनेट (टोपी), मास्क आणि फूड-ग्रेड हातमोजे (Clean apron, hairnet, mask, and food-grade gloves)", "दागिने व घड्याळ (Jewelry and watch)", "लांब वाढलेली नखे (Long nails)", "मळके कपडे (Dirty clothes)"], ans: 0 },
+                { q: "72. लोणचे हाताळताना हातमोजे (Gloves) का वापरावेत? (Why should food-grade gloves be worn while mixing and packing pickles?)", options: ["हातांवरील सूक्ष्मजीव व घाम लोणच्यात जाऊन बुरशी लागू नये म्हणून (To prevent microbial contamination and sweat from hands causing mold)", "हात सुंदर दिसण्यासाठी (To make hands look good)", "थंडी वाजू नये म्हणून (To prevent cold)", "काहीच कारण नाही (No reason)"], ans: 0 },
+                { q: "73. लोणचे तयार करण्याची उपकरणे व भांडी काम सुरू करण्यापूर्वी कशाने स्वच्छ करावीत? (How should pickle processing utensils and equipment be cleaned before use?)", options: ["गरम पाण्याने व फूड-ग्रेड सॅनिटायझरने धुवून पूर्ण कोरडी करावीत (Wash with hot water & food-grade sanitizer and dry completely)", "ओल्या कापडाने पुसून ओलेच ठेवावे (Leave wet)", "मातीने घासावे (Scrub with mud)", "रॉकेलने पुसावे (Wipe with kerosene)"], ans: 0 },
+                { q: "74. प्रक्रिया कक्षात पाणी सांडल्यास किंवा ओलसरपणा राहिल्यास काय नुकसान होते? (What is the risk if water or dampness remains in the pickle processing area?)", options: ["बुरशी व सूक्ष्मजीवांची झपाट्याने वाढ होते आणि घसरून अपघात होऊ शकतो (Promotes rapid mold/microbial growth and causes slip hazards)", "लोणचे लवकर तयार होते (Pickle prepares faster)", "तापमान कमी होते (Temperature drops)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "75. कच्च्या भाज्यांवरील माती व कीटकनाशके काढण्यासाठी काय करावे? (How should soil and pesticide residues be removed from raw fruits/vegetables?)", options: ["वाहत्या स्वच्छ पाण्याने व क्लोरीनयुक्त पाण्याने नीट धुवावे (Wash thoroughly in running clean water followed by chlorinated water rinse)", "फक्त कोरड्या कापडाने पुसावे (Wipe only with dry cloth)", "न धुता कापावे (Cut without washing)", "तेलात बुडवावे (Dip in oil)"], ans: 0 },
+                { q: "76. प्रक्रिया युनिटमध्ये कीटक, माशा आणि उंदीर रोखण्यासाठी कोणती उपाययोजना केली जाते? (What measure is taken to prevent insects, flies, and rodents in a processing plant?)", options: ["पेस्ट कंट्रोल, एअर कर्टन आणि खिडक्यांना जाळ्या बसवणे (Regular pest control, air curtains, and insect-proof mesh screens)", "दरवाजे सतत उघडे ठेवणे (Keeping doors open)", "कचरा आतच साठवणे (Storing garbage inside)", "काहीही करू नये (Do nothing)"], ans: 0 },
+                { q: "77. जीएमपी (GMP) म्हणजे काय? (What does GMP stand for in food processing?)", options: ["Good Manufacturing Practices", "General Machine Parts", "Global Market Price", "Green Mango Pickle"], ans: 0 },
+                { q: "78. हात धुण्यासाठी वॉश बेसिन कोठे असावे? (Where should handwashing stations be provided in a food factory?)", options: ["उत्पादन कक्षाच्या प्रवेशद्वाराजवळ (At the entrance of the production area)", "इमारतीच्या बाहेर दूर (Far outside the building)", "कुलूप लावलेल्या खोलीत (In a locked room)", "गोदामाच्या कोपऱ्यात (In a dark corner)"], ans: 0 },
+                { q: "79. भाज्यांचा कचरा (साली, बिया, देठ) कसा हाताळावा? (How should vegetable waste like peels, seeds, and stalks be handled?)", options: ["झाकण असलेल्या कचराकुंडीत टाकून दररोज सुरक्षितपणे विल्हेवाट लावावी (Collect in covered bins and dispose of daily outside the processing area)", "कोपऱ्यात ढीग करून ठेवावा (Pile in a corner)", "तयार लोणच्याजवळ ठेवावा (Keep near finished pickle)", "नाल्यात टाकावा (Throw in open drain)"], ans: 0 },
+                { q: "80. लोणच्याचा नमुना चव घेण्यासाठी तपासताना कोणती स्वच्छता पाळावी? (What hygiene rule must be followed when tasting a pickle sample?)", options: ["प्रत्येक वेळी स्वच्छ व कोरडा वेगळा चमचा वापरावा; वापरलेला चमचा परत बरणीत घालू नये (Always use a clean, dry spoon for each tasting; never double-dip)", "बोटाने चव घ्यावी (Taste with finger)", "तोच चमचा परत बरणीत टाकावा (Put used spoon back in jar)", "चमचा धुवू नये (Do not wash spoon)"], ans: 0 }
+            ],
+                        "Set 9: Safety Precautions": [
+                { q: "81. कैरी कापण्याचे कटर (Mango cutter / अडकित्ता) किंवा चाकू वापरताना कोणती सुरक्षा काळजी घ्यावी? (What safety precaution must be taken while using a raw mango cutter or sharp knives?)", options: ["बोटे ब्लेडपासून दूर ठेवावीत व कट-रेझिस्टंट हातमोजे वापरावेत (Keep fingers away from the blade and wear cut-resistant gloves)", "दुसरीकडे पाहत वेगाने कापावे (Cut rapidly while looking away)", "गंजलेले ब्लेड वापरावे (Use rusted blade)", "काम झाल्यावर ब्लेड उघडे सोडावे (Leave blade open/unsecured)"], ans: 0 },
+                { q: "82. मोहरीचे तेल गरम करताना कोणता धोका टाळला पाहिजे? (What hazard must be avoided while heating mustard oil to smoking point?)", options: ["तेलात पाण्याचा थेंब पडू देऊ नये (अन्यथा गरम तेल अंगावर उडते) आणि आग लागण्यापासून काळजी घ्यावी (Do not let water drops fall into hot oil to prevent splattering and fire)", "उकळत्या तेलात पाणी ओतावे (Pour water into hot oil)", "गरम तेलाजवळ प्लास्टिक ठेवावे (Keep plastic near flame)", "गॅस चालू सोडून बाहेर जावे (Leave stove unattended)"], ans: 0 },
+                { q: "83. मिरची पावडर आणि मसाले दळताना व मिसळताना कामगारांनी कोणती सुरक्षा साधने वापरावीत? (Which PPE should workers wear while grinding and mixing chili powder and pungent spices?)", options: ["डस्ट मास्क (N95/Mask), सेफ्टी गॉगल्स आणि हातमोजे (Dust mask, safety goggles, and gloves)", "काहीही वापरू नये (Nothing)", "फक्त टोपी (Only cap)", "चप्पल (Slippers)"], ans: 0 },
+                { q: "84. जमिनीवर तेल सांडल्यास (Oil spill) ताबडतोब काय करावे? (What should be done immediately if oil spills on the factory floor?)", options: ["शोषक कापड/भूसा टाकून तेल पुसावे व गरम साबणाच्या पाण्याने फरशी स्वच्छ करावी जेणेकरून कोणी घसरणार नाही (Absorb oil, clean immediately with hot detergent water to prevent slip/fall accidents)", "तसेच राहू द्यावे (Leave it as is)", "त्यावर पाणी ओतावे (Pour plain water over oil)", "त्यावरून धावत जावे (Run over it)"], ans: 0 },
+                { q: "85. व्हिनेगर आणि टायट्रेशन रसायने (NaOH) हाताळताना कोणती काळजी घ्यावी? (What safety precaution is required while handling vinegar and titration chemicals like NaOH?)", options: ["हातमोजे व गॉगल्स वापरावेत आणि तोंडाने पिपेट ओढू नये (Wear gloves & goggles, and never pipette chemicals by mouth)", "हाताने रसायने मिसळावीत (Mix with bare hands)", "बाटल्यांवर लेबल लावू नये (Leave unlabeled)", "रसायने पिऊन पहावीत (Taste chemicals)"], ans: 0 },
+                { q: "86. मसाला ग्राइंडर (Pulverizer/Grinder) चालवताना कोणती काळजी घ्यावी? (What safety rule applies while operating a spice grinder/pulverizer?)", options: ["मशीन चालू असताना आत हात घालू नये आणि बेल्ट गार्ड व्यवस्थित असल्याची खात्री करावी (Never put hands inside while running and ensure belt guards are in place)", "चालत्या मशीनमध्ये चमचा घालावा (Insert spoon while running)", "सैल कपडे व ओढणी/स्कार्फ घालून काम करावे (Wear loose clothing near moving parts)", "अर्थिंग काढून टाकावे (Remove earthing)"], ans: 0 },
+                { q: "87. हीट सीलिंग मशीन (Band Sealer) वापरताना कोणता धोका असतो? (What hazard is involved while operating a heat sealing machine?)", options: ["गरम सीलिंग जॉजला (Heating jaws) बोटे चिकटून भाजण्याचा धोका (Burn hazard if fingers touch hot sealing jaws)", "थंडी वाजण्याचा धोका (Frostbite)", "पाण्यात बुडण्याचा धोका (Drowning)", "काहीच धोका नाही (No hazard)"], ans: 0 },
+                { q: "88. चुकून मिरची पावडर किंवा तिखट मसाला डोळ्यात गेल्यास प्रथम काय करावे? (What is the immediate first aid if chili powder or spice dust enters the eyes?)", options: ["डोळे न चोळता भरपूर स्वच्छ थंड पाण्याने धुवावेत (Do not rub eyes; flush gently with plenty of clean cool water)", "डोळे जोरात चोळावेत (Rub eyes hard)", "तेल टाकावे (Put oil in eyes)", "डोळे बंद करून झोपावे (Sleep without washing)"], ans: 0 },
+                { q: "89. तेलाच्या आगीवर (Oil fire) विझवण्यासाठी कधीही काय वापरू नये? (What should NEVER be used to extinguish a burning oil fire?)", options: ["पाणी - पाण्यामुळे जळते तेल सर्वत्र पसरते (Water - as it causes burning oil to splatter and spread fire)", "अग्निरोधक यंत्र - Class B/K Fire Extinguisher (Fire extinguisher)", "वाळू (Dry sand)", "फायर ब्लँकेट (Fire blanket)"], ans: 0 },
+                { q: "90. काचेच्या बरण्या हाताळताना फुटल्यास काय करावे? (What should be done if a glass jar breaks in the processing area?)", options: ["सर्व काचेचे तुकडे झाडू व डस्टपॅनने गोळा करावेत आणि जवळच्या उघड्या अन्नाची तपासणी करावी (Sweep all glass shards safely and inspect/discard any nearby exposed food)", "उघड्या हाताने काच उचलावी (Pick glass with bare hands)", "काच तशीच फरशीवर सोडावी (Leave glass on floor)", "काचेचे तुकडे लोणच्यात टाकावेत (Ignore contamination)"], ans: 0 }
+            ],
+            "Set 10: FSSAI Standards & Revision": [
+                { q: "91. FSSAI मानकांनुसार तेलाच्या लोणच्यामध्ये (Pickles in oil) निचरा झाल्यानंतर तेलाचे प्रमाण वजनाच्या किमान किती टक्के असावे? (According to FSSAI standards, what should be the minimum percentage of oil by weight in pickles in oil?)", options: ["10%", "1%", "50%", "80%"], ans: 0 },
+                { q: "92. FSSAI मानकांनुसार मिठाच्या लोणच्यामध्ये (Pickles in brine) मिठाचे प्रमाण किमान किती टक्के असावे? (According to FSSAI standards, what should be the minimum salt percentage in pickles in brine?)", options: ["12%", "2%", "5%", "40%"], ans: 0 },
+                { q: "93. FSSAI मानकांनुसार व्हिनेगर लोणच्यामध्ये ॲसिटिक ॲसिडच्या स्वरूपात ॲसिडिटी किमान किती असावी? (According to FSSAI standards, what is the minimum acidity as acetic acid required in vinegar pickles?)", options: ["2.0%", "0.2%", "10%", "20%"], ans: 0 },
+                { q: "94. कोणत्या रंगाचे किंवा कृत्रिम स्वीटनरचे मिश्रण लोणच्यामध्ये वापरण्यास FSSAI नुसार बंदी आहे? (Which additives are prohibited in pickles according to FSSAI standards?)", options: ["कृत्रिम रंग (Synthetic food colors) आणि सॅकरिन (Saccharin)", "हळद (Turmeric)", "मोहरी (Mustard)", "साखर (Sugar)"], ans: 0 },
+                { q: "95. लोणचे बनवताना कच्च्या कैरीमध्ये कोणते सेंद्रिय आम्ल प्रामुख्याने आढळते? (Which organic acid is naturally abundant in raw green mangoes?)", options: ["सायट्रिक ॲसिड आणि मॅलिक ॲसिड (Citric acid and malic acid)", "ब्युटिरिक ॲसिड (Butyric acid)", "हायड्रोक्लोरिक ॲसिड (Hydrochloric acid)", "युरिक ॲसिड (Uric acid)"], ans: 0 },
+                { q: "96. पिकलिंग प्रक्रियेत लॅक्टिक ॲसिड किण्वनासाठी (Lactic acid fermentation) आदर्श तापमान किती असते? (What is the ideal temperature for lactic acid fermentation in pickling?)", options: ["25°C – 30°C", "0°C – 5°C", "65°C – 75°C", "100°C"], ans: 0 },
+                { q: "97. लोणचे खराब करणाऱ्या बुरशीचे (Mold) एक सामान्य उदाहरण कोणते आहे? (Which is a common spoilage mold found on improperly preserved pickles?)", options: ["पेनिसिलियम आणि ॲस्परजिलस (Penicillium and Aspergillus)", "लॅक्टोबॅसिलस (Lactobacillus)", "सॅकॅरोमायसेस (Saccharomyces)", "रायझोबियम (Rhizobium)"], ans: 0 },
+                { q: "98. लोणच्याचा pH तपासण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to check the pH of pickle extract?)", options: ["डिजिटल pH मीटर किंवा pH पेपर (Digital pH meter or pH paper)", "थर्मामीटर (Thermometer)", "बॅरोमीटर (Barometer)", "रिफ्रॅक्टोमीटर (Refractometer)"], ans: 0 },
+                { q: "99. पॅकिंग केलेले लोणचे विक्रीस पाठवण्यापूर्वी गुणवत्ता तपासणीत काय पाहिले जाते? (What is checked during final quality inspection of packed pickles before dispatch?)", options: ["सीलिंगची मजबुती (गळती नाही ना), निव्वळ वजन, लेबल तपशील आणि ॲसिडिटी % (Seal integrity/no leakage, net weight, label details, and acidity %)", "फक्त बाटलीचा रंग (Only bottle color)", "फक्त बॉक्सचा आकार (Only carton size)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "100. या पाठाचा मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for this module?)", options: ["FIC/N0204", "FIC/N9408", "FIC/N0122", "AGR/N1102"], ans: 0 }
+            ]
+        };
+                  let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits & Veg Processing - Chapter 15 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fruits & Vegetables Processing - Chapter 15</h1>
+        <p>Check physical quality parameters in frozen market samples of frozen fruits and vegetables</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="fruits_veg.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="fruits_veg.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Blanching Basics": [
+                { q: "1. फळे आणि भाज्या गोठवण्यापूर्वी (Freezing) त्यांना उकळत्या पाण्यात किंवा वाफेत थोडा वेळ ठेवण्याच्या क्रियेस काय म्हणतात? (What is the process of briefly immersing fruits/vegetables in boiling water or steam before freezing called?)", options: ["ब्लँचिंग (Blanching)", "कॅनिंग (Canning)", "रॅकिंग (Racking)", "क्युअरिंग (Curing)"], ans: 0 },
+                { q: "2. गोठवण्यापूर्वी भाज्यांचे ब्लँचिंग करण्याचा सर्वात मुख्य उद्देश कोणता आहे? (What is the primary objective of blanching vegetables before freezing?)", options: ["नैसर्गिक एन्झाईम्स निष्क्रिय करणे (To inactivate natural enzymes that cause off-flavor and color loss)", "भाज्या गोड करणे (To sweeten vegetables)", "भाज्या वाळवणे (To dry vegetables)", "भाज्या तळणे (To fry vegetables)"], ans: 0 },
+                { q: "3. ब्लँचिंग न करता भाज्या गोठवल्यास साठवणुकीत काय नुकसान होते? (What happens if vegetables are frozen without blanching?)", options: ["एन्झाईम्स सक्रिय राहिल्याने रंग, चव आणि पोषक तत्त्वे खराब होतात (Active enzymes cause off-flavors, discoloration, and nutrient loss)", "भाज्या अधिक ताज्या राहतात (Vegetables stay fresher)", "वजन दुप्पट होते (Weight doubles)", "भाज्या कडक होतात (Vegetables become hard)"], ans: 0 },
+                { q: "4. ब्लँचिंगच्या मुख्य दोन पद्धती कोणत्या आहेत? (What are the two main methods of blanching?)", options: ["गरम पाण्यातील ब्लँचिंग आणि वाफेवरील ब्लँचिंग (Hot water blanching and Steam blanching)", "तेलातील आणि मिठातील ब्लँचिंग (Oil and salt blanching)", "सूर्यप्रकाश आणि सावलीतील ब्लँचिंग (Sun and shade blanching)", "बर्फ आणि हवेतील ब्लँचिंग (Ice and air blanching)"], ans: 0 },
+                { q: "5. वाफेवरील ब्लँचिंगचा (Steam blanching) मुख्य फायदा कोणता? (What is the main advantage of steam blanching over hot water blanching?)", options: ["पाण्यात विरघळणाऱ्या जीवनसत्त्वांचा (Vitamin C, B) ऱ्हास कमी होतो (Less leaching/loss of water-soluble vitamins and minerals)", "जास्त पाणी लागते (Requires more water)", "भाज्या काळ्या पडतात (Vegetables turn black)", "वेळ जास्त लागतो (Takes much longer)"], ans: 0 },
+                { q: "6. ब्लँचिंग झाल्यानंतर भाज्या लगेच बर्फाच्या थंड पाण्यात (Ice-cold water) का टाकल्या जातात? (Why are vegetables immediately plunged into ice-cold water after blanching?)", options: ["पुढील शिजण्याची प्रक्रिया (Overcooking) थांबवण्यासाठी आणि हिरवा रंग टिकवण्यासाठी (To stop further cooking and preserve bright color/texture)", "मीठ लावण्यासाठी (For salting)", "साखर विरघळवण्यासाठी (To dissolve sugar)", "वजन वाढवण्यासाठी (To increase weight)"], ans: 0 },
+                { q: "7. ब्लँचिंगमुळे भाज्यांमधील सूक्ष्मजीवांच्या संख्येवर काय परिणाम होतो? (How does blanching affect the microbial load on vegetables?)", options: ["पृष्ठभागावरील सूक्ष्मजीवांची संख्या लक्षणीयरीत्या कमी होते (Significantly reduces surface microbial population)", "सूक्ष्मजीव वाढतात (Increases microbes)", "काहीही फरक पडत नाही (No effect)", "बुरशी तयार होते (Creates mold)"], ans: 0 },
+                { q: "8. हिरव्या वाटाण्यांचे (Green peas) ब्लँचिंग किती तापमानाला आणि किती वेळ केले जाते? (At what temperature and time are green peas typically blanched?)", options: ["95°C – 100°C तापमानाला 1.5 ते 2 मिनिटे (95°C – 100°C for 1.5 to 2 minutes)", "50°C तापमानाला 30 मिनिटे (50°C for 30 minutes)", "121°C तापमानाला 1 तास (121°C for 1 hour)", "10°C तापमानाला 5 मिनिटे (10°C for 5 minutes)"], ans: 0 },
+                { q: "9. फळे (उदा. सफरचंद, पीच) गोठवताना काळी पडू नयेत (Enzymatic browning) म्हणून ब्लँचिंग ऐवजी कशात बुडवले जातात? (Instead of heat blanching, what is often used on fruits like apples/peaches to prevent browning before freezing?)", options: ["ॲस्कॉर्बिक ॲसिड (Vitamin C) किंवा सायट्रिक ॲसिड द्रावण / साखरेचा पाक (Ascorbic acid/citric acid solution or sugar syrup)", "गरम तेल (Hot oil)", "मीठ (Heavy salt)", "व्हिनेगर (Vinegar)"], ans: 0 },
+                { q: "10. ब्लँचिंगमुळे भाज्यांच्या पेशींमधील अडकलेली हवा बाहेर पडते, याचा काय फायदा होतो? (What is the benefit of expelling trapped intercellular air during blanching?)", options: ["ऑक्सिडेशन कमी होते आणि पॅकिंग नीट बसते (Reduces oxidation and prevents package swelling/frost)", "भाज्या फुटतात (Vegetables burst)", "रंग पांढरा होतो (Color turns white)", "भाज्या जड होतात (Vegetables become heavy)"], ans: 0 }
+            ],
+            "Set 2: Freezing Process & Methods": [
+                { q: "11. गोठवलेले अन्न (Frozen food) साठवण्यासाठी आदर्श तापमान किती असते? (What is the standard commercial storage temperature for frozen fruits and vegetables?)", options: ["-18°C किंवा त्यापेक्षा कमी (-18°C or below)", "0°C", "4°C ते 8°C", "25°C"], ans: 0 },
+                { q: "12. कोणती गोठवण्याची पद्धत अन्नाची गुणवत्ता आणि पोत (Texture) सर्वात उत्तम टिकवते? (Which freezing method best preserves food quality and cellular texture?)", options: ["जलद गोठवण (Quick freezing / Blast freezing)", "संथ गोठवण (Slow freezing)", "सावलीत वाळवण (Shade drying)", "खोलीच्या तापमानावर ठेवणे (Room temperature storage)"], ans: 0 },
+                { q: "13. संथ गोठवणीमध्ये (Slow freezing) अन्नाच्या पेशींना नुकसान का होते? (Why does slow freezing damage the cellular structure of fruits and vegetables?)", options: ["पाण्याचे मोठे बर्फाचे स्फटिक (Large ice crystals) तयार होऊन पेशीभित्तिका फाटतात (Large ice crystals form and rupture cell walls, causing drip loss on thawing)", "बर्फ तयार होत नाही (No ice forms)", "अन्न गरम होते (Food heats up)", "मीठ तयार होते (Salt forms)"], ans: 0 },
+                { q: "14. IQF चा पूर्ण अर्थ काय आहे? (What does IQF stand for in frozen food technology?)", options: ["Individually Quick Frozen", "Internal Quality Food", "Instant Quick Freezer", "Indian Quality Fruit"], ans: 0 },
+                { q: "15. IQF पद्धतीचे मुख्य वैशिष्ट्य कोणते आहे? (What is the main feature of IQF frozen vegetables like green peas?)", options: ["प्रत्येक दाणा किंवा तुकडा स्वतंत्रपणे गोठलेला असतो आणि एकमेकांना चिकटत नाही (Each piece/pea is frozen separately and does not clump into a solid block)", "सर्व तुकडे एकाच मोठ्या बर्फाच्या गोळ्यात चिकटलेले असतात (All pieces fuse into one solid ice block)", "अन्न गरम असते (Food stays warm)", "पाक भरलेला असतो (Filled with syrup)"], ans: 0 },
+                { q: "16. क्रायोजेनिक फ्रीझिंगमध्ये (Cryogenic freezing) कोणता अत्यंत थंड वायू वापरला जातो? (Which ultra-cold refrigerant is used in cryogenic freezing?)", options: ["लिक्विड नायट्रोजन (Liquid nitrogen at -196°C) किंवा लिक्विड CO2", "ऑक्सिजन (Oxygen)", "मिथेन (Methane)", "अमोनिया वायू फक्त (Only ammonia)"], ans: 0 },
+                { q: "17. फ्लुइडाइज्ड बेड फ्रीझर (Fluidized Bed Freezer) कोणत्या उत्पादनांसाठी सर्वाधिक वापरला जातो? (Which products are most commonly frozen using a Fluidized Bed Freezer?)", options: ["लहान आकाराच्या भाज्या व फळे उदा. हिरवे वाटाणे, मक्याचे दाणे, बेरी (Small particulate foods like green peas, sweet corn, and berries)", "मोठे टरबूज (Whole watermelons)", "काचेच्या बाटल्या (Glass bottles)", "मोठ्या कॅनचे डबे (Large tin cans)"], ans: 0 },
+                { q: "18. गोठवलेले अन्न सामान्य तापमानाला आणण्याच्या (वितळवण्याच्या) प्रक्रियेस काय म्हणतात? (What is the process of bringing frozen food back to unfrozen state before use called?)", options: ["थॉइंग (Thawing)", "ब्लँचिंग (Blanching)", "सीमिंग (Seaming)", "एजिंग (Aging)"], ans: 0 },
+                { q: "19. थॉइंग (Thawing) करताना अन्नातून बाहेर पडणाऱ्या लालसर किंवा रंगीत पाण्याला काय म्हणतात? (What is the liquid/juice lost from frozen foods during thawing called?)", options: ["ड्रिप लॉस (Drip loss)", "वेट गेन (Weight gain)", "रॅकिंग (Racking)", "सिरपिंग (Syruping)"], ans: 0 },
+                { q: "20. गोठवण प्रक्रियेत सूक्ष्मजीव मरतात का निष्क्रिय (Dormant) होतात? (Do microorganisms die or become dormant during freezing at -18°C?)", options: ["बहुतेक सूक्ष्मजीव निष्क्रिय (Dormant) होतात; थॉइंगनंतर पुन्हा वाढू शकतात (Most microbes become dormant/inactive and can multiply again once thawed)", "सर्व सूक्ष्मजीव पूर्णपणे नष्ट होतात (All microbes are completely sterilized)", "सूक्ष्मजीव वेगाने वाढतात (Microbes grow rapidly at -18°C)", "काहीच होत नाही (Nothing happens)"], ans: 0 }
+            ],
+                        "Set 3: Physical Quality Parameters": [
+                { q: "21. बाजारातून आणलेल्या गोठवलेल्या फळे व भाज्यांच्या नमुन्याची (Market sample) तपासणी करताना प्रथम काय तपासले जाते? (What is checked first when inspecting a frozen market sample?)", options: ["पॅकेजिंगची स्थिती (गळती/फाटलेले पाऊच), लेबल तपशील आणि उत्पादनाचे तापमान (Package integrity, label details, and product temperature)", "फक्त बॉक्सचा रंग (Only box color)", "दुकानाचे नाव (Shop name)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "22. गोठवलेल्या भाज्यांच्या भौतिक गुणवत्तेत (Physical quality parameters) कोणते घटक तपासले जातात? (Which physical quality parameters are evaluated in frozen fruits and vegetables?)", options: ["रंग, पोत (Texture), आकारमान एकसमानता, बर्फाचे प्रमाण (Glaze/Frost), क्लंपिंग आणि बाह्य दोष (Color, texture, size uniformity, ice/frost content, clumping, and defects)", "फक्त किंमत (Only price)", "फक्त वीज बिल (Only electricity bill)", "फक्त प्लास्टिकची जाडी (Only plastic thickness)"], ans: 0 },
+                { q: "23. IQF पॅकेटमध्ये भाज्यांचे तुकडे एकमेकांना घट्ट चिकटून मोठा बर्फाचा गोळा (Clumping / Ice block) झाला असेल तर ते कशाचे लक्षण आहे? (What does heavy clumping or solid ice block formation inside an IQF packet indicate?)", options: ["साठवणुकीत तापमान वाढून अन्न वितळले आणि पुन्हा गोठवले गेले (Temperature abuse - partial thawing and refreezing during storage/transport)", "उत्तम दर्जाचे IQF उत्पादन (High quality IQF)", "ताजे पॅकिंग (Fresh packing)", "जास्त ब्लँचिंग (Excess blanching)"], ans: 0 },
+                { q: "24. गोठवलेल्या अन्नाच्या पृष्ठभागावरील ओलावा उडून जाऊन त्यावर पांढरट-राखाडी कोरडे डाग पडतात, या दोषाला काय म्हणतात? (What is the surface dehydration defect appearing as dry, leathery, grayish-white patches on frozen food called?)", options: ["फ्रीझर बर्न (Freezer burn)", "ब्लँचिंग (Blanching)", "पाश्चरायझेशन (Pasteurization)", "पिकलिंग (Pickling)"], ans: 0 },
+                { q: "25. 'फ्रीझर बर्न' (Freezer burn) होण्याचे मुख्य कारण कोणते? (What is the main cause of freezer burn in frozen market samples?)", options: ["खराब/सच्छिद्र पॅकेजिंग आणि साठवणुकीतील तापमानातील चढ-उतार (Poor/damaged packaging allowing moisture sublimation and fluctuating storage temperatures)", "जास्त साखर टाकणे (Adding excess sugar)", "हिरवा रंग वापरणे (Using green color)", "अंधारात ठेवणे (Storing in dark)"], ans: 0 },
+                { q: "26. गोठवलेल्या हिरव्या भाज्यांचा रंग हिरवागार न राहता पिवळसर-तपकिरी (Olive-brown) झाला असेल तर त्याचे कारण काय? (What causes olive-brown discoloration in frozen green vegetables?)", options: ["क्लोरोफिलचे फिओफायटिनमध्ये (Pheophytin) रूपांतर होणे - आम्लयुक्त वातावरण किंवा अपुरे ब्लँचिंग (Conversion of chlorophyll to pheophytin due to acid or improper blanching)", "जास्त थंडी (Excessive cold)", "शुद्ध पाणी (Pure water)", "हवाबंद पॅकिंग (Airtight packing)"], ans: 0 },
+                { q: "27. गोठवलेल्या नमुन्यातील 'निव्वळ वजन' (Net Weight) आणि 'वितळल्यानंतरचे वजन' (Thawed/Drained Weight) तपासणे का महत्त्वाचे आहे? (Why is checking net weight vs thawed/drained weight important in frozen samples?)", options: ["पॅकेटमध्ये जास्त बर्फ किंवा पाणी (Excess ice/glaze) मिसळून फसवणूक झाली नाही ना हे तपासण्यासाठी (To detect excess ice/frost content and verify actual solid food weight)", "पिशवीचे वजन मोजण्यासाठी (To weigh plastic bag)", "वास घेण्यासाठी (To smell sample)", "रंग मोजण्यासाठी (To measure color)"], ans: 0 },
+                { q: "28. भौतिक तपासणीत 'फॉरेन मॅटर' (Foreign matter / बाह्य घटक) म्हणजे काय? (What is 'foreign matter' checked during physical inspection of frozen vegetables?)", options: ["दगड, माती, केस, कीटक, प्लास्टिकचे तुकडे किंवा तण (Stones, soil, hair, insects, plastic pieces, or weeds)", "हिरवे वाटाणे (Green peas)", "बर्फाचे कण (Ice crystals)", "गाजराचे तुकडे (Carrot pieces)"], ans: 0 },
+                { q: "29. चांगल्या प्रतीच्या गोठवलेल्या भाज्यांचा पोत (Texture) शिजवल्यानंतर किंवा थॉइंगनंतर कसा असावा? (How should the texture of good quality frozen vegetables be after thawing/cooking?)", options: ["ताज्या भाज्यांप्रमाणे कडक आणि रसरशीत, लगदा झालेला नसावा (Firm and crisp like fresh vegetables, not mushy or limp)", "पूर्ण लगदा झालेला (Completely mushy)", "रबरासारखा कडक (Rubbery and tough)", "कोरडा भुसा (Dry powder)"], ans: 0 },
+                { q: "30. पॅकेटमधील 'फ्रॉस्ट' (Frost / मोकळा बर्फ) जास्त प्रमाणात असणे काय दर्शवते? (What does excessive loose frost/snow inside a frozen food pouch indicate?)", options: ["पॅकेजिंगमधील आर्द्रता किंवा तापमान बदलामुळे आतील पाणी बाष्पीभवन होऊन गोठले आहे (Moisture migration due to temperature fluctuations during storage/retail display)", "उत्पादन खूप ताजे आहे (Product is very fresh)", "मीठ जास्त आहे (Excess salt)", "काहीच दर्शवत नाही (Indicates nothing)"], ans: 0 }
+            ],
+            "Set 4: Record Sheet & Data Entry": [
+                { q: "31. गोठवलेल्या बाजार नमुन्यांची तपासणी केल्यानंतर सर्व माहिती कोठे नोंदवली जाते? (Where is all inspection data of frozen market samples recorded?)", options: ["गुणवत्ता तपासणी नोंद तक्त्यात (Quality Control Record Sheet / Logbook)", "भिंतीवर (On the wall)", "हातावर (On hand)", "कुठेही नाही (Nowhere)"], ans: 0 },
+                { q: "32. रेकॉर्ड शीटमध्ये (Record Sheet) कोणती प्राथमिक माहिती भरणे आवश्यक असते? (What basic sample identification details must be entered in the record sheet?)", options: ["नमुन्याचे नाव, ब्रँड, बॅच नंबर, उत्पादन तारीख, एक्सपायरी तारीख, तपासणी तारीख आणि नमुन्याचे तापमान (Sample name, brand, batch no., mfg/exp date, inspection date, and core temperature)", "फक्त निरीक्षकाचे वय (Only inspector's age)", "फक्त हवामान (Only weather)", "फक्त दुकानाचा पत्ता (Only shop address)"], ans: 0 },
+                { q: "33. गोठवलेल्या उत्पादनाचे आतील तापमान (Core temperature) मोजण्यासाठी कोणते उपकरण वापरतात? (Which instrument is used to measure the core temperature of frozen market samples?)", options: ["डिजिटल प्रोब थर्मामीटर / इन्फ्रारेड थर्मामीटर (Digital probe thermometer / Infrared thermometer)", "लॅक्टोमीटर (Lactometer)", "रिफ्रॅक्टोमीटर (Refractometer)", "बॅरोमीटर (Barometer)"], ans: 0 },
+                { q: "34. रेकॉर्ड शीटमध्ये भौतिक दोष (Physical defects) टक्केवारीत कसे मोजले जातात? (How are physical defects calculated in percentage for the record sheet?)", options: ["(दोषयुक्त तुकड्यांचे वजन ÷ एकूण नमुन्याचे वजन) × 100 ((Weight of defective units ÷ Total sample weight) × 100)", "दोषयुक्त तुकडे + एकूण वजन (Defective units + total weight)", "फक्त तुकडे मोजून (By guessing)", "काहीच मोजत नाहीत (Not calculated)"], ans: 0 },
+                { q: "35. रेकॉर्ड शीट भरताना कोणती काळजी घेणे आवश्यक आहे? (What care must be taken while entering data into the record sheet?)", options: ["अचूक, स्पष्ट, खाडाखोड न करता आणि वेळेवर नोंद करणे (Accurate, legible, without overwriting, and recorded immediately)", "अंदाजे आकडे लिहिणे (Writing approximate guesses)", "पेन्सिलने लिहून पुसणे (Writing with pencil and erasing)", "दुसऱ्या दिवशी लिहिणे (Writing next day)"], ans: 0 },
+                { q: "36. नमुन्याचे वजन मोजताना 'ग्रॉस वेट' (Gross Weight) म्हणजे काय? (What is 'Gross Weight' recorded on the sheet?)", options: ["पॅकेजिंग (पिशवी/बॉक्स) सह उत्पादनाचे एकूण वजन (Total weight of product including packaging material)", "फक्त रिकाम्या पिशवीचे वजन (Weight of empty pouch only)", "फक्त बर्फाचे वजन (Weight of ice only)", "ट्रेचे वजन (Weight of tray)"], ans: 0 },
+                { q: "37. 'नेट वेट' (Net Weight) कसे काढले जाते? (How is 'Net Weight' calculated?)", options: ["ग्रॉस वेट वजा रिकाम्या पॅकेजिंगचे वजन (Gross weight minus weight of empty packaging)", "ग्रॉस वेट अधिक ट्रेचे वजन (Gross weight plus tray weight)", "फक्त पिशवीचे वजन (Pouch weight only)", "अंदाजे वजन (Estimated weight)"], ans: 0 },
+                { q: "38. नमुन्यामध्ये डाग पडलेले, फुटलेले किंवा कीड लागलेले तुकडे आढळल्यास रेकॉर्ड शीटमध्ये कोणत्या रकान्यात नोंदवतात? (Under which column are bruised, broken, or insect-damaged pieces entered in the record sheet?)", options: ["डिफेक्ट्स / ब्लेमिशेस (Defects / Blemishes %)", "नेट वेट (Net weight)", "तापमान (Temperature)", "बॅच नंबर (Batch number)"], ans: 0 },
+                { q: "39. नमुना तपासणी पूर्ण झाल्यानंतर रेकॉर्ड शीटवर कोणाची स्वाक्षरी आवश्यक असते? (Whose signatures are required on the quality record sheet after completion?)", options: ["तपासणी करणाऱ्या तंत्रज्ञाची (Analyst/Trainee) आणि गुणवत्ता नियंत्रण पर्यवेक्षकाची (QC Supervisor)", "कोणाचीही नाही (Nobody)", "फक्त दुकानदाराची (Only shopkeeper)", "फक्त ड्रायव्हरची (Only driver)"], ans: 0 },
+                { q: "40. गुणवत्ता रेकॉर्ड शीट जपून ठेवण्याचा (Record keeping) मुख्य उद्देश काय आहे? (What is the main purpose of maintaining quality control record sheets?)", options: ["ट्रेसेबिलिटी (Traceability), ऑडिट आणि अन्न सुरक्षा मानकांचे पालन सिद्ध करण्यासाठी (For traceability, audits, and verifying compliance with food safety standards)", "कागद वाया घालवण्यासाठी (To waste paper)", "रद्दी विकण्यासाठी (To sell scrap paper)", "काहीच उपयोग नाही (No purpose)"], ans: 0 }
+            ],
+                        "Set 5: Blanching Test Solutions": [
+                { q: "41. भाज्यांचे ब्लँचिंग योग्य प्रकारे झाले आहे की नाही हे तपासण्यासाठी कोणती प्रमुख एन्झाईम चाचणी केली जाते? (Which key enzyme test is performed to check the adequacy of blanching in vegetables?)", options: ["पेरॉक्सिडेज ॲक्टिव्हिटी चाचणी (Peroxidase activity test)", "स्टार्च चाचणी (Starch test)", "प्रोटीन चाचणी (Protein test)", "अल्कोहोल चाचणी (Alcohol test)"], ans: 0 },
+                { q: "42. पेरॉक्सिडेज एन्झाईमची चाचणीच का निवडली जाते? (Why is Peroxidase enzyme specifically chosen as an indicator for blanching adequacy?)", options: ["पेरॉक्सिडेज हा सर्वात उष्णता-प्रतिरोधक (Heat-resistant) एन्झाईम आहे; तो नष्ट झाल्यास इतर सर्व एन्झाईम्स नष्ट झाले असे मानले जाते (Peroxidase is the most heat-resistant enzyme; if it is inactivated, all other spoilage enzymes are also destroyed)", "तो सर्वात स्वस्त आहे (It is cheapest)", "तो रंग देतो (It gives color)", "तो गोड असतो (It is sweet)"], ans: 0 },
+                { q: "43. पेरॉक्सिडेज चाचणीसाठी कोणती दोन मुख्य रसायने वापरून द्रावण तयार केले जाते? (Which two main reagents are prepared for the Peroxidase blanching test?)", options: ["ग्वायाकॉल द्रावण (Guaiacol solution) आणि हायड्रोजन पेरॉक्साइड (Hydrogen peroxide - H2O2)", "मीठ आणि साखर (Salt and sugar)", "हळद आणि चुना (Turmeric and lime)", "सल्फ्युरिक ॲसिड आणि पाणी (Sulfuric acid and water)"], ans: 0 },
+                { q: "44. पेरॉक्सिडेज चाचणीसाठी ग्वायाकॉल (Guaiacol) द्रावण सामान्यतः किती टक्के संहतीचे तयार केले जाते? (What is the standard concentration of Guaiacol solution prepared for the peroxidase test?)", options: ["0.5% किंवा 1.0% ग्वायाकॉल (अल्कोहोलमध्ये विरघळवलेले) (0.5% or 1.0% Guaiacol in 95% ethyl alcohol)", "50% ग्वायाकॉल", "25% ग्वायाकॉल", "100% ग्वायाकॉल"], ans: 0 },
+                { q: "45. पेरॉक्सिडेज चाचणीसाठी हायड्रोजन पेरॉक्साइड (H2O2) द्रावणाची संहती किती असते? (What is the standard concentration of Hydrogen Peroxide solution used in the peroxidase test?)", options: ["0.08% ते 0.5% (किंवा 1%) ताजे तयार केलेले द्रावण (0.08% to 0.5% freshly diluted H2O2 solution)", "30% शुद्ध H2O2", "70% H2O2", "99% H2O2"], ans: 0 },
+                { q: "46. हायड्रोजन पेरॉक्साइड (H2O2) द्रावण नेहमी गडद तपकिरी (Amber colored) बाटलीत का साठवले जाते? (Why is Hydrogen Peroxide solution always stored in dark amber-colored bottles?)", options: ["सूर्यप्रकाशामुळे त्याचे विघटन (Decomposition) होऊन पाणी व ऑक्सिजन तयार होऊ नये म्हणून (To prevent light-induced decomposition into water and oxygen)", "बाटली सुंदर दिसण्यासाठी (To make bottle look nice)", "रंग बदलण्यासाठी (To change color)", "गरम राहण्यासाठी (To keep it warm)"], ans: 0 },
+                { q: "47. चाचणी द्रावण तयार करण्यासाठी कोणते पाणी वापरणे आवश्यक आहे? (Which type of water must be used to prepare chemical reagents for the blanching test?)", options: ["डिस्टिल्ड वॉटर - ऊर्ध्वपातित पाणी (Distilled water)", "नळाचे खारट पाणी (Hard tap water)", "नदीचे गढूळ पाणी (Turbid river water)", "समुद्राचे पाणी (Seawater)"], ans: 0 },
+                { q: "48. पेरॉक्सिडेज चाचणीसाठी दुसरा कोणता पर्यायी इंडिकेटर वापरला जाऊ शकतो? (Which alternative indicator reagent can also be used instead of Guaiacol in peroxidase testing?)", options: ["कॅटेकॉल (Catechol) किंवा बेंझिडिन / ओ-डायॲनिसिडिन (Catechol or o-dianisidine)", "मीठ (Sodium chloride)", "स्टार्च (Starch)", "ग्लुकोज (Glucose)"], ans: 0 },
+                { q: "49. कॅटॅलेज (Catalase) एन्झाईम चाचणीमध्ये कोणते रसायन वापरले जाते? (Which chemical is used in the Catalase enzyme test for blanching?)", options: ["फक्त हायड्रोजन पेरॉक्साइड - H2O2 (Hydrogen peroxide alone, observing oxygen bubbles)", "साखर (Sugar)", "मीठ (Salt)", "हळद (Turmeric)"], ans: 0 },
+                { q: "50. द्रावण तयार करताना अचूक मोजमापासाठी कोणती काचेची उपकरणे वापरली जातात? (Which laboratory glassware is used for accurate preparation of test solutions?)", options: ["व्हॉल्यूमेट्रिक फ्लास्क, मेझरिंग सिलेंडर आणि पिपेट (Volumetric flask, measuring cylinder, and pipette)", "चहाचा कप (Tea cup)", "लोखंडी बादली (Iron bucket)", "प्लास्टिक पिशवी (Plastic bag)"], ans: 0 }
+            ],
+            "Set 6: Peroxidase Activity Test": [
+                { q: "51. गोठवलेल्या भाजीच्या नमुन्यात पेरॉक्सिडेज ॲक्टिव्हिटी तपासण्यासाठी भाजीचे काय केले जाते? (How is a frozen vegetable sample prepared for checking peroxidase activity?)", options: ["नमुना थॉ (Thaw) करून लहान तुकडे ठेचले जातात किंवा डिस्टिल्ड पाण्यात वाटून अर्क काढला जातो (Thawed, crushed/macerated with distilled water, and filtered/taken in a test tube)", "भाजी तळली जाते (Fried in oil)", "भाजी भाजली जाते (Roasted)", "भाजी उकळली जाते (Boiled again)"], ans: 0 },
+                { q: "52. भाजीच्या नमुन्यात ग्वायाकॉल आणि हायड्रोजन पेरॉक्साइड टाकल्यानंतर लालसर-तपकिरी (Reddish-brown) रंग आल्यास त्याचा अर्थ काय? (What does the development of a reddish-brown color after adding Guaiacol and H2O2 indicate?)", options: ["पेरॉक्सिडेज एन्झाईम सक्रिय आहे - म्हणजेच ब्लँचिंग अपुरे (Under-blanched) झाले आहे (Peroxidase is active - indicating inadequate/under-blanching)", "ब्लँचिंग परिपूर्ण झाले आहे (Blanching is complete)", "भाजी खराब झाली आहे (Vegetable is rotten)", "भाजीत मीठ जास्त आहे (Excess salt)"], ans: 0 },
+                { q: "53. रसायने टाकल्यानंतर द्रावणाचा रंग अजिबात बदलला नाही (No color change within 3.5 minutes) तर त्याचा अर्थ काय? (What does 'no color change' within 3 to 3.5 minutes in the peroxidase test indicate?)", options: ["पेरॉक्सिडेज एन्झाईम पूर्णपणे निष्क्रिय झाला आहे - म्हणजेच ब्लँचिंग योग्य (Adequately blanched) झाले आहे (Peroxidase is completely inactivated - indicating adequate blanching)", "ब्लँचिंग अजिबात झाले नाही (Not blanched at all)", "रसायने खराब आहेत फक्त (Only reagents failed)", "नमुना कच्चा आहे (Sample is raw)"], ans: 0 },
+                { q: "54. पेरॉक्सिडेज चाचणीमध्ये रसायने टाकल्यानंतर रंग बदलण्याचे निरीक्षण किती मिनिटांपर्यंत केले जाते? (For how long is the color change observed after adding reagents in the peroxidase test?)", options: ["3 ते 3.5 मिनिटांपर्यंत (Up to 3 to 3.5 minutes)", "24 तास (24 hours)", "1 सेकंद (1 second)", "2 तास (2 hours)"], ans: 0 },
+                { q: "55. जर गोठवलेल्या वाटाण्यामध्ये ब्लँचिंग अपुरे (Under-blanched) असेल तर साठवणुकीत वाटाण्यांना कोणता वास येतो? (What off-odor develops in under-blanched frozen peas during storage?)", options: ["गवतासारखा उग्र व कुबट वास (Hay-like / grassy off-flavor and odor)", "गुलाबाचा सुगंध (Rose fragrance)", "गोड वास (Sweet smell)", "कोणताही वास येत नाही (No odor)"], ans: 0 },
+                { q: "56. कॅटॅलेज (Catalase) चाचणीमध्ये सक्रिय एन्झाईम असल्यास टेस्ट ट्यूबमध्ये काय दिसते? (What is observed in the test tube during a positive Catalase test?)", options: ["ऑक्सिजन वायूचे पांढरे बुडबुडे (Effervescence / oxygen gas bubbles) वेगाने वर येतात (Rapid evolution of oxygen gas bubbles / foaming)", "द्रावण काळे होते (Solution turns black)", "द्रावण गोठते (Solution freezes)", "कोणतीही हालचाल होत नाही (No reaction)"], ans: 0 },
+                { q: "57. जास्त ब्लँचिंग (Over-blanching) झाल्यास भाजीच्या गुणवत्तेवर काय परिणाम होतो? (What happens to vegetable quality if it is over-blanched?)", options: ["पोत खूप मऊ (Mushy) होतो आणि रंग व जीवनसत्त्वे नष्ट होतात (Texture becomes mushy, and color, flavor, and vitamins are lost)", "भाजी कडक होते (Vegetable becomes crisp)", "जीवनसत्त्वे वाढतात (Vitamins increase)", "काहीच होत नाही (No effect)"], ans: 0 },
+                { q: "58. पेरॉक्सिडेज चाचणीसाठी भाजीचा अर्क (Extract) तयार करताना नमुना गरम करावा का? (Should the vegetable sample be heated while preparing the extract for the peroxidase test?)", options: ["नाही, गरम केल्यास उरलेला एन्झाईमही नष्ट होऊन चुकीचा रिझल्ट येईल (No, heating will destroy residual enzyme and give a false negative result)", "होय, उकळून घ्यावे (Yes, boil it)", "ओव्हनमध्ये भाजून घ्यावे (Bake in oven)", "गरम पाण्यात वाटून घ्यावे (Grind in boiling water)"], ans: 0 },
+                { q: "59. बाजार नमुन्याच्या (Market sample) तपासणीत जर रंग फिकट गुलाबी (Faint pink) 3.5 मिनिटांनंतर आला तर काय मानले जाते? (If a faint color develops only after 3.5 minutes, how is the blanching interpreted?)", options: ["व्यावसायिकदृष्ट्या पुरेसे ब्लँचिंग (Commercially acceptable / adequate blanching)", "पूर्णपणे कच्ची भाजी (Completely raw vegetable)", "विषारी भाजी (Toxic vegetable)", "नाकारण्यायोग्य नमुना (Rejected sample)"], ans: 0 },
+                { q: "60. पेरॉक्सिडेज चाचणीसाठी तुलना (Control) म्हणून कोणता नमुना सोबत ठेवला जातो? (Which control sample is kept alongside for accurate comparison in the peroxidase test?)", options: ["कच्ची (Unblanched) भाजी आणि पूर्ण उकळलेली (Completely boiled) भाजी (Unblanched positive control and completely boiled negative control)", "साखरेचे पाणी (Sugar water)", "मीठ पाणी (Salt water)", "तेल (Oil)"], ans: 0 }
+            ],
+                       "Set 7: Packaging & Cold Chain": [
+                { q: "61. गोठवलेल्या फळे व भाज्यांसाठी पॅकेजिंग मटेरियल कसे असले पाहिजे? (What properties should packaging material for frozen fruits and vegetables have?)", options: ["ओलावा-प्रतिरोधक (Moisture-vapor proof), कमी तापमानाला न फाटणारे आणि फूड-ग्रेड (Moisture-vapor proof, tear-resistant at sub-zero temperatures, and food-grade)", "पातळ साधा कागद (Thin plain paper)", "कापडी पिशवी (Cotton bag)", "सच्छिद्र प्लास्टिक (Perforated plastic)"], ans: 0 },
+                { q: "62. गोठवलेल्या भाज्यांच्या पॅकिंगसाठी कोणते प्लास्टिक मटेरियल सर्वाधिक वापरले जाते? (Which plastic film is widely used for packing frozen vegetables?)", options: ["LDPE (Low-Density Polyethylene) किंवा LLDPE लॅमिनेटेड पाऊच (LDPE or LLDPE laminated pouches)", "PVC पाईप (PVC)", "थर्माकोल पातळ शीट (Thin thermocol)", "सच्छिद्र जाळी (Perforated net)"], ans: 0 },
+                { q: "63. 'कोल्ड चेन' (Cold Chain) म्हणजे काय? (What is 'Cold Chain' in frozen food supply?)", options: ["उत्पादनापासून ग्राहकापर्यंत अन्न सतत -18°C किंवा त्याखालील नियंत्रित थंड तापमानात ठेवण्याची साखळी (Unbroken temperature-controlled supply chain maintaining -18°C or below from production to consumer)", "लोखंडी साखळी (Iron chain)", "गरम वाहतूक (Hot transport)", "बर्फाचा कारखाना (Ice factory)"], ans: 0 },
+                { q: "64. गोठवलेले अन्न एकदा वितळल्यानंतर (Thawed) पुन्हा गोठवणे (Refreezing) का अयोग्य आहे? (Why is refreezing already thawed food discouraged?)", options: ["सूक्ष्मजीवांची संख्या वाढलेली असते आणि पुन्हा गोठवल्यास पोत (Texture) व चव पूर्णपणे खराब होते (Microbial count has multiplied and refreezing severely damages texture and quality)", "अन्न अधिक पौष्टिक होते (Food becomes more nutritious)", "वीज वाचते (Saves electricity)", "काहीच नुकसान होत नाही (No harm)"], ans: 0 },
+                { q: "65. किरकोळ दुकानातील डीप फ्रीझरमध्ये गोठवलेली पॅकेट्स भरताना कोणती काळजी घ्यावी? (What rule should be followed when stocking frozen packets in a retail display freezer?)", options: ["पॅकेट्स 'लोड लाईन' (Load line) च्या खालीच ठेवावीत जेणेकरून थंड हवा सर्वत्र फिरेल (Stack packets below the freezer's load line so cold air circulates properly)", "फ्रीझरच्या झाकणाच्या वरपर्यंत भरावे (Overfill above the lid)", "फ्रीझर बंद ठेवावा (Keep freezer off)", "उन्हात ठेवावे (Keep in sunlight)"], ans: 0 },
+                { q: "66. गोठवलेल्या भाज्यांच्या पॅकेटवर लेबलवर कोणती विशेष सूचना छापणे आवश्यक असते? (Which special storage instruction is mandatory on frozen food labels?)", options: ["Store at -18°C or below आणि Do not refreeze once thawed", "Store in direct sunlight", "Keep in warm place", "Boil for 5 hours"], ans: 0 },
+                { q: "67. गोठवलेल्या उत्पादनांची वाहतूक करण्यासाठी कोणती वाहने वापरली जातात? (Which vehicles are used for transporting frozen market products?)", options: ["रेफ्रिजरेटेड व्हॅन / रीफर ट्रक (Refrigerated vans / Reefer trucks)", "उघडे ट्रॅक्टर (Open tractors)", "साधी रिक्षा (Open auto-rickshaw)", "दुचाकी (Two-wheeler)"], ans: 0 },
+                { q: "68. 'ग्लेझिंग' (Glazing) म्हणजे काय? (What is 'Glazing' in frozen foods?)", options: ["गोठवलेल्या अन्नावर पाण्याचा अत्यंत पातळ बर्फाचा संरक्षक थर देणे ज्यामुळे फ्रीझर बर्न टळतो (Applying a thin protective layer of ice on frozen food to prevent dehydration/freezer burn)", "साखरेत तळणे (Frying in sugar)", "तेलात बुडवणे (Dipping in oil)", "मीठ लावणे (Salting)"], ans: 0 },
+                { q: "69. कोल्ड स्टोरेजमध्ये स्टॉक रोटेशनसाठी कोणती पद्धत वापरली जाते? (Which stock rotation method is used in frozen cold storages?)", options: ["FIFO (First-In, First-Out) किंवा FEFO (First-Expired, First-Out)", "LIFO (Last-In, First-Out)", "रँडम पद्धत (Random method)", "कोणतीही नाही (None)"], ans: 0 },
+                { q: "70. गोठवलेल्या फळांचा रंग टिकवण्यासाठी पॅकिंगपूर्वी कोणती पद्धत वापरतात? (Which packing method helps preserve color and flavor of frozen fruits?)", options: ["साखरेच्या पाकात (Syrup pack) किंवा कोरड्या साखरेत (Dry sugar pack) पॅकिंग करणे (Syrup pack or dry sugar pack to exclude air)", "मिठात पॅक करणे (Salt pack)", "तेलात पॅक करणे (Oil pack)", "उघड्यावर ठेवणे (Open storage)"], ans: 0 }
+            ],
+            "Set 8: Sampling & Lab Instruments": [
+                { q: "71. बाजारातून गोठवलेल्या उत्पादनाचा नमुना (Market sample) प्रयोगशाळेत आणताना कशात आणावा? (How should frozen market samples be transported to the testing laboratory?)", options: ["इन्सुलेटेड आईस बॉक्स / थर्मोकोल बॉक्समध्ये ड्राय आईस किंवा जेल पॅक्ससह (In an insulated ice box with dry ice or frozen gel packs to prevent thawing)", "साध्या कापडी पिशवीत उन्हातून (In a cloth bag under sunlight)", "खिशात ठेवून (In pocket)", "गरम डब्यात (In a hot container)"], ans: 0 },
+                { q: "72. बाजारातून नमुना खरेदी करताना कोणती तपासणी करणे आवश्यक आहे? (What must be checked while purchasing/collecting a frozen market sample?)", options: ["बॅच नंबर, उत्पादन तारीख, एक्सपायरी तारीख (Best before) आणि पॅकेटचे सील अखंड आहे का ते तपासणे (Check batch no., mfg date, best-before date, and intact package seal)", "फक्त पिशवीचा रंग (Only pouch color)", "फक्त किंमत कमी आहे का ते पाहणे (Only lowest price)", "फाटलेले पॅकेट घेणे (Buy torn packet)"], ans: 0 },
+                { q: "73. नमुन्याचे वजन अचूक मोजण्यासाठी प्रयोगशाळेत कोणते उपकरण वापरतात? (Which instrument is used in the lab to weigh samples and chemical reagents accurately?)", options: ["ॲनालिटिकल डिजिटल वेइंग बॅलन्स (Analytical digital weighing balance)", "थर्मामीटर (Thermometer)", "लॅक्टोमीटर (Lactometer)", "हायग्रोमीटर (Hygrometer)"], ans: 0 },
+                { q: "74. भाजीचे तुकडे बारीक वाटून एकजिनसी (Homogenize) करण्यासाठी कोणते साधन वापरले जाते? (Which equipment is used to crush/homogenize vegetable samples for enzyme extraction?)", options: ["मॉर्टर आणि पेस्टल (खलबत्ता) किंवा लॅब ब्लेंडर (Mortar & pestle or laboratory blender)", "डबल सीमर (Double seamer)", "बॉटल वॉशर (Bottle washer)", "कॅबिनेट ड्रायर (Cabinet drier)"], ans: 0 },
+                { q: "75. वाटलेला भाजीचा अर्क गाळण्यासाठी काय वापरले जाते? (What is used to filter the macerated vegetable extract in the lab?)", options: ["व्हॉटमन फिल्टर पेपर (Whatman filter paper) किंवा स्वच्छ मस्लिन कापड (Whatman filter paper or clean muslin cloth)", "लोखंडी चाळणी (Coarse iron sieve)", "वर्तमानपत्र (Newspaper)", "प्लॅस्टिक शीट (Plastic sheet)"], ans: 0 },
+                { q: "76. पेरॉक्सिडेज चाचणीमध्ये अभिक्रिया पाहण्यासाठी कोणती काचेची नळी वापरली जाते? (Which glassware is used to observe the color reaction in the peroxidase test?)", options: ["स्वच्छ काचेची टेस्ट ट्यूब (Clean glass test tube)", "मातीचे भांडे (Clay pot)", "लोखंडी पेला (Iron mug)", "लाकडी वाटी (Wooden bowl)"], ans: 0 },
+                { q: "77. प्रयोगशाळेत ठराविक मिली (mL) रसायन मोजून टाकण्यासाठी कोणते साधन वापरतात? (Which tool is used to dispense exact milliliters of reagents into a test tube?)", options: ["ग्रॅज्युएटेड पिपेट किंवा मायक्रोपिपेट (Graduated pipette or micropipette)", "चमचा (Kitchen spoon)", "बादली (Bucket)", "फनेल (Funnel)"], ans: 0 },
+                { q: "78. गोठवलेल्या भाज्यांचे आकारमान (Size uniformity) मोजण्यासाठी कोणते साधन वापरतात? (Which tool is used to measure the physical dimensions/size uniformity of frozen vegetable cuts?)", options: ["व्हर्नियर कॅलिपर किंवा मोजपट्टी (Vernier caliper or stainless steel ruler)", "थर्मामीटर (Thermometer)", "पीएच मीटर (pH meter)", "हायड्रोमीटर (Hydrometer)"], ans: 0 },
+                { q: "79. भाज्यांचे तुकडे थॉ (Thaw) करण्यासाठी कोणती पद्धत सर्वात सुरक्षित मानली जाते? (Which method is considered safest for thawing frozen food samples?)", options: ["रेफ्रिजरेटरमध्ये (4°C ला) किंवा सीलबंद पिशवीत थंड वाहत्या पाण्यात (In a refrigerator at 4°C or sealed pouch in cold running water)", "उन्हात ठेवून (Keeping in direct sun)", "खोलीच्या गरम तापमानावर तासन्तास उघडे ठेवून (Leaving uncovered at warm room temperature for hours)", "उकळत्या तेलात टाकून (Dropping in boiling oil)"], ans: 0 },
+                { q: "80. एकाच बॅचमधून वेगवेगळ्या ठिकाणांहून नमुने गोळा करण्याच्या पद्धतीला काय म्हणतात? (What is collecting sub-samples from different parts of a lot to get an unbiased representation called?)", options: ["रँडम / रिप्रेझेंटेटिव्ह सॅम्पलिंग (Random / Representative sampling)", "सिलेक्टिव्ह बायस (Selective bias)", "स्क्रॅपिंग (Scrapping)", "पॅकिंग (Packing)"], ans: 0 }
+            ],
+                        "Set 9: Hygiene & Safety": [
+                { q: "81. कोल्ड स्टोरेज किंवा डीप फ्रीझरमध्ये (-18°C) काम करताना कोणती वैयक्तिक सुरक्षा साधने (PPE) वापरावीत? (Which PPE must be worn while working inside a cold storage or deep freezer?)", options: ["थर्मल जॅकेट, इन्सुलेटेड हातमोजे, टोपी आणि न घसरणारे बूट (Insulated thermal jacket, cold-resistant gloves, cap, and anti-slip boots)", "साधे पातळ सुती कपडे आणि चप्पल (Thin cotton clothes and slippers)", "अनवाणी पायाने जाणे (Going barefoot)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "82. गोठवलेल्या वस्तूंना किंवा फ्रीझरच्या धातूच्या ट्रेला ओल्या उघड्या हातांनी स्पर्श का करू नये? (Why should one never touch frozen metal trays or items with wet bare hands?)", options: ["त्वचा धातूला चिकटून थंडीमुळे इजा (Cold burn / Frostbite) होऊ शकते (Skin can freeze/stick to metal causing cold burn or frostbite)", "हात गरम होतात (Hands get warm)", "ट्रे तुटतो (Tray breaks)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "83. प्रयोगशाळेत हायड्रोजन पेरॉक्साइड (H2O2) आणि ग्वायाकॉल हाताळताना कोणती सुरक्षा काळजी घ्यावी? (What safety precaution should be taken while handling H2O2 and Guaiacol reagents in the lab?)", options: ["लॅब कोट, नायट्राइल हातमोजे आणि सेफ्टी गॉगल्स वापरावेत; तोंडाने पिपेट ओढू नये (Wear lab coat, nitrile gloves, and safety goggles; never pipette by mouth)", "हाताने रसायने मिसळावीत (Mix with bare hands)", "रसायनांचा वास जवळून घ्यावा (Inhale vapors directly)", "गॅस शेगडीजवळ अल्कोहोल द्रावण ठेवावे (Keep alcohol reagent near open flame)"], ans: 0 },
+                { q: "84. ग्वायाकॉल द्रावण बनवण्यासाठी इथाइल अल्कोहोल वापरले जाते, त्यामुळे कोणता धोका लक्षात ठेवावा? (Since ethyl alcohol is used to prepare Guaiacol reagent, what hazard must be kept in mind?)", options: ["ते ज्वलनशील (Flammable) असल्याने उघड्या ज्योतीपासून दूर ठेवावे (It is flammable, so keep away from open flames and sparks)", "ते गोठते (It freezes easily)", "ते स्फोटक दगड आहे (It is an explosive stone)", "काहीच धोका नाही (No hazard)"], ans: 0 },
+                { q: "85. वॉक-इन कोल्ड स्टोरेजमध्ये कोणीही आत अडकू नये म्हणून कोणती सुरक्षा यंत्रणा असणे बंधनकारक आहे? (What safety feature is mandatory inside a walk-in cold storage room to prevent entrapment?)", options: ["आतून उघडणारे सेफ्टी रिलीज हँडल आणि आपत्कालीन अलार्म बेल (Internal safety door release mechanism and emergency alarm bell)", "बाहेरून कुलूप लावणे (Locking from outside)", "अंधार ठेवणे (Keeping lights off)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "86. ब्लँचिंग टँकमध्ये उकळते पाणी किंवा वाफ हाताळताना कोणती काळजी घ्यावी? (What safety precaution is needed while operating a hot water or steam blancher?)", options: ["उष्णता-प्रतिरोधक हातमोजे व ॲप्रन वापरावेत आणि वाफेपासून चेहरा दूर ठेवावा (Wear heat-resistant gloves & apron, and keep face away from escaping steam)", "उकळत्या पाण्यात हात घालावा (Put bare hands in hot water)", "अनवाणी काम करावे (Work barefoot)", "काहीही काळजी घेऊ नये (No precaution)"], ans: 0 },
+                { q: "87. कोल्ड स्टोरेजच्या फरशीवर बर्फ साचल्यास काय धोका निर्माण होतो? (What hazard arises if ice builds up on the floor of a cold storage room?)", options: ["घसरून पडण्याचा (Slip and fall) गंभीर अपघात होऊ शकतो (Severe slip and fall hazard)", "तापमान वाढते (Temperature rises)", "वीज वाचते (Saves electricity)", "काहीच होत नाही (Nothing happens)"], ans: 0 },
+                { q: "88. नमुना तपासणीपूर्वी आणि नंतर लॅब टेबल व उपकरणे कशाने स्वच्छ करावीत? (How should lab benches and tools be cleaned before and after sample testing?)", options: ["स्वच्छ पाण्याने व फूड-ग्रेड सॅनिटायझरने पुसून निर्जंतुक करावेत (Clean and sanitize with potable water and food-grade sanitizer)", "तसेच अस्वच्छ ठेवावेत (Leave dirty)", "तेलाने पुसावेत (Wipe with oil)", "मातीने घासावेत (Scrub with soil)"], ans: 0 },
+                { q: "89. तपासणीसाठी उघडलेले व रसायने टाकलेले नमुने तपासणीनंतर काय करावेत? (What should be done with samples treated with chemical reagents after testing is complete?)", options: ["प्रयोगशाळा कचरा नियमांनुसार सुरक्षितपणे विल्हेवाट लावावी; ते कधीही खाऊ नयेत (Dispose of safely as lab waste; never consume chemically tested samples)", "खाऊन टाकावेत (Eat them)", "परत पॅकेटमध्ये भरून विकावेत (Repack and sell)", "फ्रीजमध्ये अन्नासोबत ठेवावेत (Store with edible food)"], ans: 0 },
+                { q: "90. प्रयोगशाळेत वैयक्तिक स्वच्छतेसाठी (Personal Hygiene) काय आवश्यक आहे? (What is essential for personal hygiene during food quality inspection?)", options: ["लॅब कोट/ॲप्रन, हेअरनेट, मास्क आणि हात स्वच्छ धुणे (Clean lab coat/apron, hairnet, mask, and proper handwashing)", "प्रयोगशाळेत जेवण करणे (Eating inside the lab)", "लांब नखे ठेवणे (Long nails)", "दागिने घालणे (Wearing jewelry)"], ans: 0 }
+            ],
+            "Set 10: Revision & Quality Standards": [
+                { q: "91. FSSAI मानकांनुसार गोठवलेल्या भाज्या (Frozen vegetables) साठवण्यासाठी व वाहतुकीसाठी कमाल तापमान किती असावे? (According to FSSAI standards, what is the required storage/transport temperature for frozen vegetables?)", options: ["-18°C किंवा त्यापेक्षा कमी (-18°C or below)", "0°C", "10°C", "25°C"], ans: 0 },
+                { q: "92. खालीलपैकी कोणती भाजी ब्लँचिंग न करता गोठवल्यास सर्वात लवकर खराब होते? (Which vegetable deteriorates fastest if frozen without blanching?)", options: ["हिरवे वाटाणे, फ्लॉवर आणि फरसबी (Green peas, cauliflower, and French beans)", "सुका मेवा (Dry nuts)", "साखर (Sugar)", "मीठ (Salt)"], ans: 0 },
+                { q: "93. गोठवलेल्या फळांमध्ये (उदा. आंबा पल्प, स्ट्रॉबेरी) गुणवत्ता तपासणीत कोणता रासायनिक घटक तपासला जातो? (Which chemical parameter is commonly checked in frozen fruit pulp/samples alongside physical quality?)", options: ["TSS (°Brix), pH आणि टायट्रेबल ॲसिडिटी (TSS °Brix, pH, and titrable acidity)", "फक्त मिठाचे प्रमाण (Only salt content)", "तेलाचे प्रमाण (Oil content)", "राख (Ash only)"], ans: 0 },
+                { q: "94. कोणत्या कारणामुळे गोठवलेल्या भाज्यांमध्ये 'ऑफ-फ्लेव्हर' (Off-flavor / विचित्र चव) येतो? (What causes off-flavor development in frozen vegetables?)", options: ["अपुरे ब्लँचिंग (सक्रिय पेरॉक्सिडेज/लिपॉक्सिजेनेज एन्झाईम्स) आणि खराब पॅकेजिंग (Inadequate blanching leaving active enzymes and poor packaging)", "योग्य ब्लँचिंग (Proper blanching)", "-20°C तापमान (-20°C temperature)", "IQF तंत्रज्ञान (IQF technology)"], ans: 0 },
+                { q: "95. पेरॉक्सिडेज चाचणीचा रिझल्ट 'निगेटिव्ह' (Negative - रंग न बदलणे) येणे म्हणजे काय? (What does a 'Negative' Peroxidase test result signify?)", options: ["ब्लँचिंग यशस्वी व परिपूर्ण झाले आहे (Blanching is successful and adequate)", "भाजी कच्ची आहे (Vegetable is raw)", "भाजी सडलेली आहे (Vegetable is rotten)", "चाचणी चुकली आहे (Test failed)"], ans: 0 },
+                { q: "96. पेरॉक्सिडेज चाचणीचा रिझल्ट 'पॉझिटिव्ह' (Positive - लालसर तपकिरी रंग येणे) आल्यास उत्पादनावर काय परिणाम होतो? (What happens if a market sample gives a 'Positive' Peroxidase test?)", options: ["नमुना अपुरे ब्लँचिंग झाल्याचे सिद्ध होते व त्याची शेल्फ लाईफ कमी असते (Indicates under-blanching, leading to rapid quality deterioration and shorter shelf life)", "नमुना सर्वोत्तम दर्जाचा ठरतो (Sample is graded best)", "रंग हिरवा राहतो (Color stays bright green forever)", "काहीच परिणाम होत नाही (No impact)"], ans: 0 },
+                { q: "97. लिपॉक्सिजेनेज (Lipoxygenase) हा एन्झाईम गोठवलेल्या भाज्यांमध्ये कोणता दोष निर्माण करतो? (Which defect is caused by active Lipoxygenase enzyme in unblanched frozen vegetables?)", options: ["गवतासारखा खवट वास आणि रंगाचा ऱ्हास (Grassy/rancid off-odors and pigment bleaching)", "गोडवा वाढणे (Increased sweetness)", "कडकपणा वाढणे (Increased crispness)", "वजन वाढणे (Weight gain)"], ans: 0 },
+                { q: "98. रेकॉर्ड शीटमध्ये 'Remark / Status' रकान्यात तपासणीनंतर काय लिहिले जाते? (What is written in the 'Remarks / Status' column of the record sheet after evaluating all parameters?)", options: ["नमुना मानकांनुसार पास (Accepted / Pass) की नापास (Rejected / Fail) ते कारणांसह लिहिले जाते (Accepted/Pass or Rejected/Fail along with specific observations)", "फक्त स्वाक्षरी (Only signature)", "फक्त तारीख (Only date)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "99. पॅकेजिंग सील तपासण्यासाठी (Seal integrity test) कोणती सोपी पद्धत वापरता येते? (Which simple method can check pouch seal integrity in frozen samples?)", options: ["पॅकेटवर हलका दाब देऊन हवा गळती (Air leakage) होते का ते पाहणे किंवा व्हॅक्यूम लीक टेस्टर वापरणे (Gently pressing the pouch for air leaks or using a vacuum leak tester)", "पॅकेट जाळून पाहणे (Burning the pouch)", "पॅकेट फाडून पाहणे (Tearing the pouch)", "काहीही नाही (Nothing)"], ans: 0 },
+                { q: "100. या पाठाचा (Chapter 15) मुख्य उद्देश कोणता आहे? (What is the core objective of Chapter 15?)", options: ["गोठवलेल्या फळे व भाज्यांच्या बाजार नमुन्यांचे भौतिक निकष तपासणे, रेकॉर्ड शीट भरणे आणि पेरॉक्सिडेज ब्लँचिंग चाचणी करणे (Checking physical quality parameters of frozen market samples, recording data, and testing peroxidase activity)", "लोणचे बनवणे (Making pickles)", "वाईन तयार करणे (Making wine)", "सिंथेटिक व्हिनेगर बनवणे (Making synthetic vinegar)"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+            
