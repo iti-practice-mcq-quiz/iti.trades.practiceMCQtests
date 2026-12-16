@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 5 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 5</h1>
+        <p>Facial Treatments for Common Skin Problems &amp; Skin Structure</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh5Sets = {
+            "Set 1: Skin Structure & Functions (1-10)": [
+                { q: "मानवी शरीराचा सर्वात मोठा अवयव कोणता आहे? / Which is the largest organ of the human body?", options: ["त्वचा / Skin", "हृदय / Heart", "यकृत / Liver", "फुफ्फुस / Lungs"], ans: 0 },
+                { q: "त्वचेचे मुख्य तीन थर (Layers) बाहेरून आत कोणते आहेत? / What are the three main layers of the skin from outermost to innermost?", options: ["एपिडर्मिस, डर्मिस आणि सबक्युटॅनियस (हायपोडर्मिस) / Epidermis, Dermis, and Subcutaneous (Hypodermis)", "क्युटिकल, कॉर्टेक्स आणि मेड्युला / Cuticle, Cortex, and Medulla", "मॅट्रिक्स, ल्युन्युला आणि नेल बेड / Matrix, Lunula, and Nail Bed", "अ‍ॅनाजेन, कॅटाजेन आणि टेलोजेन / Anagen, Catagen, and Telogen"], ans: 0 },
+                { q: "त्वचेच्या सर्वात बाहेरील संरक्षक थराला काय म्हणतात? / What is the outermost protective layer of the skin called?", options: ["एपिडर्मिस / Epidermis", "डर्मिस / Dermis", "सबक्युटिस / Subcutis", "मसल लेयर / Muscle layer"], ans: 0 },
+                { q: "त्वचेच्या कोणत्या थरामध्ये रक्तवाहिन्या, घाम ग्रंथी, तेल ग्रंथी आणि केसांची मुळे असतात? / Which layer of the skin contains blood vessels, sweat glands, sebaceous glands, and hair follicles?", options: ["डर्मिस (खरी त्वचा) / Dermis (True Skin)", "स्ट्रॅटम कॉर्नियम / Stratum Corneum", "नेल प्लेट / Nail Plate", "फक्त बाह्य थर / Outer dead layer only"], ans: 0 },
+                { q: "त्वचेला नैसर्गिक रंग देणारे रंगद्रव्य (Pigment) कोणते आहे? / What pigment gives skin and hair their natural color and protects against UV rays?", options: ["मेलेनिन / Melanin", "केराटिन / Keratin", "कोलेजन / Collagen", "सेबम / Sebum"], ans: 0 },
+                { q: "त्वचेला लवचिकता आणि घट्टपणा देणारी दोन मुख्य प्रथिने कोणती आहेत? / Which two proteins in the dermis give skin its strength, firmness, and elasticity?", options: ["कोलेजन आणि इलास्टिन / Collagen and Elastin", "मेलेनिन आणि हिमोग्लोबिन / Melanin and Hemoglobin", "केराटिन आणि कॅल्शियम / Keratin and Calcium", "स्टार्च आणि शुगर / Starch and Sugar"], ans: 0 },
+                { q: "तेल ग्रंथींमधून (Sebaceous Glands) स्रवणाऱ्या नैसर्गिक तेलाला काय म्हणतात? / What is the natural oily substance secreted by the sebaceous glands called?", options: ["सेबम / Sebum", "घाम / Sweat", "अश्रू / Tears", "लिम्फ / Lymph"], ans: 0 },
+                { q: "एपिडर्मिसच्या सर्वात वरच्या मृत पेशींच्या थराला काय म्हणतात? / What is the outermost dead-cell layer of the epidermis called?", options: ["स्ट्रॅटम कॉर्नियम (हॉर्नी लेयर) / Stratum Corneum (Horny Layer)", "स्ट्रॅटम जर्मिनेटिव्हम / Stratum Germinativum", "सबक्युटिस / Subcutis", "डर्मल पॅपिला / Dermal Papilla"], ans: 0 },
+                { q: "निरोगी त्वचेचा नैसर्गिक सामू (Normal Skin pH) साधारण किती असतो? / What is the approximate natural pH level of healthy human skin (Acid Mantle)?", options: ["४.५ ते ५.५ (किंचित आम्लधर्मी) / 4.5 to 5.5 (Slightly acidic)", "१२.० (तीव्र अल्कधर्मी) / 12.0 (Strongly alkaline)", "१.० (तीव्र आम्ल) / 1.0 (Strong acid)", "१०.० / 10.0"], ans: 0 },
+                { q: "त्वचेचे मुख्य कार्य कोणते आहे? / Which of the following is a primary function of the skin?", options: ["संरक्षण, शरीराचे तापमान नियंत्रण, संवेदना आणि उत्सर्जन / Protection, temperature regulation, sensation, and excretion", "फक्त अन्न पचवणे / Only digesting food", "रक्त पंप करणे / Pumping blood", "श्वास घेणे / Breathing oxygen"], ans: 0 }
+            ],
+                        "Set 2: Skin Types & Common Skin Problems (11-20)": [
+                { q: "मुख्य चार प्रकारच्या त्वचेमध्ये (Skin Types) कोणकोणत्या त्वचेचा समावेश होतो? / What are the four basic skin types?", options: ["सामान्य (Normal), कोरडी (Dry), तेलकट (Oily) आणि मिश्र (Combination)", "काळी, गोरी, लाल आणि पिवळी / Black, White, Red, and Yellow", "पातळ, जाड, लांब आणि आखूड / Thin, Thick, Long, and Short", "फक्त तेलकट आणि कोरडी / Only Oily and Dry"], ans: 0 },
+                { q: "कोणत्या त्वचेमध्ये टी-झोन (कपाळ, नाक, हनुवटी) तेलकट आणि गाल कोरडे किंवा सामान्य असतात? / Which skin type has an oily T-zone (forehead, nose, chin) and dry or normal cheeks?", options: ["मिश्र त्वचा / Combination Skin", "कोरडी त्वचा / Dry Skin", "सामान्य त्वचा / Normal Skin", "वृद्ध त्वचा / Mature Skin"], ans: 0 },
+                { q: "कोणत्या त्वचेमध्ये सेबमचे प्रमाण जास्त असते आणि छिद्रे मोठी व चमकदार दिसतात? / Which skin type produces excess sebum, appearing shiny with enlarged pores?", options: ["तेलकट त्वचा / Oily Skin", "कोरडी त्वचा / Dry Skin", "संवेदनशील त्वचा / Sensitive Skin", "सामान्य त्वचा / Normal Skin"], ans: 0 },
+                { q: "त्वचेमध्ये पाण्याची कमतरता (Lack of water) असण्याच्या स्थितीला काय म्हणतात? / What is skin lacking water/moisture called?", options: ["डिहायड्रेटेड त्वचा / Dehydrated Skin", "अ‍ॅक्ने त्वचा / Acne skin", "पिग्मेंटेड त्वचा / Pigmented skin", "वृद्ध त्वचा / Mature skin"], ans: 0 },
+                { q: "उघड्या छिद्रांमध्ये सेबम आणि मृत पेशी अडकून ऑक्सिडेशनमुळे काळ्या पडलेल्या बिंदूंना काय म्हणतात? / Open comedones where trapped sebum oxidizes and turns dark at the surface are called?", options: ["ब्लॅकहेड्स (ओपन कॉमेडोन्स) / Blackheads (Open Comedones)", "व्हाईटहेड्स / Whiteheads", "मिलिया / Milia", "फ्रेकल्स / Freckles"], ans: 0 },
+                { q: "बंद छिद्रांखाली जमा झालेल्या पांढऱ्या रंगाच्या लहान गाठींना काय म्हणतात? / Closed comedones trapped beneath the skin surface as small white bumps are called?", options: ["व्हाईटहेड्स (क्लोज्ड कॉमेडोन्स) / Whiteheads (Closed Comedones)", "ब्लॅकहेड्स / Blackheads", "मोल / Mole", "स्कार / Scar"], ans: 0 },
+                { q: "मेलेनिनचे प्रमाण जास्त झाल्यामुळे त्वचेवर पडणाऱ्या गडद डागांना काय म्हणतात? / Darkened patches on the skin caused by excess melanin production are called?", options: ["हायपरपिग्मेंटेशन / मेलाझ्मा (Hyperpigmentation / Melasma)", "ल्युकोडर्मा / Leukoderma", "अ‍ॅक्ने / Acne", "मिलिया / Milia"], ans: 0 },
+                { q: "कोणत्या त्वचेवर उत्पादने लावल्यास लगेच लालसरपणा, खाज किंवा जळजळ होते? / Which skin condition reacts easily with redness, itching, or irritation to products and weather changes?", options: ["संवेदनशील त्वचा / Sensitive Skin", "जाड तेलकट त्वचा / Thick oily skin", "सामान्य त्वचा / Normal skin", "निरोगी त्वचा / Resilient skin"], ans: 0 },
+                { q: "वृद्धत्व किंवा सूर्यप्रकाशामुळे कोलेजन कमी होऊन त्वचेवर पडणाऱ्या रेषांना काय म्हणतात? / Lines and creases formed due to aging, sun damage, and loss of collagen/elastin are called?", options: ["सुरकुत्या आणि फाईन लाईन्स / Wrinkles and Fine Lines", "ब्लॅकहेड्स / Blackheads", "मिलिया / Milia", "रोझेशिया / Rosacea"], ans: 0 },
+                { q: "डोळ्यांखालील त्वचा पातळ असल्यामुळे किंवा थकवा/रक्ताभिसरण कमी झाल्यामुळे दिसणाऱ्या समस्येला काय म्हणतात? / Dark discoloration beneath the lower eyelids caused by fatigue, thin skin, or poor circulation is called?", options: ["डार्क सर्कल्स / Dark Circles", "ब्लॅकहेड्स / Blackheads", "कॉमेडोन्स / Comedones", "फ्रेकल्स / Freckles"], ans: 0 }
+            ],
+            "Set 3: Facial Equipment, Materials & Tools (21-30)": [
+                { q: "त्वचेचे छिद्र (Pores) उघडण्यासाठी आणि ब्लॅकहेड्स मऊ करण्यासाठी कोणते फेशियल उपकरण वापरतात? / Which facial equipment produces warm vapor to open pores and soften comedones?", options: ["फेशियल स्टीमर (ओझोन स्टीमर) / Facial Steamer (Ozone Steamer)", "हेअर स्ट्रेटनर / Hair Straightener", "वॅक्स हीटर / Wax Heater", "नेल ड्रायर / Nail Dryer"], ans: 0 },
+                { q: "त्वचेचे बारकाईने निरीक्षण (Skin Analysis) करण्यासाठी कोणते भिंगाचे उपकरण वापरतात? / Which magnifying device with cool light is used to closely examine skin conditions and pores?", options: ["मॅग्निफाईंग लॅम्प / Magnifying Lamp (Mag Lamp)", "टेबल फॅन / Table Fan", "टॉर्च / Pocket Torch", "हेअर ड्रायर / Hair Dryer"], ans: 0 },
+                { q: "ओझोन स्टीमरमधील 'Ozone (UV)' स्विच चालू केल्यास काय फायदा होतो? / What is the benefit of turning on the Ozone function in a facial steamer?", options: ["वाफेला जंतुनाशक गुणधर्म मिळतात जे तेलकट व अ‍ॅक्ने त्वचेसाठी उपयुक्त असतात / Adds germicidal properties to steam, beneficial for oily and acne-prone skin", "वाफ बर्फासारखी थंड होते / Makes steam freezing cold", "त्वचा काळी होते / Darkens skin", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "ब्लॅकहेड्स आणि व्हाईटहेड्स सुरक्षितपणे काढण्यासाठी कोणते धातूचे साधन वापरतात? / Which sterilized metal tool is used to gently extract blackheads and whiteheads?", options: ["कॉमेडोन एक्स्ट्रॅक्टर (ब्लॅकहेड रिमूव्हर) / Comedone Extractor (Blackhead Remover)", "क्युटिकल निपर / Cuticle Nipper", "नेल कटर / Nail Cutter", "कात्री / Hair Scissors"], ans: 0 },
+                { q: "चेहऱ्यावर फेस पॅक किंवा मास्क एकसमान लावण्यासाठी कोणते साधन वापरतात? / Which tool is used to apply face masks evenly onto the client's face?", options: ["मऊ फ्लॅट फेस पॅक ब्रश / Soft flat face mask brush", "दात घासण्याचा ब्रश / Hard toothbrush", "कंगवा / Comb", "प्युमिस स्टोन / Pumice stone"], ans: 0 },
+                { q: "फेशियल क्रीम किंवा पॅक डब्यातून बाहेर काढण्यासाठी कोणते साधन वापरणे आवश्यक आहे? / Which tool must be used to scoop facial creams and masks from jars hygienically?", options: ["स्वच्छ स्पॅच्युला / Clean Spatula", "उघडी बोटे / Bare fingers", "नेल फाईल / Nail file", "पिन / Hair pin"], ans: 0 },
+                { q: "चेहऱ्यावरील क्लेंजर, स्क्रब आणि मास्क पुसून काढण्यासाठी काय वापरतात? / What is used with lukewarm water to gently wipe off cleanser, scrub, and mask from the face?", options: ["स्वच्छ मऊ फेशियल स्पंज किंवा ओले कॉटन पॅड / Clean soft facial sponges or damp cotton pads", "खरबरीत टॉवेल / Rough scrubber", "वर्तमानपत्र / Newspaper", "कोरडा ब्रश / Dry brush"], ans: 0 },
+                { q: "'High Frequency' फेशियल उपकरणाचा मुख्य उपयोग काय आहे? / What is the primary use of a High Frequency facial machine?", options: ["जंतुनाशक परिणाम देणे, मुरुमे बरे करणे आणि रक्ताभिसरण वाढवणे / Germicidal action to heal acne and stimulate blood circulation", "केस कापणे / Cutting hair", "नखे रंगवणे / Painting nails", "वॅक्स गरम करणे / Heating wax"], ans: 0 },
+                { q: "त्वचेतील खोलवरचे छिद्र स्वच्छ करण्यासाठी कोणते इलेक्ट्रिक ब्रश उपकरण वापरतात? / Which device uses rotating soft brushes to deeply cleanse and exfoliate the skin?", options: ["रोटरी ब्रश मशिन (Frimator) / Rotary Brush Machine (Frimator)", "कर्लिंग रॉड / Curling rod", "ट्रिमर / Hair trimmer", "ऑटोक्लेव्ह / Autoclave"], ans: 0 },
+                { q: "वुड्स लॅम्प (Wood's Lamp) कशासाठी वापरला जातो? / What is a Wood's Lamp used for in skin analysis?", options: ["अतिनील किरणांच्या मदतीने त्वचेच्या आतील समस्या, पिग्मेंटेशन आणि कोरडेपणा तपासण्यासाठी / Using filtered UV light to identify underlying skin conditions and dehydration", "चेहरा गरम करण्यासाठी / Heating the face", "नेलपॉलिश सुकवण्यासाठी / Drying nail polish", "केस सुकवण्यासाठी / Drying hair"], ans: 0 }
+            ],
+                        "Set 4: Skin Analysis, Record Card & Client Comfort/Modesty (31-40)": [
+                { q: "फेशियल सुरू करण्यापूर्वी त्वचेचे विश्लेषण (Skin Analysis) का केले जाते? / Why is skin analysis performed before choosing facial products?", options: ["त्वचेचा प्रकार, समस्या आणि कंट्रा-इंडिकेशन्स ओळखून योग्य उत्पादने निवडण्यासाठी / To identify skin type, conditions, and contraindications so suitable products are selected", "फक्त वेळ घालवण्यासाठी / Only to pass time", "महागडे बिल बनवण्यासाठी / To overcharge", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "ग्राहकाच्या रेकॉर्ड कार्डमध्ये कोणती माहिती भरणे आवश्यक आहे? / What information must be filled in the facial client record card?", options: ["वैयक्तिक तपशील, वैद्यकीय इतिहास/ॲलर्जी, त्वचा विश्लेषण, वापरलेली उत्पादने व ग्राहकाची स्वाक्षरी / Personal details, medical history/allergies, skin analysis, products used, and client signature", "फक्त ग्राहकाचे वजन / Only client's weight", "आवडता चित्रपट / Favorite movie", "काहीही लिहू नये / Leave blank"], ans: 0 },
+                { q: "फेशियल दरम्यान 'Client Comfort and Modesty' राखणे का महत्त्वाचे आहे? / Why is maintaining client comfort and modesty essential during a facial?", options: ["ग्राहकाला सुरक्षित, सन्माननीय आणि पूर्णपणे रिलॅक्स वाटण्यासाठी / To ensure the client feels safe, respected, covered properly, and completely relaxed", "खोली थंड करण्यासाठी / To cool the room", "वेळ वाचवण्यासाठी / To save time", "काहीही महत्त्व नाही / No importance"], ans: 0 },
+                { q: "ग्राहकाची शालीनता (Modesty) आणि कपड्यांचे संरक्षण कसे राखले जाते? / How are client modesty and clothing protection maintained during facial preparation?", options: ["ग्राहकाला खाजगी जागेत फेशियल गाऊन बदलण्यास देऊन आणि शरीरावर स्वच्छ टॉवेल/ब्लँकेट व्यवस्थित पांघरून / Providing privacy to change into a facial gown and draping cleanly with towels/blanket", "दरवाजा उघडा ठेवून / Leaving the door wide open", "कपड्यांवरच क्रीम लावून / Applying cream over street clothes", "काहीही न पांघरता / Leaving uncovered"], ans: 0 },
+                { q: "फेशियल करताना ग्राहकाचे केस चेहऱ्यावर येऊ नयेत म्हणून काय बांधतात? / What is placed around the client's hairline to protect hair from facial products?", options: ["स्वच्छ हेडबँड किंवा डिस्पोजेबल हेअर कॅप / Clean headband or disposable hair cap", "दोरी / Rope", "रबर बँड घट्ट बांधून / Tight rubber band", "काहीही बांधू नये / Nothing"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या स्थितीत (Contraindication) फेशियल करणे टाळावे? / Which of the following is a contraindication where a facial should NOT be performed?", options: ["सक्रिय हर्पीस (Cold Sores), तीव्र बुरशीजन्य/जिवाणू संसर्ग, उघडी जखम किंवा नुकतेच झालेले सनबर्न / Active herpes simplex, contagious skin infection, open cuts, or severe sunburn", "सामान्य कोरडी त्वचा / Normal dry skin", "सौम्य ब्लॅकहेड्स / Mild blackheads", "थकलेली त्वचा / Dull tired skin"], ans: 0 },
+                { q: "फेशियल बेडवर ग्राहकाच्या गुडघ्यांखाली उशी ठेवण्याचा काय फायदा होतो? / Why is placing a pillow under the client's knees on the facial bed helpful?", options: ["पाठीच्या खालच्या भागावरील ताण कमी होऊन ग्राहकाला अधिक आराम मिळतो / Relieves strain on the lower back and enhances client comfort", "पाय उंच दिसतात / Feet look taller", "झोप उडते / Keeps client awake", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "फेशियल सुरू करण्यापूर्वी ग्राहकाचे दागिने का काढून ठेवावेत? / Why should the client remove jewelry before a facial?", options: ["दागिने उत्पादनांमुळे खराब होऊ नयेत आणि मसाज करताना अडथळा किंवा इजा होऊ नये म्हणून / To prevent product tarnishing and avoid obstruction or injury during massage", "दागिने मोजण्यासाठी / To count jewelry", "वेळ घालवण्यासाठी / To pass time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "फेशियल ट्रॉलीवर उत्पादने आणि साधने कशी मांडावीत? / How should the facial trolley be prepared before starting?", options: ["सॅनिटाईझ केलेल्या ट्रॉलीवर उपचाराच्या क्रमानुसार व्यवस्थित मांडावीत / Sanitize trolley and arrange products in order of use", "सर्व बाटल्या एकत्र ढीग करून / Piled randomly", "वापरलेल्या स्पंजसोबत / Mixed with dirty sponges", "झाकणे उघडी ठेवून / With lids open"], ans: 0 },
+                { q: "डोळ्यांचे तेजस्वी प्रकाशापासून संरक्षण करण्यासाठी डोळ्यांवर काय ठेवतात? / What is placed over the client's closed eyes to protect them from bright light?", options: ["गुलाबपाणी किंवा थंड पाण्यात भिजवलेले ओले कॉटन पॅड / Damp cotton pads soaked in rose water or cool water", "गरम टॉवेल / Hot towel", "स्क्रब / Facial scrub", "कोरडा कागद / Dry paper"], ans: 0 }
+            ],
+            "Set 5: Cleansing & Exfoliating the Skin (41-50)": [
+                { q: "फेशियलची पहिली प्रत्यक्ष कृती कोणती असते? / What is the very first hands-on step of a facial treatment?", options: ["क्लेंजिंग (डोळे व ओठांचा मेकअप काढून संपूर्ण चेहरा व मान स्वच्छ करणे) / Cleansing (removing eye/lip makeup and cleansing the face and neck)", "फेस मास्क लावणे / Applying face mask", "सनस्क्रीन लावणे / Applying sunscreen", "ब्लॅकहेड्स काढणे / Extracting blackheads"], ans: 0 },
+                { q: "डोळ्यांचा मेकअप काढण्यासाठी कोणती दिशा वापरतात? / In which direction should eye makeup be gently wiped off?", options: ["बाहेरच्या कोपऱ्यापासून आतील कोपऱ्याकडे / Gently from the outer corner inward toward the nose", "जोरात गोल गोल घासून / Rubbing harshly in circles", "खालून वर जोरात ओढून / Pulling harshly upward", "कोणत्याही दिशेने / Any direction"], ans: 0 },
+                { q: "कोरड्या त्वचेसाठी (Dry Skin) कोणत्या प्रकारचा क्लेंजर निवडणे योग्य असते? / Which type of cleanser is best suited for dry skin?", options: ["क्रीम किंवा मिल्क आधारित हायड्रेटिंग क्लेंजर / Cream or milk-based hydrating cleanser", "तीव्र अल्कोहोल असलेला जेल / Harsh alcohol gel", "कपडे धुण्याचा साबण / Laundry soap", "ब्लीच / Bleach"], ans: 0 },
+                { q: "तेलकट आणि मुरुमे असलेल्या त्वचेसाठी कोणता क्लेंजर योग्य ठरतो? / Which type of cleanser is ideal for oily and acne-prone skin?", options: ["जेल किंवा फोमिंग ऑईल-फ्री क्लेंजर / Gel or foaming oil-free cleanser", "अतिशय जड तेलकट क्रीम / Heavy greasy cream", "खोबरेल तेल / Heavy coconut oil", "लोणी / Butter"], ans: 0 },
+                { q: "'Exfoliation' (एक्सफोलिएशन) म्हणजे काय? / What is skin exfoliation?", options: ["त्वचेच्या वरच्या थरावरील मृत पेशी काढून त्वचा स्वच्छ व मऊ करण्याची प्रक्रिया / The process of removing dead skin cells from the outer layer of the skin", "त्वचेला रंग लावणे / Coloring the skin", "केस कापणे / Cutting hair", "मेकअप लावणे / Applying makeup"], ans: 0 },
+                { q: "एक्सफोलिएशनचे मुख्य दोन प्रकार कोणते आहेत? / What are the two main types of exfoliants used in facials?", options: ["मेकॅनिकल/फिजिकल स्क्रब आणि केमिकल/एंझाइम एक्सफोलिएंट्स / Mechanical/Physical scrubs and Chemical/Enzyme exfoliants", "गरम आणि थंड पाणी / Hot and cold water", "साबण आणि तेल / Soap and oil", "कात्री आणि कंगवा / Scissors and comb"], ans: 0 },
+                { q: "फेशियल स्क्रब वापरताना कोणती काळजी घेणे अत्यावश्यक आहे? / What precaution must be taken while applying a granular facial scrub?", options: ["डोळ्यांभोवतीची नाजूक त्वचा टाळावी आणि अतिशय हलक्या बोटांनी मसाज करावा / Avoid the delicate eye area and massage very gently without harsh scrubbing", "जोरात घासून त्वचा लाल करावी / Scrub aggressively until skin turns raw", "पापण्यांवर स्क्रब लावावे / Apply scrub on eyelids", "मुरुमांवर जोरात स्क्रब घासावे / Scrub harshly over inflamed pustules"], ans: 0 },
+                { q: "सक्रिय मुरुमे किंवा अत्यंत संवेदनशील त्वचेवर कोणत्या प्रकारचा एक्सफोलिएंट वापरणे सुरक्षित असते? / Which type of exfoliant is safer for inflamed acne or very sensitive skin?", options: ["कण नसलेला सौम्य एंझाइम एक्सफोलिएंट / Gentle non-abrasive enzyme exfoliant", "जाड अक्रोडाच्या सालीचा स्क्रब / Coarse walnut shell scrub", "मीठ आणि लिंबू / Coarse salt and lemon", "प्युमिस स्टोन / Pumice stone"], ans: 0 },
+                { q: "एक्सफोलिएशन केल्यानंतर त्वचेवर कोणता सकारात्मक परिणाम दिसतो? / What is a key benefit of proper skin exfoliation?", options: ["त्वचा चमकदार दिसते, बंद छिद्रे मोकळी होतात आणि पुढील उत्पादने चांगली शोषली जातात / Brightens dull skin, unclogs pores, and improves product absorption", "त्वचा काळी पडते / Darkens skin", "सुरकुत्या वाढतात / Increases wrinkles", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "स्टीमर (Steamer) चेहऱ्यापासून साधारण किती अंतरावर ठेवावा? / At what safe distance should the facial steamer nozzle be positioned from the client's face?", options: ["सुमारे १५ ते १८ इंच (३५–४५ सेमी) अंतरावर / About 15 to 18 inches (35–45 cm) away", "चेहऱ्याला चिकटवून / Touching the face", "१ इंच अंतरावर / 1 inch away", "१० फूट अंतरावर / 10 feet away"], ans: 0 }
+            ],
+                        "Set 6: Facial Massage Movements & Pressure (51-60)": [
+                { q: "फेशियल मसाज करण्याचे मुख्य फायदे कोणते आहेत? / What are the main benefits of facial massage?", options: ["रक्ताभिसरण व लसिका प्रवाह सुधारणे, स्नायूंना आराम देणे आणि त्वचेला तजेला देणे / Improves blood and lymph circulation, relaxes facial muscles, and revitalizes skin", "त्वचा ओढून सैल करणे / Loosening skin", "मुरुमे वाढवणे / Increasing acne", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "फेशियल मसाजच्या हालचाली नेहमी कोणत्या दिशेने कराव्यात? / In which direction should facial massage movements generally be performed?", options: ["खालून वरच्या दिशेने आणि आतून बाहेरील दिशेने (Upward and Outward) / Upward and outward (against gravity, following muscle fibers)", "वरून खाली जोरात ओढून / Pulling downward", "फक्त एकाच जागी दाबून / Pressing in one spot only", "कोणत्याही दिशेने / Any random direction"], ans: 0 },
+                { q: "फेशियल मसाजमध्ये दाब (Pressure) कसा असावा? / How should massage pressure be applied during a facial?", options: ["ग्राहकाच्या त्वचेच्या प्रकारानुसार आणि आरामानुसार नियंत्रित (हाडांच्या भागावर सौम्य आणि स्नायूंवर मध्यम) / Controlled according to client skin and comfort—light over bony areas and moderate over muscles", "सर्वत्र अतिशय जोरात / Extremely hard everywhere", "वेदना होतील इतका दाब / Painful pressure", "काहीही स्पर्श न करता / No contact at all"], ans: 0 },
+                { q: "बोटांच्या टोकांनी कपाळ आणि गालावर हलक्या हाताने वाजवण्याच्या हालचालीला काय म्हणतात? / What is the light tapping movement with fingertips (like playing a piano) called?", options: ["टॅपोटमेंट / Tapotement", "पेट्रिसेज / Petrissage", "फ्रिक्शन / Friction", "इरेझिंग / Erasing"], ans: 0 },
+                { q: "कपाळावरील आडव्या रेषा कमी करण्यासाठी एका हाताने धरून दुसऱ्या हाताने हळुवार चोळण्याच्या हालचालीला काय म्हणतात? / Which facial massage movement gently smoothes across forehead lines using alternating fingers?", options: ["क्रिस-क्रॉस / सिझरिंग / Criss-cross / Scissoring", "पिंचिंग / Pinching", "स्लॅपिंग / Slapping", "पुलिंग / Pulling"], ans: 0 },
+                { q: "तेलकट आणि सक्रिय मुरुमे असलेल्या त्वचेवर जास्त वेळ फेशियल मसाज का करू नये? / Why should prolonged stimulating massage be avoided on active, inflamed acne skin?", options: ["तेल ग्रंथी अधिक उत्तेजित होऊन सेबम वाढू शकते आणि संसर्ग पसरू शकतो / It overstimulates sebaceous glands and can spread bacteria/inflammation", "त्वचा कोरडी पडते / Skin becomes dry", "मुरुमे लगेच गायब होतात / Acne vanishes instantly", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "डोळ्यांभोवती मसाज करताना कोणते बोट वापरणे सर्वात सुरक्षित असते? / Which finger is best used for gentle massage around the delicate eye area because it applies the lightest pressure?", options: ["अनामिका बोट (Ring Finger) / Ring finger", "अंगठा / Thumb", "तर्जनी / Index finger", "तळहात / Whole palm"], ans: 0 },
+                { q: "मसाज दरम्यान ब्युटिशियनचे हात चेहऱ्यावरून वारंवार उचलून संपर्क का तोडू नये? / Why should the therapist maintain continuous contact during a facial massage?", options: ["सलग प्रवाहामुळे ग्राहकाला अधिक आराम मिळतो आणि लय टिकून राहते / Continuous contact maintains rhythm and provides deeper relaxation for the client", "क्रीम वाया जाते म्हणून / To save cream", "हात थकतात म्हणून / Because hands get tired", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "कोरड्या आणि वृद्ध त्वचेसाठी कोणते मसाज माध्यम सर्वात योग्य आहे? / Which massage medium is most suitable for dry and mature skin?", options: ["पौष्टिक मसाज क्रीम किंवा फेशियल ऑईल / Rich nourishing massage cream or facial oil", "पावडर / Talcum powder", "अ‍ॅस्ट्रिंजंट / Strong astringent", "साबण / Soap"], ans: 0 },
+                { q: "फेशियल मसाज पूर्ण झाल्यावर मास्क लावण्यापूर्वी चेहऱ्यावरील अतिरिक्त मसाज क्रीम कशी काढावी? / How should excess massage cream be removed before applying a face mask?", options: ["कोमट पाण्यात भिजवलेल्या स्वच्छ स्पंजने किंवा ओल्या टॉवेलने हळुवार पुसून / Gently wipe off using clean sponges dampened with lukewarm water or a warm damp towel", "क्रीम तशीच ठेवून जाड मास्क लावावा / Apply mask over thick grease", "कोरड्या कागदाने जोरात घासावे / Rub harshly with dry paper", "रिमूव्हरने पुसावे / Wipe with acetone"], ans: 0 }
+            ],
+            "Set 7: Face Mask Application & Removal (61-70)": [
+                { q: "फेस मास्क / पॅक लावण्याचे मुख्य फायदे कोणते आहेत? / What are the primary benefits of applying a face mask at the end of a facial?", options: ["त्वचेला घट्टपणा देणे, उघडलेली छिद्रे बंद करणे, पोषण देणे आणि अतिरिक्त तेल शोषणे / Tightening skin, refining open pores, nourishing, and absorbing excess oil", "त्वचा खरबरीत करणे / Making skin rough", "केस वाढवणे / Growing facial hair", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "तेलकट आणि मुरुमे असलेल्या त्वचेसाठी कोणता फेस मास्क सर्वात उपयुक्त असतो? / Which type of face mask is best for oily and congested skin?", options: ["क्ले किंवा मड मास्क (जसे की मुल्तानी माती, काओलिन) / Clay or Mud mask (e.g., Kaolin, Bentonite, Fuller's earth)", "अतिशय तेलकट ऑईल मास्क / Heavy oil mask", "बटर मास्क / Heavy butter mask", "कोणताही मास्क चालतो / Any random mask"], ans: 0 },
+                { q: "कोरड्या आणि डिहायड्रेटेड त्वचेसाठी कोणता मास्क योग्य असतो? / Which type of mask is best suited for dry or dehydrated skin?", options: ["क्रीम मास्क, जेल मास्क किंवा हायड्रेटिंग शीट मास्क / Hydrating cream mask, gel mask, or moisturizing sheet mask", "तीव्र क्ले मास्क / Drying clay mask", "अल्कोहोल पॅक / Alcohol pack", "काहीही लावू नये / No mask"], ans: 0 },
+                { q: "फेस मास्क ब्रशने लावताना कोणता भाग टाळावा? / Which areas of the face must be avoided when applying a clay or cream face mask?", options: ["डोळ्यांभोवतीची नाजूक त्वचा, भुवया आणि ओठ / Delicate eye area, eyebrows, and lips", "गाल आणि कपाळ / Cheeks and forehead", "नाक आणि हनुवटी / Nose and chin", "मान / Neck"], ans: 0 },
+                { q: "फेस मास्क चेहऱ्यावर लावण्याची योग्य दिशा कोणती आहे? / In what order/direction is a face mask typically applied with a brush?", options: ["मानेपासून सुरू करून वरच्या व बाहेरील दिशेने एकसमान थरात / Starting from the neck and working upward and outward in smooth, even strokes", "कपाळापासून खाली ओढून / Pulling downward from forehead", "हाताने थापून / Slapping with bare hands", "फक्त नाकावर / Only on the nose"], ans: 0 },
+                { q: "फेस मास्क चेहऱ्यावर ठेवण्याचा सामान्य कालावधी किती असतो? / How long is a face mask typically left on the skin to work?", options: ["१० ते १५ मिनिटे (किंवा उत्पादकाच्या निर्देशानुसार) / 10 to 15 minutes (or as per manufacturer's instructions)", "२ तास / 2 hours", "१० सेकंद / 10 seconds", "रात्रभर (क्ले मास्क) / Overnight for clay mask"], ans: 0 },
+                { q: "क्ले मास्क पूर्णपणे कडक होऊन तडे जाईपर्यंत का सुकू देऊ नये? / Why should a clay mask not be allowed to over-dry and crack on the skin?", options: ["कारण तो त्वचेतील नैसर्गिक ओलावा शोषून घेतो आणि त्वचा खेचली जाऊन कोरडी पडते / Because it draws out essential moisture, causing tightness and dehydration", "रंग निघून जातो / Color fades", "मास्क जड होतो / Mask gets heavy", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "सुकलेला फेस मास्क चेहऱ्यावरून काढण्याची अचूक पद्धत कोणती आहे? / What is the correct method for removing a dried clay or cream face mask?", options: ["कोमट पाण्यात भिजवलेल्या स्पंजने किंवा ओल्या टॉवेलने मास्क आधी मऊ करावा आणि नंतर हळुवार पुसून काढावा / Soften the mask first with warm damp sponges/towel, then wipe off gently without dragging skin", "कोरडा मास्क नखाने खरडून काढावा / Scrape off dry mask with fingernails", "जोरात ओढून काढावा / Pull harshly", "फक्त कोरड्या कपड्याने पुसावे / Wipe with dry cloth"], ans: 0 },
+                { q: "पिल-ऑफ मास्क (Peel-off Mask) काढताना कोणती दिशा वापरतात? / In which direction is a rubberized or peel-off mask gently lifted off?", options: ["खालच्या कडेपासून (हनुवटीकडून) वरच्या दिशेने हळुवार उचलून / Gently lifting from the lower edge (chin/jawline) upward", "कपाळापासून खाली जोरात ओढून / Yanking downward from forehead", "भुवयांच्या केसांवरून ओढून / Pulling over eyebrow hair", "पाण्याने धुवून / Washing with cold water"], ans: 0 },
+                { q: "मास्क काढल्यानंतर चेहऱ्यावर कोणताही कण शिल्लक राहिला नाही याची खात्री का करावी? / Why must you check that all traces of mask are completely removed?", options: ["शिल्लक राहिलेला मास्क छिद्रे बंद करू शकतो किंवा त्वचा कोरडी व खाज सुटणारी बनवू शकतो / Residue can clog pores or cause dryness and skin irritation", "वेळ घालवण्यासाठी / To pass time", "स्पंज खराब होऊ नये म्हणून / To save sponges", "काहीही कारण नाही / No reason"], ans: 0 }
+            ],
+                        "Set 8: After-care Products & Home Care Advice (71-80)": [
+                { q: "फेस मास्क काढल्यानंतर त्वचेचे छिद्र बंद करण्यासाठी आणि सामू (pH) संतुलित करण्यासाठी कोणते उत्पादन लावतात? / Which product is applied after mask removal to restore skin pH and tone pores?", options: ["स्किन टोनर किंवा गुलाबपाणी / Skin toner or rose water", "स्क्रब / Facial scrub", "ब्लीच / Bleach", "क्लेंजिंग मिल्क / Cleansing milk"], ans: 0 },
+                { q: "फेशियलची शेवटची महत्त्वाची पायरी कोणती असते? / What is the final essential step at the end of a daytime facial treatment?", options: ["त्वचेच्या प्रकारानुसार मॉइश्चरायझर आणि सनस्क्रीन (SPF) लावणे / Applying a suitable moisturizer and broad-spectrum sunscreen (SPF)", "पुन्हा स्टीम देणे / Steaming again", "पुन्हा स्क्रब करणे / Scrubbing again", "काहीही न लावणे / Leaving skin bare"], ans: 0 },
+                { q: "फेशियलनंतर दिवसा बाहेर जाणाऱ्या ग्राहकाला सनस्क्रीन (Sunscreen SPF 30+) लावणे का अत्यंत गरजेचे आहे? / Why is applying sunscreen essential after a facial, especially during daytime?", options: ["एक्सफोलिएशनमुळे नवीन संवेदनशील त्वचा वर आलेली असते आणि सूर्यकिरणांमुळे टॅनिंग होऊ शकते / Freshly exfoliated skin is more sensitive to UV damage and tanning", "चेहरा पांढरा दिसण्यासाठी / Only to look white", "थंडी वाजू नये म्हणून / To avoid cold", "काहीही गरज नाही / Not needed"], ans: 0 },
+                { q: "फेशियलनंतर १२ ते २४ तास ग्राहकाला कोणती 'After-care Advice' द्यावी? / Which after-care advice should be given to a client for 12–24 hours after a facial?", options: ["जड मेकअप, तीव्र साबण, स्टीम/सौना, थेट ऊन आणि चेहऱ्याला वारंवार हात लावणे टाळावे / Avoid heavy makeup, harsh cleansers, steam, direct sun, and touching the face", "लगेच जड पार्टी मेकअप करावा / Apply heavy makeup immediately", "कडक उन्हात फिरावे / Sit in direct sun", "लगेच स्क्रब करावे / Scrub face right away"], ans: 0 },
+                { q: "घरच्या घरी दररोज त्वचेची काळजी घेण्याचा 'CTM' नियम म्हणजे काय? / What does the daily 'CTM' skincare routine stand for?", options: ["क्लेंजिंग (Cleansing), टोनिंग (Toning) आणि मॉइश्चरायझिंग (Moisturizing)", "कटिंग, ट्रिमिंग आणि मसाजिंग / Cutting, Trimming, and Massaging", "कलरिंग, टॅनिंग आणि मास्किंग / Coloring, Tanning, and Masking", "क्रीम, टॅल्क आणि मेकअप / Cream, Talc, and Makeup"], ans: 0 },
+                { q: "तेलकट त्वचेच्या ग्राहकाने कोणत्या प्रकारचे मॉइश्चरायझर वापरावे? / Which type of moisturizer should be recommended for oily or acne-prone skin?", options: ["वॉटर-बेस्ड, जेल किंवा नॉन-कॉमेडोजेनिक मॉइश्चरायझर / Water-based, gel, or non-comedogenic oil-free moisturizer", "अतिशय जड पेट्रोलियम जेली / Heavy petroleum jelly", "खोबरेल तेल / Heavy coconut oil", "लोणी / Butter"], ans: 0 },
+                { q: "निरोगी आणि चमकदार त्वचेसाठी ग्राहकाला जीवनशैलीबद्दल कोणता सल्ला द्यावा? / Which lifestyle advice supports healthy, glowing skin?", options: ["दररोज पुरेसे पाणी पिणे, फळे-भाज्या खाणे, पुरेशी झोप घेणे आणि सनस्क्रीन वापरणे / Drinking plenty of water, eating nutritious food, getting enough sleep, and wearing sunscreen", "रात्रभर जागरण करणे / Staying awake all night", "फक्त तळलेले पदार्थ खाणे / Eating only fried junk food", "मेकअप न काढता झोपणे / Sleeping with makeup on"], ans: 0 },
+                { q: "डोळ्यांभोवतीच्या नाजूक त्वचेसाठी कोणते विशेष उत्पादन सुचवले जाते? / Which product is specifically formulated for the delicate skin around the eyes?", options: ["अंडर-आय क्रीम किंवा जेल / Under-eye cream or hydrating eye gel", "फूट स्क्रब / Foot scrub", "हेअर जेल / Hair gel", "नेलपॉलिश / Nail polish"], ans: 0 },
+                { q: "सामान्यतः नियमित फेशियल किती दिवसांच्या अंतराने घेण्याचा सल्ला दिला जातो? / How often is a professional facial generally recommended for skin maintenance?", options: ["दर ३ ते ४ आठवड्यांनी (त्वचेच्या नैसर्गिक सेल टर्नओव्हर चक्रानुसार) / Every 3 to 4 weeks (aligned with natural cell renewal cycle)", "दररोज / Every single day", "२ वर्षांतून एकदा / Once every 2 years", "कधीच नाही / Never"], ans: 0 },
+                { q: "ग्राहकाला उत्पादन सुचवताना कोणती गोष्ट सर्वात महत्त्वाची असते? / What is most important when recommending home-care products to a client?", options: ["ग्राहकाच्या त्वचेचा प्रकार, समस्या आणि बजेटनुसार प्रामाणिक सल्ला देणे / Giving honest recommendations tailored to skin type, concerns, and budget", "सर्वात महागडे उत्पादन जबरदस्तीने विकणे / Forcing the most expensive product", "मुदतबाह्य उत्पादन देणे / Giving expired stock", "काहीही न विचारता देणे / Giving randomly"], ans: 0 }
+            ],
+            "Set 9: Workstation Cleaning & Post-Treatment Duties (81-90)": [
+                { q: "फेशियल उपचार पूर्ण झाल्यानंतर कार्यक्षेत्र (Workstation) कसे ठेवावे? / How should the workstation be left upon completion of a facial treatment?", options: ["स्वच्छ, निर्जंतुक केलेले आणि सर्व साहित्य नीटनेटके जागच्या जागी ठेवलेले / Clean, sanitized, and tidy with all items arranged neatly", "वापरलेल्या कापूस आणि स्पंजने भरलेले / Cluttered with used cotton and sponges", "क्रीमच्या बाटल्या उघड्या ठेवून / With cream jars left open", "ओले व अस्वच्छ / Wet and messy"], ans: 0 },
+                { q: "फेशियलमध्ये वापरलेले स्पंज उपचारानंतर कसे स्वच्छ करावेत? / How should reusable facial sponges be cleaned and sanitized after a facial?", options: ["गरम साबणाच्या पाण्याने स्वच्छ धुवून जंतुनाशक द्रावणात निर्जंतुक करावे व कोरडे करावे / Wash thoroughly with warm soapy water, sanitize in disinfectant, and dry cleanly", "फक्त पाण्यात बुडवून दुसऱ्या ग्राहकाला वापरावे / Just dip in water and reuse on next client", "तसेच ट्रॉलीवर ठेवावे / Leave dirty on trolley", "कधीच धुवू नये / Never wash them"], ans: 0 },
+                { q: "वापरलेले कापूस पॅड, टिश्यू आणि डिस्पोजेबल हेअर कॅप कुठे टाकावेत? / Where should used cotton pads, tissues, and disposable hair caps be discarded?", options: ["झाकण असलेल्या कचराकुंडीतील पिशवीत / In a lined, covered waste bin", "जमिनीवर / On the floor", "ट्रॉलीच्या खालच्या कप्प्यात / In the bottom shelf of trolley", "ग्राहकाच्या बॅगमध्ये / In client's bag"], ans: 0 },
+                { q: "वापरलेले टॉवेल आणि फेशियल गाऊन यांचे उपचारानंतर काय करावे? / What must be done with used towels and facial gowns after each client?", options: ["झाकण असलेल्या लॉन्ड्री बास्केटमध्ये टाकून गरम पाण्यात व जंतुनाशकाने धुण्यासाठी पाठवावे / Place in a covered laundry hamper to be washed with detergent and sanitizer", "घडी घालून पुढच्या ग्राहकाला पुन्हा वापरावे / Fold and reuse for next client", "फेशियल बेडवर तसेच ठेवावे / Leave on facial bed", "जमिनीवर फेकावे / Throw on floor"], ans: 0 },
+                { q: "ब्लॅकहेड एक्स्ट्रॅक्टर आणि धातूच्या बाऊल्सची स्वच्छता कशी करावी? / How must metal comedone extractors and bowls be cleaned after use?", options: ["साबण-पाण्याने धुवून ऑटोक्लेव्ह किंवा मान्यताप्राप्त स्टेरिलायझरमध्ये निर्जंतुक करावे / Wash with soap and water, then sterilize in an autoclave or sterilizer", "फक्त टिश्यू पेपरने पुसून ठेवावे / Only wipe with dry tissue", "पाण्यात भिजवून ठेवावे / Leave in water overnight", "खिशात ठेवावे / Keep in pocket"], ans: 0 },
+                { q: "फेशियल स्टीमर वापरून झाल्यावर कोणती काळजी घ्यावी? / What must be done with the facial steamer after completing the treatment?", options: ["स्विच बंद करावा, प्लग काढावा, थंड झाल्यावर पाणी रिकामे करून जार स्वच्छ पुसून ठेवावा / Turn off, unplug, empty water once cool, and wipe jar clean", "दिवसभर चालूच ठेवावा / Leave switched on all day", "गरम पाण्याने भरलेला तसाच ठेवावा / Leave full of stagnant water", "वायर ओढून प्लग काढावा / Yank the cord"], ans: 0 },
+                { q: "ट्रॉलीचा पृष्ठभाग आणि फेशियल बेड उपचारानंतर कसा स्वच्छ करावा? / How should the trolley surface and facial bed be cleaned between clients?", options: ["मान्यताप्राप्त सरफेस डिसइन्फेक्टंट स्प्रेने पुसून स्वच्छ आणि कोरडे करावे / Wipe down thoroughly with an approved surface disinfectant and dry", "फक्त हाताने झटकावे / Just brush off with hand", "काहीही स्वच्छ करू नये / Do not clean", "तेल लावावे / Apply oil"], ans: 0 },
+                { q: "उत्पादनांच्या बाटल्या आणि जार ठेवताना कोणती दक्षता घ्यावी? / How should skincare jars and bottles be stored at the workstation after use?", options: ["बाहेरील भाग पुसून स्वच्छ करावा, झाकणे घट्ट बंद करावीत आणि लेबल समोर ठेवून लावावेत / Wipe exterior clean, close lids tightly, and arrange neatly with labels facing forward", "झाकणे उघडी सोडावीत / Leave lids open", "क्रीम लागलेल्या बाटल्या तशाच ठेवाव्यात / Leave messy bottles", "उन्हात ठेवाव्यात / Store in sunlight"], ans: 0 },
+                { q: "ग्राहकाचे रेकॉर्ड कार्ड उपचार पूर्ण झाल्यावर कसे अद्ययावत करावे? / What should be updated on the client record card after completing the facial?", options: ["केलेली ट्रीटमेंट, त्वचेची प्रतिक्रिया, वापरलेली उत्पादने, दिलेल्या सूचना आणि पुढील तारीख / Treatment performed, skin reaction, products used, advice given, and next visit date", "काहीही लिहू नये / Write nothing", "कार्ड फाडून टाकावे / Tear up the card", "खोटी माहिती लिहावी / Write false details"], ans: 0 },
+                { q: "कार्यक्षेत्र स्वच्छ व नीटनेटके ठेवण्यामुळे सलूनवर कोणता परिणाम होतो? / How does keeping the workstation clean and tidy after every treatment impact the salon?", options: ["स्वच्छतेचा उच्च दर्जा राखला जातो, संसर्ग टळतो आणि पुढच्या ग्राहकासाठी जागा लगेच तयार राहते / Maintains high hygiene standards, prevents cross-infection, and keeps station ready", "वेळ वाया जातो / Wastes time", "ग्राहक नाराज होतात / Annoys clients", "काम कठीण होते / Makes work harder"], ans: 0 }
+            ],
+                        "Set 10: Chapter 5 Complete Revision & Assessment Practice (91-100)": [
+                { q: "COSMETOLOGY Chapter 5 चा मुख्य विषय कोणता आहे? / What is the core objective of Cosmetology Chapter 5?", options: ["सामान्य त्वचेच्या समस्यांसाठी फेशियल उपचार करणे आणि त्वचेची रचना समजावून सांगणे / Carrying out facial treatments for common skin problems and explaining skin structure", "फक्त नखांचे रोग ओळखणे / Only identifying nail diseases", "फक्त केस कापणे / Only cutting hair", "फक्त साडी नेसणे / Only saree draping"], ans: 0 },
+                { q: "त्वचेच्या कोणत्या थरात नवीन पेशी तयार होतात आणि मेलेनिन असते? / Which layer of the epidermis produces new skin cells and contains melanocytes?", options: ["बेसल लेयर (स्ट्रॅटम जर्मिनेटिव्हम) / Basal Layer (Stratum Germinativum)", "स्ट्रॅटम कॉर्नियम / Stratum Corneum", "सबक्युटिस / Subcutis", "नेल प्लेट / Nail Plate"], ans: 0 },
+                { q: "फेशियलची योग्य क्रमवार पद्धत (Correct Facial Sequence) कोणती आहे? / Which is the correct sequence of steps in a standard facial?", options: ["त्वचा विश्लेषण ➔ क्लेंजिंग ➔ एक्सफोलिएशन ➔ स्टीम व एक्स्ट्रॅक्शन ➔ मसाज ➔ फेस मास्क ➔ टोनिंग, मॉइश्चरायझिंग व सनस्क्रीन", "मास्क ➔ मसाज ➔ स्क्रब ➔ क्लेंजिंग", "सनस्क्रीन ➔ स्टीम ➔ मास्क ➔ क्लेंजिंग", "मसाज ➔ मास्क ➔ क्लेंजिंग ➔ स्क्रब"], ans: 0 },
+                { q: "फेशियल दरम्यान 'Client Modesty' कशी जपली जाते? / How is client modesty respected during a facial treatment?", options: ["ग्राहकाला कपडे बदलण्यासाठी खाजगी जागा देऊन आणि संपूर्ण प्रक्रियेदरम्यान स्वच्छ टॉवेल/गाऊनने व्यवस्थित झाकून / Giving privacy to change and keeping the client properly draped with clean towels/gown throughout", "पडदे उघडे ठेवून / Leaving curtains open", "टॉवेल न पांघरता / Without draping", "काहीही काळजी न घेता / No care"], ans: 0 },
+                { q: "तेलकट व ब्लॅकहेड्स असलेल्या त्वचेसाठी फेशियल करताना कोणती पायरी विशेष महत्त्वाची असते? / Which step is especially beneficial for oily, congested skin with blackheads?", options: ["सौम्य एक्सफोलिएशन, ओझोन स्टीम, सुरक्षित ब्लॅकहेड एक्स्ट्रॅक्शन आणि क्ले मास्क / Gentle exfoliation, ozone steam, safe blackhead extraction, and a clay mask", "खूप तेलकट क्रीम लावून ठेवणे / Leaving heavy oil on skin", "स्टीम व क्लेंजिंग टाळणे / Skipping cleansing and steam", "काहीही न करणे / Doing nothing"], ans: 0 },
+                { q: "कोरड्या त्वचेसाठी फेशियल करताना कोणता बदल करावा? / How should a facial be tailored for dry, flaky skin?", options: ["क्रीम क्लेंजर, सौम्य स्क्रब, पौष्टिक क्रीमने दीर्घ मसाज आणि हायड्रेटिंग क्रीम/जेल मास्क वापरावा / Use cream cleanser, gentle scrub, nourishing massage cream, and hydrating cream/gel mask", "तीव्र क्ले मास्क लावून २० मिनिटे कडक सुकवावा / Over-dry a harsh clay mask", "अल्कोहोल टोनर वापरावा / Use strong alcohol toner", "मॉइश्चरायझर टाळावे / Skip moisturizer"], ans: 0 },
+                { q: "मसाज करताना हालचाली कोणत्या दिशेने असाव्यात? / Which direction of massage movements helps prevent skin sagging?", options: ["खालून वर आणि आतून बाहेर (Upward and Outward) / Upward and outward", "वरून खाली जोरात ओढून / Downward pulling", "फक्त आडव्या दिशेने / Sideways only", "कोणत्याही दिशेने / Random"], ans: 0 },
+                { q: "क्ले फेस मास्क चेहऱ्यावरून काढण्यापूर्वी काय करावे? / What must be done before wiping off a dried clay mask?", options: ["कोमट ओल्या स्पंजने किंवा स्टीम टॉवेलने मास्क भिजवून मऊ करावा / Soften the mask thoroughly using warm damp sponges or a warm damp towel", "कोरडा मास्क जोरात खरडून काढावा / Scrape dry mask off", "नखांनी ओरखडावे / Scratch with nails", "रिमूव्हर लावावे / Apply acetone"], ans: 0 },
+                { q: "फेशियल पूर्ण झाल्यावर कार्यक्षेत्र स्वच्छ करताना कोणती कृती आवश्यक आहे? / Which post-treatment task is essential for maintaining workstation hygiene?", options: ["सर्व स्पंज व साधने धुवून निर्जंतुक करणे, कचरा फेकणे, वापरलेले टॉवेल लॉन्ड्रीत टाकणे आणि ट्रॉली सॅनिटाईझ करणे / Clean and sanitize sponges/tools, discard disposables, place used towels in laundry, and disinfect trolley", "सर्व साहित्य तसेच पुढच्या ग्राहकासाठी ठेवणे / Leave everything for next client", "फक्त दिवा बंद करणे / Only turn off light", "काहीही न करणे / Do nothing"], ans: 0 },
+                { q: "त्वचेचा 'Acid Mantle' म्हणजे काय? / What is the skin's 'Acid Mantle'?", options: ["घाम आणि सेबमपासून तयार झालेला त्वचेवरील पातळ संरक्षक थर जो हानिकारक जिवाणूंपासून त्वचेचे रक्षण करतो / A thin protective film of sweat and sebum on the skin surface that guards against bacteria", "एक प्रकारचे केमिकल पील / A chemical peel", "मसाज मशीन / A massage machine", "फेशियल बेड / A facial bed"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval = null;
+
+        function initSetList() {
+            const setListEl = document.getElementById("set-list");
+            setListEl.innerHTML = "";
+            Object.keys(cosCh5Sets).forEach((setName) => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(setName);
+                setListEl.appendChild(btn);
+            });
+        }
+
+        function showScreen(screenId) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach((id) => {
+                document.getElementById(id).classList.toggle("hidden", id !== screenId);
+            });
+            if (screenId !== "quiz-screen" && timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startQuiz(setName) {
+            currentSet = cosCh5Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = "Time: " + mins + ":" + secs;
+        }
+
+        function renderQuestion() {
+            const item = currentSet[currentIndex];
+            document.getElementById("q-counter").textContent = "Question: " + (currentIndex + 1) + " / " + currentSet.length;
+            document.getElementById("question-text").textContent = item.q;
+
+            const optionsEl = document.getElementById("options-container");
+            optionsEl.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                optionsEl.appendChild(btn);
+            });
+
+            const nextBtn = document.querySelector(".next-btn");
+            nextBtn.textContent = currentIndex === currentSet.length - 1 ? "Submit Test ✔" : "Save & Next ➔";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const reviewEl = document.getElementById("review-container");
+            reviewEl.innerHTML = "<h3 style='margin-bottom: 12px;'>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentSet.forEach((item, idx) => {
+                const picked = userAnswers[idx];
+                const isCorrect = picked === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.className = "review-card" + (isCorrect ? " pass" : "");
+                const pickedText = picked !== null ? item.options[picked] : "उत्तर दिले नाही / Not Answered";
+
+                let html = "<div><strong>Q" + (idx + 1) + ": " + item.q + "</strong></div>";
+                if (isCorrect) {
+                    html += "<div class='ans-correct'>तुमचे उत्तर: " + pickedText + " ✅</div>";
+                } else {
+                    html += "<div class='ans-wrong'>तुमचे उत्तर: " + pickedText + " ❌</div>";
+                    html += "<div class='ans-correct'>बरोबर उत्तर: " + item.options[item.ans] + " ✅</div>";
+                }
+                div.innerHTML = html;
+                reviewEl.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = "Your Score: " + score + " / " + currentSet.length;
+            showScreen("result-screen");
+        }
+
+        initSetList();
+    </script>
+</body>
+</html>

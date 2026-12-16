@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 7 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 7</h1>
+        <p>Create Basic Haircuts Using Special Cutting Techniques (NOS: BWS/N0207, BWS/N0205)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const cosCh7Sets = {
+            "Set 1: Basic Haircuts & Cutting Techniques (1-10)": [
+                { q: "'Create basic haircuts using special cutting techniques' (विशेष कटिंग तंत्रांचा वापर करून बेसिक हेअरकट करणे) या मॉड्यूलशी संबंधित NOS कोड कोणते आहेत? / Which NOS codes correspond to the module 'Create basic haircuts using special cutting techniques'?", options: ["BWS/N0101, BWS/N0102", "BWS/N0207, BWS/N0205", "BWS/N0304, BWS/N0308", "BWS/N0401, BWS/N0405"], ans: 1 },
+                { q: "हेअर कटिंग सेवा (Hair cutting service) सुरू करण्यापूर्वीची पहिली पायरी कोणती आहे? / What is the very first step before starting a hair cutting service?", options: ["केस ब्लो ड्राय करणे / Blow drying the hair", "खालच्या भागापासून कटिंग सुरू करणे / Starting the cut from the bottom section", "क्लायंट कन्सल्टेशन प्रक्रिया पार पाडणे / Carrying out the client consultation procedure", "प्रक्रियेनंतरचा सल्ला देणे / Providing after-process advice"], ans: 2 },
+                { q: "हेअरकट करण्यापूर्वी केसांचे विश्लेषण (Hair analysis) करताना कोणते तीन घटक प्रामुख्याने तपासले जातात? / Which three factors are specifically checked during hair analysis before a haircut?", options: ["केसांची लांबी, रंग आणि चमक / Hair length, color, and shine", "केसांची घनता, पोत आणि वाढ / Hair density, texture, and growth", "टाळूचा तेलकटपणा, कोंडा आणि दुतोंडी केस / Scalp oiliness, dandruff, and split ends", "केसांची सच्छिद्रता, लवचिकता आणि कुरळेपणा / Hair porosity, elasticity, and curl pattern"], ans: 1 },
+                { q: "हेअर कटिंग प्रक्रिया सुरू करण्यापूर्वी क्लायंटसोबत कशाची तयारी करणे आवश्यक असते? / What must be prepared alongside the client before starting the hair cutting procedure?", options: ["रिसेप्शन डेस्क / The reception desk", "फक्त शॅम्पू स्टेशन / The shampoo station only", "आवश्यक साधने आणि उपकरणांसह ट्रॉली / The trolley with required tools and equipment", "बिलिंग काउंटर / The billing counter"], ans: 2 },
+                { q: "हेअरकट करण्यापूर्वी साधने आणि उपकरणे ओळखणे का महत्त्वाचे आहे? / Why is it important to identify tools and equipment before a haircut?", options: ["त्यांचा योग्य वापर समजून घेण्यासाठी आणि अपेक्षित परिणाम प्रभावीपणे मिळवण्यासाठी / To understand their proper use and achieve the required result effectively", "सेवेचे बिल मोजण्यासाठी / To calculate the service bill", "केसांचे भाग पाडणे टाळण्यासाठी / To avoid sectioning the hair", "क्लायंट कन्सल्टेशन टाळण्यासाठी / To skip client consultation"], ans: 0 },
+                { q: "हेअर सर्व्हिसच्या स्टाइलिंग आणि फिनिशिंगसाठी खालीलपैकी कोणती उपकरणे आणि साहित्य निवडले जातात? / Which of the following equipment and materials are selected for styling and finishing the hair service?", options: ["चिमटे आणि स्पॅटुला / Tweezers and spatulas", "हेअर ब्रश आणि ड्रायर / Hair brushes and dryer", "नेल फाईल्स आणि बफर / Nail files and buffers", "फेशियल स्टीमर आणि स्पंज / Facial steamer and sponges"], ans: 1 },
+                { q: "केसांना स्टाइल करण्यासाठी हेअर ड्रायर वापरण्यापूर्वी काय करणे आवश्यक आहे? / What is required before using a hair dryer to style the hair?", options: ["ब्लो ड्रायिंगसाठी केसांचे सेक्शनिंग/भाग पाडणे / Carrying out sectioning for blow drying", "हेअर कलर लावणे / Applying hair color", "क्लायंटचे समाधान तपासणे / Checking client satisfaction", "ट्रॉली स्वच्छ करणे / Cleaning the trolley"], ans: 0 },
+                { q: "अपेक्षित परिणाम (Desired effect) मिळवण्यासाठी कटिंग करताना केसांच्या भागांवर कोणत्या दिशेने काम करावे? / In which direction should hair sections be worked on while cutting to achieve the desired effect?", options: ["वरपासून सुरू करून खालच्या दिशेने / Starting at the top and working downward", "पुढच्या फ्रिंजपासून मागच्या बाजूला / Starting from the front fringe to the back", "खालच्या भागापासून सुरू करून वरच्या दिशेने / Starting at the bottom and working upward", "सेक्शनिंग न करता कसेही कापणे / Cutting randomly without sectioning"], ans: 2 },
+                { q: "केसांचा प्रत्येक भाग (Section) कापताना अपेक्षित परिणाम कशावरून ठरतो? / What determines the desired effect when cutting each section of hair?", options: ["ड्रायरचा वेग / The speed of the dryer", "वापरलेले कटिंगचे कोन / The angles of cuts used", "कटिंग केपचा रंग / The color of the cutting cape", "ट्रॉलीचा ब्रँड / The brand of the trolley"], ans: 1 },
+                { q: "हेअरकट आणि फिनिशिंग पूर्ण झाल्यावर शेवटच्या दोन पायऱ्या कोणत्या आहेत? / What are the final two steps after completing the haircut and finish?", options: ["केसांचे विश्लेषण आणि ट्रॉलीची तयारी / Hair analysis and trolley preparation", "सेक्शनिंग आणि ब्लो ड्रायिंग / Sectioning and blow drying", "अंतिम निकालाबद्दल क्लायंटचे समाधान तपासणे आणि प्रक्रियेनंतरचा विशिष्ट सल्ला देणे / Checking client satisfaction with the finished result and providing specific after-process advice", "साधने ओळखणे आणि कन्सल्टेशन सुरू करणे / Identifying tools and starting consultation"], ans: 2 }
+            ],
+            "Set 2: Client Consultation & Hair Analysis (11-20)": [
+                { q: "हेअरकट करण्यापूर्वी क्लायंट कन्सल्टेशन करण्याचा मुख्य उद्देश काय आहे? / What is the main purpose of carrying out a client consultation before a haircut?", options: ["महागडे शॅम्पू विकणे / To sell expensive shampoos", "क्लायंटच्या अपेक्षा समजून घेणे आणि केसांची स्थिती तपासणे / To understand client expectations and assess hair condition", "सलूनची फरशी स्वच्छ करणे / To clean the salon floor", "पाणी वाचवणे / To save water"], ans: 1 },
+                { q: "केसांच्या विश्लेषणादरम्यान 'हेअर डेन्सिटी' (Hair density) म्हणजे काय? / What does 'hair density' refer to during hair analysis?", options: ["केसांची लांबी / The length of the hair", "टाळूवर प्रति चौरस इंच असलेल्या केसांची संख्या / The number of hair strands per square inch on the scalp", "केसांचा रंग / The color of the hair", "केसांचा ओलेपणा / The wetness of the hair"], ans: 1 },
+                { q: "केसांच्या विश्लेषणात 'हेअर टेक्सचर' (Hair texture) कशाचे वर्णन करते? / What does 'hair texture' describe in hair analysis?", options: ["प्रत्येक केसाची जाडी किंवा पोत - बारीक, मध्यम, जाड / The thickness or diameter of individual hair strands", "केस वाढण्याचा वेग / The speed of hair growth", "हेअरकटची स्टाइल / The style of the haircut", "ड्रायरचे तापमान / The temperature of the dryer"], ans: 0 },
+                { q: "कटिंग करण्यापूर्वी केसांची वाढ (Hair growth pattern) तपासणे का महत्त्वाचे आहे? / Why is checking 'hair growth' pattern important before cutting?", options: ["क्लायंटचे वय जाणून घेण्यासाठी / To know the client's age", "केस नैसर्गिकरीत्या कोणत्या दिशेने वाढतात आणि पडतात हे पाहण्यासाठी / To see the natural direction in which hair falls and grows", "केपचा रंग निवडण्यासाठी / To choose the cape color", "किंमत ठरवण्यासाठी / To decide the price"], ans: 1 },
+                { q: "बारीक (Fine), मध्यम (Medium) आणि जाड (Coarse) हे कोणत्या प्रकारात येतात? / Which hair texture category includes fine, medium, and coarse?", options: ["केसांची घनता / Hair density", "केसांचा पोत / Hair texture", "केसांची लांबी / Hair length", "कटिंगचे कोन / Cutting angles"], ans: 1 },
+                { q: "पातळ (Thin), मध्यम (Medium) आणि दाट (Thick) हे वर्गीकरण केसांचा कोणता घटक मोजण्यासाठी वापरले जाते? / Thin, medium, and thick are classifications used to measure which hair factor?", options: ["केसांची घनता / Hair density", "केसांची सच्छिद्रता / Hair porosity", "केसांची लवचिकता / Hair elasticity", "केसांची चमक / Hair shine"], ans: 0 },
+                { q: "हेअरकट सेवेमध्ये केसांचे विश्लेषण केव्हा केले पाहिजे? / When should hair analysis be performed in a haircut service?", options: ["ब्लो ड्राय केल्यानंतर / After blow drying", "कटिंग सुरू करण्यापूर्वी कन्सल्टेशन दरम्यान / During consultation before starting the cut", "क्लायंट गेल्यानंतर / After the client leaves", "फक्त कंडिशनरने धुतल्यानंतर / Only after washing with conditioner"], ans: 1 },
+                { q: "डोक्याच्या वरच्या भागावरील भोवरा (Whorl/Cowlick) हे केसांच्या कोणत्या वैशिष्ट्याचे उदाहरण आहे? / A cowlick or whorl on the crown area is an example of which hair characteristic?", options: ["केसांची वाढ होण्याची पद्धत / Hair growth pattern", "केसांचा पोत / Hair texture", "केसांची घनता / Hair density", "केसांचा रंग / Hair color"], ans: 0 },
+                { q: "जर क्लायंटला अशी स्टाइल हवी असेल जी त्यांच्या केसांच्या घनतेला आणि पोताला शोभत नसेल, तर काय करावे? / What should you do if a client wants a style that does not suit their hair density and texture?", options: ["काहीही न बोलता कापावे / Cut it without saying anything", "उद्धटपणे सेवा नाकारावी / Refuse the service rudely", "कन्सल्टेशन दरम्यान नम्रपणे समजावून सांगावे आणि योग्य पर्याय सुचवावेत / Explain politely during consultation and suggest suitable options", "अधिक गरम ब्लो ड्रायर वापरावा / Use a hotter blow dryer"], ans: 2 },
+                { q: "डोळ्यांनी पाहणे आणि केसांना स्पर्श करणे यावरून कोणते तीन घटक तपासण्यास मदत होते? / Visual inspection and touching the hair strands help in checking which three factors?", options: ["किंमत, वेळ आणि सूट / Price, time, and discount", "घनता, पोत आणि वाढ / Density, texture, and growth", "ब्रँड, एक्सपायरी आणि वजन / Brand, expiry, and weight", "शॅम्पू, सीरम आणि जेल / Shampoo, serum, and gel"], ans: 1 }
+            ],
+                        "Set 3: Client & Trolley Preparation (21-30)": [
+                { q: "हेअरकट सुरू करण्यापूर्वी ट्रॉली तयार ठेवणे का आवश्यक आहे? / Why is it essential to prepare the trolley before starting a haircut?", options: ["सर्व आवश्यक साधने व्यवस्थित, निर्जंतुक आणि सहज हाताशी ठेवण्यासाठी / To keep all required tools organized, sanitized, and within easy reach", "सलूनचे प्रवेशद्वार बंद करण्यासाठी / To block the salon entrance", "क्लायंटच्या बॅगा ठेवण्यासाठी / To store client bags", "ओले टॉवेल सुकवण्यासाठी / To dry wet towels"], ans: 0 },
+                { q: "केसांचे तुकडे आणि पाण्यापासून कपड्यांचे संरक्षण करण्यासाठी क्लायंटची तयारी कशी केली जाते? / How is a client prepared to protect their clothes from hair clippings and water?", options: ["चेहऱ्यावर क्रीम लावून / By applying face cream", "मानेभोवती नेक स्ट्रिप/टॉवेल लावून आणि कटिंग केप व्यवस्थित बांधून / By placing a neck strip/towel and draping a cutting cape properly", "त्यांना सनग्लासेस देऊन / By giving them sunglasses", "त्यांचे शूज बांधून / By tying their shoes"], ans: 1 },
+                { q: "कटिंग केपच्या खाली डिस्पोजेबल नेक स्ट्रिप वापरण्याचा उद्देश काय आहे? / What is the purpose of using a disposable neck strip under the cutting cape?", options: ["केप जड करण्यासाठी / To make the cape heavier", "स्वच्छता राखण्यासाठी आणि केपचा त्वचेशी थेट संपर्क टाळण्यासाठी / To maintain hygiene and prevent direct skin contact with the cape", "हेअर डाय शोषून घेण्यासाठी / To absorb hair dye", "मानेचे माप घेण्यासाठी / To measure neck size"], ans: 1 },
+                { q: "हेअर कटिंग ट्रॉलीवर कोणत्या वस्तू ठेवल्या पाहिजेत? / Which items should be placed on the hair cutting trolley?", options: ["कटिंग कात्री, कंगवे, सेक्शन क्लिप्स, वॉटर स्प्रे बाटली आणि ब्रश / Cutting shears, combs, section clips, water spray bottle, and brushes", "पेडीक्योर टब आणि प्युमिस स्टोन / Pedicure tub and pumice stone", "वॅक्स हीटर आणि स्ट्रिप्स / Wax heater and strips", "मेकअप पॅलेट आणि फाउंडेशन / Makeup palette and foundation"], ans: 0 },
+                { q: "क्लायंटच्या तयारीपूर्वी ट्रॉलीवरील साधने निर्जंतुक (Sanitized) का केली पाहिजेत? / Why should tools on the trolley be sanitized before client preparation?", options: ["ती चमकदार बनवण्यासाठी / To make them shiny", "संसर्ग आणि जंतूंचा प्रसार रोखण्यासाठी / To prevent cross-contamination and infections", "पाती धारदार करण्यासाठी / To sharpen the blades", "धातू थंड करण्यासाठी / To cool down the metal"], ans: 1 },
+                { q: "हेअरकट दरम्यान क्लायंटने स्टाइलिंग खुर्चीवर कसे बसावे? / How should the client sit in the styling chair during a haircut?", options: ["पायांवर पाय टाकून / With legs crossed", "पाठ सरळ आणि डोके समपातळीत ठेवून ताठ बसावे / Upright with back straight and head level", "पूर्णपणे मागे झुकून / Leaning completely backward", "जमिनीकडे खाली पाहून / Looking down at the floor"], ans: 1 },
+                { q: "हेअरकट ट्रॉलीवर पाण्याची स्प्रे बाटली का ठेवली जाते? / Why is a water spray bottle kept on the haircut trolley?", options: ["आरसा स्वच्छ करण्यासाठी / To clean the mirror", "कटिंग दरम्यान केस समान रीतीने ओलसर ठेवण्यासाठी / To keep the hair evenly damp during cutting", "क्लायंटचा चेहरा धुण्यासाठी / To wash the client's face", "हेअर ड्रायर थंड करण्यासाठी / To cool the hair dryer"], ans: 1 },
+                { q: "हेअरकट दरम्यान ट्रॉली कोठे ठेवावी? / Where should the trolley be positioned during the haircut?", options: ["खोलीच्या बाहेर / Outside the room", "स्टायलिस्टच्या बाजूला सुरक्षितपणे, जेणेकरून हालचालीत अडथळा येणार नाही / Safely beside the stylist without obstructing movement", "थेट क्लायंटच्या चेहऱ्यासमोर / Directly in front of the client's face", "रिसेप्शन काउंटरच्या मागे / Behind the reception counter"], ans: 1 },
+                { q: "ड्रेपिंग (कपडा गुंडाळणे) करण्यापूर्वी क्लायंटचे केस आणि टाळूवर काय तपासले पाहिजे? / What should be checked on the client's hair and scalp before draping?", options: ["टाळूवर जखमा, उवा किंवा संसर्ग आहे का ते / Any scalp abrasions, lice, or infections", "त्यांच्या घड्याळाचा ब्रँड / The brand of their watch", "त्यांच्या शूजचा रंग / The color of their shoes", "त्यांच्या फोनची बॅटरी / Their phone battery"], ans: 0 },
+                { q: "क्लायंट आणि ट्रॉलीची योग्य तयारी केल्याने कशास थेट मदत होते? / Proper preparation of the client and trolley directly helps in:", options: ["सुरळीत, सुरक्षित आणि व्यावसायिक सेवा देण्यासाठी / Smooth, safe, and professional service delivery", "विजेचे बिल वाढवण्यासाठी / Increasing electricity bills", "ब्लो ड्राय वगळण्यासाठी / Skipping the blow dry", "क्लायंटचा अभिप्राय टाळण्यासाठी / Avoiding client feedback"], ans: 0 }
+            ],
+            "Set 4: Identifying Tools & Equipment (31-40)": [
+                { q: "केसांमध्ये स्वच्छ, सरळ आणि ब्लंट (Blunt) कट करण्यासाठी प्रामुख्याने कोणते साधन वापरले जाते? / Which tool is primarily used for making clean, straight, and blunt cuts in hair?", options: ["साधी कटिंग कात्री / Plain cutting shears / scissors", "गोल ब्रश / Round brush", "ब्लो ड्रायर / Blow dryer", "सेक्शन क्लिप / Section clip"], ans: 0 },
+                { q: "थिनिंग कात्रीचे (Thinning shears) मुख्य कार्य काय आहे? / What is the main function of thinning shears (texturizing scissors)?", options: ["ओले टॉवेल कापणे / To cut wet towels", "केसांची एकूण लांबी न बदलता जाड केसांमधील अतिरिक्त वजन/दाटपणा कमी करणे / To remove bulk/weight from thick hair without changing overall length", "केसांची टोके कुरळी करणे / To curl the ends of hair", "केसांचे भाग पाडणे / To part the hair into sections"], ans: 1 },
+                { q: "बेसिक हेअरकट दरम्यान केसांवर योग्य ताण (Tension) ठेवण्यासाठी आणि भाग विंचरण्यासाठी कोणता कंगवा सर्वाधिक वापरला जातो? / Which comb is most commonly used during a basic haircut to control tension and comb sections?", options: ["ऑल-पर्पज कटिंग कंगवा / All-purpose cutting comb", "अ‍ॅफ्रो पिक कंगवा / Afro pick comb", "बॅककॉम्बिंग ब्रश / Backcombing brush", "हॉट कंगवा / Hot comb"], ans: 0 },
+                { q: "हेअर कटिंग आणि स्टाइलिंगमध्ये टेल कंगव्याचा (Tail comb) वापर काय आहे? / What is the use of a tail comb (rat-tail comb) in hair cutting and styling?", options: ["ओले केस सुकवणे / Drying wet hair", "स्वच्छ आणि अचूक भांग व सेक्शन पाडणे / Creating neat, precise partings and sections", "मानेचे केस कापणे / Trimming neck hair", "फरशीवरून केस काढणे / Removing hair from the floor"], ans: 1 },
+                { q: "हेअरकट दरम्यान सेक्शनिंग क्लिप्स (बटरफ्लाय/डकबिल क्लिप्स) का वापरल्या जातात? / Why are sectioning clips (butterfly/duckbill clips) used during a haircut?", options: ["वेगळे केलेले केसांचे भाग बाजूला सुरक्षितपणे धरून ठेवण्यासाठी / To hold separated hair sections securely out of the way", "केस गरम करण्यासाठी / To heat the hair", "पाणी फवारण्यासाठी / To spray water", "केसांची लांबी मोजण्यासाठी / To measure hair length"], ans: 0 },
+                { q: "क्लायंटची मान आणि चेहऱ्यावरील सुटे कापलेले केस स्वच्छ करण्यासाठी कोणते साधन वापरले जाते? / Which tool is used to clean loose cut hair from the client's neck and face?", options: ["नेक डस्टर ब्रश / Neck duster brush", "राउंड स्टाइलिंग ब्रश / Round styling brush", "थिनिंग कात्री / Thinning scissors", "टेल कंगवा / Tail comb"], ans: 0 },
+                { q: "हेअरलाइन, मान (Nape) आणि कानांभोवतीचे केस स्वच्छ करण्यासाठी कोणते साधन वापरले जाते? / Which tool is used to clean up hair around the hairline, nape, and ears cleanly?", options: ["ट्रिमर / क्लिपर / Trimmer / clipper", "ब्लो ड्रायर / Blow dryer", "पॅडल ब्रश / Paddle brush", "वॉटर स्प्रेअर / Water sprayer"], ans: 0 },
+                { q: "हेअरकट सुरू करण्यापूर्वी मोठ्या दातांच्या कंगव्याचा (Wide-tooth comb) उद्देश काय आहे? / What is the purpose of a wide-tooth comb before starting a haircut?", options: ["ओले किंवा कोरडे केस न तुटता हळुवारपणे विंचरून गुंता सोडवणे / To detangle wet or dry hair gently without breakage", "तीक्ष्ण रेझर रेषा तयार करणे / To create sharp razor lines", "कुरळे केस ब्लो ड्राय करणे / To blow dry curls", "हेअर स्प्रे लावणे / To apply hair spray"], ans: 0 },
+                { q: "योग्य नियंत्रणासाठी कटिंग कात्रीच्या अंगठ्याच्या रिंगमध्ये कोणते बोट धरले जाते? / Which finger holds the thumb ring of the cutting shears for proper control?", options: ["तर्जनी / Index finger", "अंगठा / Thumb", "करंगळी / Little finger", "मधले बोट / Middle finger"], ans: 1 },
+                { q: "केस कापण्यासाठी बोथट किंवा खराब कात्री वापरल्यास काय होते? / What happens if blunt or damaged shears are used for hair cutting?", options: ["केस वाकतात, ओढले जातात आणि केसांना फाटे फुटतात / Hair bends, pulls, and develops split ends", "केस लवकर सुकतात / Hair dries faster", "केस अधिक मऊ होतात / Hair becomes smoother", "कटिंगचे कोन अधिक तीक्ष्ण होतात / Cutting angles become sharper"], ans: 0 }
+            ],
+                        "Set 5: Effective Use of Tools & Equipment (41-50)": [
+                { q: "केसांचा भाग विंचरताना कटिंग कात्री कशी धरावी? / How should you hold the cutting shears while combing a section of hair?", options: ["पाती बाहेरच्या दिशेने उघडी ठेवून / Open with blades pointing outward", "बंद करून तळहातामध्ये सुरक्षितपणे धरून / Closed and palmed safely in the hand", "क्लायंटच्या खांद्यावर ठेवून / Placed on the client's shoulder", "तोंडात धरून / Held in the mouth"], ans: 1 },
+                { q: "बोटांच्या दुसऱ्या पेराच्या (Second knuckle) पुढे कात्रीने कापणे का टाळावे? / Why must you avoid cutting past the second knuckle of your fingers?", options: ["स्वतःची बोटे कापली जाऊ नयेत आणि गाईडलाइनवरील नियंत्रण सुटू नये म्हणून / To avoid cutting your own fingers and losing control of the guideline", "कारण कात्री तुटेल / Because the scissors will break", "वीज वाचवण्यासाठी / To save electricity", "कारण तिथे केस लवकर वाढतात / Because hair grows faster there"], ans: 0 },
+                { q: "कंगवा आणि बोटांनी 'समान ताण' (Even tension) राखल्याने काय साध्य होते? / What does maintaining 'even tension' with the comb and fingers achieve?", options: ["एकसमान, अचूक आणि संतुलित हेअरकट / An even, accurate, and balanced haircut", "जलद ब्लो ड्रायिंग / Faster blow drying", "केसांचा गडद रंग / Darker hair color", "पाण्याचा कमी वापर / Less water usage"], ans: 0 },
+                { q: "बारीक आणि दाट केसांवर स्वच्छ ताण निर्माण करण्यासाठी कटिंग कंगव्याचा कोणता भाग वापरला जातो? / Which part of the cutting comb is used for fine, dense hair to create cleaner tension?", options: ["बारीक दातांचे टोक / The fine-toothed end", "मोठ्या दातांचे टोक / The wide-toothed end", "कंगव्याची पाठ / The spine of the comb", "हँडलचे टोक / The handle tip"], ans: 0 },
+                { q: "विशेष कटिंग तंत्रामध्ये केसांच्या टोकांवर रेझर किंवा टेक्सचरायझिंग कात्री का वापरली जाते? / Why is a razor or texturizing shear used at the ends of hair in special cutting techniques?", options: ["मऊ, पिसांसारखी हलकी आणि एकजीव टोके तयार करण्यासाठी / To create soft, feathered, and blended ends", "केस पूर्णपणे सरळ आणि जड करण्यासाठी / To make the hair completely straight and heavy", "शॅम्पू धुण्यासाठी / To wash out shampoo", "टाळू कोरडी करण्यासाठी / To dry the scalp"], ans: 0 },
+                { q: "हेअर कटिंग रेझर वापरताना सुवर्ण नियम कोणता आहे? / What is the golden rule when using a hair cutting razor?", options: ["ते नेहमी पूर्णपणे कोरड्या केसांवर वापरावे / Always use it on completely dry hair", "नेहमी ओल्या/ओलसर केसांवर धारदार ब्लेड वापरावे / Always use a sharp blade on wet/damp hair", "टाळूवर जोरात दाबावे / Press hard against the scalp", "एकाच ब्लेडचा वापर दहा क्लायंटसाठी करावा / Use the same blade for ten clients"], ans: 1 },
+                { q: "प्रभावी वापरानंतर हेअर कात्री कशी स्वच्छ आणि देखभाल करावी? / How should hair shears be cleaned and maintained after effective use?", options: ["उकळत्या पाण्यात धुवून ओली ठेवावी / Washed in boiling water and left wet", "केस पुसून स्वच्छ करावे, निर्जंतुक करावे, कोरडे करावे आणि स्क्रूजवळ तेल लावावे / Wiped clean of hair, disinfected, dried, and oiled at the pivot screw", "ओल्या टॉवेलमध्ये ठेवावी / Kept inside a damp towel", "केस काढण्यासाठी जमिनीवर आपटावी / Dropped on the floor to remove hair"], ans: 1 },
+                { q: "कापताना हेअर कटिंग कात्रीचे कोणते पाते हलते? / Which blade of the hair cutting shears moves during cutting?", options: ["फक्त अंगठ्याचे पाते हलते तर बोटाचे पाते स्थिर राहते / Only the thumb blade moves while the finger blade stays steady", "दोन्ही पाती समान वेगाने हलतात / Both blades move equally fast", "कोणतेही पाते हलत नाही / Neither blade moves", "फक्त स्क्रू हलतो / Only the screw moves"], ans: 0 },
+                { q: "'पॉइंट कटिंग' (Point cutting) कशासाठी वापरले जाते? / What is 'point cutting' used to achieve?", options: ["हेअरकटच्या कडांना पोत देण्यासाठी आणि मऊपणा आणण्यासाठी / To add texture and soften the perimeter line of a haircut", "डोके पूर्णपणे मुंडण करण्यासाठी / To shave the head completely", "केसांचे चार भाग पाडण्यासाठी / To part the hair into four quadrants", "ड्रायर थंड करण्यासाठी / To cool down the dryer"], ans: 0 },
+                { q: "योग्य पवित्रा (Posture) आणि साधनांची योग्य हाताळणी केल्याने हेअरस्टायलिस्टला कोणता त्रास होत नाही? / Good posture and proper tool handling prevent which issue for the hairstylist?", options: ["मनगटाचा ताण, पाठदुखी आणि थकवा / Wrist strain, back pain, and fatigue", "केस वाढणे / Hair growth", "क्लायंटचे समाधान / Client satisfaction", "स्वच्छ सेक्शन्स / Clean sections"], ans: 0 }
+            ],
+            "Set 6: Equipment & Materials for Finishing (51-60)": [
+                { q: "ब्लो ड्राय करताना केसांना व्हॉल्यूम (फुगवटा), लिफ्ट आणि मऊ कुरळेपणा देण्यासाठी कोणता ब्रश सर्वोत्तम आहे? / Which brush is best suited for creating volume, lift, and soft curls while blow drying?", options: ["राउंड / गोल ब्रश / Round brush", "नेक डस्टर ब्रश / Neck duster brush", "टूथब्रश / Toothbrush", "टिंट ब्रश / Tint brush"], ans: 0 },
+                { q: "ब्लो ड्राय करताना लांब केस मऊ आणि सरळ करण्यासाठी कोणता ब्रश आदर्श आहे? / Which brush is ideal for smoothing and straightening long hair during blow drying?", options: ["पॅडल ब्रश / Paddle brush", "लहान टीझिंग कंगवा / Small teasing comb", "मस्करा वँड / Mascara wand", "नेल ब्रश / Nail brush"], ans: 0 },
+                { q: "ब्लो ड्रायरला जोडलेल्या कॉन्सन्ट्रेटर नोझलचे (Concentrator nozzle) कार्य काय आहे? / What is the function of the concentrator nozzle attached to a blow dryer?", options: ["गुळगुळीत स्टाइलिंगसाठी हवेचा प्रवाह अचूकपणे केसांच्या विशिष्ट भागावर केंद्रित करणे / To direct airflow precisely onto a specific hair section for smooth styling", "ड्रायरचा आवाज मोठा करणे / To make the dryer louder", "केसांवर पाणी फवारणे / To spray water on hair", "दुतोंडी केस कापणे / To cut split ends"], ans: 0 },
+                { q: "उष्णतेच्या नुकसानापासून केसांचे संरक्षण करण्यासाठी ब्लो ड्राय करण्यापूर्वी कोणते साहित्य/उत्पादन लावावे? / Which material/product should be applied before blow drying to protect hair from heat damage?", options: ["हीट प्रोटेक्टंट स्प्रे किंवा सीरम / Heat protectant spray or serum", "हेअर ब्लीच / Hair bleach", "नेल पॉलिश रिमूव्हर / Nail polish remover", "टाल्कम पावडर / Talcum powder"], ans: 0 },
+                { q: "ब्लो ड्रायिंग दरम्यान व्हेंट ब्रश (Vent brush) प्रामुख्याने कशासाठी वापरला जातो? / What is a vent brush primarily used for during blow drying?", options: ["जलद सुकण्यासाठी आणि नैसर्गिक उंचीसाठी गरम हवा मुक्तपणे फिरू देणे / Allowing hot air to circulate freely for fast drying and natural lift", "फ्रींज कापणे / Cutting bangs/fringe", "हेअर कलर लावणे / Applying hair color", "मान स्वच्छ करणे / Shaving the neck"], ans: 0 },
+                { q: "सेक्शन सुकवल्यानंतर शेवटी ब्लो ड्रायरवरील 'कूल शॉट' (Cool shot) बटण का वापरले जाते? / Why is the 'cool shot' button on a blow dryer used at the end of drying a section?", options: ["स्टाइल सेट करण्यासाठी आणि चमक येण्यासाठी केसांचे क्यूटिकल बंद करण्यासाठी / To set the style and close the hair cuticle for added shine", "मुख्य वीज बंद करण्यासाठी / To turn off the main power", "केस पुन्हा ओले करण्यासाठी / To wet the hair again", "फिल्टर स्वच्छ करण्यासाठी / To clean the filter"], ans: 0 },
+                { q: "लहान केसांसाठी किंवा घट्ट कर्ल्ससाठी कोणत्या आकाराचा राउंड ब्रश निवडला जातो? / Which size of round brush is selected for shorter hair or tighter curls?", options: ["लहान आकाराचा राउंड ब्रश / Small-barrel round brush", "खूप मोठा पॅडल ब्रश / Extra-large paddle brush", "मोठ्या दातांचा शॉवर कंगवा / Wide-tooth shower comb", "नेक ब्रश / Neck brush"], ans: 0 },
+                { q: "ब्लो ड्राय केल्यानंतर उडणारे केस (Flyaways) शांत करण्यासाठी आणि चमक आणण्यासाठी कोणते फिनिशिंग उत्पादन मदत करते? / What finishing product helps tame flyaways and add shine after blow drying?", options: ["हलके हेअर सीरम किंवा शाइन स्प्रे / Light hair serum or shine spray", "शॅम्पू / Shampoo", "हेअर रिमूव्हर क्रीम / Hair remover cream", "फेस वॉश / Face wash"], ans: 0 },
+                { q: "टाळू किंवा केस जळू नयेत म्हणून ब्लो ड्रायरचे नोझल केसांपासून किती दूर धरावे? / How far should the blow dryer nozzle be held from the hair to avoid burning the scalp or hair?", options: ["थेट टाळूला टेकवून / Touching the scalp directly", "सुमारे ६ ते ८ इंच दूर, सतत हलवत राहून / About 6 to 8 inches away, moving continuously", "३ फूट दूर / 3 feet away", "हेअरब्रशच्या दातांच्या आत / Inside the hairbrush bristles"], ans: 1 },
+                { q: "ब्लो ड्रायिंग दरम्यान हवेचा प्रवाह केसांच्या शाफ्टवर कोणत्या दिशेने असावा? / In which direction should airflow be directed along the hair shaft during blow drying?", options: ["मुळांपासून टोकांकडे खालच्या दिशेने / Downward from roots to ends", "टोकांपासून मुळांकडे वरच्या दिशेने / Upward from ends to roots", "ब्रशच्या विरुद्ध बाजूने / Sideways against the brush", "थेट क्लायंटच्या कानांवर / Directly onto the client's ears"], ans: 0 }
+            ],
+                        "Set 7: Sectioning for Blow Drying (61-70)": [
+                { q: "केस ब्लो ड्राय करण्यापूर्वी सेक्शनिंग (भाग पाडणे) करणे का महत्त्वाचे आहे? / Why is sectioning important before blow drying hair?", options: ["प्रत्येक थर समान रीतीने, गुळगुळीत सुकावा आणि आकार टिकवून राहावा यासाठी / To ensure every layer dries evenly, smoothly, and holds its shape", "हेअरकटला जास्त वेळ लागावा म्हणून / To make the haircut take longer", "जास्त वीज वापरण्यासाठी / To use more electricity", "हेअरब्रश वापरणे टाळण्यासाठी / To avoid using a hairbrush"], ans: 0 },
+                { q: "ब्लो ड्रायिंगसाठी सेक्शनिंग सुरू करण्यापूर्वी केस किती ओले असावेत? / How wet should the hair be before starting sectioning for blow drying?", options: ["पाणी ठिपकणारे ओले / Dripping wet", "टॉवेलने पुसलेले / सुमारे ७०–८०% कोरडे / Towel-dried / about 70–80% dry", "१००% पूर्ण कोरडे / 100% bone dry", "जास्त तेलाने माखलेले / Covered in heavy oil"], ans: 1 },
+                { q: "केसांचे सेक्शनिंग केल्यानंतर सहसा ब्लो ड्रायिंग कोठून सुरू केले जाते? / Where do you usually start blow drying after sectioning the hair?", options: ["डोक्याच्या वरच्या भागापासून / From the crown area", "मानेच्या खालच्या भागापासून सुरू करून वरच्या दिशेने / From the bottom nape section, working upward", "फक्त पुढच्या केसांपासून / From the front bangs only", "फक्त उजव्या कानापासून / From the right ear only"], ans: 1 },
+                { q: "प्रभावी ब्लो ड्रायिंगसाठी केसांचा प्रत्येक सेक्शन किती रुंद असावा? / How wide should each hair section be for effective blow drying?", options: ["ब्रशच्या लांबीपेक्षा जास्त रुंद / Wider than the brush length", "हेअरब्रशच्या लांबीपेक्षा जास्त रुंद नसावा / Not wider than the length of the hairbrush barrel", "संपूर्ण डोक्याचा अर्धा भाग / Half of the entire head", "फक्त २ केस / Only 2 strands of hair"], ans: 1 },
+                { q: "सामान्य ब्लो ड्रायसाठी केसांचे प्रामुख्याने किती भागांत विभाजन केले जाते? / Into how many basic sections is hair commonly divided for a standard blow dry?", options: ["१ एकच भाग / 1 single section", "४ ते ५ भाग - मान, दोन्ही बाजू, आणि वरचा भाग / 4 to 5 sections (nape, sides, crown/top)", "५० छोटे भाग / 50 tiny sections", "अजिबात भाग पाडले जात नाहीत / No sections at all"], ans: 1 },
+                { q: "जर ब्लो-ड्रायचा सेक्शन खूप जाड घेतला तर काय होते? / What happens if a blow-dry section is taken too thick?", options: ["आतील केस ओलसर राहतात आणि फुगवटा लवकर कमी होतो / The inner hair remains damp and loses volume quickly", "केस २ सेकंदात सुकतात / The hair dries in 2 seconds", "ब्रश सहज फिरतो / The brush glides effortlessly", "हेअरकट लहान होतो / The haircut becomes shorter"], ans: 0 },
+                { q: "ब्लो-ड्राय सेक्शनिंग दरम्यान स्वच्छ आडवे भाग (Horizontal partings) पाडण्यासाठी कोणते साधन मदत करते? / Which tool helps create clean horizontal partings during blow-dry sectioning?", options: ["टेल कंगवा / Tail comb", "नेक डस्टर / Neck duster", "थिनिंग कात्री / Thinning shears", "स्प्रे बाटली / Spray bottle"], ans: 0 },
+                { q: "वरचा/क्राउन भाग (Top/crown section) सर्वात शेवटी का ब्लो-ड्राय केला जातो? / Why is the top/crown section blow-dried last?", options: ["कारण त्याला सर्वात कमी वेळ लागतो / Because it takes the least time", "कारण तो खालच्या भागांवर पडून अंतिम आकर्षक लूक आणि व्हॉल्यूम देतो / Because it falls over the lower sections to give the final polished look and volume", "कारण ड्रायर थकतो / Because the dryer gets tired", "कारण तो सुकवण्याची गरज नसते / Because it does not need drying"], ans: 1 },
+                { q: "खालचा भाग सुकवताना इतर न सुकवलेल्या केसांच्या भागांचे काय करावे? / What should be done with unworked hair sections while drying the bottom section?", options: ["चेहऱ्यावर मोकळे सोडावेत / Leave them loose over the face", "सेक्शन क्लिप्स वापरून डोक्याच्या वरच्या बाजूला नीट बांधून ठेवावेत / Clip them neatly on top of the head using section clips", "थंड पाण्याने पुन्हा ओले करावेत / Wet them again with cold water", "लहान कापावेत / Cut them shorter"], ans: 1 },
+                { q: "ब्लो ड्रायिंगसाठी योग्य सेक्शनिंग केल्याने कोणता परिणाम निश्चित होतो? / Proper sectioning for blow drying ensures which result?", options: ["विस्कळीतपणा नसलेले फिनिशिंग आणि दीर्घकाळ टिकणारा बाउन्स / Frizz-free finish and long-lasting bounce", "असमान ओले डाग / Uneven wet patches", "केसांचे गुंते / Tangled hair knots", "खराब झालेली केसांची टोके / Damaged hair ends"], ans: 0 }
+            ],
+            "Set 8: Cutting Bottom-to-Top & Angles (71-80)": [
+                { q: "आपण केसांचे सेक्शन खालून (मानेपासून) कापायला सुरुवात करून वरच्या दिशेने का जातो? / Why do we start cutting hair sections from the bottom (nape) and work upward?", options: ["खालच्या बाजूला एक स्पष्ट गाईडलाइन तयार करण्यासाठी जी वरील सर्व थरांना मार्गदर्शन करते / To establish a clear perimeter guideline at the bottom that guides all upper layers", "कारण खालचे केस नेहमी अस्वच्छ असतात / Because the bottom hair is always dirty", "कंगवा वापरणे टाळण्यासाठी / To avoid using a comb", "कारण वरचे केस आधी कापता येत नाहीत / Because top hair cannot be cut first"], ans: 0 },
+                { q: "मानेच्या तळाशी कापल्या जाणाऱ्या पहिल्या सेक्शनला काय म्हणतात? / What is the first cut section at the bottom nape called?", options: ["गाईडलाइन / मार्गदर्शक रेषा / Guideline", "फ्रिंज / Fringe", "क्राउन / Crown", "भांग / Parting"], ans: 0 },
+                { q: "कोणता कटिंग कोन (Cutting angle) टोकांना जास्तीत जास्त वजन देणारा एक-लांबीचा (One-length / Blunt) हेअरकट तयार करतो? / Which cutting angle creates a one-length, blunt haircut with maximum weight at the ends?", options: ["०-अंश कोन / 0-degree angle", "९०-अंश कोन / 90-degree angle", "१८०-अंश कोन / 180-degree angle", "१३५-अंश कोन / 135-degree angle"], ans: 0 },
+                { q: "वजनदार आणि गोलाकार रचना (Graduated / Wedge effect) तयार करण्यासाठी सामान्यतः कोणता कटिंग कोन वापरला जातो? / Which cutting angle is typically used to create a graduated (wedge/stacked) effect with built-up weight?", options: ["०-अंश कोन / 0-degree angle", "४५-अंश कोन / 45-degree angle", "१८०-अंश कोन / 180-degree angle", "३६०-अंश कोन / 360-degree angle"], ans: 1 },
+                { q: "संपूर्ण हेअरकटमध्ये एकसमान थर (Uniform layers) तयार करण्यासाठी कोणता कटिंग कोन वापरला जातो? / Which cutting angle produces uniform layers throughout the haircut?", options: ["०-अंश कोन / 0-degree angle", "९०-अंश कोन / 90-degree angle", "१५-अंश कोन / 15-degree angle", "१०-अंश कोन / 10-degree angle"], ans: 1 },
+                { q: "केस सरळ वर १८०-अंश कोनात धरून कापल्याने कोणता हेअरकट इफेक्ट तयार होतो? / Holding hair straight up at a 180-degree angle creates which haircut effect?", options: ["वरच्या बाजूला हलकेपणा आणि हालचाल असलेले लांब थर / Long layers with maximum movement and lightness at the top", "जड ब्लंट बॉब / A heavy blunt bob", "बझ कट / A buzz cut", "केसांमध्ये कोणताही बदल नाही / No change in hair"], ans: 0 },
+                { q: "हेअर कटिंगमध्ये 'एलिव्हेशन' (Elevation) म्हणजे काय? / What is 'elevation' in hair cutting?", options: ["कापण्यापूर्वी केसांचा भाग डोक्यापासून ज्या कोनात वर धरला जातो तो कोन / The angle at which a section of hair is held away from the head before cutting", "सलून खुर्चीची उंची / The height of the salon chair", "हेअरकटची किंमत / The price of the haircut", "पाण्याचे तापमान / The temperature of water"], ans: 0 },
+                { q: "वरच्या दिशेने काम करताना प्रत्येक नवीन वरचा सेक्शन खालच्या सेक्शनशी कसा जुळवला जातो? / How is each new upper section matched to the lower section while working upward?", options: ["आधी कापलेल्या खालच्या सेक्शनचा थोडा भाग गाईड म्हणून घेऊन / By taking a small piece of the previously cut lower section as a guide", "डोळ्यांनी लांबीचा अंदाज लावून / By guessing the length visually", "प्रत्येक वेळी ५ इंच लहान कापून / By cutting 5 inches shorter every time", "आधी केस पूर्ण कोरडे करून / By drying the hair completely first"], ans: 0 },
+                { q: "डोक्याच्या एका बाजूपासून दुसऱ्या बाजूला कटिंगचा कोन असमान बदलल्यास काय होते? / What happens if the cutting angle changes inconsistently from one side of the head to the other?", options: ["हेअरकट असमान आणि तिरका होतो / The haircut becomes uneven and asymmetrical", "केस अधिक चमकदार होतात / The hair becomes shinier", "कटिंग दुप्पट वेगाने पूर्ण होते / The cut finishes twice as fast", "गाईडलाइन अधिक स्पष्ट होते / The guideline becomes clearer"], ans: 0 },
+                { q: "हेअरकटची डावी आणि उजवी बाजू समान लांबीची आहे का हे तपासण्याला काय म्हणतात? / Checking the left and right sides of the haircut for equal length is called:", options: ["क्रॉस-चेकिंग / कट संतुलित करणे / Cross-checking / balancing the cut", "शॅम्पू करणे / Shampooing", "कन्सल्टेशन / Consultation", "ब्लो ड्रायिंग / Blow drying"], ans: 0 }
+            ],
+            "Set 9: Satisfaction & After-Process Advice (81-90)": [
+                { q: "क्लायंटचे समाधान तपासण्यासाठी पूर्ण झालेला हेअरकट त्यांना कसा दाखवावा? / How should you show the finished haircut to the client to check their satisfaction?", options: ["क्लायंटच्या मागे हाताचा आरसा धरून, जेणेकरून त्यांना मागची आणि बाजूची बाजू स्पष्ट दिसेल / Hold a hand mirror behind the client so they can see the back and sides clearly", "त्यांना जमिनीकडे पाहण्यास सांगावे / Ask them to look at the floor", "सलूनचे दिवे बंद करावेत / Turn off the salon lights", "फक्त तुमच्या फोनवर फोटो दाखवावा / Only show them a photo on your phone"], ans: 0 },
+                { q: "समाधान तपासणी दरम्यान क्लायंटने थोडा बदल (जसे की पुढचे केस थोडे लहान करणे) करण्याची विनंती केल्यास काय करावे? / What should you do if the client requests a minor adjustment (like slightly shorter bangs) during the satisfaction check?", options: ["क्लायंट आनंदी होईपर्यंत नम्रपणे आवश्यक तो छोटा बदल करावा / Politely make the minor adjustment until the client is happy", "कट आधीच परिपूर्ण आहे असा वाद घालावा / Argue that the cut is already perfect", "दुप्पट पैसे आकारावेत / Charge double the price", "दुसऱ्या सलूनमध्ये जाण्यास सांगावे / Ask them to go to another salon"], ans: 0 },
+                { q: "हेअरकट नंतर 'प्रक्रियेनंतरचा विशिष्ट सल्ला' (Specific after-process advice) म्हणजे काय? / What is meant by 'specific after-process advice' after a haircut?", options: ["घरी केसांची निगा कशी राखावी, कोणती उत्पादने वापरावीत आणि ट्रिमिंगसाठी पुन्हा कधी यावे याबद्दल मार्गदर्शन करणे / Guiding the client on home hair care, styling products, and when to return for a trim", "रात्रीच्या जेवणात काय खावे हे सांगणे / Telling the client what to eat for dinner", "क्लायंटला फरशी झाडण्यास सांगणे / Asking the client to sweep the floor", "वैद्यकीय औषधे लिहून देणे / Giving medical prescriptions"], ans: 0 },
+                { q: "हेअरकटचा आकार टिकवून ठेवण्यासाठी क्लायंटला साधारणपणे किती आठवड्यांनी ट्रिमिंगसाठी परत येण्याचा सल्ला द्यावा? / How often should a client generally be advised to return for a trim to maintain their haircut shape?", options: ["दर ६ ते ८ आठवड्यांनी / Every 6 to 8 weeks", "दर ५ वर्षांनी एकदा / Once every 5 years", "दर २ दिवसांनी / Every 2 days", "पुन्हा कधीच नाही / Never again"], ans: 0 },
+                { q: "नियमितपणे हीट स्टाइलिंग साधने वापरणाऱ्या क्लायंटला कोणता होम-केअर सल्ला दिला पाहिजे? / Which home-care advice should be given to a client who regularly uses heat styling tools?", options: ["ड्रायर किंवा स्ट्रेटनर वापरण्यापूर्वी नेहमी हीट प्रोटेक्टंट स्प्रे लावावा / Always apply a heat protectant spray before using a dryer or straightener", "ओल्या केसांवर सर्वात जास्त उष्णता वापरावी / Use the highest heat setting on wet hair", "केस कधीही धुवू नयेत / Never wash the hair", "केस खूप ओले असताना जोरात विंचरावेत / Brush hair aggressively when dripping wet"], ans: 0 },
+                { q: "क्लायंटच्या विशिष्ट केसांच्या पोतानुसार (उदा. बारीक विरुद्ध जाड केस) काय सुचवले पाहिजे? / What should be recommended to match the client's specific hair texture (e.g., fine vs. coarse hair)?", options: ["योग्य शॅम्पू, कंडिशनर आणि हलकी किंवा मॉइश्चरायझिंग स्टाइलिंग उत्पादने / Suitable shampoo, conditioner, and lightweight or moisturizing styling products", "भांडी घासण्याचे लिक्विड / Dishwashing liquid", "सर्वांसाठी एकच जड वॅक्स / The exact same heavy wax for everyone", "कोरड्या केसांसाठी कंडिशनर वापरू नये / No conditioner for dry hair"], ans: 0 },
+                { q: "कटिंग केप काढण्यापूर्वी क्लायंटच्या आरामासाठी तुम्ही काय सुनिश्चित केले पाहिजे? / Before removing the cutting cape, what must you ensure for the client's comfort?", options: ["मान, चेहरा आणि केपवरील सर्व सुटे कापलेले केस ब्रशने झटकून स्वच्छ करावेत / Brush off all loose hair clippings from the neck, face, and cape", "त्यांच्या कपड्यांवर थंड पाणी फवारावे / Spray cold water on their clothes", "कॉलरच्या आत कापलेले केस तसेच ठेवावेत / Leave hair clippings inside the collar", "केप जोरात ओढून काढावा / Pull the cape off roughly"], ans: 0 },
+                { q: "क्लायंट कन्सल्टेशन कार्डवर हेअरकटचा तपशील नोंदवून ठेवणे का उपयुक्त ठरते? / Why is recording the haircut details on a client consultation card useful?", options: ["पुढील भेटीत एकसमान परिणाम देण्यास आणि जलद कन्सल्टेशन करण्यास मदत होते / It helps deliver consistent results and faster consultation on their next visit", "त्यांची वैयक्तिक माहिती सार्वजनिक करण्यासाठी / To share their personal details publicly", "सजावटीसाठी आवश्यक आहे / It is required for decoration", "साधने स्वच्छ करणे टाळण्यासाठी / To avoid cleaning tools"], ans: 0 },
+                { q: "उपयुक्त प्रक्रियेनंतरचा सल्ला दिल्याने सलून आणि स्टायलिस्टला कसा फायदा होतो? / How does providing helpful after-process advice benefit the salon and stylist?", options: ["यामुळे क्लायंटचा विश्वास, समाधान आणि पुन्हा सलूनला भेट देण्याचे प्रमाण वाढते / It builds client trust, satisfaction, and repeat visits", "यामुळे सलूनचा वेळ वाया जातो / It wastes salon time", "यामुळे केस खराब होतात / It damages the hair", "यामुळे हेअरकटची गरज राहत नाही / It replaces the haircut"], ans: 0 },
+                { q: "युनिट ७ मधील शेवटच्या तीन पायऱ्यांचा योग्य क्रम कोणता आहे? / What is the correct sequence of the final three steps in Unit 7?", options: ["खालून वर कोन वापरून कट करणे → क्लायंटचे समाधान तपासणे → प्रक्रियेनंतरचा विशिष्ट सल्ला देणे / Cut bottom-to-top using angles → Check client satisfaction → Provide specific after-process advice", "सल्ला देणे → केस कापणे → समाधान तपासणे / Provide after-process advice → Cut hair → Check satisfaction", "समाधान तपासणे → ट्रॉली तयार करणे → केस कापणे / Check satisfaction → Prepare trolley → Cut hair", "ब्लो ड्राय → केसांचे विश्लेषण → कन्सल्टेशन / Blow dry → Hair analysis → Client consultation"], ans: 0 }
+            ],
+                        "Set 10: Complete Revision & Scenarios (91-100)": [
+                { q: "हेअरकट सेवेच्या पहिल्या चार पायऱ्या योग्य क्रमाने लावा: / Arrange the first four steps of a haircut service in the correct order:", options: ["क्लायंट कन्सल्टेशन → साधने ओळखणे → केसांचे विश्लेषण → क्लायंट व ट्रॉली तयार करणे / Client consultation → Identify tools → Hair analysis → Prepare client & trolley", "ट्रॉली तयार करणे → ब्लो ड्राय → केसांचे विश्लेषण → कन्सल्टेशन / Prepare trolley → Blow dry → Hair analysis → Consultation", "केसांचे विश्लेषण → सल्ला → सेक्शनिंग → कन्सल्टेशन / Hair analysis → After-process advice → Sectioning → Consultation", "समाधान → साधने ओळखणे → कटिंग → कन्सल्टेशन / Client satisfaction → Identify tools → Cutting → Consultation"], ans: 0 },
+                { q: "एका क्लायंटचे केस खूप दाट आणि जाड आहेत आणि टोकांना जड वाटतात. दाटपणा कमी करण्यासाठी कोणते विशेष साधन वापरावे? / A client has very thick, coarse hair that feels heavy at the ends. Which special tool should be used to reduce bulk?", options: ["थिनिंग / टेक्सचरायझिंग कात्री / Thinning / texturizing shears", "पॅडल ब्रश / Paddle brush", "नेक डस्टर / Neck duster", "सेक्शन क्लिप्स / Section clips"], ans: 0 },
+                { q: "हेअरकटच्या मागील भागात मऊ, गोलाकार फुगवटा (Graduated fullness) तयार करायचा असल्यास, कोणता कटिंग कोन निवडावा? / If you want to create soft, graduated fullness in the back of a haircut, which cutting angle should you choose?", options: ["४५-अंश कोन / 45-degree angle", "०-अंश कोन / 0-degree angle", "१८०-अंश कोन / 180-degree angle", "५-अंश कोन / 5-degree angle"], ans: 0 },
+                { q: "हेअरकट झाल्यानंतर सलूनच्या फरशीवर पडलेले सुटे केस लगेच का झाडून काढावेत? / Why must loose hair clippings on the salon floor be swept up immediately after a haircut?", options: ["घसरून पडण्याचे अपघात टाळण्यासाठी आणि सलूनची स्वच्छता राखण्यासाठी / To prevent slipping accidents and maintain salon hygiene", "दुसऱ्या क्लायंटवर केस पुन्हा वापरण्यासाठी / To reuse the hair on another client", "फरशी थंड करण्यासाठी / To cool down the floor", "झाडू तपासण्यासाठी / To test the broom"], ans: 0 },
+                { q: "ब्लो ड्रायिंग करताना क्लायंटने टाळूवर हवा खूप गरम लागत असल्याची तक्रार केल्यास, तुम्ही ताबडतोब काय करावे? / During blow drying, if the client complains that the air feels too hot on their scalp, what should you do immediately?", options: ["उष्णतेचे प्रमाण कमी करावे, ड्रायर थोडा दूर धरावा आणि तो सतत हलवत ठेवावा / Lower the heat setting, move the dryer slightly further away, and keep it moving", "ड्रायर टाळूच्या अधिक जवळ धरावा / Hold the dryer closer to the scalp", "क्लायंटला त्याकडे दुर्लक्ष करण्यास सांगावे / Tell the client to ignore it", "जास्तीत जास्त उष्णता वाढवावी / Switch to maximum heat"], ans: 0 },
+                { q: "लेयर्ड हेअरकट ब्लो-ड्राय करण्यासाठी कोणत्या उपकरणांची जोडी आवश्यक आहे? / Which combination of tools is required for blow-drying a layered haircut?", options: ["ब्लो ड्रायर, राउंड ब्रश, टेल कंगवा आणि सेक्शन क्लिप्स / Blow dryer, round brush, tail comb, and section clips", "थिनिंग कात्री, रेझर आणि नेक स्ट्रिप / Thinning shears, razor, and neck strip", "ट्रिमर, क्लिपर ऑइल आणि मोठा कंगवा / Trimmer, clipper oil, and wide comb", "पाण्याची वाटी, स्पंज आणि कापूस / Water bowl, sponge, and cotton"], ans: 0 },
+                { q: "तुम्ही सेक्शन कापत असताना केस असमान सुकल्यास काय होते? / What happens if hair dries unevenly while you are still cutting sections?", options: ["केस सुकल्यावर वेगवेगळे आकुंचन पावतात ज्यामुळे कट असमान होतो; समान ओलसरपणा ठेवण्यासाठी पाण्याचा हलका फवारा मारावा / Hair shrinks differently when dry, causing an uneven cut; mist lightly with water to keep dampness uniform", "कात्री अधिक धारदार होते / The scissors become sharper", "कटिंगचा कोन आपोआप ९० अंश होतो / The cutting angle automatically becomes 90 degrees", "काहीही बदलत नाही / Nothing changes"], ans: 0 },
+                { q: "०-अंश कटला 'ब्लंट कट' किंवा 'वन-लेंथ कट' असेही का म्हणतात? / Why is a 0-degree cut also known as a 'blunt cut' or 'one-length cut'?", options: ["कारण सर्व केस कोणतीही उंची न देता सरळ खाली विंचरले जातात आणि एकाच कडेच्या लांबीत कापले जातात / Because all hair is combed straight down with no elevation and cut to the same perimeter length", "कारण बोथट कात्री वापरली जाते / Because blunt scissors are used", "कारण फक्त एकच भाग कापला जातो / Because only one section is cut", "कारण केस पूर्णपणे कापले जातात / Because the hair is shaved off"], ans: 0 },
+                { q: "'Create basic haircuts using special cutting techniques' या कौशल्याचा समावेश कोणत्या NOS कोडमध्ये होतो? / Which NOS codes cover the competency 'Create basic haircuts using special cutting techniques'?", options: ["BWS/N0207 and BWS/N0205", "BWS/N0901 and BWS/N0902", "NOS/0001 and NOS/0002", "ITI/101 and ITI/102"], ans: 0 },
+                { q: "कन्सल्टेशनपासून प्रक्रियेनंतरच्या सल्ल्यापर्यंत प्रत्येक पायरीचे पालन करण्याचा अंतिम उद्देश काय आहे? / What is the ultimate goal of following every step from consultation to after-process advice?", options: ["सुरक्षित, स्वच्छ, अचूक हेअरकट देणे आणि क्लायंटचे पूर्ण समाधान सुनिश्चित करणे / Delivering a safe, hygienic, accurate haircut and ensuring complete client satisfaction", "२ मिनिटांत काम संपवणे / Finishing the work in 2 minutes", "शक्य तितकी जास्त साधने वापरणे / Using as many tools as possible", "क्लायंटशी कोणताही संवाद टाळणे / Avoiding any conversation with the client"], ans: 0 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        for (let setName in cosCh7Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        }
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = cosCh7Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = `${currentIndex + 1}. ${qObj.q}`;
+
+            let optDiv = document.getElementById("options-container");
+            optDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                if (userAnswers[currentIndex] === idx) btn.classList.add("selected");
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    loadQuestion();
+                };
+                optDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+
+            let score = 0;
+            let reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentQuestions.forEach((qObj, idx) => {
+                let uAns = userAnswers[idx];
+                let isCorrect = (uAns === qObj.ans);
+                if (isCorrect) score++;
+
+                let card = document.createElement("div");
+                card.className = isCorrect ? "review-card pass" : "review-card";
+
+                let uText = uAns !== null ? qObj.options[uAns] : "Not Answered";
+                let cText = qObj.options[qObj.ans];
+
+                card.innerHTML = `<strong>Q${idx + 1}: ${qObj.q}</strong><br><br>
+                    Your Answer: <span class="${isCorrect ? 'ans-correct' : 'ans-wrong'}">${uText}</span><br>
+                    ${!isCorrect ? `Correct Answer: <span class="ans-correct">${cText}</span>` : ""}`;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+
+</body>
+</html>

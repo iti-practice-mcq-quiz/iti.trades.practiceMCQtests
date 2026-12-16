@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 9 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 9</h1>
+        <p>Demonstrate Day, Evening, Party, Bridal Corrective Makeup and Explain Effects of Light on Makeup (NOS: BWS/N0106, BWS/N0301)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh9Sets = {
+                    "Set 1: Makeup Basics & Service Procedure (1-10)": [
+                { q: "Which NOS codes are associated with 'Demonstrate day, evening, party, bridal corrective makeup and explain effects of light on makeup'? / 'दिवसाचा, संध्याकाळचा, पार्टीचा, वधूचा करेक्टिव्ह मेकअप सादर करणे आणि मेकअपवर प्रकाशाचे परिणाम स्पष्ट करणे' याच्याशी संबंधित NOS कोड कोणते आहेत?", options: ["BWS/N0207, BWS/N0205", "BWS/N0106, BWS/N0301", "BWS/N2201, BWS/N1101", "BWS/N0401, BWS/N0502"], ans: 1 },
+                { q: "Which types of makeup are included in Chapter 9? / चॅप्टर ९ मध्ये कोणत्या प्रकारच्या मेकअपचा समावेश आहे?", options: ["Day, evening, party, and bridal corrective makeup / दिवसाचा, संध्याकाळचा, पार्टीचा आणि वधूचा करेक्टिव्ह मेकअप", "Only theatrical and horror makeup / फक्त नाट्य आणि भयकथा मेकअप", "Only body painting / फक्त बॉडी पेंटिंग", "Only nail art / फक्त नेल आर्ट"], ans: 0 },
+                { q: "What is the very first step listed in the right column for a makeup service? / मेकअप सेवेसाठी उजव्या स्तंभात सूचीबद्ध केलेली सर्वात पहिली पायरी कोणती आहे?", options: ["Apply foundation directly / थेट फाउंडेशन लावणे", "Consult with the client during the makeup service to confirm the desired look / अपेक्षित लूक निश्चित करण्यासाठी मेकअप सेवेदरम्यान क्लायंटशी सल्लामसलत करणे", "Provide after care advice / प्रक्रियेनंतरचा सल्ला देणे", "Clean the floor / फरशी स्वच्छ करणे"], ans: 1 },
+                { q: "Why is client consultation necessary during the makeup service? / मेकअप सेवेदरम्यान क्लायंटशी सल्लामसलत करणे का आवश्यक आहे?", options: ["To confirm the desired look / अपेक्षित लूक निश्चित करण्यासाठी", "To waste time / वेळ वाया घालवण्यासाठी", "To avoid using brushes / ब्रश वापरणे टाळण्यासाठी", "To skip skin analysis / त्वचेचे विश्लेषण टाळण्यासाठी"], ans: 0 },
+                { q: "How should the makeup process be carried out according to the second guideline? / दुसऱ्या मार्गदर्शक सूचनेनुसार मेकअपची प्रक्रिया कशी पार पाडावी?", options: ["Using bare hands only / फक्त रिकाम्या हातांचा वापर करून", "Carry out process using the tools and equipment / साधने आणि उपकरणांचा वापर करून प्रक्रिया पार पाडणे", "Without any tools / कोणत्याही साधनांशिवाय", "Using hair cutting scissors / केस कापण्याच्या कात्रीचा वापर करून"], ans: 1 },
+                { q: "What must be identified before choosing makeup products? / मेकअप उत्पादने निवडण्यापूर्वी काय ओळखणे आवश्यक आहे?", options: ["Client's shoe size / क्लायंटच्या बूटांचा आकार", "Facial shapes / चेहऱ्याचे आकार", "Room temperature / खोलीचे तापमान", "Brand of the chair / खुर्चीचा ब्रँड"], ans: 1 },
+                { q: "According to what should makeup products be chosen? / मेकअप उत्पादने कशाच्या आधारावर निवडली पाहिजेत?", options: ["Clients' needs / क्लायंटच्या गरजांनुसार", "Most expensive price / सर्वात महागड्या किमतीनुसार", "Random selection / कोणतीही निवड करून", "Only dark colors / फक्त गडद रंगांनुसार"], ans: 0 },
+                { q: "Which four steps are included in preparing the client for makeup? / मेकअपसाठी क्लायंटची तयारी करण्यामध्ये कोणत्या चार पायऱ्यांचा समावेश होतो?", options: ["Cutting, washing, drying, coloring / कटिंग, धुणे, सुकवणे, रंगवणे", "Cleansing, skin analysis, toning, and moisturizing / क्लीन्झिंग, त्वचेचे विश्लेषण, टोनिंग आणि मॉइश्चरायझिंग", "Filing, buffing, polishing, massage / फाईलिंग, बफिंग, पॉलिशिंग, मसाज", "Waxing, threading, bleaching, steaming / वॅक्सिंग, थ्रेडिंग, ब्लीचिंग, स्टीमिंग"], ans: 1 },
+                { q: "Which technique is used while performing corrective makeup procedures? / करेक्टिव्ह मेकअप प्रक्रिया पार पाडताना कोणत्या तंत्राचा वापर केला जातो?", options: ["Optical illusion / ऑप्टिकल इल्युजन (दृष्टीभ्रम तंत्र)", "Hair perming / हेअर पर्मिंग", "Nail extension / नेल एक्स्टेंशन", "Pedicure / पेडीक्योर"], ans: 0 },
+                { q: "What is the final step in the makeup service guidelines? / मेकअप सेवेच्या मार्गदर्शक तत्त्वांमधील शेवटची पायरी कोणती आहे?", options: ["Skin analysis / त्वचेचे विश्लेषण", "Provide specific after care advice / प्रक्रियेनंतरचा विशिष्ट सल्ला देणे", "Cleansing the face / चेहरा स्वच्छ करणे", "Choosing makeup products / मेकअप उत्पादने निवडणे"], ans: 1 }
+            ],
+            "Set 2: Corrective Makeup, Lighting & CTM (11-20)": [
+                { q: "What does 'corrective makeup' primarily aim to do? / 'करेक्टिव्ह मेकअप'चा मुख्य उद्देश काय असतो?", options: ["Balance and enhance facial features using light and shadow / प्रकाश आणि सावलीचा वापर करून चेहऱ्याची वैशिष्ट्ये संतुलित करणे आणि उजळवणे", "Change hair color / केसांचा रंग बदलणे", "Remove eyebrows permanently / भुवया कायमच्या काढणे", "Cleanse pores deeply / छिद्रे खोलवर स्वच्छ करणे"], ans: 0 },
+                { q: "How does 'optical illusion' work in corrective makeup? / करेक्टिव्ह मेकअपमध्ये 'ऑप्टिकल इल्युजन' कसे कार्य करते?", options: ["Darker shades recede/minimize features, while lighter shades highlight/bring forward features / गडद छटा चेहऱ्याचे भाग लहान/मागे दाखवतात, तर फिकट छटा भाग उठावदार/पुढे आणतात", "It makes the face invisible / त्यामुळे चेहरा अदृश्य होतो", "It changes skin type from oily to dry / त्यामुळे त्वचेचा प्रकार तेलकटपासून कोरडा होतो", "It cleanses makeup brushes / त्यामुळे मेकअप ब्रश स्वच्छ होतात"], ans: 0 },
+                { q: "Why is explaining the 'effects of light on makeup' important? / 'मेकअपवर प्रकाशाचे परिणाम' स्पष्ट करणे का महत्त्वाचे आहे?", options: ["Different lighting (natural daylight vs. artificial evening/party lights) changes how makeup colors appear / वेगवेगळा प्रकाश (नैसर्गिक दिवसाचा प्रकाश विरुद्ध कृत्रिम संध्याकाळचा/पार्टीचा प्रकाश) मेकअपचे रंग कसे दिसतात हे बदलतो", "Light melts the makeup brushes / प्रकाशामुळे मेकअप ब्रश वितळतात", "It is only needed for daytime / याची गरज फक्त दिवसा असते", "Light has no effect on makeup / प्रकाशाचा मेकअपवर कोणताही परिणाम होत नाही"], ans: 0 },
+                { q: "What type of makeup is suitable for natural daylight? / नैसर्गिक दिवसाच्या प्रकाशासाठी कोणत्या प्रकारचा मेकअप योग्य असतो?", options: ["Light, natural, and subtle makeup / हलका, नैसर्गिक आणि सौम्य मेकअप", "Very heavy, dark, and glittery makeup / खूप जड, गडद आणि चमकदार मेकअप", "Neon stage makeup / निऑन स्टेज मेकअप", "Thick theatrical paint / जाड नाट्य रंग"], ans: 0 },
+                { q: "Why is evening or party makeup generally bolder than day makeup? / संध्याकाळचा किंवा पार्टीचा मेकअप दिवसाच्या मेकअपपेक्षा सामान्यतः अधिक गडद का असतो?", options: ["Artificial indoor lighting can wash out subtle makeup colors / कृत्रिम इनडोअर प्रकाशामुळे सौम्य मेकअपचे रंग फिके दिसू शकतात", "People cannot see at night / रात्री लोकांना दिसत नाही", "Day makeup is illegal at night / रात्री दिवसाचा मेकअप बेकायदेशीर आहे", "Evening brushes are bigger / संध्याकाळचे ब्रश मोठे असतात"], ans: 0 },
+                { q: "What makes bridal makeup unique compared to regular day makeup? / सामान्य दिवसाच्या मेकअपच्या तुलनेत वधूचा मेकअप वेगळा का असतो?", options: ["It must be long-lasting, waterproof, and look good in both natural/artificial light and photography / तो दीर्घकाळ टिकणारा, वॉटरप्रूफ आणि नैसर्गिक/कृत्रिम प्रकाश व फोटोग्राफी दोन्हीमध्ये चांगला दिसणारा असावा लागतो", "It takes only 2 minutes / याला फक्त २ मिनिटे लागतात", "It uses no foundation / यात फाउंडेशन वापरले जात नाही", "It is washed off before the wedding / लग्नापूर्वी तो धुऊन टाकला जातो"], ans: 0 },
+                { q: "Why is cleansing the first step in preparing the client? / क्लायंटची तयारी करताना क्लीन्झिंग ही पहिली पायरी का आहे?", options: ["To remove dirt, oil, and old makeup for a clean base / स्वच्छ बेस मिळवण्यासाठी धूळ, तेल आणि जुना मेकअप काढून टाकण्यासाठी", "To dry out the skin completely / त्वचा पूर्णपणे कोरडी करण्यासाठी", "To apply lipstick / लिपस्टिक लावण्यासाठी", "To shape the eyebrows / भुवयांना आकार देण्यासाठी"], ans: 0 },
+                { q: "What is the purpose of 'skin analysis' during client preparation? / क्लायंटच्या तयारीदरम्यान 'त्वचेचे विश्लेषण' करण्याचा उद्देश काय आहे?", options: ["To determine skin type (oily, dry, combination, sensitive) and conditions before selecting products / उत्पादने निवडण्यापूर्वी त्वचेचा प्रकार (तेलकट, कोरडी, मिश्र, संवेदनशील) आणि स्थिती ठरवणे", "To check hair length / केसांची लांबी तपासणे", "To measure face width / चेहऱ्याची रुंदी मोजणे", "To decide the price of makeup / मेकअपची किंमत ठरवणे"], ans: 0 },
+                { q: "Why are toning and moisturizing done before applying makeup? / मेकअप लावण्यापूर्वी टोनिंग आणि मॉइश्चरायझिंग का केले जाते?", options: ["Toning balances skin pH and tightens pores, while moisturizing hydrates the skin for smooth makeup application / टोनिंग त्वचेचा pH संतुलित करते व छिद्रे घट्ट करते, तर मॉइश्चरायझिंग त्वचेला ओलावा देऊन मेकअप एकसमान बसण्यास मदत करते", "To make makeup slide off the face / मेकअप चेहऱ्यावरून निघून जाण्यासाठी", "To darken the skin tone / त्वचेचा रंग गडद करण्यासाठी", "To replace foundation / फाउंडेशनची जागा घेण्यासाठी"], ans: 0 },
+                { q: "Which of the following is an example of 'specific after care advice' for makeup? / मेकअपसाठी 'प्रक्रियेनंतरचा विशिष्ट सल्ला' याचे खालीलपैकी कोणते उदाहरण आहे?", options: ["Advising the client to remove makeup thoroughly with a cleanser before sleeping and moisturize the skin / झोपण्यापूर्वी क्लीन्झरने मेकअप पूर्णपणे काढण्याचा आणि त्वचेला मॉइश्चरायझ करण्याचा सल्ला देणे", "Advising the client to sleep with heavy bridal makeup / जड वधूचा मेकअप लावून झोपण्याचा सल्ला देणे", "Telling the client never to wash their face / चेहरा कधीही न धुण्यास सांगणे", "Recommending harsh soap to scrub the eyes / डोळे घासण्यासाठी कडक साबण वापरण्याची शिफारस करणे"], ans: 0 }
+            ],
+                        "Set 3: Facial Shapes & Optical Illusion (21-30)": [
+                { q: "Which facial shape is considered the 'ideal' or most balanced shape in corrective makeup? / करेक्टिव्ह मेकअपमध्ये चेहऱ्याचा कोणता आकार 'आदर्श' किंवा सर्वात संतुलित मानला जातो?", options: ["Square shape / चौकोनी आकार", "Oval shape / अंडाकृती आकार", "Round shape / गोल आकार", "Triangular shape / त्रिकोणी आकार"], ans: 1 },
+                { q: "How is a round face corrected using optical illusion in makeup? / मेकअपमध्ये ऑप्टिकल इल्युजनचा वापर करून गोल चेहरा कसा सुधारला जातो?", options: ["By shading/contouring the sides of the face and jawline to create length / चेहऱ्याची लांबी वाढवल्यासारखी दिसण्यासाठी गालांच्या बाजूला आणि जबड्यावर शेडिंग/कंटूरिंग करून", "By applying dark contour on the center of the forehead / कपाळाच्या मध्यभागी गडद कंटूर लावून", "By highlighting the outer edges of the cheeks / गालांच्या बाहेरील कडांना हायलाइट करून", "By avoiding all shading / सर्व प्रकारचे शेडिंग टाळून"], ans: 0 },
+                { q: "What corrective technique is used for a square face shape? / चौकोनी चेहऱ्याच्या आकारासाठी कोणते करेक्टिव्ह तंत्र वापरले जाते?", options: ["Softening the sharp angles of the forehead corners and jawline with dark contour / गडद कंटूरने कपाळाचे कोपरे आणि जबड्याचे तीक्ष्ण कोन मऊ करणे", "Highlighting the corners of the jaw / जबड्याचे कोपरे हायलाइट करणे", "Making the chin look wider / हनुवटी रुंद दिसण्यासाठी प्रयत्न करणे", "Darkening the center of the nose / नाकाचा मध्यभाग गडद करणे"], ans: 0 },
+                { q: "How can a wide nose be made to appear narrower using optical illusion? / ऑप्टिकल इल्युजनचा वापर करून रुंद नाक निमुळते कसे दाखवता येते?", options: ["Apply dark contour along the sides of the nose and a thin highlight down the bridge / नाकाच्या दोन्ही बाजूंना गडद कंटूर आणि मध्यभागी पातळ हायलाइट लावून", "Apply bright highlighter on the nostrils / नाकपुड्यांवर चमकदार हायलाइटर लावून", "Leave the nose completely bare / नाकावर काहीही न लावता", "Apply dark shade on the tip of the nose only / फक्त नाकाच्या टोकावर गडद शेड लावून"], ans: 0 },
+                { q: "What is the correct sequence of skin preparation steps mentioned in the image? / प्रतिमेमध्ये नमूद केलेल्या त्वचेच्या तयारीच्या पायऱ्यांचा योग्य क्रम कोणता आहे?", options: ["Moisturizing -> Toning -> Cleansing -> Skin analysis", "Cleansing -> Skin analysis -> Toning -> Moisturizing", "Skin analysis -> Moisturizing -> Cleansing -> Toning", "Toning -> Cleansing -> Moisturizing -> Skin analysis"], ans: 1 },
+                { q: "Which tool is best used for blending liquid foundation seamlessly? / लिक्विड फाउंडेशन एकसमान ब्लेंड करण्यासाठी कोणते साधन सर्वोत्तम आहे?", options: ["Damp beauty blender sponge or foundation brush / ओलसर ब्युटी ब्लेंडर स्पंज किंवा फाउंडेशन ब्रश", "Eyelash curler / आयलॅश कर्लर", "Tweezers / चिमटा", "Hair comb / केसांचा कंगवा"], ans: 0 },
+                { q: "Why should makeup brushes and sponges be sanitized before use? / वापरण्यापूर्वी मेकअप ब्रश आणि स्पंज निर्जंतुक का केले पाहिजेत?", options: ["To prevent cross-contamination and skin infections / संसर्ग आणि त्वचेचे विकार टाळण्यासाठी", "To change their bristle color / त्यांच्या केसांचा रंग बदलण्यासाठी", "To make them stiff / ते कडक करण्यासाठी", "To save makeup products / मेकअप उत्पादने वाचवण्यासाठी"], ans: 0 },
+                { q: "What kind of foundation is best suited for a client with oily skin? / तेलकट त्वचा असलेल्या क्लायंटसाठी कोणत्या प्रकारचे फाउंडेशन सर्वात योग्य आहे?", options: ["Oil-free, matte-finish foundation / ऑइल-फ्री, मॅट-फिनिश फाउंडेशन", "Heavy oil-based cream foundation / जास्त तेलकट क्रीम फाउंडेशन", "Petroleum jelly base / पेट्रोलियम जेली बेस", "Glossy body oil / चमकदार बॉडी ऑइल"], ans: 0 },
+                { q: "What type of lighting gives the truest color representation for daytime makeup? / दिवसाच्या मेकअपसाठी रंगांचे सर्वात अचूक दर्शन कोणत्या प्रकाशात होते?", options: ["Natural daylight / नैसर्गिक दिवसाचा प्रकाश", "Dim candlelight / मंद मेणबत्तीचा प्रकाश", "Colored disco lights / रंगीत डिस्को लाईट्स", "Yellow sodium street lights / पिवळे स्ट्रीट लाईट्स"], ans: 0 },
+                { q: "How does fluorescent lighting affect makeup appearance? / फ्लोरोसंट प्रकाशाचा मेकअपच्या दिसण्यावर काय परिणाम होतो?", options: ["It casts a cool, bluish/greenish tone that can make skin look pale or washed out / तो थंड, निळसर/हिरवट छटा देतो ज्यामुळे त्वचा फिकट किंवा निस्तेज दिसू शकते", "It makes everything look bright red / त्यामुळे सर्व काही गडद लाल दिसते", "It melts powder products / त्यामुळे पावडर उत्पादने वितळतात", "It has zero effect on skin tones / त्वचेच्या रंगावर याचा कोणताही परिणाम होत नाही"], ans: 0 }
+            ],
+            "Set 4: Color Correction & Lighting Effects (31-40)": [
+                { q: "How does warm incandescent or candlelight affect makeup colors? / उबदार इनकॅन्डेसेंट किंवा मेणबत्तीच्या प्रकाशाचा मेकअपच्या रंगांवर काय परिणाम होतो?", options: ["It softens colors and adds a warm golden glow, requiring slightly deeper shades / तो रंग मऊ करतो आणि सोनेरी चमक देतो, ज्यामुळे थोड्या गडद छटांची गरज भासते", "It turns pink lipstick into blue / त्यामुळे गुलाबी लिपस्टिक निळी दिसते", "It makes foundation look completely white / त्यामुळे फाउंडेशन पूर्णपणे पांढरे दिसते", "It removes eyeshadow / त्यामुळे आयशॅडो निघून जातो"], ans: 0 },
+                { q: "Which color corrector is used to neutralize dark under-eye circles on medium to deep skin tones? / मध्यम ते गडद त्वचेच्या रंगांवरील डोळ्यांखालील काळी वर्तुळे लपवण्यासाठी कोणता कलर करेक्टर वापरला जातो?", options: ["Orange or peach corrector / केशरी किंवा पीच करेक्टर", "Green corrector / हिरवा करेक्टर", "Bright blue corrector / गडद निळा करेक्टर", "White powder / पांढरी पावडर"], ans: 0 },
+                { q: "Which color corrector neutralizes facial redness (such as acne or rosacea)? / चेहऱ्यावरील लालसरपणा कमी करण्यासाठी कोणता कलर करेक्टर वापरला जातो?", options: ["Green corrector / हिरवा करेक्टर", "Purple corrector / जांभळा करेक्टर", "Dark brown contour / गडद तपकिरी कंटूर", "Pink blush / गुलाबी ब्लश"], ans: 0 },
+                { q: "For a long, narrow (oblong) face shape, where should dark contour be applied? / लांबट आणि निमुळत्या चेहऱ्याच्या आकारासाठी गडद कंटूर कोठे लावावे?", options: ["At the top of the forehead (hairline) and bottom of the chin to shorten the face visually / चेहरा लहान दिसण्यासाठी कपाळाच्या वरच्या भागावर आणि हनुवटीच्या खालच्या भागावर", "Along the sides of the jaw / जबड्याच्या दोन्ही बाजूंना", "Only on the eyelids / फक्त पापण्यांवर", "Down the center of the nose / नाकाच्या मध्यभागी"], ans: 0 },
+                { q: "What is the primary difference between party makeup and bridal makeup? / पार्टी मेकअप आणि वधूचा मेकअप यातील मुख्य फरक काय आहे?", options: ["Bridal makeup requires higher durability, waterproof products, and HD finish for long hours and photography / वधूच्या मेकअपसाठी जास्त वेळ टिकणारी, वॉटरप्रूफ उत्पादने आणि फोटोग्राफीसाठी HD फिनिश आवश्यक असते", "Party makeup uses no eye makeup / पार्टी मेकअपमध्ये डोळ्यांचा मेकअप केला जात नाही", "Bridal makeup is only for 10 minutes / वधूचा मेकअप फक्त १० मिनिटांसाठी असतो", "Party makeup never uses lipstick / पार्टी मेकअपमध्ये कधीही लिपस्टिक वापरली जात नाही"], ans: 0 },
+                { q: "Why is consulting with the client important before selecting bridal makeup shades? / वधूच्या मेकअपच्या छटा निवडण्यापूर्वी क्लायंटशी सल्लामसलत करणे का महत्त्वाचे आहे?", options: ["To match the makeup with the bridal outfit, jewelry, event timing, and client's personal comfort / वधूचे कपडे, दागिने, कार्यक्रमाची वेळ आणि क्लायंटच्या पसंतीनुसार मेकअप जुळवण्यासाठी", "To ignore the client's wishes / क्लायंटच्या इच्छेडे दुर्लक्ष करण्यासाठी", "To use leftover products / उरलेली उत्पादने वापरण्यासाठी", "To avoid doing a skin test / स्किन टेस्ट टाळण्यासाठी"], ans: 0 },
+                { q: "Which tool is used to apply loose or compact setting powder? / लूज किंवा कॉम्पॅक्ट सेटिंग पावडर लावण्यासाठी कोणते साधन वापरले जाते?", options: ["Large fluffy powder brush or powder puff / मोठा मऊ पावडर ब्रश किंवा पावडर पफ", "Thin eyeliner brush / पातळ आयलायनर ब्रश", "Lip liner pencil / लिप लायनर पेन्सिल", "Spoolie brush / स्पूली ब्रश"], ans: 0 },
+                { q: "What happens if SPF-heavy products or high-silica HD powders are used under flash photography? / फ्लॅश फोटोग्राफीमध्ये जास्त SPF असलेली उत्पादने किंवा जास्त सिलिका असलेली HD पावडर वापरल्यास काय होते?", options: ["It causes white 'flashback' on the face in photos / फोटोमध्ये चेहऱ्यावर पांढरा 'फ्लॅशबॅक' दिसतो", "The photo turns completely black / फोटो पूर्णपणे काळा येतो", "Makeup disappears / मेकअप गायब होतो", "Lighting becomes warmer / प्रकाश उबदार होतो"], ans: 0 },
+                { q: "How should close-set eyes be corrected using optical illusion? / एकमेकांच्या खूप जवळ असलेले डोळे ऑप्टिकल इल्युजन वापरून कसे सुधारले जातात?", options: ["Apply light/shimmery eyeshadow on the inner corners and darker shade on the outer corners / डोळ्यांच्या आतील कोपऱ्यात फिकट/चमकदार आयशॅडो आणि बाहेरील कोपऱ्यात गडद छटा लावून", "Apply dark black shadow on the inner corners / आतील कोपऱ्यात गडद काळा आयशॅडो लावून", "Extend eyeliner toward the nose / आयलायनर नाकाच्या दिशेने वाढवून", "Avoid mascara on outer lashes / बाहेरील पापण्यांवर मस्करा टाळून"], ans: 0 },
+                { q: "What is the main goal of 'moisturizing' before makeup application? / मेकअप लावण्यापूर्वी 'मॉइश्चरायझिंग' करण्याचा मुख्य उद्देश काय आहे?", options: ["To prevent foundation from looking patchy or cakey on dry areas / कोरड्या भागांवर फाउंडेशन केकी किंवा पॅची दिसण्यापासून रोखण्यासाठी", "To make skin oily / त्वचा तेलकट करण्यासाठी", "To close eyes / डोळे बंद करण्यासाठी", "To remove lipstick / लिपस्टिक काढण्यासाठी"], ans: 0 }
+            ],
+                        "Set 5: Eye & Lip Correction, Primer & Hygiene (41-50)": [
+                { q: "Which NOS code in Chapter 9 specifically relates to makeup services in the Beauty & Wellness sector? / चॅप्टर ९ मधील कोणता NOS कोड विशेषतः ब्युटी अँड वेलनेस क्षेत्रातील मेकअप सेवांशी संबंधित आहे?", options: ["BWS/N0301", "BWS/N2201", "BWS/N0205", "BWS/N0999"], ans: 0 },
+                { q: "How are wide-set eyes balanced using corrective eye makeup? / एकमेकांपासून लांब असलेले डोळे करेक्टिव्ह आय मेकअप वापरून कसे संतुलित केले जातात?", options: ["Apply slightly deeper eyeshadow on the inner corners and keep outer corners lighter / आतील कोपऱ्यात थोडा गडद आयशॅडो लावून आणि बाहेरील कोपरे फिकट ठेवून", "Apply white shadow on the inner corners / आतील कोपऱ्यात पांढरा आयशॅडो लावून", "Extend eyeliner far out to the temples / आयलायनर कानापर्यंत लांबवून", "Pluck inner eyebrows heavily / आतील भुवया जास्त काढून"], ans: 0 },
+                { q: "For a heart-shaped face (wide forehead, narrow chin), where should shading be applied? / हृदयाच्या आकाराच्या चेहऱ्यासाठी (रुंद कपाळ, निमुळती हनुवटी), शेडिंग कोठे लावावे?", options: ["On the temples and sides of the forehead to narrow the upper face / चेहऱ्याचा वरचा भाग निमुळता दिसण्यासाठी कपाळाच्या बाजूला", "On the sides of the chin / हनुवटीच्या बाजूंना", "Under the cheekbones only / फक्त गालाच्या हाडाखाली", "On the neck / मानेवर"], ans: 0 },
+                { q: "Which product helps lock makeup in place for hours during party or bridal events? / पार्टी किंवा लग्नाच्या कार्यक्रमांमध्ये मेकअप तासनतास जागेवर टिकवून ठेवण्यास कोणते उत्पादन मदत करते?", options: ["Makeup setting spray and translucent powder / मेकअप सेटिंग स्प्रे आणि ट्रान्सलुसंट पावडर", "Cleansing milk / क्लीन्झिंग मिल्क", "Facial toner / फेशियल टोनर", "Makeup remover wipes / मेकअप रिमूव्हर वाइप्स"], ans: 0 },
+                { q: "What does 'toning' do after cleansing the client's face? / क्लायंटचा चेहरा स्वच्छ केल्यानंतर 'टोनिंग' काय कार्य करते?", options: ["Removes any remaining cleanser traces and restores natural pH balance / उरलेले क्लीन्झरचे अंश काढून टाकते आणि त्वचेचा नैसर्गिक pH समतोल राखते", "Adds heavy oil to the skin / त्वचेवर जास्त तेल जमा करते", "Scrubs off dead skin harshly / मृत त्वचा जोरात घासून काढते", "Colors the skin / त्वचेला रंग देते"], ans: 0 },
+                { q: "Why must makeup products be chosen 'according to clients' needs'? / मेकअप उत्पादने 'क्लायंटच्या गरजांनुसार' का निवडली पाहिजेत?", options: ["Every client has different skin types, skin tones, allergies, and occasion requirements / प्रत्येक क्लायंटचा त्वचेचा प्रकार, रंग, ॲलर्जी आणि कार्यक्रमाची गरज वेगळी असते", "All clients have identical skin / सर्व क्लायंटची त्वचा सारखीच असते", "To use only one shade for everyone / सर्वांसाठी फक्त एकच शेड वापरण्यासाठी", "To finish the makeup in 1 minute / १ मिनिटात मेकअप पूर्ण करण्यासाठी"], ans: 0 },
+                { q: "Which makeup finish is most suitable for daytime outdoor events? / दिवसाच्या बाहेरील कार्यक्रमांसाठी कोणता मेकअप फिनिश सर्वात योग्य आहे?", options: ["Natural, dewy, or satin finish with minimal shimmer / नैसर्गिक, ड्युई किंवा सॅटिन फिनिश आणि कमीत कमी चमक", "Heavy metallic glitter all over / संपूर्ण चेहऱ्यावर जड मेटॅलिक ग्लिटर", "Dark smokey eyes with black lipstick / गडद स्मोकी डोळे आणि काळी लिपस्टिक", "Stage clown makeup / स्टेज जोकर मेकअप"], ans: 0 },
+                { q: "What is the function of a primer in makeup application? / मेकअप करताना प्रायमरचे कार्य काय असते?", options: ["Creates a smooth canvas, minimizes pores, and helps makeup last longer / गुळगुळीत बेस तयार करते, छिद्रे लहान दाखवते आणि मेकअप जास्त वेळ टिकण्यास मदत करते", "Removes eye makeup / डोळ्यांचा मेकअप काढते", "Cleans makeup brushes / मेकअप ब्रश स्वच्छ करते", "Replaces moisturizer completely / मॉइश्चरायझरची पूर्ण जागा घेते"], ans: 0 },
+                { q: "How can thin lips be made to look fuller using optical illusion? / ऑप्टिकल इल्युजनचा वापर करून पातळ ओठ जाड किंवा भरदार कसे दाखवता येतात?", options: ["Slightly overline the natural lip line and apply a glossy or lighter shade in the center / नैसर्गिक लिप लाइनच्या किंचित बाहेरून आउटलाइन करून आणि मध्यभागी ग्लॉसी किंवा फिकट शेड लावून", "Use very dark matte black lipstick / खूप गडद मॅट काळी लिपस्टिक लावून", "Apply dark contour on the center of the lips / ओठांच्या मध्यभागी गडद कंटूर लावून", "Skip lipstick completely / लिपस्टिक पूर्णपणे टाळून"], ans: 0 },
+                { q: "Which hygiene practice is mandatory when applying lipstick or cream products to a client? / क्लायंटला लिपस्टिक किंवा क्रीम उत्पादने लावताना स्वच्छतेची कोणती सवय अनिवार्य आहे?", options: ["Scraping product onto a sanitized palette with a spatula and using disposable applicators / स्पॅटुलाने स्वच्छ पॅलेटवर उत्पादन काढणे आणि डिस्पोजेबल ॲप्लिकेटर वापरणे", "Applying directly from the tube onto every client / ट्यूबमधून थेट प्रत्येक क्लायंटच्या ओठांवर लावणे", "Using unwashed fingers / न धुतलेल्या बोटांचा वापर करणे", "Blowing on the brush to clean it / ब्रश साफ करण्यासाठी त्यावर फुंकर मारणे"], ans: 0 }
+            ],
+            "Set 6: Skin Analysis, Undertones & Highlighting (51-60)": [
+                { q: "What should be checked during 'skin analysis' before applying makeup? / मेकअप लावण्यापूर्वी 'त्वचेच्या विश्लेषणादरम्यान' काय तपासले पाहिजे?", options: ["Skin type, skin tone/undertone, blemishes, and any skin allergies or infections / त्वचेचा प्रकार, रंग/अंडरटोन, डाग आणि कोणतीही ॲलर्जी किंवा संसर्ग", "Client's hair length / क्लायंटच्या केसांची लांबी", "Nail polish color / नेल पॉलिशचा रंग", "Footwear style / चप्पलची स्टाइल"], ans: 0 },
+                { q: "Why is it important to consider 'undertone' (warm, cool, neutral) when choosing foundation? / फाउंडेशन निवडताना 'अंडरटोन' (उबदार, थंड, तटस्थ) विचारात घेणे का महत्त्वाचे आहे?", options: ["To prevent the foundation from looking ashy, grey, or overly orange / फाउंडेशन राखाडी, करडे किंवा जास्त केशरी दिसण्यापासून रोखण्यासाठी", "To make the foundation waterproof / फाउंडेशन वॉटरप्रूफ करण्यासाठी", "To clean the pores / छिद्रे स्वच्छ करण्यासाठी", "To curl eyelashes / पापण्या वळवण्यासाठी"], ans: 0 },
+                { q: "Which light condition can make heavy daytime makeup look harsh and cakey? / कोणत्या प्रकाशामुळे दिवसाचा जड मेकअप कडक आणि केकी दिसू शकतो?", options: ["Bright direct sunlight / प्रखर थेट सूर्यप्रकाश", "Dim bedroom lamp / मंद बेडरूम लॅम्प", "Red neon light / लाल निऑन लाईट", "Total darkness / पूर्ण अंधार"], ans: 0 },
+                { q: "What is the purpose of highlighting in corrective makeup? / करेक्टिव्ह मेकअपमध्ये 'हायलाइटिंग'चा उद्देश काय असतो?", options: ["To draw light and attention to prominent features like cheekbones, brow bone, and bridge of nose / गालाची हाडे, भुवयांचे हाड आणि नाकाचा मध्यभाग यांसारख्या वैशिष्ट्यांवर प्रकाश आणि लक्ष वेधण्यासाठी", "To hide a double chin / दुहेरी हनुवटी लपवण्यासाठी", "To make the forehead look smaller / कपाळ लहान दिसण्यासाठी", "To darken under-eye circles / डोळ्यांखालील काळी वर्तुळे गडद करण्यासाठी"], ans: 0 },
+                { q: "How is a double chin minimized using optical illusion? / ऑप्टिकल इल्युजनचा वापर करून दुहेरी हनुवटी कशी कमी दाखवली जाते?", options: ["By blending a darker contour shade under the jawline and down onto the neck / जबड्याच्या रेषेखाली आणि मानेवर गडद कंटूर शेड ब्लेंड करून", "By applying bright shimmer under the chin / हनुवटीखाली चमकदार शिमर लावून", "By using white concealer on the neck / मानेवर पांढरे कन्सीलर लावून", "By leaving the jawline unblended / जबड्याची रेषा ब्लेंड न करता सोडून"], ans: 0 },
+                { q: "Which tool is used to curl eyelashes before applying mascara? / मस्करा लावण्यापूर्वी पापण्या वळवण्यासाठी कोणते साधन वापरले जाते?", options: ["Eyelash curler / आयलॅश कर्लर", "Fan brush / फॅन ब्रश", "Tweezers / चिमटा", "Blending sponge / ब्लेंडिंग स्पंज"], ans: 0 },
+                { q: "What should be done if a client has an active eye infection (like conjunctivitis) before makeup? / जर क्लायंटला मेकअपपूर्वी डोळ्यांचा सक्रिय संसर्ग असेल तर काय करावे?", options: ["Politely refuse eye makeup service and advise medical consultation to prevent infection spread / संसर्ग पसरू नये म्हणून नम्रपणे डोळ्यांचा मेकअप नाकारावा आणि वैद्यकीय सल्ला घेण्यास सांगावे", "Use shared mascara anyway / तरीही सामायिक मस्करा वापरावा", "Cover the infection with thick concealer / जाड कन्सीलरने संसर्ग झाकून टाकावा", "Wash eyes with toner / टोनरने डोळे धुवावेत"], ans: 0 },
+                { q: "Which type of makeup allows more dramatic eye looks, shimmer, and bold lip colors? / कोणत्या प्रकारच्या मेकअपमध्ये डोळ्यांचा नाट्यमय लूक, शिमर आणि गडद लिपस्टिक रंग वापरता येतात?", options: ["Evening and party makeup / संध्याकाळचा आणि पार्टीचा मेकअप", "Basic morning office makeup / सकाळचा साधा ऑफिस मेकअप", "Gym workout look / जिम वर्कआउट लूक", "School uniform makeup / शालेय गणवेश मेकअप"], ans: 0 },
+                { q: "Why is consulting with the client 'during' the makeup service also helpful? / मेकअप सेवेच्या 'दरम्यान' क्लायंटशी सल्लामसलत करणे का उपयुक्त ठरते?", options: ["To check their comfort and ensure the look is progressing according to their expectations / त्यांना आरामदायी वाटत आहे का हे तपासण्यासाठी आणि त्यांच्या अपेक्षेनुसार लूक तयार होत आहे याची खात्री करण्यासाठी", "To ask for extra money mid-way / मध्येच जादा पैसे मागण्यासाठी", "To stop the service halfway / सेवा अर्धवट थांबवण्यासाठी", "To change the skin analysis / त्वचेचे विश्लेषण बदलण्यासाठी"], ans: 0 },
+                { q: "What is a key after-care advice regarding makeup brushes and sponges if the client does self-makeup? / क्लायंट स्वतः मेकअप करत असल्यास मेकअप ब्रश आणि स्पंजबाबत प्रक्रियेनंतरचा महत्त्वाचा सल्ला कोणता आहे?", options: ["Clean and wash brushes/sponges regularly to avoid bacterial buildup and breakouts / बॅक्टेरिया आणि मुरुम टाळण्यासाठी ब्रश आणि स्पंज नियमितपणे स्वच्छ धुवावेत", "Never wash makeup sponges / मेकअप स्पंज कधीही धुवू नयेत", "Share eye brushes with everyone / डोळ्यांचे ब्रश सर्वांसोबत शेअर करावेत", "Store wet brushes in a closed plastic bag / ओले ब्रश बंद प्लास्टिक पिशवीत ठेवावेत"], ans: 0 }
+           ],
+                       "Set 7: Advanced Face Shapes & Bridal Lighting (61-70)": [
+                { q: "Which face shape has a narrow forehead, wide jawline, and full cheeks? / कोणत्या चेहऱ्याच्या आकारात कपाळ अरुंद, जबडा रुंद आणि गाल भरलेले असतात?", options: ["Pear / Triangular face shape / पेअर / त्रिकोणी चेहऱ्याचा आकार", "Oval face shape / अंडाकृती चेहऱ्याचा आकार", "Heart face shape / हृदयाच्या आकाराचा चेहरा", "Diamond face shape / हिऱ्याच्या आकाराचा चेहरा"], ans: 0 },
+                { q: "How is a Pear/Triangular face shape corrected? / पेअर/त्रिकोणी चेहऱ्याचा आकार कसा सुधारला जातो?", options: ["Shade the wide jawline and highlight the forehead/temples to add width to the upper face / रुंद जबड्यावर शेडिंग करून आणि वरच्या चेहऱ्याला रुंदी देण्यासाठी कपाळ/टेम्पल्स हायलाइट करून", "Highlight the jawline heavily / जबड्यावर जास्त हायलाइट लावून", "Darken the entire forehead / संपूर्ण कपाळ गडद करून", "Contour the bridge of the nose / नाकाचा मध्यभाग कंटूर करून"], ans: 0 },
+                { q: "What characterizes a Diamond face shape? / हिऱ्याच्या आकाराच्या चेहऱ्याचे वैशिष्ट्य काय आहे?", options: ["Narrow forehead and narrow chin with wide, high cheekbones / अरुंद कपाळ आणि अरुंद हनुवटीसह रुंद, उंच गालाची हाडे", "Equal width of forehead, cheeks, and jaw / कपाळ, गाल आणि जबड्याची समान रुंदी", "Very round cheeks and chin / खूप गोल गाल आणि हनुवटी", "Long square jaw / लांब चौकोनी जबडा"], ans: 0 },
+                { q: "How do you balance a Diamond face shape using optical illusion? / ऑप्टिकल इल्युजनचा वापर करून हिऱ्याच्या आकाराचा चेहरा कसा संतुलित केला जातो?", options: ["Contour the outer edges of the wide cheekbones and highlight the forehead and chin / रुंद गालाच्या हाडांच्या बाहेरील कडा कंटूर करा आणि कपाळ व हनुवटी हायलाइट करा", "Highlight the sides of the cheekbones / गालाच्या हाडांच्या बाजू हायलाइट करा", "Darken the chin and forehead / हनुवटी आणि कपाळ गडद करा", "Apply blush only on the ears / फक्त कानांवर ब्लश लावा"], ans: 0 },
+                { q: "Which lighting is commonly used in beauty parlors/makeup studios for balanced visibility? / संतुलित दृश्यमानतेसाठी ब्युटी पार्लर/मेकअप स्टुडिओमध्ये सामान्यतः कोणता प्रकाश वापरला जातो?", options: ["Neutral white LED vanity lights (around 4000K-5000K) / न्यूट्रल व्हाईट LED व्हॅनिटी लाईट्स", "Dark blue party lights / गडद निळे पार्टी लाईट्स", "Dim yellow candle light / मंद पिवळा मेणबत्तीचा प्रकाश", "Flashing strobe lights / चमकणारे स्ट्रोब लाईट्स"], ans: 0 },
+                { q: "Why should bridal makeup be tested or checked under different lighting conditions? / वधूचा मेकअप वेगवेगळ्या प्रकाश परिस्थितीत का तपासला पाहिजे?", options: ["Because weddings involve outdoor daylight, indoor hall lights, and camera flashes / कारण लग्नामध्ये दिवसाचा बाहेरील प्रकाश, हॉलचे कृत्रिम दिवे आणि कॅमेरा फ्लॅश यांचा समावेश असतो", "Because brides stay in one dark room / कारण वधू एकाच अंधाऱ्या खोलीत राहतात", "To melt the makeup / मेकअप वितळवण्यासाठी", "To remove the primer / प्रायमर काढण्यासाठी"], ans: 0 },
+                { q: "Which tool is used to blend eyeshadow smoothly in the crease of the eye? / डोळ्यांच्या क्रीझमध्ये आयशॅडो एकसमान ब्लेंड करण्यासाठी कोणते साधन वापरले जाते?", options: ["Fluffy blending brush / मऊ ब्लेंडिंग ब्रश", "Wide blush brush / रुंद ब्लश ब्रश", "Nail buffer / नेल बफर", "Hair dryer / हेअर ड्रायर"], ans: 0 },
+                { q: "What is the role of a fan brush in makeup application? / मेकअप करताना फॅन ब्रशची भूमिका काय असते?", options: ["Applying highlighter lightly on cheekbones or sweeping away eyeshadow fallout / गालाच्या हाडांवर हलके हायलाइटर लावणे किंवा खाली पडलेला आयशॅडो झटकणे", "Applying thick foundation / जाड फाउंडेशन लावणे", "Combing eyebrows / भुवया विंचरणे", "Removing blackheads / ब्लॅकहेड्स काढणे"], ans: 0 },
+                { q: "For dry skin clients, which type of moisturizer and foundation is recommended? / कोरडी त्वचा असलेल्या क्लायंटसाठी कोणत्या प्रकारचे मॉइश्चरायझर आणि फाउंडेशन शिफारस केले जाते?", options: ["Hydrating cream moisturizer and dewy/liquid foundation / हायड्रेटिंग क्रीम मॉइश्चरायझर आणि ड्युई/लिक्विड फाउंडेशन", "Oil-absorbing clay mask and heavy matte powder / तेल शोषून घेणारा क्ले मास्क आणि जड मॅट पावडर", "Alcohol-based toner only / फक्त अल्कोहोल-आधारित टोनर", "No moisturizer at all / अजिबात मॉइश्चरायझर नाही"], ans: 0 },
+                { q: "What advice should be given to a client for removing waterproof bridal eye makeup safely? / वॉटरप्रूफ ब्रायडल आय मेकअप सुरक्षितपणे काढण्यासाठी क्लायंटला कोणता सल्ला द्यावा?", options: ["Use a gentle oil-based or micellar makeup remover on a cotton pad without rubbing harshly / जोरात न घासता कापसाच्या बोळ्यावर सौम्य ऑइल-आधारित किंवा मायसेलर मेकअप रिमूव्हर वापरावा", "Pull eyelashes with fingers / बोटांनी पापण्या ओढून काढाव्यात", "Use dishwashing soap / भांडी घासण्याचा साबण वापरावा", "Sleep with it for 3 days / ३ दिवस तो तसाच ठेवून झोपावे"], ans: 0 }
+            ],
+                        "Set 8: Contour Shades, CTM & Sensitive Skin (71-80)": [
+                { q: "What is 'optical illusion' in makeup defined as? / मेकअपमध्ये 'ऑप्टिकल इल्युजन'ची व्याख्या काय केली जाते?", options: ["Using light and dark shades to visually alter the perception of facial proportions and shapes / चेहऱ्याचे प्रमाण आणि आकार बदलल्यासारखे भासवण्यासाठी फिकट आणि गडद छटांचा वापर करणे", "Using magic tricks / जादूचे प्रयोग करणे", "Wearing colored contact lenses only / फक्त रंगीत कॉन्टॅक्ट लेन्स घालणे", "Using hair extensions / हेअर एक्स्टेंशन वापरणे"], ans: 0 },
+                { q: "Which shade should a contour product be compared to the client's natural skin tone? / क्लायंटच्या नैसर्गिक त्वचेच्या रंगाच्या तुलनेत कंटूर उत्पादनाची छटा कशी असावी?", options: ["1 to 2 shades darker than the natural skin tone / नैसर्गिक त्वचेच्या रंगापेक्षा १ ते २ शेड गडद", "5 shades lighter / ५ शेड फिकट", "Bright green / चमकदार हिरवा", "Pure white / शुद्ध पांढरा"], ans: 0 },
+                { q: "Which shade should a concealer/highlighter be for brightening under-eyes and high points? / डोळ्यांखालील भाग आणि चेहऱ्याचे उंच भाग उजळवण्यासाठी कन्सीलर/हायलाइटरची छटा कशी असावी?", options: ["1 to 2 shades lighter than the natural skin tone / नैसर्गिक त्वचेच्या रंगापेक्षा १ ते २ शेड फिकट", "4 shades darker / ४ शेड गडद", "Jet black / गडद काळा", "Neon orange / निऑन केशरी"], ans: 0 },
+                { q: "How does evening lighting affect blush and lip colors? / संध्याकाळच्या प्रकाशाचा ब्लश आणि लिपस्टिकच्या रंगांवर काय परिणाम होतो?", options: ["Cool artificial light can dull pink/red tones, so slightly richer/warmer shades work better / थंड कृत्रिम प्रकाशामुळे गुलाबी/लाल छटा फिकट पडू शकतात, म्हणून थोड्या गडद/उबदार छटा चांगल्या दिसतात", "It makes nude lipstick look neon green / त्यामुळे न्यूड लिपस्टिक निऑन हिरवी दिसते", "It erases blush completely / त्यामुळे ब्लश पूर्णपणे पुसला जातो", "No adjustment is ever needed / कोणत्याही बदलाची गरज नसते"], ans: 0 },
+                { q: "Why is cleansing, toning, and moisturizing (CTM) done BEFORE applying any makeup? / कोणताही मेकअप लावण्यापूर्वी क्लीन्झिंग, टोनिंग आणि मॉइश्चरायझिंग का केले जाते?", options: ["To create a healthy, clean, and balanced skin barrier so makeup adheres smoothly and safely / निरोगी, स्वच्छ आणि संतुलित त्वचेचा थर तयार करण्यासाठी जेणेकरून मेकअप सुरक्षितपणे आणि एकसमान बसेल", "To waste products / उत्पादने वाया घालवण्यासाठी", "To darken the skin / त्वचा गडद करण्यासाठी", "To avoid using tools / साधने वापरणे टाळण्यासाठी"], ans: 0 },
+                { q: "What should a makeup artist do if a client has sensitive skin? / जर क्लायंटची त्वचा संवेदनशील असेल तर मेकअप आर्टिस्टने काय करावे?", options: ["Use hypoallergenic, fragrance-free products and perform a patch test if needed / हायपोअलर्जेनिक, सुगंध-मुक्त उत्पादने वापरावीत आणि गरज असल्यास पॅच टेस्ट करावी", "Use expired products / मुदत संपलेली उत्पादने वापरावीत", "Apply harsh alcohol toner / कडक अल्कोहोल टोनर लावावा", "Scrub the skin vigorously / त्वचा जोरात घासावी"], ans: 0 },
+                { q: "Which tool is used to groom and shape eyebrows before filling them in? / भुवया भरण्यापूर्वी त्यांना नीटनेटके करण्यासाठी आणि आकार देण्यासाठी कोणते साधन वापरले जाते?", options: ["Spoolie brush and angled brow brush / स्पूली ब्रश आणि अँगल्ड ब्रो ब्रश", "Large powder puff / मोठा पावडर पफ", "Beauty blender / ब्युटी ब्लेंडर", "Curling iron / कर्लिंग आयर्न"], ans: 0 },
+                { q: "What is the difference between day makeup and party makeup in terms of eye makeup? / डोळ्यांच्या मेकअपच्या बाबतीत दिवसाचा मेकअप आणि पार्टी मेकअप यामध्ये काय फरक आहे?", options: ["Day makeup uses neutral matte tones and light mascara; party makeup uses smokey, shimmer, or winged liner / दिवसाच्या मेकअपमध्ये सौम्य मॅट रंग आणि हलका मस्करा वापरतात; पार्टी मेकअपमध्ये स्मोकी, शिमर किंवा विंग्ड लायनर वापरतात", "Day makeup uses false glitter lashes / दिवसाच्या मेकअपमध्ये खोट्या चमकदार पापण्या वापरतात", "Party makeup uses zero eye products / पार्टी मेकअपमध्ये डोळ्यांची उत्पादने वापरत नाहीत", "Both are 100% identical / दोन्ही १००% सारखेच असतात"], ans: 0 },
+                { q: "Why should you check the client's desired look during consultation? / सल्लामसलतीदरम्यान क्लायंटचा 'अपेक्षित लूक' का तपासला पाहिजे?", options: ["To align professional expertise with client preferences and avoid dissatisfaction / क्लायंटच्या पसंतीनुसार व्यावसायिक कौशल्य वापरण्यासाठी आणि असमाधान टाळण्यासाठी", "To copy the exact same look on every client / प्रत्येक क्लायंटवर अगदी तोच लूक करण्यासाठी", "To avoid cleaning tools / साधने स्वच्छ करणे टाळण्यासाठी", "To skip moisturizing / मॉइश्चरायझिंग टाळण्यासाठी"], ans: 0 },
+                { q: "Which after-care step helps soothe the skin after removing heavy bridal makeup? / जड वधूचा मेकअप काढल्यानंतर त्वचेला शांत करण्यासाठी प्रक्रियेनंतरची कोणती पायरी मदत करते?", options: ["Applying a gentle hydrating moisturizer or soothing night serum / सौम्य हायड्रेटिंग मॉइश्चरायझर किंवा सूथिंग नाईट सीरम लावणे", "Leaving the face dry without water / पाण्याशिवाय चेहरा कोरडा ठेवणे", "Applying heavy foundation again / पुन्हा जड फाउंडेशन लावणे", "Using lemon juice directly on eyes / डोळ्यांवर थेट लिंबाचा रस लावणे"], ans: 0 }
+            ],
+                        "Set 9: Procedure Order, Nose & Blush Correction (81-90)": [
+                { q: "How many main action points are listed in the right column of Chapter 9? / चॅप्टर ९ च्या उजव्या स्तंभात एकूण किती मुख्य कृती मुद्दे सूचीबद्ध आहेत?", options: ["6 points / ६ मुद्दे", "3 points / ३ मुद्दे", "12 points / १२ मुद्दे", "2 points / २ मुद्दे"], ans: 0 },
+                { q: "Which step comes immediately after 'Carry out process using the tools and equipment' in the image? / प्रतिमेमध्ये 'Carry out process using the tools and equipment' च्या लगेच नंतर कोणती पायरी येते?", options: ["Identify facial shapes and choose to make up products according to clients' needs / चेहऱ्याचे आकार ओळखणे आणि क्लायंटच्या गरजांनुसार मेकअप उत्पादने निवडणे", "Provide specific after care advice / प्रक्रियेनंतरचा विशिष्ट सल्ला देणे", "Cleansing and toning / क्लीन्झिंग आणि टोनिंग", "Consult with the client / क्लायंटशी सल्लामसलत करणे"], ans: 0 },
+                { q: "Which step comes immediately before 'Provide specific after care advice' in the image? / प्रतिमेमध्ये 'Provide specific after care advice' च्या लगेच आधी कोणती पायरी येते?", options: ["Perform makeup procedures with use of optical illusion / ऑप्टिकल इल्युजनचा वापर करून मेकअप प्रक्रिया पार पाडणे", "Consult with the client / क्लायंटशी सल्लामसलत करणे", "Skin analysis / त्वचेचे विश्लेषण", "Identify facial shapes / चेहऱ्याचे आकार ओळखणे"], ans: 0 },
+                { q: "How can a long nose be visually shortened using optical illusion? / ऑप्टिकल इल्युजनचा वापर करून लांब नाक लहान कसे दाखवता येते?", options: ["Apply a small amount of dark contour on the tip of the nose / नाकाच्या टोकावर थोडेसे गडद कंटूर लावून", "Apply bright white highlighter on the tip of the nose / नाकाच्या टोकावर चमकदार पांढरा हायलाइटर लावून", "Extend highlight all the way down past the tip / टोकाच्या खालीपर्यंत हायलाइट वाढवून", "Apply blush on the nose / नाकावर ब्लश लावून"], ans: 0 },
+                { q: "What effect does overhead fluorescent office lighting have on under-eye shadows? / ऑफिसमधील डोक्यावरील फ्लोरोसंट प्रकाशाचा डोळ्यांखालील सावल्यांवर काय परिणाम होतो?", options: ["It casts downward shadows, making under-eye dark circles look deeper / तो खालच्या दिशेने सावल्या पाडतो, ज्यामुळे डोळ्यांखालील काळी वर्तुळे अधिक खोल दिसतात", "It completely hides dark circles / त्यामुळे काळी वर्तुळे पूर्णपणे लपतात", "It turns shadows into pink blush / त्यामुळे सावल्या गुलाबी ब्लशसारख्या दिसतात", "It makes eyes look larger / त्यामुळे डोळे मोठे दिसतात"], ans: 0 },
+                { q: "Why is waterproof makeup essential for bridal makeup? / वधूच्या मेकअपसाठी वॉटरप्रूफ मेकअप का आवश्यक आहे?", options: ["To withstand tears, sweat, humidity, and long ceremony hours without smudging / अश्रू, घाम, दमटपणा आणि लग्नाच्या दीर्घ विधींदरम्यान मेकअप न पसरता टिकून राहण्यासाठी", "Because brides swim during the wedding / कारण वधू लग्नादरम्यान पोहतात", "To make removal impossible / मेकअप काढणे अशक्य करण्यासाठी", "To avoid using primer / प्रायमर वापरणे टाळण्यासाठी"], ans: 0 },
+                { q: "Which tool is used to apply foundation evenly without streaks? / रेषा न उमटता फाउंडेशन एकसमान लावण्यासाठी कोणते साधन वापरले जाते?", options: ["Flat foundation brush, buffing brush, or beauty sponge / फ्लॅट फाउंडेशन ब्रश, बफिंग ब्रश किंवा ब्युटी स्पंज", "Eyeliner brush / आयलायनर ब्रश", "Tweezers / चिमटा", "Nail file / नेल फाईल"], ans: 0 },
+                { q: "What does 'BWS/N0106' in Chapter 9 refer to? / चॅप्टर ९ मधील 'BWS/N0106' कशाशी संबंधित आहे?", options: ["A National Occupational Standard (NOS) related to salon hygiene, safety, and client care / सलून स्वच्छता, सुरक्षितता आणि क्लायंट केअरशी संबंधित राष्ट्रीय व्यावसायिक मानक", "A lipstick brand / एक लिपस्टिक ब्रँड", "A type of facial shape / चेहऱ्याच्या आकाराचा एक प्रकार", "A lighting bulb wattage / लाईट बल्बचे वॅटेज"], ans: 0 },
+                { q: "How should blush be applied on a round face to create a slimmer illusion? / गोल चेहऱ्यावर सडपातळ भास निर्माण करण्यासाठी ब्लश कसे लावावे?", options: ["Sweep blush diagonally upward from the cheekbones toward the temples / गालाच्या हाडांपासून वरच्या बाजूला टेम्पल्सच्या दिशेने तिरपे ब्लश लावावे", "Apply bright round circles on the apples of the cheeks / गालाच्या मध्यभागी चमकदार गोल वर्तुळात लावावे", "Apply blush on the chin / हनुवटीवर ब्लश लावावे", "Apply blush across the forehead / कपाळावर ब्लश लावावे"], ans: 0 },
+                { q: "Why should clients be advised NOT to sleep with makeup on? / क्लायंटला मेकअप लावून झोपू नये असा सल्ला का दिला जावा?", options: ["Sleeping with makeup clogs pores, causes acne/breakouts, and accelerates skin aging / मेकअप लावून झोपल्याने त्वचेची छिद्रे बंद होतात, मुरुम येतात आणि त्वचा लवकर वृद्ध दिसू लागते", "It makes pillowcases look pretty / त्यामुळे उशीचे अभ्रे सुंदर दिसतात", "It moisturizes the skin overnight / त्यामुळे रात्रभर त्वचेला ओलावा मिळतो", "It saves time the next morning / त्यामुळे दुसऱ्या दिवशी सकाळी वेळ वाचतो"], ans: 0 }
+            ],
+                        "Set 10: Complete Chapter 9 Review (91-100)": [
+                { q: "What are the four occasion-based makeup styles mentioned in Chapter 9? / चॅप्टर ९ मध्ये नमूद केलेल्या प्रसंगानुसार मेकअपच्या चार शैली कोणत्या आहेत?", options: ["Day, evening, party, and bridal makeup / दिवसाचा, संध्याकाळचा, पार्टीचा आणि वधूचा मेकअप", "Morning, afternoon, midnight, and noon makeup / सकाळचा, दुपारचा, मध्यरात्रीचा आणि मध्यान्हाचा मेकअप", "Summer, winter, monsoon, and spring makeup / उन्हाळा, हिवाळा, पावसाळा आणि वसंत ऋतू मेकअप", "Office, gym, sleep, and travel makeup / ऑफिस, जिम, झोप आणि प्रवास मेकअप"], ans: 0 },
+                { q: "Which two core concepts are explained in the title of Chapter 9? / चॅप्टर ९ च्या शीर्षकामध्ये कोणत्या दोन मुख्य संकल्पना स्पष्ट केल्या आहेत?", options: ["Corrective makeup and effects of light on makeup / करेक्टिव्ह मेकअप आणि मेकअपवर प्रकाशाचे परिणाम", "Hair cutting and hair coloring / केस कापणे आणि केस रंगवणे", "Manicure and pedicure / मॅनिक्युअर आणि पेडीक्योर", "Yoga and body posture / योगा आणि शारीरिक ठेवण"], ans: 0 },
+                { q: "What is the correct order of the 6 guidelines in Chapter 9? / चॅप्टर ९ मधील ६ मार्गदर्शक तत्त्वांचा योग्य क्रम कोणता आहे?", options: ["Consult -> Tools & equipment -> Facial shapes & products -> Prepare client (CTM + analysis) -> Optical illusion makeup -> After care advice", "After care -> Optical illusion -> Consult -> Cleansing -> Tools -> Products", "Tools -> Consult -> After care -> Cleansing -> Optical illusion -> Facial shapes", "Prepare client -> After care -> Tools -> Consult -> Products -> Optical illusion"], ans: 0 },
+                { q: "Which principle of optical illusion is used to make a broad forehead appear narrower? / रुंद कपाळ निमुळते दाखवण्यासाठी ऑप्टिकल इल्युजनचे कोणते तत्त्व वापरले जाते?", options: ["Shading/contouring the sides of the forehead and temples / कपाळाच्या दोन्ही बाजू आणि टेम्पल्सवर शेडिंग/कंटूरिंग करणे", "Highlighting the entire forehead / संपूर्ण कपाळ हायलाइट करणे", "Applying shimmer on the hairline / हेअरलाइनवर शिमर लावणे", "Raising eyebrows with pencil / पेन्सिलने भुवया उंच करणे"], ans: 0 },
+                { q: "How does natural daylight differ from artificial evening light in makeup planning? / मेकअप नियोजनामध्ये नैसर्गिक दिवसाचा प्रकाश कृत्रिम संध्याकाळच्या प्रकाशापेक्षा कसा वेगळा असतो?", options: ["Daylight reveals every texture and flaw clearly (needs light blending); evening light absorbs color (needs richer tones) / दिवसाच्या प्रकाशात त्वचेचा पोत आणि दोष स्पष्ट दिसतात (हलके ब्लेंडिंग आवश्यक); संध्याकाळचा प्रकाश रंग शोषून घेतो (गडद छटा आवश्यक)", "Daylight is always dark blue / दिवसाचा प्रकाश नेहमी गडद निळा असतो", "Evening light requires zero blending / संध्याकाळच्या प्रकाशात ब्लेंडिंगची गरज नसते", "Both have identical effects / दोन्हींचे परिणाम सारखेच असतात"], ans: 0 },
+                { q: "Why is 'skin analysis' placed between cleansing and toning/moisturizing? / क्लीन्झिंग आणि टोनिंग/मॉइश्चरायझिंगच्या दरम्यान 'त्वचेचे विश्लेषण' का ठेवले आहे?", options: ["Because true skin condition and texture can only be accurately seen after surface dirt and makeup are cleansed / कारण पृष्ठभागावरील धूळ आणि मेकअप स्वच्छ केल्यानंतरच त्वचेची खरी स्थिती आणि पोत अचूकपणे दिसतो", "Because toning is done before cleansing / कारण टोनिंग क्लीन्झिंगपूर्वी केले जाते", "Because moisturizer hides skin type / कारण मॉइश्चरायझर त्वचेचा प्रकार लपवते", "It is placed randomly / ते उगाचच ठेवले आहे"], ans: 0 },
+                { q: "What role do tools and equipment play in makeup application? / मेकअप करताना साधने आणि उपकरणांची भूमिका काय असते?", options: ["They ensure hygienic, precise, and seamless blending of products / ते उत्पादनांचे स्वच्छ, अचूक आणि एकसमान ब्लेंडिंग सुनिश्चित करतात", "They replace skincare products / ते स्किनकेअर उत्पादनांची जागा घेतात", "They change lighting conditions / ते प्रकाश परिस्थिती बदलतात", "They are only for display / ते फक्त प्रदर्शनासाठी असतात"], ans: 0 },
+                { q: "When selecting makeup products for a client, which factors must be considered? / क्लायंटसाठी मेकअप उत्पादने निवडताना कोणते घटक विचारात घेतले पाहिजेत?", options: ["Facial shape, skin type, skin tone, occasion (day/evening/party/bridal), and client needs / चेहऱ्याचा आकार, त्वचेचा प्रकार, रंग, प्रसंग आणि क्लायंटच्या गरजा", "Only the color of the salon walls / फक्त सलूनच्या भिंतींचा रंग", "Only the brand popularity / फक्त ब्रँडची लोकप्रियता", "Only the weather outside / फक्त बाहेरील हवामान"], ans: 0 },
+                { q: "What is an important hygiene advice to give clients regarding personal makeup items? / वैयक्तिक मेकअप वस्तूंच्या बाबतीत क्लायंटला कोणता महत्त्वाचा स्वच्छता सल्ला द्यावा?", options: ["Check product expiry dates and avoid sharing eye or lip products with others / उत्पादनांच्या एक्सपायरी तारखा तपासा आणि डोळे किंवा ओठांची उत्पादने इतरांसोबत शेअर करू नका", "Use 5-year-old mascara / ५ वर्षे जुना मस्करा वापरा", "Store makeup in hot sunlight / मेकअप कडक उन्हात ठेवा", "Never close product caps / उत्पादनांची झाकणे कधीही बंद करू नका"], ans: 0 },
+                { q: "Overall, mastering Chapter 9 (NOS: BWS/N0106, BWS/N0301) enables a cosmetologist to: / एकंदरीत, चॅप्टर ९ मध्ये प्रावीण्य मिळवल्याने कॉस्मेटोलॉजिस्टला काय शक्य होते?", options: ["Deliver customized, hygienic, and light-appropriate corrective makeup for any occasion with proper after-care / योग्य प्रक्रियेनंतरच्या सल्ल्यासह कोणत्याही प्रसंगासाठी अनुकूल, स्वच्छ आणि प्रकाशानुसार योग्य करेक्टिव्ह मेकअप करणे", "Perform surgical face lifts / शस्त्रक्रियेद्वारे फेस लिफ्ट करणे", "Only cut hair / फक्त केस कापणे", "Ignore client consultation / क्लायंट सल्लामसलतीकडे दुर्लक्ष करणे"], ans: 0 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let selectedOption = null;
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById('set-list');
+        for (let setName in cosCh9Sets) {
+            let btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startSet(setName);
+            setListDiv.appendChild(btn);
+        }
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            clearInterval(timerInterval);
+        }
+
+        function startSet(setName) {
+            currentQuestions = cosCh9Sets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            timeLeft = 300;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            let optionsDiv = document.getElementById('options-container');
+            optionsDiv.innerHTML = '';
+            qData.options.forEach((opt, idx) => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(idx, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectOption(idx, btnElement) {
+            selectedOption = idx;
+            let allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            let reviewHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                let uAns = userAnswers[idx];
+                let cAns = qData.ans;
+                let isCorrect = (uAns === cAns);
+                if (isCorrect) score++;
+
+                reviewHTML += `
+                    <div class="review-card ${isCorrect ? 'pass' : ''}">
+                        <strong>Q${idx + 1}:</strong> ${qData.q}<br>
+                        <span class="${isCorrect ? 'ans-correct' : 'ans-wrong'}">
+                            Your Answer: ${uAns !== null && uAns !== undefined ? qData.options[uAns] : 'Not Answered'}
+                        </span><br>
+                        ${!isCorrect ? `<span class="ans-correct">Correct Answer: ${qData.options[cAns]}</span>` : ''}
+                    </div>
+                `;
+            });
+
+            document.getElementById('score-text').innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            document.getElementById('review-container').innerHTML = reviewHTML;
+        }
+    </script>
+</body>
+</html>
+     

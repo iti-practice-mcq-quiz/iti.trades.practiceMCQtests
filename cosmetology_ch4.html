@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 4 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 4</h1>
+        <p>Manicure &amp; Pedicure Services, Nail Anatomy &amp; Nail Disorders</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh4Sets = {
+            "Set 1: Anatomy of Nail (1-10)": [
+                { q: "नखाचा मुख्य कठीण व दिसणारा भाग कोणता असतो? / What is the hard, visible part of the nail resting on the nail bed called?", options: ["नेल प्लेट / Nail Plate", "नेल मॅट्रिक्स / Nail Matrix", "ल्युन्युला / Lunula", "हायपोनिचियम / Hyponychium"], ans: 0 },
+                { q: "जिथून नवीन नखांच्या पेशी तयार होतात त्या नखाच्या मुळाशी असलेल्या भागाला काय म्हणतात? / Which part at the root of the nail produces new nail cells for growth?", options: ["नेल मॅट्रिक्स / Nail Matrix", "फ्री एज / Free Edge", "नेल वॉल / Nail Wall", "नेल ग्रूव्ह / Nail Groove"], ans: 0 },
+                { q: "नखाच्या तळाशी दिसणाऱ्या पांढऱ्या अर्धचंद्राकृती भागाला काय म्हणतात? / What is the whitish, half-moon shaped area at the base of the nail plate called?", options: ["ल्युन्युला / Lunula", "क्युटिकल / Cuticle", "नेल बेड / Nail Bed", "मॅन्टल / Mantle"], ans: 0 },
+                { q: "नख मुख्यतः कोणत्या प्रथिनापासून (Protein) बनलेले असते? / What fibrous protein is the human nail primarily composed of?", options: ["केराटिन / Keratin", "कोलेजन / Collagen", "मेलेनिन / Melanin", "हिमोग्लोबिन / Hemoglobin"], ans: 0 },
+                { q: "नखाच्या प्लेटखालील रक्तवाहिन्या असलेला गुलाबी भाग कोणता असतो? / What is the living skin beneath the nail plate that supplies nourishment called?", options: ["नेल बेड / Nail Bed", "फ्री एज / Free Edge", "क्युटिकल / Cuticle", "पेरिओनिचियम / Perionychium"], ans: 0 },
+                { q: "बोटाच्या टोकापुढे वाढलेल्या नखाच्या भागाला काय म्हणतात? / What is the part of the nail plate that extends past the tip of the finger or toe called?", options: ["फ्री एज / Free Edge", "नेल रूट / Nail Root", "ल्युन्युला / Lunula", "मॅट्रिक्स / Matrix"], ans: 0 },
+                { q: "नखाच्या तळाशी जंतूंचा प्रवेश रोखणाऱ्या मृत त्वचेच्या पातळ पट्टीला काय म्हणतात? / What is the overlapping dead skin tissue at the base of the nail plate that seals out bacteria called?", options: ["क्युटिकल / Cuticle", "ल्युन्युला / Lunula", "नेल बेड / Nail Bed", "फ्री एज / Free Edge"], ans: 0 },
+                { q: "नखाच्या फ्री एजच्या खाली बोटाच्या टोकाशी असलेल्या त्वचेच्या सीलला काय म्हणतात? / What is the thickened layer of skin beneath the free edge of the nail called?", options: ["हायपोनिचियम / Hyponychium", "इपोनिचियम / Eponychium", "मॅट्रिक्स / Matrix", "ल्युन्युला / Lunula"], ans: 0 },
+                { q: "नखांना तांत्रिक भाषेत (Scientific term for nail) काय म्हणतात? / What is the technical/scientific term for the natural nail?", options: ["ओनिक्स / Onyx", "डर्मिस / Dermis", "फॉलिकल / Follicle", "पॅपिला / Papilla"], ans: 0 },
+                { q: "निरोगी हाताचे नख मुळापासून टोकापर्यंत पूर्ण वाढण्यास साधारण किती वेळ लागतो? / Approximately how long does it take for a healthy fingernail to grow completely from matrix to free edge?", options: ["४ ते ६ महिने / 4 to 6 months", "२ दिवस / 2 days", "१ आठवडा / 1 week", "५ वर्षे / 5 years"], ans: 0 }
+            ],
+                        "Set 2: Nail Diseases & Nail Disorders (11-20)": [
+                { q: "संसर्गजन्य नखांचे रोग आणि किरकोळ विकार यातील मुख्य फरक कोणता? / What is the key difference between nail diseases and nail disorders?", options: ["नखांचे रोग संसर्गजन्य असतात व सलून सेवा टाळावी लागते; विकार असंसर्गजन्य असतात / Nail diseases are contagious infections requiring medical care; disorders are non-contagious conditions", "दोन्ही पूर्णपणे सारखेच आहेत / Both are identical", "विकार फक्त पायांना होतात / Disorders only affect feet", "रोगांवर नेलपॉलिश लावून उपचार होतो / Diseases are cured with nail polish"], ans: 0 },
+                { q: "बुरशीजन्य संसर्गामुळे नख जाड, पिवळे आणि ठिसूळ होण्याच्या रोगाला काय म्हणतात? / What is a contagious fungal infection of the nail plate causing thickening and discoloration called?", options: ["ओनिकोमायकोसिस (टिनिया उंगुइयम) / Onychomycosis (Tinea Unguium)", "ल्युकोनिचिया / Leukonychia", "हँगनेल / Hangnail", "ओनिकोफॅगी / Onychophagy"], ans: 0 },
+                { q: "नखांच्या भोवतालच्या त्वचेला होणारा जिवाणू किंवा बुरशीजन्य संसर्ग याला काय म्हणतात? / Bacterial or fungal inflammation of the tissues surrounding the nail with redness and pus is called?", options: ["पॅरोनिचिया / Paronychia", "ल्युकोनिचिया / Leukonychia", "ब्यूज लाईन्स / Beau's lines", "रिजेस / Ridges"], ans: 0 },
+                { q: "नखांच्या प्लेटवर दिसणाऱ्या पांढऱ्या ठिपक्यांना काय म्हणतात? / What is the common nail disorder characterized by harmless white spots on the nail plate?", options: ["ल्युकोनिचिया / Leukonychia", "ओनिकोमायकोसिस / Onychomycosis", "पॅरोनिचिया / Paronychia", "टिनिया पेडिस / Tinea Pedis"], ans: 0 },
+                { q: "नख चावण्याच्या सवयीमुळे होणाऱ्या नखांच्या विकाराला काय म्हणतात? / What is the technical term for bitten nails caused by the habit of nail biting?", options: ["ओनिकोफॅगी / Onychophagy", "ओनिकोरहेक्सिस / Onychorrhexis", "ल्युकोनिचिया / Leukonychia", "टिनिया / Tinea"], ans: 0 },
+                { q: "नखांच्या कडांना कोरडी त्वचा फाटून सुटण्याला काय म्हणतात? / Split or torn dry skin around the sides of the nail plate is called?", options: ["हँगनेल / Hangnail", "इनग्रोन नेल / Ingrown nail", "फंगस / Fungus", "ल्युन्युला / Lunula"], ans: 0 },
+                { q: "नखाची कडा बाजूच्या त्वचेत आत घुसून वेदना आणि सूज होण्याच्या स्थितीला काय म्हणतात? / What is the condition where the edge of a nail grows into the surrounding flesh called?", options: ["ओनिकोक्रिप्टोसिस (इनग्रोन नेल) / Onychocryptosis (Ingrown Nail)", "ल्युकोनिचिया / Leukonychia", "टिनिया पेडिस / Tinea Pedis", "हँगनेल / Hangnail"], ans: 0 },
+                { q: "पायाच्या बोटांच्या मधील त्वचेला होणाऱ्या बुरशीजन्य संसर्गाला (Athlete's Foot) काय म्हणतात? / What is the contagious fungal skin infection of the feet (Athlete's foot) called?", options: ["टिनिया पेडिस / Tinea Pedis", "ल्युकोनिचिया / Leukonychia", "ओनिकोफॅगी / Onychophagy", "नेल प्लेट / Nail Plate"], ans: 0 },
+                { q: "नख नेल बेडपासून वेगळे होऊन सैल पडण्याच्या स्थितीला काय म्हणतात? / Lifting or separation of the nail plate from the nail bed without shedding is called?", options: ["ओनिकोलिसिस / Onycholysis", "ल्युकोनिचिया / Leukonychia", "हँगनेल / Hangnail", "क्युटिकल / Cuticle"], ans: 0 },
+                { q: "ग्राहकाच्या नखांमध्ये संसर्गजन्य रोग आढळल्यास ब्युटिशियनने काय करावे? / What must a beautician do if a client shows signs of a contagious nail disease?", options: ["सेवा देऊ नये आणि डॉक्टरांचा सल्ला घेण्यास सांगावे / Refuse the service politely and refer the client to a doctor", "त्यावर गडद नेलपॉलिश लावून झाकावे / Cover it with dark nail polish", "इतर ग्राहकांची साधने त्यावर वापरावीत / Use shared salon tools on it", "दुर्लक्ष करावे / Ignore it"], ans: 0 }
+            ],
+            "Set 3: Client Consultation, Analysis & Trolley Preparation (21-30)": [
+                { q: "मॅनिक्युअर किंवा पेडिक्युअर सुरू करण्यापूर्वी ग्राहकाचे हात आणि पाय तपासण्याचे मुख्य कारण काय आहे? / Why must the beautician analyze the client's hands and feet before starting?", options: ["नखांचा आकार, त्वचेची स्थिती आणि कोणतेही संसर्ग ओळखण्यासाठी / To assess nail shape, skin condition, and check for any infections", "फक्त दागिने पाहण्यासाठी / Only to look at jewelry", "वेळ घालवण्यासाठी / To pass time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "ग्राहकाचा रेकॉर्ड कार्ड भरताना त्यात कोणत्या नोंदी कराव्यात? / What information should be recorded on the client's manicure/pedicure record card?", options: ["हात-पायांचे विश्लेषण, कंट्रा-इंडिकेशन्स, निवडलेला रंग व ग्राहकाची संमती / Hand/foot analysis, contraindications, chosen polish, and client consent", "फक्त बिलाचा नंबर / Only receipt number", "आवडते गाणे / Favorite song", "काहीही लिहू नये / Leave blank"], ans: 0 },
+                { q: "मॅनिक्युअर ट्रॉलीवर कोणते साहित्य आणि साधने व्यवस्थित मांडावीत? / Which materials and tools should be arranged on the manicure trolley?", options: ["निर्जंतुक नेल कटर, नेल फाईल, बफर, क्युटिकल पुशर, रिमूव्हर, बेस कोट, नेल पॉलिश व टॉप कोट / Sterilized nail cutter, file, buffer, pusher, remover, base coat, polish, and top coat", "हेअर कर्लर आणि हेअर स्प्रे / Hair curler and hair spray", "वॅक्स हीटर आणि थ्रेड / Wax heater and thread", "जुने अस्वच्छ कपडे / Dirty rags"], ans: 0 },
+                { q: "ग्राहकाची बसण्याची स्थिती योग्य प्रकारे का समायोजित करावी? / Why is adjusting the client's positioning important during manicure and pedicure?", options: ["प्रक्रिया सहज, आरामदायी होण्यासाठी आणि कोणतीही इजा होऊ नये म्हणून / To ensure an easy, comfortable process with minimal risk of injury", "ग्राहकाला झोपवण्यासाठी / To make the client fall asleep", "खुर्ची मोडण्यासाठी / To break the chair", "काहीही महत्त्व नाही / No importance"], ans: 0 },
+                { q: "तयारीचा भाग म्हणून ग्राहकाचे हात आणि पाय स्वच्छ व कोरडे का करावेत? / Why must the client's hands and feet be cleaned and dried as part of preparation?", options: ["धूळ, घाम आणि जंतू काढून स्वच्छता राखण्यासाठी / To remove dirt, sweat, and bacteria for hygiene", "रंग काढण्यासाठी / To fade skin color", "वेळ घालवण्यासाठी / To pass time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "पेडिक्युअरसाठी फूट बाथ टबमध्ये पाण्याचे तापमान कसे असावे? / What should the water temperature be in a pedicure foot soak tub?", options: ["कोमट आणि आरामदायी (37°C–40°C); पाण्यात पाय घालण्यापूर्वी तापमान तपासावे / Warm and comfortable (37°C–40°C); test before client immerses feet", "अतिशय उकळते गरम / Boiling hot", "बर्फाचे थंड / Ice cold", "न तपासताच पाय घालायला सांगावे / Don't test temperature"], ans: 0 },
+                { q: "फूट सोक पाण्यात काय मिसळले जाते? / What is commonly added to warm water for a pedicure foot soak?", options: ["सौम्य अँटीसेप्टिक सोल्यूशन, बाथ सॉल्ट किंवा फूट सोक क्लेंजर / Mild antiseptic wash, bath salts, or pedicure soak cleanser", "कपडे धुण्याचे तीव्र पावडर / Harsh laundry detergent", "ब्लीच / Hair bleach", "तेल / Cooking oil"], ans: 0 },
+                { q: "मधुमेह (Diabetes) असलेल्या ग्राहकाचे पेडिक्युअर करताना कोणती विशेष काळजी घ्यावी? / What special precaution must be taken during pedicure for a diabetic client?", options: ["अतिशय गरम पाणी आणि धारदार मेटल फूट स्क्रॅपर टाळावा / Avoid hot water and sharp metal scrapers", "जोरात स्क्रॅप करावे / Scrape aggressively", "उकळते पाणी वापरावे / Use boiling water", "काहीही काळजी घेऊ नये / No precaution needed"], ans: 0 },
+                { q: "नेलपॉलिश काढण्यासाठी कापसावर कोणते द्रव वापरतात? / What product is applied on cotton to remove old nail polish before shaping?", options: ["नेल पॉलिश रिमूव्हर / Nail polish remover", "हँड क्रीम / Hand cream", "क्यूटिकल ऑईल / Cuticle oil", "गुलाबपाणी / Rose water"], ans: 0 },
+                { q: "नखांवरील जुने नेलपॉलिश काढण्याची योग्य दिशा कोणती आहे? / In which direction should old nail polish be wiped off?", options: ["नखाच्या मुळापासून टोकाकडे / From the base of the nail toward the free edge", "टोकापासून मुळाकडे / From tip toward base", "गोल गोल फिरवून / In messy circles", "फक्त बाजूला / Sideways only"], ans: 0 }
+            ],
+                        "Set 4: Basic Hand Tools & Their Uses (31-40)": [
+                { q: "नखांची वाढलेली लांबी कापण्यासाठी कोणते साधन वापरतात? / Which tool is used to trim excess nail length?", options: ["नेल कटर / नेल क्लिपर / Nail cutter / clipper", "बफर / Nail buffer", "ऑरेंज वूड स्टिक / Orange wood stick", "फूट स्क्रॅपर / Foot scraper"], ans: 0 },
+                { q: "नखांच्या कडांना मऊ आणि सुबक आकार देण्यासाठी कोणते साधन वापरतात? / Which tool is used to shape and smooth the free edge of nails?", options: ["नेल फाईल / एमरी बोर्ड / Nail file / emery board", "नेल क्लिनर / Nail cleaner", "क्यूटिकल निपर / Cuticle nipper", "प्युमिस स्टोन / Pumice stone"], ans: 0 },
+                { q: "नेल फाईल (Nail File) वापरण्याची योग्य दिशा कोणती आहे? / What is the correct technique when filing natural nails?", options: ["कोपऱ्यापासून मध्यभागाकडे एकाच दिशेने / From the outer corner toward the center in one direction", "करवतीसारखे पुढे-मागे जोरात घासून / Rough back-and-forth sawing motion", "नखाच्या पृष्ठभागावर जोरात घासून / Filing heavily across top of nail plate", "कोणत्याही दिशेने / Any direction"], ans: 0 },
+                { q: "नखांच्या पृष्ठभागावरील रेषा मऊ करण्यासाठी आणि नैसर्गिक चमक आणण्यासाठी कोणते साधन वापरतात? / Which tool smooths ridges and adds natural shine to the nail plate?", options: ["नेल बफर / Nail buffer", "नेल कटर / Nail cutter", "फूट स्क्रॅपर / Foot scraper", "कात्री / Scissors"], ans: 0 },
+                { q: "नखांच्या टोकाखाली अडकलेली धूळ व घाण काढण्यासाठी कोणते साधन वापरतात? / Which tool is used to gently clean dirt from underneath the free edge of the nail?", options: ["नेल क्लिनर / ऑरेंज वूड स्टिक / Nail cleaner / orange wood stick", "प्युमिस स्टोन / Pumice stone", "कंगवा / Comb", "हेअर ब्रश / Hair brush"], ans: 0 },
+                { q: "मऊ झालेली क्युटिकल त्वचा हळुवारपणे मागे ढकलण्यासाठी कोणते साधन वापरतात? / Which tool is used to gently push back softened cuticles?", options: ["क्युटिकल पुशर / Cuticle pusher", "नेल कटर / Nail cutter", "फूट फाईल / Foot file", "बफर / Buffer"], ans: 0 },
+                { q: "सुटलेली मृत क्युटिकल त्वचा किंवा हँगनेल काळजीपूर्वक कापण्यासाठी कोणते साधन वापरतात? / Which tool is used to carefully trim dead hanging cuticle tissue or hangnails?", options: ["क्युटिकल निपर / Cuticle nipper", "नेल बफर / Nail buffer", "स्पॅच्युला / Spatula", "फूट ब्रश / Foot brush"], ans: 0 },
+                { q: "क्युटिकल क्लिनर उत्पादनाचा मुख्य उपयोग काय आहे? / What is the purpose of a cuticle cleaner product?", options: ["क्युटिकलच्या भोवतालची मृत त्वचा मऊ करणे व काढण्यास मदत करणे / Softening and helping remove dead skin buildup around the cuticle", "नेलपॉलिश सुकवणे / Drying nail polish", "नख कापणे / Cutting the nail", "पाय गरम करणे / Heating feet"], ans: 0 },
+                { q: "नखांभोवती साचलेली धूळ साबणाच्या पाण्यात स्वच्छ करण्यासाठी कोणता ब्रश वापरतात? / Which tool is used with soapy water to scrub and clean nails and fingers?", options: ["नेल ब्रश / Nail brush", "मेकअप ब्रश / Blush brush", "हेअर कलर ब्रश / Hair dye brush", "आयशॅडो ब्रश / Eyeshadow brush"], ans: 0 },
+                { q: "धातूची साधने वापरल्यानंतर त्यांचे काय करावे? / What must be done to metal manicure/pedicure tools after each client?", options: ["स्वच्छ धुवून निर्जंतुक (Sterilize/Disinfect) करावे / Clean thoroughly and sterilize/disinfect", "तसेच ट्रॉलीवर ठेवावे / Leave unwashed on trolley", "फक्त कपड्याने पुसावे / Only wipe with dry cloth", "खिशात ठेवावे / Keep in pocket"], ans: 0 }
+            ],
+            "Set 5: Cuticle Care & Cuticle Softener Application (41-50)": [
+                { q: "क्युटिकल कापण्यापूर्वी 'Cuticle Softener' का लावले जाते? / Why is a cuticle softener product applied during the cuticle care process?", options: ["कडक झालेली मृत क्युटिकल त्वचा मऊ करून वेदना व इजा न होता काढता यावी म्हणून / To soften tough dead cuticle skin so it can be pushed/trimmed gently without damage", "नखाचा रंग बदलण्यासाठी / To change nail color", "नेलपॉलिश काढण्यासाठी / To remove nail polish", "नख कडक करण्यासाठी / To harden nails"], ans: 0 },
+                { q: "क्युटिकल पुशर वापरताना कोणती खबरदारी घेणे आवश्यक आहे? / What precaution must be taken when using a cuticle pusher?", options: ["अतिशय हलक्या हाताने ढकलावे, जेणेकरून नेल प्लेट किंवा जिवंत त्वचेला इजा होणार नाही / Push very gently to avoid scratching the nail plate or damaging living cuticle", "जोरात दाबून नख खरडावे / Scrape forcefully on the nail plate", "रक्त येईपर्यंत ढकलावे / Push until it bleeds", "काहीही काळजी घेऊ नये / Take no precautions"], ans: 0 },
+                { q: "क्युटिकल निपरने कोणती त्वचा कापावी आणि कोणती कापू नये? / Which tissue may be trimmed with a cuticle nipper, and what must never be cut?", options: ["फक्त सुटलेली मृत पांढरी त्वचा कापावी; जिवंत निरोगी त्वचा कधीही कापू नये / Only trim loose dead skin; never cut living healthy cuticle tissue", "सर्व जिवंत त्वचा कापून टाकावी / Cut all living skin", "नेल प्लेट कापावी / Cut the nail plate", "बोटाचे टोक कापावे / Cut fingertip"], ans: 0 },
+                { q: "जिवंत क्युटिकल त्वचा कापल्यास कोणता धोका निर्माण होतो? / What happens if living cuticle tissue is accidentally cut during a manicure?", options: ["वेदना, रक्तस्त्राव आणि संसर्ग (Paronychia) होण्याचा धोका वाढतो / Causes pain, bleeding, and opens the seal to bacterial/fungal infection", "नख खूप सुंदर दिसते / Nail looks prettier", "नख वेगाने वाढते / Nail grows faster", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "लाकडी ऑरेंज वूड स्टिकच्या टोकावर कापूस का गुंडाळला जातो? / Why is a thin wisp of cotton often wrapped around the tip of an orange wood stick?", options: ["नखांच्या प्लेटवर ओरखडे पडू नयेत आणि अतिरिक्त उत्पादन शोषले जावे म्हणून / To cushion the tip so it doesn't scratch the nail plate and absorbs excess product", "स्टिक जड करण्यासाठी / To make stick heavy", "रंग लावण्यासाठी / To paint walls", "गरज नसते / No reason"], ans: 0 },
+                { q: "क्युटिकल मऊ करण्यासाठी मॅनिक्युअर बाऊलमध्ये कोणते पाणी वापरतात? / What type of water is used in a manicure finger bowl to soak fingers?", options: ["कोमट साबणाचे पाणी / Lukewarm soapy water", "उकळते गरम पाणी / Boiling hot water", "बर्फाचे थंड पाणी / Ice water", "खारट पाणी / Salty seawater"], ans: 0 },
+                { q: "बोट कोमट पाण्यात भिजवल्यानंतर क्युटिकलवर काय लावावे? / After soaking fingers in warm water and drying, what helps nourish dry cuticles?", options: ["क्युटिकल ऑईल किंवा क्युटिकल क्रीम / Cuticle oil or cuticle cream", "नेलपॉलिश रिमूव्हर / Nail polish remover", "ब्लीच / Bleach", "टॅल्कम पावडर / Talcum powder"], ans: 0 },
+                { q: "नखांभोवतीची कडक झालेली त्वचा काढण्यासाठी खूप घाई केल्यास काय होऊ शकते? / What can happen if cuticle work is rushed carelessly?", options: ["त्वचा कापली जाणे, नेल प्लेटवर खड्डे पडणे आणि ग्राहकाला अस्वस्थता होणे / Skin nicks, nail plate grooves, and client discomfort", "काम लवकर व चांगले होते / Better quality work", "ग्राहक खुश होतो / Client is pleased", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "जर ग्राहकाच्या क्युटिकलजवळ आधीच जखम किंवा सूज असेल तर काय करावे? / What should you do if the skin around a client's cuticle is already inflamed or cut?", options: ["त्या भागावर क्युटिकल कटिंग टाळावे आणि योग्य सल्ला द्यावा / Avoid cutting or irritating that area and advise appropriate care", "त्यावर जोरात निपर चालवावे / Trim aggressively over it", "ब्लीच लावावे / Apply bleach", "दुर्लक्ष करावे / Ignore it"], ans: 0 },
+                { q: "क्युटिकल प्रक्रियेनंतर हात व नखे स्वच्छ का करावीत? / Why should nails be wiped clean of cuticle oil before applying nail polish?", options: ["तेलकटपणामुळे नेलपॉलिश नखावर नीट चिकटत नाही आणि लवकर निघून जाते / Leftover oil prevents base coat and nail polish from adhering properly", "तेल महाग असते म्हणून / Because oil is costly", "नख सुकण्यासाठी / To dry skin", "काहीही कारण नाही / No reason"], ans: 0 }
+            ],
+                        "Set 6: Pedicure Foot Care & Hard Skin Removal (51-60)": [
+                { q: "पेडिक्युअर दरम्यान पायांच्या तळव्यावरील अतिरिक्त कडक झालेली मृत त्वचा काढण्यासाठी कोणते साधन वापरतात? / Which tool is used during a pedicure to safely smooth excessive hard skin on the feet?", options: ["फूट स्क्रॅपर / फूट फाईल / प्युमिस स्टोन / Foot scraper / foot file / pumice stone", "नेल कटर / Nail cutter", "आयब्रो कात्री / Eyebrow scissors", "हेअर ब्रश / Hair brush"], ans: 0 },
+                { q: "फूट स्क्रॅपर वापरताना कोणती सर्वात महत्त्वाची काळजी घ्यावी? / What is the most important precaution when removing hard skin with a foot scraper?", options: ["ग्राहकाला कोणताही त्रास किंवा इजा न होता फक्त वरची मृत कडक त्वचा हलक्या हाताने काढावी / Remove only superficial dead hard skin gently without causing discomfort", "रक्त येईपर्यंत जोरात खरडावे / Scrape deeply until it bleeds", "कोरड्या तळव्यावर जोरात घासावे / Scrape dry cracked heels aggressively", "ब्लेडचा वापर करावा / Use an open razor blade"], ans: 0 },
+                { q: "पायांची कडक त्वचा मऊ करण्यासाठी फूट स्क्रॅपर वापरण्यापूर्वी काय करावे? / What is done before using a foot file or pumice stone to soften hard skin?", options: ["पाय कोमट पाण्यात १०-१५ मिनिटे भिजवून पॅट-ड्राय करावे / Soak feet in warm water for 10–15 minutes and pat dry", "पाय बर्फात ठेवावे / Put feet in ice", "पायांवर तेल ओतावे / Pour oil on feet", "काहीही करू नये / Do nothing"], ans: 0 },
+                { q: "पायाच्या बोटांच्या मधील जागा स्वच्छ केल्यानंतर कोरडी करणे का आवश्यक आहे? / Why is it essential to dry the skin thoroughly between the toes after soaking?", options: ["ओलसरपणामुळे बुरशीजन्य संसर्ग होऊ नये म्हणून / To prevent fungal infections like Athlete's foot caused by trapped moisture", "चप्पल घसरू नये म्हणून / Only so slippers don't slip", "वेळ घालवण्यासाठी / To pass time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "पेडिक्युअरमधील एक्सफोलिएशन (Foot Scrub) चा मुख्य फायदा काय आहे? / What is the main purpose of applying a foot scrub during a pedicure?", options: ["मृत त्वचेच्या पेशी काढून त्वचा मऊ आणि तजेलदार करणे / Removing dead skin cells to leave the skin smooth and refreshed", "नखे कापणे / Cutting nails", "नेलपॉलिश सुकवणे / Drying polish", "केसांना रंग देणे / Coloring hair"], ans: 0 },
+                { q: "पायाची नखे (Toenails) कापताना कोणता आकार देणे सर्वात सुरक्षित असते? / What shape is safest when trimming toenails to prevent ingrown toenails?", options: ["सरळ कापून कोपरे किंचित मऊ करावेत; कोपरे खूप खोल गोल कापू नयेत / Straight across with slightly smoothed corners; avoid cutting deeply into corners", "खूप टोकदार त्रिकोणी आकार / Sharp pointed triangle", "कोपरे खोलवर कापणे / Digging deeply into corners", "नखे अजिबात कापू नयेत / Never trim toenails"], ans: 0 },
+                { q: "फूट स्क्रॅपर किंवा प्युमिस स्टोन वापरल्यानंतर त्यांचे काय करावे? / What must be done to foot files and scrapers after each pedicure?", options: ["डिस्पोजेबल पॅड फेकून द्यावेत आणि पुन्हा वापरता येणारी साधने स्वच्छ धुवून निर्जंतुक करावीत / Discard disposable pads and wash/disinfect reusable tools thoroughly", "तसेच दुसऱ्या ग्राहकाला वापरावे / Reuse immediately on next client", "पाण्यात भिजवून ठेवावे / Leave soaking in dirty tub", "जमिनीवर ठेवावे / Leave on floor"], ans: 0 },
+                { q: "पायांच्या टाचांना पडलेल्या खोल भेगा जर रक्त येत असेल तर काय करावे? / What should be done if a client has deep, bleeding heel fissures?", options: ["त्या जागी स्क्रॅपिंग करू नये आणि डॉक्टरांचा सल्ला घेण्यास सांगावे / Avoid scraping the cracked area and refer to a doctor", "त्यावर जोरात स्क्रॅपर घासावा / Scrape hard over the bleeding crack", "ब्लीच लावावे / Apply bleach", "दुर्लक्ष करावे / Ignore it"], ans: 0 },
+                { q: "पेडिक्युअर बाथ टब प्रत्येक ग्राहकानंतर कसा स्वच्छ करावा? / How must a pedicure tub/basin be cleaned after every client?", options: ["पाणी काढून साबण-पाण्याने धुवावे आणि मान्यताप्राप्त जंतुनाशकाने निर्जंतुक करून कोरडे करावे / Drain, scrub with soap and water, disinfect with an approved disinfectant, and dry", "फक्त नवीन पाणी भरावे / Just refill with fresh water without cleaning", "फक्त कपड्याने पुसावे / Only wipe with a dry towel", "दिवसभरात एकदाच धुवावे / Clean only once at night"], ans: 0 },
+                { q: "पेडिक्युअरनंतर पायांना मॉइश्चरायझ करण्यासाठी काय लावतात? / What is applied to hydrate and soften the feet after a pedicure?", options: ["पौष्टिक फूट क्रीम किंवा लोशन / Rich moisturizing foot cream or lotion", "नेलपॉलिश रिमूव्हर / Nail polish remover", "हेअर स्प्रे / Hair spray", "अ‍ॅस्ट्रिंजंट / Strong astringent"], ans: 0 }
+            ],
+            "Set 7: Hand & Foot Massage Techniques (61-70)": [
+                { q: "मॅनिक्युअर आणि पेडिक्युअरमध्ये मसाज करण्याचा मुख्य उद्देश काय आहे? / What is the primary benefit of hand and foot massage during manicure and pedicure?", options: ["रक्ताभिसरण सुधारणे, स्नायूंना आराम देणे आणि त्वचा मऊ ठेवणे / Improving blood circulation, relaxing muscles, and softening the skin", "नखे कापणे / Cutting nails", "नेलपॉलिश काढणे / Removing polish", "हाड मोडणे / Breaking bones"], ans: 0 },
+                { q: "मसाजच्या मुख्य पाच क्लासिकल हालचाली कोणत्या आहेत? / Which are the five classic Swedish massage movements used in hand and foot massage?", options: ["एफ्लुरेज (Effleurage), पेट्रिसेज (Petrissage), फ्रिक्शन (Friction), टॅपोटमेंट (Tapotement) आणि व्हायब्रेशन (Vibration)", "कटिंग, फाईलिंग, बफिंग, पॉलिशिंग आणि ड्राईंग", "क्लेंजिंग, टोनिंग, स्क्रबिंग, स्टीमिंग आणि पॅक", "थ्रेडिंग, वॅक्सिंग, ट्वीझिंग, ब्लीचिंग आणि शेव्हिंग"], ans: 0 },
+                { q: "मसाज सुरू करताना आणि संपवताना कोणती मऊ सरकणारी हालचाल वापरतात? / Which gentle, gliding stroking movement is used to begin and end a hand or foot massage?", options: ["एफ्लुरेज / Effleurage", "टॅपोटमेंट / Tapotement", "पिंचिंग / Pinching", "स्क्रॅचिंग / Scratching"], ans: 0 },
+                { q: "स्नायूंना हलक्या हाताने दाबून मळण्याच्या मसाज तंत्राला काय म्हणतात? / What is the kneading and squeezing massage movement that relieves muscle tension called?", options: ["पेट्रिसेज / Petrissage", "एफ्लुरेज / Effleurage", "टॅपोटमेंट / Tapotement", "फ्रिक्शन / Friction"], ans: 0 },
+                { q: "सांध्यांभोवती बोटांच्या टोकांनी लहान गोलाकार दाब देण्याच्या मसाज तंत्राला काय म्हणतात? / Which deep circular rubbing movement with fingertips is used around joints and palms/soles?", options: ["फ्रिक्शन / Friction", "एफ्लुरेज / Effleurage", "व्हायब्रेशन / Vibration", "बफिंग / Buffing"], ans: 0 },
+                { q: "हलक्या हाताने थपथपण्याच्या मसाज हालचालीला काय म्हणतात? / What is the light tapping or percussion massage movement called?", options: ["टॅपोटमेंट / Tapotement", "एफ्लुरेज / Effleurage", "पेट्रिसेज / Petrissage", "स्ट्रेचिंग / Stretching"], ans: 0 },
+                { q: "हाताचा मसाज कोणत्या दिशेने करावा? / In which direction should effleurage strokes be applied during a hand and arm massage?", options: ["बोटांच्या टोकापासून कोपराकडे (हृदयाच्या दिशेने) / From the fingertips upward toward the elbow (toward the heart)", "कोपरापासून बोटांच्या टोकाकडे जोरात दाबून / Pressing hard downward from elbow to fingers", "फक्त आडव्या दिशेने / Sideways only", "कोणत्याही दिशेने / Any random direction"], ans: 0 },
+                { q: "मसाज करताना ग्राहकाच्या गरजेनुसार काय समायोजित करावे? / What must be adjusted during massage according to the client's needs?", options: ["मसाजचा दाब (सौम्य, मध्यम किंवा खोल) आणि गती / Massage pressure (light, medium, or firm) and speed", "खोलीचा रंग / Room paint color", "फक्त गाणे / Only music", "काहीही बदलू नये / Never adjust anything"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या स्थितीत मसाज करणे टाळावे? / In which condition should hand or foot massage be avoided?", options: ["फ्रॅक्चर, तीव्र सूज, त्वचेचा संसर्ग, ओपन जखम किंवा व्हेरिकोज व्हेन्स / Recent fracture, severe swelling, skin infection, open wounds, or varicose veins", "थकलेले पाय / Tired feet", "कोरडी त्वचा / Dry skin", "सामान्य ग्राहक / Healthy client"], ans: 0 },
+                { q: "मसाज पूर्ण झाल्यानंतर नेलपॉलिश लावण्यापूर्वी नखांच्या प्लेटवरून क्रीम कशी काढावी? / How must massage cream be removed from the nail plate before applying base coat?", options: ["नेल पॉलिश रिमूव्हर किंवा अल्कोहोल वाईप लावलेल्या कापसाने नखांची प्लेट स्वच्छ पुसून कोरडी करावी / Wipe the nail plate clean with cotton dampened with polish remover or alcohol cleanser", "क्रीम तशीच ठेवून त्यावर नेलपॉलिश लावावे / Apply polish directly over greasy cream", "पाण्यात हात बुडवावेत / Soak hands in water again", "काहीही पुसू नये / Leave oily"], ans: 0 }
+            ],
+                        "Set 8: Nail Polish Application (Base Coat, Polish & Top Coat) (71-80)": [
+                { q: "नेलपॉलिश लावण्यापूर्वी 'Base Coat' लावण्याचे मुख्य कारण काय आहे? / Why is a 'Base Coat' applied before colored nail polish?", options: ["गडद नेलपॉलिशमुळे नख पिवळे पडण्यापासून वाचवण्यासाठी आणि पॉलिश नखावर घट्ट चिकटण्यासाठी / To protect the natural nail from staining and help nail polish adhere longer", "नेलपॉलिश काढण्यासाठी / To remove nail polish", "नख मऊ करण्यासाठी / To soften nails", "क्युटिकल कापण्यासाठी / To cut cuticles"], ans: 0 },
+                { q: "नेलपॉलिश बाटली वापरण्यापूर्वी कशी मिसळावी? / How should a bottle of nail polish be mixed before application?", options: ["दोन्ही तळहातांमध्ये हळुवार गोल फिरवून मिसळावे; जोरात हलवू नये / Gently roll the bottle between the palms; avoid shaking vigorously", "जोरात वर-खाली हलवून / Shaking vigorously up and down", "चमच्याने ढवळून / Stirring with a spoon", "उन्हात ठेवून / Leaving in sunlight"], ans: 0 },
+                { q: "नेलपॉलिश बाटली जोरात हलवल्यास काय समस्या येते? / What problem occurs if a nail polish bottle is shaken vigorously?", options: ["पॉलिशमध्ये हवेचे बुडबुडे तयार होतात ज्यामुळे फिनिश खराब दिसते / Tiny air bubbles form inside the polish, causing a bumpy finish", "बाटली फुटते / Bottle explodes", "रंग पांढरा होतो / Color turns white", "ब्रश तुटतो / Brush breaks"], ans: 0 },
+                { q: "नखावर नेलपॉलिश लावण्याची अचूक 'Three-Stroke Technique' कोणती आहे? / What is the standard three-stroke technique for applying nail polish?", options: ["पहिला स्ट्रोक नखाच्या मध्यभागी, नंतर डाव्या बाजूला आणि नंतर उजव्या बाजूला / First stroke down the center, second along one side, and third along the other side", "आडव्या दिशेने तीन स्ट्रोक / Three horizontal strokes", "टोकापासून मुळाकडे / From tip to base", "बोटाने पसरवणे / Spreading with finger"], ans: 0 },
+                { q: "नेलपॉलिश लावताना क्युटिकल आणि नखांच्या बाजूच्या त्वचेला पॉलिश लागू नये म्हणून काय करावे? / How should nail polish be applied near the cuticle area?", options: ["क्युटिकलपासून अगदी थोडी केसभर जागा सोडून नीटनेटके लावावे / Leave a tiny hairline margin away from the cuticle and sidewalls for a neat finish", "संपूर्ण बोटावर पॉलिश पसरवावे / Paint over the skin around the nail", "जाड एकच थर टाकावा / Apply one thick blob", "काहीही काळजी घेऊ नये / No care needed"], ans: 0 },
+                { q: "चांगल्या रंगासाठी नेलपॉलिशचे किती थर लावणे सर्वोत्तम असते? / How many coats of colored nail polish are typically applied for smooth, even coverage?", options: ["दोन पातळ थर / Two thin, even coats", "एक खूप जाड थर / One very thick coat", "दहा थर / Ten coats", "एकही थर नाही / Zero coats"], ans: 0 },
+                { q: "नेलपॉलिशच्या दोन थरांवर शेवटी कोणता पारदर्शक थर लावला जातो? / What clear protective layer is applied over colored nail polish as the final step?", options: ["टॉप कोट / Top Coat", "बेस कोट / Base Coat", "क्युटिकल ऑईल / Cuticle Oil", "हँड लोशन / Hand Lotion"], ans: 0 },
+                { q: "'Top Coat' लावण्याचे मुख्य फायदे कोणते आहेत? / What are the main benefits of applying a Top Coat?", options: ["नखांना चमक देते आणि नेलपॉलिश लवकर निघण्यापासून वाचवते / Adds shine and protects colored polish from chipping and scratching", "नेलपॉलिश लगेच विरघळवते / Dissolves nail polish", "नखांचा रंग फिकट करते / Fades color", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "जर चुकून थोडी नेलपॉलिश नखाच्या बाजूच्या त्वचेवर लागली तर ती कशी स्वच्छ करावी? / How should accidental polish smudges on the skin around the nail be cleaned?", options: ["कापूस गुंडाळलेल्या ऑरेंज वूड स्टिकला थोडे रिमूव्हर लावून हळुवार स्वच्छ करावे / Clean neatly using a cotton-tipped orange wood stick dipped in polish remover", "नखाने खरडून काढावे / Scrape off with fingernails", "संपूर्ण हातावर रिमूव्हर ओतावे / Pour remover over the entire hand", "तसेच राहू द्यावे / Leave smudges on skin"], ans: 0 },
+                { q: "ग्राहकाच्या गरजेनुसार आणि त्वचेच्या टोननुसार नेलपॉलिश कशी निवडावी? / How should nail polish shade and finish be chosen for a client?", options: ["प्रसंग, कपड्यांचा रंग, त्वचेचा टोन आणि ग्राहकाची आवड लक्षात घेऊन / Based on occasion, outfit, skin undertone, and client's personal preference", "ग्राहकाचा विचार न करता कोणताही रंग लावावा / Apply any color without asking", "फक्त उरलेला जुना रंग लावावा / Use only old dried polish", "काहीही निवड करू नये / Make no selection"], ans: 0 }
+            ],
+            "Set 9: Cleaning Treated Area & After-care Advice (81-90)": [
+                { q: "मॅनिक्युअर किंवा पेडिक्युअर पूर्ण झाल्यानंतर उपचारित भाग स्वच्छ करून कोणते उत्पादन लावतात? / What is applied after cleaning the treated area at the end of the service?", options: ["शांत करणारे आणि मॉइश्चरायझिंग उत्पादन / A soothing moisturizing lotion/cream and cuticle oil", "तीव्र ब्लीच / Harsh bleach", "स्क्रब / Rough scrub", "रिमूव्हर / Acetone remover"], ans: 0 },
+                { q: "नेलपॉलिश सुकल्यानंतर क्युटिकलवर 'Cuticle Oil' लावण्याचे काय फायदे आहेत? / What is the benefit of applying cuticle oil after nail polish dries?", options: ["क्युटिकल त्वचा मऊ व हायड्रेटेड राहते आणि नखांची लवचिकता वाढते / Keeps cuticles moisturized and supple while preventing dryness and hangnails", "नेलपॉलिश खराब होते / Ruins nail polish", "नखे तुटतात / Breaks nails", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "नेलपॉलिश लावल्यानंतर ग्राहकाला कोणता 'After-process Advice' द्यावा? / What immediate after-process advice should be given to a client after polish application?", options: ["नेलपॉलिश पूर्णपणे कडक होईपर्यंत वस्तूंना स्पर्श करणे टाळावे / Avoid reaching into bags or touching objects until polish is completely dry (15–30 minutes)", "लगेच भांडी घासायला घ्यावीत / Wash dishes immediately", "नखांवर बोट दाबून तपासावे / Press fingers onto wet polish", "गरम पाण्यात हात घालावेत / Put hands in hot water right away"], ans: 0 },
+                { q: "घरच्या घरी नखांचे आणि हातांचे आरोग्य टिकवण्यासाठी ग्राहकाला कोणता सल्ला द्यावा? / Which home-care advice helps maintain healthy nails and hands?", options: ["भांडी किंवा कपडे धुताना रबर ग्लोव्हज वापरावेत आणि दररोज हँड क्रीम व क्युटिकल ऑईल लावावे / Wear rubber gloves during household chores and apply hand cream and cuticle oil daily", "नखे दातांनी चावावीत / Bite nails regularly", "नखांचा वापर डबे उघडण्यासाठी करावा / Use nails as tools to open cans", "हात कधीही मॉइश्चराईझ करू नयेत / Never moisturize hands"], ans: 0 },
+                { q: "नखांचा वापर स्क्रू ड्रायव्हर किंवा डब्याचे झाकण उघडण्यासाठी का करू नये? / Why should clients be advised not to use their nails as tools to pry open cans or labels?", options: ["नखे तुटू शकतात, दुभंगू शकतात किंवा नेल बेडपासून वेगळी होऊ शकतात / Nails can break, split, or separate from the nail bed (onycholysis)", "नखे चमकतात / Nails shine more", "नखे लवकर वाढतात / Nails grow faster", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "पेडिक्युअरनंतर ग्राहकाला घरी जाताना कोणते पादत्राण घालण्याचा सल्ला दिला जातो? / What type of footwear is recommended immediately after a pedicure with nail polish?", options: ["मोकळे पुढचे टोक असलेले सँडल किंवा फ्लिप-फ्लॉप्स / Open-toed sandals or flip-flops so fresh toenail polish does not smudge", "घट्ट बंद बूट / Tight closed shoes", "लोकरीचे मोजे ओल्या पॉलिशवर घालावेत / Woolen socks over wet polish", "अनवाणी चालत जावे / Walk barefoot on dirty road"], ans: 0 },
+                { q: "नियमित मॅनिक्युअर आणि पेडिक्युअर किती दिवसांच्या अंतराने घेण्याचा सल्ला दिला जातो? / How often is a professional manicure or pedicure typically recommended for maintenance?", options: ["दर २ ते ४ आठवड्यांनी / Every 2 to 4 weeks", "वर्षातून एकदा / Once a year", "दररोज / Every single day", "कधीच नाही / Never"], ans: 0 },
+                { q: "नखांवर जुनी नेलपॉलिश खूप आठवडे तशीच ठेवल्यास काय होऊ शकते? / What can happen if dark nail polish is left on nails for several weeks without removal?", options: ["नखांची प्लेट पिवळसर पडू शकते आणि कोरडी होऊ शकते / The nail plate may become yellowish stained and dehydrated", "नखे मजबूत होतात / Nails become stronger", "काहीही होत नाही / Nothing happens", "नख पांढरे शुभ्र होते / Nails turn pure white"], ans: 0 },
+                { q: "रिमूव्हर निवडताना 'Non-Acetone Remover' कधी सुचवला जातो? / When is a non-acetone nail polish remover recommended?", options: ["कोरडी, ठिसूळ नखे किंवा कृत्रिम नखांसाठी सौम्य पर्याय म्हणून / As a gentler option for dry, brittle nails or artificial nail enhancements", "फरशी पुसण्यासाठी / For mopping floors", "केस धुण्यासाठी / For washing hair", "चेहरा धुण्यासाठी / For washing face"], ans: 0 },
+                { q: "घरच्या घरी पाय मऊ ठेवण्यासाठी ग्राहकाला कोणती सोपी टिप द्यावी? / Which simple home-care tip keeps feet soft between pedicures?", options: ["दररोज रात्री झोपण्यापूर्वी पायांना मॉइश्चरायझिंग फूट क्रीम लावून सुती मोजे घालावेत / Apply moisturizing foot cream at night and wear clean cotton socks", "दररोज ब्लेडने टाचा कापाव्यात / Cut heels with a razor daily", "पाय कधीही धुवू नयेत / Never wash feet", "कडक उन्हात अनवाणी फिरावे / Walk barefoot in hot sun"], ans: 0 }
+            ],
+                        "Set 10: Chapter 4 Complete Revision & Assessment Practice (91-100)": [
+                { q: "COSMETOLOGY Chapter 4 चा मुख्य उद्देश कोणता आहे? / What is the core focus of Cosmetology Chapter 4?", options: ["मॅनिक्युअर व पेडिक्युअर सेवा देणे, नखांची रचना समजावून सांगणे आणि नखांचे रोग व विकार ओळखणे / Carrying out manicure and pedicure services, explaining nail anatomy, and identifying nail diseases and disorders", "फक्त हेअर कटिंग करणे / Only hair cutting", "फक्त मेकअप करणे / Only makeup", "फक्त मेहंदी काढणे / Only mehendi"], ans: 0 },
+                { q: "नखाच्या वाढीस कारणीभूत असलेला आणि जखम झाल्यास नखाचा आकार कायमचा बिघडू शकणारा भाग कोणता? / Damage to which part of the nail anatomy can permanently distort nail growth?", options: ["नेल मॅट्रिक्स / Nail Matrix", "फ्री एज / Free Edge", "नेल पॉलिश / Nail Polish", "टॉवेल / Towel"], ans: 0 },
+                { q: "मॅनिक्युअर व पेडिक्युअर सेवा सुरू करण्यापूर्वी सर्वात पहिली पायरी कोणती असते? / What is the first step before beginning a manicure or pedicure service?", options: ["ग्राहक व ट्रॉली तयार करणे, हात-पायांचे विश्लेषण करणे आणि रेकॉर्ड कार्ड भरणे / Prepare client & trolley, analyze hands & feet, and fill the record card", "थेट टॉप कोट लावणे / Apply top coat directly", "मसाज करणे / Start massage immediately", "बिल तयार करणे / Print receipt first"], ans: 0 },
+                { q: "क्युटिकल कापण्याच्या प्रक्रियेत कोणते उत्पादन लावणे आवश्यक आहे आणि कोणती काळजी घ्यावी? / What must be applied during cuticle work and what precaution is required?", options: ["क्युटिकल सॉफ्टनर लावावे आणि क्युटिकल व नेल प्लेटला कोणतीही इजा होणार नाही याची खात्री करावी / Apply cuticle softener and ensure no damage to the cuticle and nail plate", "ब्लीच लावून जोरात खरडावे / Apply bleach and scrape hard", "गरम वॅक्स लावावे / Apply hot wax", "काहीही लावू नये / Apply nothing"], ans: 0 },
+                { q: "पेडिक्युअर दरम्यान पायाची कडक त्वचा काढताना कोणते साधन व काळजी घ्यावी? / How should excessive hard skin be removed during a pedicure?", options: ["फूट स्क्रॅपरचा वापर करून ग्राहकाला कोणताही त्रास न होता हलक्या हाताने कडक मृत त्वचा काढावी / Use a foot scraper gently to remove excessive hard skin without discomfort to the client", "जोरात खरडून रक्त काढावे / Scrape deeply until bleeding", "कात्रीने कापावे / Cut with scissors", "कोरड्या पायांवर जोरात घासावे / Scrape dry skin forcefully"], ans: 0 },
+                { q: "मॅनिक्युअर व पेडिक्युअरमधील योग्य क्रम कोणता आहे? / Which is the correct general sequence of steps in manicure/pedicure?", options: ["जुनी पॉलिश काढणे ➔ नखे कापणे व फाईल करणे ➔ सोक व क्युटिकल केअर ➔ स्क्रब व मसाज ➔ प्लेट स्वच्छ करणे ➔ बेस कोट, पॉलिश, टॉप कोट", "टॉप कोट ➔ नेलपॉलिश ➔ पाणी भिजवणे ➔ मसाज", "मसाज ➔ जुनी पॉलिश काढणे ➔ नखे कापणे ➔ बेस कोट", "कोणताही क्रम नसतो"], ans: 0 },
+                { q: "नखांवर बुरशीजन्य संसर्ग आढळल्यास ब्युटिशियनने काय करावे? / What is the professional action when a contagious fungal nail disease is identified?", options: ["सेवा नाकारावी, साधने निर्जंतुक ठेवावीत आणि डॉक्टरांचा सल्ला घेण्यास सांगावे / Do not perform the service, maintain strict hygiene, and advise medical consultation", "नेलपॉलिश लावून लपवावे / Hide with nail polish", "त्यावर बफिंग करावे / Buff the infected nail", "काहीही सांगू नये / Say nothing"], ans: 0 },
+                { q: "मसाज केल्यानंतर नेलपॉलिश लावण्यापूर्वी नखांची प्लेट स्वच्छ का केली जाते? / Why must the nail plate be cleansed after massage before polish application?", options: ["तेलाचे अंश काढून टाकण्यासाठी, ज्यामुळे बेस कोट व नेलपॉलिश दीर्घकाळ टिकते / To remove oily residue so base coat and polish adhere properly without peeling", "नख ओले करण्यासाठी / To make nail wet", "नख कापण्यासाठी / To cut nail", "रंग बदलण्यासाठी / To change color"], ans: 0 },
+                { q: "मॅनिक्युअर किंवा पेडिक्युअर पूर्ण झाल्यावर उपचारित भागावर काय करावे? / What should be done after completing nail polish application and drying?", options: ["उपचारित भाग स्वच्छ करून शांत करणारे उत्पादन लावावे आणि नंतरची काळजी सांगावी / Clean the treated area, apply a soothing product, and provide specific after-process advice", "लगेच हात धुवायला सांगावे / Ask client to wash hands immediately", "काहीही न बोलता निघून जावे / Walk away silently", "पॉलिश पुसून टाकावी / Wipe off the fresh polish"], ans: 0 },
+                { q: "ग्राहकाच्या नखांचा आकार निवडताना कोणते घटक विचारात घ्यावेत? / What factors should be considered when choosing a nail shape for a client?", options: ["बोटांची रचना, नखांची मजबुती, ग्राहकाची जीवनशैली आणि आवड / Finger structure, nail strength, client's lifestyle, and preference", "फक्त ब्युटिशियनची आवड / Only beautician's mood", "काहीही विचार करू नये / No factors", "सर्वांना एकच टोकदार आकार / Same pointed shape for all"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval = null;
+
+        function initSetList() {
+            const setListEl = document.getElementById("set-list");
+            setListEl.innerHTML = "";
+            Object.keys(cosCh4Sets).forEach((setName) => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(setName);
+                setListEl.appendChild(btn);
+            });
+        }
+
+        function showScreen(screenId) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach((id) => {
+                document.getElementById(id).classList.toggle("hidden", id !== screenId);
+            });
+            if (screenId !== "quiz-screen" && timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startQuiz(setName) {
+            currentSet = cosCh4Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = "Time: " + mins + ":" + secs;
+        }
+
+        function renderQuestion() {
+            const item = currentSet[currentIndex];
+            document.getElementById("q-counter").textContent = "Question: " + (currentIndex + 1) + " / " + currentSet.length;
+            document.getElementById("question-text").textContent = item.q;
+
+            const optionsEl = document.getElementById("options-container");
+            optionsEl.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                optionsEl.appendChild(btn);
+            });
+
+            const nextBtn = document.querySelector(".next-btn");
+            nextBtn.textContent = currentIndex === currentSet.length - 1 ? "Submit Test ✔" : "Save & Next ➔";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const reviewEl = document.getElementById("review-container");
+            reviewEl.innerHTML = "<h3 style='margin-bottom: 12px;'>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentSet.forEach((item, idx) => {
+                const picked = userAnswers[idx];
+                const isCorrect = picked === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.className = "review-card" + (isCorrect ? " pass" : "");
+                const pickedText = picked !== null ? item.options[picked] : "उत्तर दिले नाही / Not Answered";
+
+                let html = "<div><strong>Q" + (idx + 1) + ": " + item.q + "</strong></div>";
+                if (isCorrect) {
+                    html += "<div class='ans-correct'>तुमचे उत्तर: " + pickedText + " ✅</div>";
+                } else {
+                    html += "<div class='ans-wrong'>तुमचे उत्तर: " + pickedText + " ❌</div>";
+                    html += "<div class='ans-correct'>बरोबर उत्तर: " + item.options[item.ans] + " ✅</div>";
+                }
+                div.innerHTML = html;
+                reviewEl.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = "Your Score: " + score + " / " + currentSet.length;
+            showScreen("result-screen");
+        }
+
+        initSetList();
+    </script>
+</body>
+</html>

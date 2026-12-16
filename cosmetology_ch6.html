@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 6 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 6</h1>
+        <p>Hair Treatments for Common Hair Problems &amp; Structure of Hair</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh6Sets = {
+            "Set 1: Structure of Hair & Scalp (1-10)": [
+                { q: "केसांचे मुख्य दोन भाग कोणते आहेत? / What are the two main divisions of a hair strand?", options: ["हेअर रूट (केसांचे मूळ) आणि हेअर शाफ्ट (बाहेरील केस) / Hair Root and Hair Shaft", "एपिडर्मिस आणि डर्मिस / Epidermis and Dermis", "ल्युन्युला आणि मॅट्रिक्स / Lunula and Matrix", "पोर्स आणि ग्लँड्स / Pores and Glands"], ans: 0 },
+                { q: "केसांच्या शाफ्टचे (Hair Shaft) तीन मुख्य थर बाहेरून आत कोणते आहेत? / What are the three main layers of the hair shaft from outside to inside?", options: ["क्युटिकल, कॉर्टेक्स आणि मेड्युला / Cuticle, Cortex, and Medulla", "एपिडर्मिस, डर्मिस आणि हायपोडर्मिस / Epidermis, Dermis, and Hypodermis", "अ‍ॅनाजेन, कॅटाजेन आणि टेलोजेन / Anagen, Catagen, and Telogen", "मॅट्रिक्स, नेल प्लेट आणि नेल बेड / Matrix, Nail Plate, and Nail Bed"], ans: 0 },
+                { q: "केसांच्या सर्वात बाहेरील खवल्यांसारख्या (Overlapping scales) संरक्षक थराला काय म्हणतात? / What is the outermost protective layer of overlapping scales on the hair shaft called?", options: ["क्युटिकल / Cuticle", "कॉर्टेक्स / Cortex", "मेड्युला / Medulla", "पॅपिला / Papilla"], ans: 0 },
+                { q: "केसांच्या कोणत्या थरामध्ये केसांचा नैसर्गिक रंग (Melanin) आणि लवचिकता (Elasticity) असते? / Which middle layer of the hair shaft contains melanin pigment and gives hair its strength and elasticity?", options: ["कॉर्टेक्स / Cortex", "क्युटिकल / Cuticle", "मेड्युला / Medulla", "फॉलिकल / Follicle"], ans: 0 },
+                { q: "केसांच्या सर्वात आतील गाभ्याला (Innermost core) काय म्हणतात, जो खूप बारीक केसांमध्ये नसतोही? / What is the innermost core of the hair shaft called (which may be absent in very fine hair)?", options: ["मेड्युला / Medulla", "क्युटिकल / Cuticle", "कॉर्टेक्स / Cortex", "बल्ब / Bulb"], ans: 0 },
+                { q: "केसांच्या मुळाशी असलेल्या आणि केसांना रक्तपुरवठा व पोषण देणाऱ्या शंकूच्या आकाराच्या भागाला काय म्हणतात? / What is the small, cone-shaped elevation at the base of the hair follicle that supplies blood and nutrients for hair growth called?", options: ["डर्मल पॅपिला / Dermal Papilla", "क्युटिकल / Cuticle", "मेड्युला / Medulla", "हेअर शाफ्ट / Hair Shaft"], ans: 0 },
+                { q: "हेअर फॉलिकलला जोडलेल्या आणि थंडी किंवा भीती वाटल्यास केस उभे करणाऱ्या लहान स्नायूला काय म्हणतात? / What is the tiny involuntary muscle attached to the hair follicle that causes 'goosebumps'?", options: ["अ‍ॅरेक्टर पिली स्नायू / Arrector Pili Muscle", "बायसेप्स स्नायू / Biceps muscle", "कार्डियाक स्नायू / Cardiac muscle", "ट्रायसेप्स स्नायू / Triceps muscle"], ans: 0 },
+                { q: "हेअर फॉलिकलमध्ये उघडणाऱ्या आणि केसांना नैसर्गिक स्निग्धता (Sebum) देणाऱ्या ग्रंथी कोणत्या आहेत? / Which glands open into the hair follicle and secrete natural oil (sebum) to lubricate hair and scalp?", options: ["सेबेशियस ग्रंथी (तेल ग्रंथी) / Sebaceous Glands", "घाम ग्रंथी / Sweat Glands", "लाळ ग्रंथी / Salivary Glands", "अश्रू ग्रंथी / Tear Glands"], ans: 0 },
+                { q: "केस मुख्यतः कोणत्या प्रथिनापासून (Protein) बनलेले असतात? / What fibrous protein makes up approximately 85–90% of human hair?", options: ["केराटिन / Keratin", "इलास्टिन / Elastin", "कोलेजन / Collagen", "मेलेनिन / Melanin"], ans: 0 },
+                { q: "केसांच्या नैसर्गिक आवरणाचा सामू (Hair & Scalp pH) साधारण किती असतो? / What is the natural pH range of healthy hair and scalp?", options: ["४.५ ते ५.५ (किंचित आम्लधर्मी) / 4.5 to 5.5 (Slightly acidic)", "११.० (तीव्र अल्कधर्मी) / 11.0 (Strongly alkaline)", "१.५ (तीव्र आम्ल) / 1.5 (Strong acid)", "९.५ / 9.5"], ans: 0 }
+            ],
+                        "Set 2: Identifying Different Types of Hair (11-20)": [
+                { q: "केसांच्या रचनेनुसार (Hair Texture / Diameter) केसांचे मुख्य तीन प्रकार कोणते आहेत? / What are the three basic hair texture classifications based on strand thickness?", options: ["बारीक/पातळ (Fine), मध्यम (Medium) आणि जाड/खरबरीत (Coarse)", "काळे, लाल आणि पिवळे / Black, Red, and Yellow", "ओले, कोरडे आणि चिकट / Wet, Dry, and Sticky", "लांब, आखूड आणि मध्यम / Long, Short, and Medium"], ans: 0 },
+                { q: "केसांच्या नैसर्गिक आकारानुसार (Hair Wave Pattern) केसांचे मुख्य प्रकार कोणते आहेत? / What are the four natural hair curl/wave patterns?", options: ["सरळ (Straight), लहरी (Wavy), कुरळे (Curly) आणि अतिशय कुरळे/कॉइली (Coily/Kinky)", "जाड, पातळ, लांब आणि आखूड / Thick, Thin, Long, and Short", "तेलकट, कोरडे, सामान्य आणि मिश्र / Oily, Dry, Normal, and Combination", "मऊ, कडक, पांढरे आणि काळे / Soft, Hard, White, and Black"], ans: 0 },
+                { q: "टाळूवरील सेबमच्या (तेलाच्या) प्रमाणानुसार केसांचे मुख्य प्रकार कोणते आहेत? / How are hair and scalp classified based on sebum production?", options: ["सामान्य (Normal), तेलकट (Oily/Greasy), कोरडे (Dry) आणि मिश्र (Combination)", "सरळ आणि कुरळे / Straight and Curly", "लांब आणि आखूड / Long and Short", "काळे आणि तपकिरी / Black and Brown"], ans: 0 },
+                { q: "'Hair Porosity' (केसांची सच्छिद्रता) म्हणजे काय? / What does 'Hair Porosity' mean?", options: ["केसांची आर्द्रता किंवा रासायनिक उत्पादने शोषून घेण्याची आणि टिकवून ठेवण्याची क्षमता / The hair's ability to absorb and retain moisture or chemical products", "केसांची लांबी / Length of hair", "केसांचा रंग / Color of hair", "केसांचे वजन / Weight of hair"], ans: 0 },
+                { q: "कोणत्या केसांमध्ये क्युटिकलचे खवले खूप घट्ट बंद असतात आणि पाणी व उत्पादने शोषण्यास वेळ लागतो? / Which porosity type has tightly closed cuticle scales that resist moisture absorption?", options: ["लो पोरॉसिटी केस / Low Porosity Hair", "हाय पोरॉसिटी केस / High Porosity Hair", "खराब झालेले केस / Damaged hair", "दुभंगलेले केस / Split hair"], ans: 0 },
+                { q: "जास्त ब्लीचिंग किंवा हीट स्टाइलिंगमुळे क्युटिकल उघडे व खराब झालेल्या केसांमध्ये कोणती पोरॉसिटी असते? / Hair with raised, damaged cuticles from excessive heat or chemical treatments typically has?", options: ["हाय पोरॉसिटी (High Porosity - पाणी लवकर शोषतात आणि लवकर कोरडे होतात) / High Porosity (absorbs and loses moisture quickly)", "लो पोरॉसिटी / Low Porosity", "झिरो पोरॉसिटी / Zero Porosity", "नॉर्मल पोरॉसिटी / Normal Porosity"], ans: 0 },
+                { q: "'Hair Elasticity' (केसांची लवचिकता) म्हणजे काय? / What does 'Hair Elasticity' refer to?", options: ["केस न तुटता ताणले जाण्याची आणि पुन्हा मूळ लांबीवर परत येण्याची क्षमता / The ability of hair to stretch without breaking and return to its original length", "केसांची चमक / Shine of hair", "केसांचा वास / Smell of hair", "टाळूवरील केसांची संख्या / Number of hairs on scalp"], ans: 0 },
+                { q: "'Hair Density' (केसांची घनता) म्हणजे काय? / What does 'Hair Density' mean?", options: ["टाळूच्या प्रति चौरस इंच भागावर असलेल्या केसांची संख्या (पातळ, मध्यम किंवा दाट) / The number of individual hair strands per square inch on the scalp (thin, medium, or thick)", "एका केसाची जाडी / Diameter of a single strand", "केसांची लांबी / Length of hair", "केसांचा रंग / Hair color"], ans: 0 },
+                { q: "ज्या केसांची मुळे तेलकट असतात पण खालची टोके कोरडी आणि निस्तेज असतात अशा केसांना काय म्हणतात? / Hair that has an oily scalp/roots but dry, brittle ends is known as?", options: ["कॉम्बिनेशन हेअर (मिश्र केस) / Combination Hair", "सामान्य केस / Normal Hair", "पूर्णपणे तेलकट केस / Completely Oily Hair", "बाळाचे केस / Baby hair"], ans: 0 },
+                { q: "क्युटिकलचा आकार आडव्या छेदामध्ये (Cross-section) कसा असतो तेव्हा केस पूर्णपणे सरळ (Straight) असतात? / What is the cross-sectional shape of a completely straight hair strand?", options: ["गोल (Round) / Round", "चपटा (Flat) / Flat", "त्रिकोणी (Triangular) / Triangular", "चौकोनी (Square) / Square"], ans: 0 }
+            ],
+            "Set 3: Common Hair & Scalp Problems (21-30)": [
+                { q: "टाळूवरील मृत पेशींचे पांढरे किंवा पिवळसर पापुद्रे सुटण्याच्या समस्येला काय म्हणतात? / What is the common scalp condition characterized by flaking dead skin cells (dandruff) called?", options: ["पिटीरियासिस कॅपिटिस (कोंडा / Dandruff) / Pityriasis Capitis (Dandruff)", "अ‍ॅलोपेशिया / Alopecia", "कॅनिटिस / Canities", "ट्रायकोप्टिलोसिस / Trichoptilosis"], ans: 0 },
+                { q: "केसांची टोके दोन किंवा अधिक भागांत दुभंगण्याच्या समस्येला तांत्रिक भाषेत काय म्हणतात? / What is the technical term for split ends of the hair shaft?", options: ["ट्रायकोप्टिलोसिस (स्प्लिट एंड्स) / Trichoptilosis (Split Ends)", "पिटीरियासिस / Pityriasis", "अ‍ॅलोपेशिया / Alopecia", "पॅरोनिचिया / Paronychia"], ans: 0 },
+                { q: "असामान्य केस गळणे किंवा टक्कल पडण्याच्या समस्येला तांत्रिक भाषेत काय म्हणतात? / What is the technical term for abnormal hair loss or baldness?", options: ["अ‍ॅलोपेशिया / Alopecia", "कॅनिटिस / Canities", "पिटीरियासिस / Pityriasis", "फ्रिझी हेअर / Frizzy hair"], ans: 0 },
+                { q: "केस पांढरे होण्याच्या (Graying of hair) स्थितीला तांत्रिक भाषेत काय म्हणतात? / What is the technical term for graying of hair due to loss of melanin pigment?", options: ["कॅनिटिस / Canities", "अ‍ॅलोपेशिया / Alopecia", "ट्रायकोप्टिलोसिस / Trichoptilosis", "टिनिया / Tinea"], ans: 0 },
+                { q: "केसांच्या शाफ्टवर लहान गाठी (Beaded/nodular swellings) तयार होऊन केस सहज तुटण्याच्या विकाराला काय म्हणतात? / What is the hair disorder characterized by brittle hair with nodular swellings along the shaft called?", options: ["ट्रायकोरेक्सिस नोडोसा / Trichorrhexis Nodosa", "पिटीरियासिस / Pityriasis", "ल्युकोनिचिया / Leukonychia", "हँगनेल / Hangnail"], ans: 0 },
+                { q: "डोक्याच्या उवा (Head Lice) होण्याच्या संसर्गजन्य स्थितीला काय म्हणतात? / What is the contagious infestation of the hair and scalp by head lice called?", options: ["पेडिक्युलोसिस कॅपिटिस / Pediculosis Capitis", "अ‍ॅलोपेशिया / Alopecia", "कॅनिटिस / Canities", "सेबोरिया / Seborrhea"], ans: 0 },
+                { q: "टाळूवरील बुरशीजन्य संसर्ग (Ringworm of the scalp) याला काय म्हणतात? / What is the contagious fungal infection of the scalp (Ringworm) called?", options: ["टिनिया कॅपिटिस / Tinea Capitis", "टिनिया पेडिस / Tinea Pedis", "कॅनिटिस / Canities", "ट्रायकोप्टिलोसिस / Trichoptilosis"], ans: 0 },
+                { q: "ग्राहकाच्या टाळूवर उवा (Pediculosis) किंवा बुरशीजन्य संसर्ग (Tinea Capitis) आढळल्यास ब्युटिशियनने काय करावे? / What must a beautician do if a client has head lice or a contagious scalp infection?", options: ["सलून सेवा देऊ नये, सर्व साधने निर्जंतुक ठेवावीत आणि डॉक्टरांचा/फार्मसिस्टचा सल्ला घेण्यास सांगावे / Refuse the salon service politely, maintain strict hygiene, and refer to a doctor/pharmacist", "हेअर स्पा आणि मसाज करावा / Perform hair spa and massage anyway", "इतर ग्राहकांचे कंगवे वापरावेत / Use shared combs on them", "दुर्लक्ष करावे / Ignore it"], ans: 0 },
+                { q: "केसांची टोके दुभंगण्याचे (Split Ends) मुख्य कारण कोणते आहे? / What is a common cause of split ends (Trichoptilosis)?", options: ["जास्त हीट स्टाइलिंग, रासायनिक प्रक्रिया, कोरडेपणा आणि नियमित ट्रिमिंग न करणे / Excessive heat styling, chemical damage, dryness, and lack of regular trimming", "पौष्टिक आहार खाणे / Eating healthy food", "नियमित कंडिशनर वापरणे / Regular conditioning", "पाणी पिणे / Drinking water"], ans: 0 },
+                { q: "कोंडा (Dandruff) होण्याचे मुख्य कारण कोणते असते? / What commonly contributes to dandruff (Pityriasis)?", options: ["टाळूवरील पेशींची वेगाने होणारी झीज, बुरशीजन्य वाढ (Malassezia), कोरडेपणा किंवा अतिरिक्त तेलकटपणा / Accelerated shedding of scalp skin cells, fungal overgrowth, dryness, or excess oiliness", "केस कापणे / Getting a haircut", "कोमट पाण्याने केस धुणे / Washing with lukewarm water", "रुंद दातांचा कंगवा वापरणे / Using a wide-tooth comb"], ans: 0 }
+            ],
+                        "Set 4: Health, Safety & Manufacturer Guidelines (31-40)": [
+                { q: "हेअर ट्रीटमेंट उत्पादने वापरताना उत्पादकाच्या सूचनांचे (Manufacturer's Instructions) पालन करणे का बंधनकारक आहे? / Why is it mandatory to follow the manufacturer's instructions when using hair treatment products?", options: ["सुरक्षितता राखण्यासाठी, रासायनिक/त्वचेची प्रतिक्रिया टाळण्यासाठी आणि अचूक निकाल मिळण्यासाठी / To ensure safety, prevent adverse scalp reactions, and achieve effective results", "फक्त वेळ घालवण्यासाठी / Only to pass time", "उत्पादन लवकर संपवण्यासाठी / To waste product", "काहीही गरज नाही / No need"], ans: 0 },
+                { q: "हेअर ट्रीटमेंटपूर्वी वापरलेल्या सर्व साधनांची (कंगवे, ब्रश, बाऊल्स, टॉवेल) स्वच्छता कशी असावी? / How must combs, brushes, bowls, and towels be prepared before a hair treatment?", options: ["प्रत्येक ग्राहकासाठी स्वच्छ धुतलेले व निर्जंतुक केलेले (Sanitized/Sterilized) असावेत / Freshly cleaned, sanitized/sterilized for each client", "आधीच्या ग्राहकाचे तसेच वापरावेत / Reused without cleaning", "पाण्यात भिजवून ठेवावेत / Left in dirty water", "फक्त कपड्याने पुसावेत / Only wiped with dry cloth"], ans: 0 },
+                { q: "औषधी किंवा रासायनिक हेअर ट्रीटमेंट लोशन/मास्क लावण्यापूर्वी कोणती चाचणी करणे सुरक्षित असते? / Which test should be performed before applying medicated or chemical scalp/hair treatments?", options: ["पॅच टेस्ट (Skin Sensitivity / Allergy Test) / Skin patch test", "आय टेस्ट / Eye test", "वेट टेस्ट / Weight test", "काहीही चाचणी नको / No test needed"], ans: 0 },
+                { q: "ब्युटिशियनच्या आणि ग्राहकाच्या आरोग्यासाठी रसायने किंवा तीव्र औषधी शॅम्पू हाताळताना काय वापरावे? / What protective gear should the therapist wear when applying medicated or chemical scalp treatments?", options: ["डिस्पोजेबल ग्लोव्हज (हातमोजे) आणि संरक्षक ॲप्रन / Disposable gloves and a protective apron", "उघडे हात / Bare hands", "जड दागिने / Heavy jewelry", "काहीही नाही / Nothing"], ans: 0 },
+                { q: "हेअर ट्रीटमेंट उत्पादनांची एक्सपायरी डेट (Expiry Date) तपासणे का आवश्यक आहे? / Why must you check the expiry date of hair oils, masks, and ampoules before use?", options: ["कालबाह्य उत्पादनामुळे टाळूवर खाज, ॲलर्जी किंवा संसर्ग होऊ शकतो / Expired products can lose effectiveness and cause scalp irritation or allergies", "बाटलीचा आकार पाहण्यासाठी / To check bottle size", "किंमत कमी करण्यासाठी / To reduce price", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "हेअर स्टीमर (Hair Steamer) वापरताना विद्युत सुरक्षेची कोणती काळजी घ्यावी? / Which electrical safety precaution is essential when operating a hair steamer?", options: ["केबल व प्लग तपासावा, ओल्या हातांनी स्पर्श करू नये आणि पाण्याची पातळी मर्यादेत ठेवावी / Check cord/plug, never touch with wet hands, and keep water within safe level limits", "ओल्या हातांनी प्लग लावावा / Plug in with wet hands", "पाण्याशिवाय स्टीमर चालू ठेवावा / Run steamer empty without water", "तुटलेली वायर वापरावी / Use frayed cords"], ans: 0 },
+                { q: "स्क्रॅचिंग किंवा नखांनी टाळू खरडणे का टाळावे? / Why should scratching the scalp with fingernails be strictly avoided during shampooing or oiling?", options: ["टाळूच्या त्वचेला बारीक जखमा (Abrasions) होऊन संसर्ग होऊ शकतो / Fingernails can scratch the scalp, causing abrasions and risk of infection", "नखे तुटतात म्हणून / Only to save nails", "केस पांढरे होतात म्हणून / Hair turns white", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "केसांमधून गुंता (Tangles) सोडवताना कोणता कंगवा वापरावा आणि कसे विंचरावे? / Which comb and technique should be used to detangle hair safely without breakage?", options: ["रुंद दातांचा कंगवा (Wide-tooth comb) वापरून खालच्या टोकापासून हळुवार वरच्या दिशेने विंचरावे / Use a wide-tooth comb, starting gently from the ends and working upward toward the roots", "बारीक दातांचा कंगवा मुळापासून जोरात ओढावा / Yank a fine-tooth comb down from the roots", "ओले केस जोरात ओढावेत / Pull wet hair harshly", "ब्रशने जोरात झटकावे / Rip through tangles"], ans: 0 },
+                { q: "डब्यातून हेअर मास्क किंवा क्रीम काढताना कोणती स्वच्छता पद्धत पाळावी? / How should hair mask or treatment cream be removed from a jar hygienically?", options: ["स्वच्छ स्पॅच्युला वापरून आवश्यक तेवढेच बाऊलमध्ये काढावे / Use a clean spatula to scoop the required amount into a mixing bowl", "ओल्या व अस्वच्छ बोटांनी डब्यात हात घालावा / Dip wet fingers into the main jar", "कंगव्याने काढावे / Scoop with a comb", "डबा उलटा करावा / Pour onto floor"], ans: 0 },
+                { q: "उत्पादनाचा वास किंवा वाफ तीव्र असल्यास सलूनमध्ये काय चालू ठेवावे? / What should be maintained in the treatment area when using scented or medicated hair products?", options: ["योग्य वायुवीजन (Ventilation / Exhaust fan) / Proper ventilation and airflow", "सर्व खिडक्या-दरवाजे बंद / All windows sealed tight", "हीटर फुल स्पीडवर / Heater on full", "काहीही नाही / Nothing"], ans: 0 }
+            ],
+                        "Set 5: Hair & Scalp Analysis and Client & Trolley Preparation (41-50)": [
+                { q: "हेअर ट्रीटमेंट सुरू करण्यापूर्वी केस आणि टाळूचे विश्लेषण (Analyze Hair & Scalp) का केले जाते? / Why is hair and scalp analysis essential before starting a hair treatment?", options: ["केसांचा प्रकार, टाळूची स्थिती (कोंडा, कोरडेपणा, तेलकटपणा, केस गळणे) आणि कंट्रा-इंडिकेशन्स ओळखून योग्य उपचार निवडण्यासाठी / To assess hair type, scalp condition, damage level, and contraindications so the right treatment is chosen", "फक्त केसांची लांबी मोजण्यासाठी / Only to measure length", "वेळ घालवण्यासाठी / To pass time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "टाळूचे विश्लेषण करताना केस वेगवेगळ्या भागांत (Partings) कशाने विभागून पहावेत? / How should the scalp be examined systematically during scalp analysis?", options: ["स्वच्छ टेल कोम्बच्या (Tail Comb) मदतीने केसांचे छोटे सेक्शन पाडून / By parting the hair into clean sections using a tail comb under good lighting", "फक्त वरून हात फिरवून / Just patting the top of hair", "अंधारात पाहून / Looking in the dark", "न पाहताच / Without looking"], ans: 0 },
+                { q: "ग्राहकाची तयारी (Prepare the Client) करताना कपड्यांचे तेलापासून व पाण्यापासून संरक्षण कसे करावे? / How should the client be draped to protect their clothes during hair oiling and washing?", options: ["खांद्यावर स्वच्छ टॉवेल आणि त्यावर वॉटरप्रूफ कटिंग/शॅम्पू केप (Cape) लावून / Place a clean towel around the shoulders covered with a waterproof cape", "कपड्यांवरच तेल लावावे / Apply oil over clothes", "फक्त कागद ठेवावा / Put newspaper", "काहीही लावू नये / No draping"], ans: 0 },
+                { q: "हेअर ट्रीटमेंट ट्रॉलीवर (Trolley Preparation) कोणते साहित्य आणि साधने तयार ठेवावीत? / Which items should be arranged on the trolley for a hair oil & steam treatment?", options: ["टेल कोम्ब, रुंद दातांचा कंगवा, सेक्शन क्लिप्स, बाऊल, कॉटन/ब्रश, केसांच्या प्रकारानुसार हेअर ऑईल, स्वच्छ टॉवेल आणि केप / Tail comb, wide-tooth comb, section clips, bowl, cotton/applicator, suitable hair oil, clean towels, and cape", "नेल कटर आणि नेल पॉलिश / Nail cutter and nail polish", "वॅक्स हीटर आणि थ्रेड / Wax heater and thread", "फेस स्क्रब / Foot scraper"], ans: 0 },
+                { q: "ग्राहकाच्या रेकॉर्ड कार्डमध्ये (Client Record Card) कोणती माहिती नोंदवावी? / What details must be recorded on the client's hair treatment record card?", options: ["केस व टाळूचे विश्लेषण, मागील रासायनिक उपचार (कलर/पर्मिंग), ॲलर्जी, निवडलेले तेल/मास्क आणि ग्राहकाची संमती / Hair & scalp analysis, past chemical history, allergies, selected treatment, and client consent", "फक्त ग्राहकाचे गाव / Only hometown", "आवडते जेवण / Favorite food", "काहीही लिहू नये / Leave blank"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या स्थितीत (Contraindication) हॉट ऑईल व स्काल्प मसाज टाळावा? / In which of the following conditions should scalp oiling and massage be avoided?", options: ["टाळूवर उघड्या जखमा, बुरशीजन्य संसर्ग (Tinea), उवा (Lice), तीव्र सोरायसिस किंवा सूज / Open cuts/abrasions, fungal scalp infection, head lice, severe inflammation, or recent surgery", "कोरडे व निस्तेज केस / Dry dull hair", "सौम्य कोरडा कोंडा / Mild dry dandruff", "सामान्य टाळू / Normal healthy scalp"], ans: 0 },
+                { q: "तेल लावण्यापूर्वी केसांचा गुंता सोडवणे का आवश्यक आहे? / Why must hair be gently detangled before applying hair oil?", options: ["तेल टाळू व केसांवर एकसमान लागते आणि मसाज करताना केस तुटत नाहीत / Ensures even oil distribution and prevents hair breakage and knotting during massage", "केस कापण्यासाठी / To cut hair", "तेल वाचवण्यासाठी / To save oil", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "ग्राहकाला केसांचे दागिने (क्लिप्स, पिन्स, रबर बँड) काढण्यास का सांगावे? / Why should all hairpins, clips, and bands be removed before starting scalp analysis and oiling?", options: ["टाळूची पूर्ण तपासणी करता यावी आणि मसाज करताना इजा किंवा केस ओढले जाऊ नयेत म्हणून / To allow thorough scalp inspection and prevent scratching or pulling hair during massage", "ते हरवण्यासाठी / To lose them", "वेळ घालवण्यासाठी / To pass time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "जर ग्राहकाने नुकतेच केसांना हेअर कलर किंवा केराटिन/स्मूथनिंग केले असेल, तर कोणती काळजी घ्यावी? / What must be checked if a client recently had hair coloring or keratin/smoothening treatments?", options: ["उत्पादकाच्या निर्देशानुसार योग्य कालावधी पूर्ण झाला आहे का व रंग-सुरक्षित (Color-safe) सौम्य उत्पादने निवडावीत / Check the recommended waiting period and select gentle, color-safe/sulfate-free products", "लगेच तीव्र अँटी-डँड्रफ रसायन लावावे / Apply harsh stripping chemicals immediately", "काहीही विचारू नये / Ask nothing", "उकळते गरम तेल लावावे / Pour boiling hot oil"], ans: 0 },
+                { q: "बाऊलमध्ये हेअर ऑईल काढताना किती प्रमाणात घ्यावे? / How should hair oil be dispensed for a client treatment?", options: ["ग्राहकाच्या केसांची लांबी आणि घनतेनुसार स्वच्छ छोट्या बाऊलमध्ये आवश्यक तेवढेच तेल घ्यावे / Pour only the required amount for the client's hair length and density into a clean small bowl", "संपूर्ण बाटली डोक्यावर ओतावी / Pour the entire bottle over the head", "उरलेले वापरलेले तेल पुन्हा बाटलीत ओतावे / Pour leftover used oil back into the main bottle", "काहीही मोजमाप नको / No estimation needed"], ans: 0 }
+            ],
+                        "Set 6: Hair Oil Selection & Application (51-60)": [
+                { q: "टाळूवर हेअर ऑईल लावण्याचे (Scalp Oiling) मुख्य फायदे कोणते आहेत? / What are the main benefits of applying hair oil to the scalp and hair?", options: ["टाळूला पोषण व आर्द्रता देणे, कोरडेपणा कमी करणे, केसांच्या मुळांना बळकटी देणे आणि केसांना चमक आणणे / Nourishes and moisturizes the scalp, reduces dryness, strengthens roots, and adds shine", "केस गळणे वाढवणे / Increases hair fall", "केसांचा रंग काढणे / Bleaches hair color", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "कोरड्या आणि खराब झालेल्या केसांसाठी कोणते तेल अधिक उपयुक्त ठरते? / Which oils are particularly nourishing for dry, frizzy, or damaged hair?", options: ["खोबरेल तेल (Coconut Oil), बदाम तेल (Almond Oil), ऑलिव्ह ऑईल किंवा आर्गन ऑईल / Coconut oil, Almond oil, Olive oil, or Argan oil", "मशीन ऑईल / Machine oil", "रॉकेल / Kerosene", "पेंट थिनर / Paint thinner"], ans: 0 },
+                { q: "कोंडा (Dandruff) असलेल्या टाळूसाठी तेलामध्ये कोणते एसेंशियल ऑईल मिसळणे उपयुक्त असते? / Which essential oil is commonly diluted in a carrier oil for dandruff-prone scalps due to its antifungal properties?", options: ["टी ट्री ऑईल किंवा रोझमेरी ऑईल (Tea Tree or Rosemary Essential Oil) / Tea tree oil or Rosemary essential oil", "नेलपॉलिश रिमूव्हर / Nail polish remover", "परफ्यूम / Alcohol perfume", "लिंबाचे अ‍ॅसिड / Concentrated acid"], ans: 0 },
+                { q: "हॉट ऑईल ट्रीटमेंट (Hot Oil Treatment) साठी तेल गरम करताना तापमान कसे असावे? / What should the temperature of oil be for a Hot Oil Treatment?", options: ["कोमट (Lukewarm - त्वचेला सुखद वाटेल इतके); कधीही उकळते गरम नसावे / Lukewarm and comfortable to the touch; never boiling hot", "धूर निघेपर्यंत उकळलेले / Boiling and smoking hot", "बर्फासारखे गोठलेले / Frozen solid", "तापमान तपासू नये / Never test temperature"], ans: 0 },
+                { q: "तेल गरम करण्याची सुरक्षित 'Double Boiler' पद्धत कोणती आहे? / What is the safest way to warm hair oil before application?", options: ["तेलाचा छोटा बाऊल गरम पाण्याच्या भांड्यात (Double boiler / Oil warmer) ठेवून कोमट करणे / Placing the small oil bowl inside a larger bowl of warm water (double boiler method)", "थेट गॅसच्या आगीवर प्लास्टिक बाटली ठेवणे / Heating plastic bottle directly over gas flame", "मायक्रोवेव्हमध्ये धातूचा बाऊल ठेवणे / Putting metal bowl in microwave", "काहीही पद्धत नाही / No method"], ans: 0 },
+                { q: "टाळूवर तेल लावण्याची अचूक पद्धत कोणती आहे? / What is the correct technique for applying hair oil evenly onto the scalp?", options: ["केसांचे चार मुख्य भाग (4 Quadrants) करून लहान आडवे सेक्शन पाडून कापसाच्या बोळ्याने किंवा बोटांच्या टोकांनी मुळाशी तेल लावावे / Divide hair into 4 sections, make neat partings, and apply oil along the scalp using cotton or fingertips", "डोक्याच्या मध्यभागी सर्व तेल एकदम ओतून द्यावे / Dump all oil in one spot on top of the head", "फक्त केसांच्या वरच्या बाजूला लावावे / Apply only on top surface without parting", "नखांनी खरडून लावावे / Scratch oil in with fingernails"], ans: 0 },
+                { q: "जर ग्राहकाची टाळू खूप तेलकट (Oily Scalp) असेल पण केसांची टोके कोरडी असतील तर तेल कसे लावावे? / How should oil be applied if a client has an oily scalp but dry hair ends?", options: ["टाळूवर खूप कमी किंवा अजिबात तेल न लावता मुख्यतः केसांच्या मध्यभागापासून टोकांपर्यंत (Mid-lengths to ends) तेल लावावे / Apply minimal or no oil on the oily scalp and focus mainly on mid-lengths and dry ends", "टाळूवर खूप जास्त तेल ओतावे / Pour excess oil on the oily scalp", "टोकांना तेल लावू नये / Avoid dry ends", "काहीही करू नये / Do nothing"], ans: 0 },
+                { q: "तेल लावताना बोटांच्या कोणत्या भागाचा वापर करावा? / Which part of the hands should be used when applying oil and massaging the scalp?", options: ["बोटांचे मऊ गादीसारखे भाग (Fingertips / Pads of fingers); नखांचा वापर कधीही करू नये / Soft pads of the fingertips; never use fingernails", "लांब नखे / Long fingernails", "मनगट / Wrists", "कोपर / Elbows"], ans: 0 },
+                { q: "केसांच्या लांबीवर (Hair Shaft) तेल लावताना कोणती दिशा वापरावी? / In which direction should oil be smoothed down the hair shaft?", options: ["मुळाकडून खालच्या टोकाकडे (Downward along the cuticle scales) / Downward from roots toward the ends (smoothing the cuticle)", "टोकाकडून मुळाकडे जोरात घासून (Back-combing motion) / Rubbing upward against cuticle scales", "केस पिळून / Wringing hair harshly", "कोणत्याही दिशेने / Any direction"], ans: 0 },
+                { q: "तेलामध्ये एसेंशियल ऑईल वापरताना कोणता सुरक्षा नियम पाळावा? / What safety rule applies when using essential oils in scalp treatments?", options: ["एसेंशियल ऑईल कधीही थेट टाळूवर लावू नये; नेहमी कॅरियर ऑईलमध्ये (उदा. खोबरेल/बदाम तेल) २-३ थेंब मिसळूनच वापरावे / Never apply undiluted essential oil directly to scalp; always dilute a few drops in a carrier oil", "संपूर्ण बाटली थेट डोक्यावर ओतावी / Pour pure essential oil directly on scalp", "डोळ्यांत लावावे / Apply near eyes", "काहीही नियम नाही / No rule"], ans: 0 }
+            ],
+            "Set 7: Scalp Massage Movements (61-70)": [
+                { q: "स्काल्प मसाज (Scalp Massage) करण्याचे मुख्य फायदे कोणते आहेत? / What are the primary benefits of giving a scalp massage during hair treatment?", options: ["टाळूचे रक्ताभिसरण वाढवणे, हेअर फॉलिकल्सना उत्तेजन देणे, तणाव कमी करणे आणि तेलाचे शोषण सुधारणे / Increases blood circulation to follicles, relaxes tension, and enhances oil absorption", "केस तुटणे वाढवणे / Increases breakage", "डोकेदुखी वाढवणे / Causes headaches", "काहीही फायदा नाही / No benefit"], ans: 0 },
+                { q: "स्काल्प मसाज सुरू करताना वापरल्या जाणाऱ्या मऊ सरकत्या हालचालीला काय म्हणतात? / Which gentle gliding stroking movement is used at the beginning and end of a scalp massage?", options: ["एफ्लुरेज / Effleurage", "हॅकिंग / Hacking", "पिंचिंग / Pinching", "पुलिंग / Pulling"], ans: 0 },
+                { q: "बोटांच्या गाद्यांनी टाळूवर गोलाकार दाब देऊन टाळूची त्वचा हलवण्याच्या मसाज तंत्राला काय म्हणतात? / Which circular rubbing movement with the pads of the fingers moves the scalp over the skull to boost circulation?", options: ["रोटरी / फ्रिक्शन (Rotary / Friction Movement) / Rotary / Friction movement", "स्लॅपिंग / Slapping", "कटिंग / Cutting", "कोम्बिंग / Combing"], ans: 0 },
+                { q: "डोक्याच्या दोन्ही बाजूला तळहातांनी हळुवार दाब देऊन वरच्या दिशेने मळण्याच्या हालचालीला काय म्हणतात? / What is the gentle pressing and kneading movement using palms/fingers on the scalp called?", options: ["पेट्रिसेज / Kneading (Petrissage)", "टॅपोटमेंट / Tapotement", "व्हायब्रेशन / Vibration", "हॅकिंग / Hacking"], ans: 0 },
+                { q: "बोटांच्या टोकांनी टाळूवर पावसाच्या थेंबांसारखे हलके थपथपण्याच्या (Light Tapping) हालचालीला काय म्हणतात? / What is the light, brisk tapping movement with fingertips over the scalp called?", options: ["टॅपोटमेंट (फिंगर टॅपिंग) / Tapotement (Finger Tapping)", "एफ्लुरेज / Effleurage", "फ्रिक्शन / Friction", "रोटेशन / Rotation"], ans: 0 },
+                { q: "बोटांच्या टोकांनी टाळूवर हलके कंपन (Trembling/Shaking) निर्माण करण्याच्या तंत्राला काय म्हणतात? / Which scalp massage movement creates a fine trembling sensation through the fingertips?", options: ["व्हायब्रेशन / Vibration", "पेट्रिसेज / Petrissage", "एफ्लुरेज / Effleurage", "स्ट्रोकिंग / Stroking"], ans: 0 },
+                { q: "स्काल्प मसाज सामान्यतः किती वेळ दिला जातो? / What is the standard duration for a relaxing scalp oil massage?", options: ["१० ते १५ मिनिटे / 10 to 15 minutes", "३० सेकंद / 30 seconds", "२ तास / 2 hours", "५ सेकंद / 5 seconds"], ans: 0 },
+                { q: "स्काल्प मसाज करताना बोटांची हालचाल कोणत्या दिशेने करावी? / In which general direction should scalp massage movements progress?", options: ["पुढच्या हेअरलाईन आणि मानेच्या खालच्या भागापासून वरच्या डोक्याच्या मध्याकडे (Crown) / From the front hairline and nape of the neck upward toward the crown", "फक्त एकाच जागी दाबून / Pressing one spot for 15 minutes", "केस जोरात ओढून / Pulling hair strands harshly", "कोणत्याही दिशेने / Any direction"], ans: 0 },
+                { q: "जर ग्राहकाचे केस खूप पातळ आणि कमकुवत असतील (Fragile/Thinning Hair), तर मसाज कसा करावा? / How should scalp massage be adapted if the client has very fragile or thinning hair?", options: ["अतिशय सौम्य दाबाने (Gentle pressure) व केस ओढले जाणार नाहीत याची काळजी घेऊन करावा / Use very gentle pressure without tugging or twisting the fragile hair strands", "जोरात चोळून करावा / Rub aggressively", "केस जोरात ओढावेत / Tug on hair", "मसाज करूच नये / Avoid gentle touch completely"], ans: 0 },
+                { q: "स्काल्प मसाजमध्ये मान आणि खांद्याचा हलका मसाज समाविष्ट केल्यास काय फायदा होतो? / Why is extending effleurage/kneading lightly to the neck and shoulders helpful during a hair treatment?", options: ["स्नायूंचा ताण कमी होतो आणि डोक्याकडे रक्तप्रवाह अधिक चांगला होतो / Releases muscle tension and further improves blood flow to the scalp", "वेळ वाया जातो / Wastes time", "ग्राहकाला त्रास होतो / Hurts client", "काहीही फायदा नाही / No benefit"], ans: 0 }
+            ],
+                        "Set 8: Scalp Steaming (5 to 10 Minutes) (71-80)": [
+                { q: "स्काल्प मसाज पूर्ण झाल्यावर टाळूला किती वेळ वाफ (Steam) द्यावी? / According to standard cosmetology practice, for how long should the scalp be steamed after completing the massage?", options: ["५ ते १० मिनिटे / 5 to 10 minutes", "१ तास / 1 hour", "१० सेकंद / 10 seconds", "४५ मिनिटे / 45 minutes"], ans: 0 },
+                { q: "मसाजनंतर टाळूला वाफ (Hair Steaming) देण्याचे मुख्य फायदे कोणते आहेत? / What are the main benefits of steaming the scalp for 5 to 10 minutes after an oil massage?", options: ["उष्णतेमुळे टाळूची छिद्रे आणि केसांचे क्युटिकल उघडतात, ज्यामुळे तेल व पोषक घटक खोलवर शोषले जातात / Moist heat opens scalp pores and hair cuticles, allowing oil and nutrients to penetrate deeply", "केस जळून जातात / Burns the hair", "तेल सुकून कडक होते / Hardens oil", "टाळू गोठते / Freezes scalp"], ans: 0 },
+                { q: "इलेक्ट्रिक हेअर स्टीमर (Hooded Hair Steamer) उपलब्ध नसल्यास वाफ देण्याची पर्यायी पद्धत कोणती आहे? / What is an effective alternative way to steam the scalp if an electric hooded hair steamer is unavailable?", options: ["गरम पाण्यात भिजवून घट्ट पिळलेला कोमट टॉवेल (Hot Towel Wrap) डोक्याभोवती ५-१० मिनिटे गुंडाळणे / Wrapping a warm, damp, wrung-out towel (hot towel turban) around the hair for 5–10 minutes", "बर्फाचा टॉवेल गुंडाळणे / Wrapping an ice-cold towel", "कोरडी प्लास्टिक पिशवी घट्ट बांधणे / Tying a tight plastic bag", "हेअर ड्रायर १ इंच जवळ धरणे / Holding blow dryer 1 inch away"], ans: 0 },
+                { q: "स्टीमरमध्ये बसवण्यापूर्वी ग्राहकाच्या कानांचे व कपाळाचे अतिउष्णतेपासून संरक्षण कसे करावे? / How should the client's ears and hairline be protected when using a hooded hair steamer?", options: ["कपाळाभोवती स्वच्छ टॉवेल पट्टी बांधून आणि कानांवर कॉटन पॅड किंवा इअर कव्हर लावून / Wrap a clean towel band around the hairline and place cotton pads or ear covers over the ears", "काहीही संरक्षण न लावता / No protection needed", "कानात पाणी टाकून / Pouring water in ears", "कपाळावर तेल ओतून / Pouring hot oil on forehead"], ans: 0 },
+                { q: "स्टीमिंग सुरू असताना ब्युटिशियनने ग्राहकाची कोणती तपासणी करत राहावी? / What must the beautician regularly check during the 5 to 10 minutes of scalp steaming?", options: ["वाफेचे तापमान ग्राहकाला आरामदायी आहे ना आणि जास्त गरम तर होत नाही ना याची चौकशी करावी / Check regularly with the client that the steam temperature is comfortable and not too hot", "ग्राहकाला सोडून बाहेर निघून जावे / Walk out of the salon and leave client alone", "तापमान जास्तीत जास्त वाढवावे / Turn heat to maximum", "काहीही विचारू नये / Never ask client"], ans: 0 },
+                { q: "स्टीमिंग पूर्ण झाल्यावर लगेच थंड पाण्याने केस का धुवू नयेत? / Why should hair not be washed with freezing cold water immediately right after steaming?", options: ["तापमान अचानक बदलल्यामुळे ग्राहकाला त्रास होऊ शकतो; आधी केस थोडे थंड होऊ द्यावेत आणि कोमट पाण्याने धुवावेत / Sudden temperature shock is uncomfortable; let hair cool briefly and rinse with lukewarm water", "केस रंग बदलतात / Hair changes color", "शॅम्पू काम करत नाही / Shampoo stops working", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "कोंडा (Dandruff) असलेल्या टाळूला वाफ दिल्याने काय मदत होते? / How does 5–10 minutes of steaming help a flaky, dandruff-prone scalp?", options: ["टाळूवरील कडक झालेले पापुद्रे आणि सेबम मऊ होतात, ज्यामुळे शॅम्पूने ते सहज स्वच्छ होतात / Softens hardened flakes and sebum buildup so they lift and wash away easily during shampooing", "कोंडा अधिक घट्ट चिकटतो / Glues dandruff tighter", "टाळू कोरडी पडते / Dries out scalp", "काहीही मदत होत नाही / No help"], ans: 0 },
+                { q: "अत्यंत संवेदनशील किंवा जखम झालेल्या टाळूवर स्टीम देणे का टाळावे? / Why should steaming be avoided on an inflamed, bruised, or broken scalp?", options: ["उष्णतेमुळे सूज, जळजळ आणि लालसरपणा आणखी वाढू शकतो / Heat increases blood flow and can worsen inflammation, irritation, and redness", "वाफ थंड असते म्हणून / Because steam is cold", "केस काळे होतात म्हणून / Hair turns black", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "हेअर स्टीमरमध्ये कोणते पाणी भरणे उपकरणाच्या सुरक्षिततेसाठी योग्य असते? / Which water should be used in an electric hair steamer to prevent mineral scale buildup?", options: ["डिस्टिल्ड वॉटर (Distilled Water) / Distilled water", "खारट पाणी / Salty water", "साबणाचे पाणी / Soapy water", "तेल मिश्रित पाणी / Oily water"], ans: 0 },
+                { q: "स्टीमिंगनंतर केस धुण्यासाठी कोणते पाणी वापरावे आणि शेवटी कशाने रिन्स करावे? / What water temperature should be used to shampoo and rinse hair after steaming?", options: ["कोमट पाण्याने (Lukewarm water) शॅम्पू करावा आणि शेवटी साध्या थंडसर पाण्याने रिन्स करून क्युटिकल बंद करावे / Shampoo with lukewarm water and do a final cool-water rinse to close the hair cuticles", "अतिशय उकळत्या पाण्याने धुवावे / Wash with boiling water", "बर्फाच्या पाण्याने शॅम्पू करावा / Shampoo with ice water", "केस धुवूच नयेत / Do not rinse at all"], ans: 0 }
+            ],
+                        "Set 9: Hair Treatments for Specific Problems & After-care (81-90)": [
+                { q: "कोरड्या आणि फ्रिझी केसांसाठी (Dry & Frizzy Hair) कोणती उपचार पद्धत सर्वात उपयुक्त ठरते? / Which hair treatment is best suited for dry, frizzy, and brittle hair?", options: ["हॉट ऑईल मसाज, डीप कंडिशनिंग हेअर स्पा क्रीम मास्क आणि ५-१० मिनिटे स्टीम / Hot oil massage, deep conditioning hair spa mask, and 5–10 minutes of steam", "तीव्र क्लॅरिफाईंग शॅम्पूने रोज धुणे / Washing daily with harsh clarifying shampoo", "ब्लीचिंग करणे / Bleaching hair", "कंडिशनर न वापरणे / Skipping conditioner"], ans: 0 },
+                { q: "केस गळती (Hair Fall) कमी करण्यासाठी उपचार करताना कोणती काळजी घ्यावी? / What should be included in a salon treatment for mild hair fall?", options: ["सौम्य पोषक तेलाने (उदा. रोझमेरी/बदाम तेल) हलका मसाज, स्टीम आणि सौम्य सल्फेट-फ्री शॅम्पू / Gentle massage with nourishing oil, mild steam, and gentle sulfate-free shampoo", "केस जोरात ओढून मसाज करणे / Pulling hair forcefully during massage", "गरम स्ट्रेटनर वापरणे / Using hot straightener", "कडक उन्हात बसणे / Sitting in harsh sun"], ans: 0 },
+                { q: "कंडिशनर (Conditioner) केसांवर कुठे लावावा आणि कुठे लावू नये? / Where should hair conditioner be applied after shampooing?", options: ["केसांच्या मध्यभागापासून खालच्या टोकांपर्यंत लावावा; टाळूवर (Scalp) लावू नये / Apply from mid-lengths to ends; avoid applying directly onto the scalp", "फक्त टाळूवर लावावा / Apply only on the scalp", "केसांच्या टोकांना लावू नये / Avoid the ends", "डोळ्यांवर लावावा / Apply on eyes"], ans: 0 },
+                { q: "ओले केस सुकवताना टॉवेलने कसे पुसावेत? / How should wet hair be dried with a towel after rinsing?", options: ["मऊ मायक्रोफायबर किंवा सुती टॉवेलने हळुवार दाबून (Blot/Squeeze) पाणी टिपावे; जोरात घासू नये / Gently blot and squeeze excess water with a soft towel; never rub harshly", "टॉवेलने जोरात घासून केस विस्कटावेत / Rub vigorously back and forth", "केस जोरात पिळावेत / Twist and wring hair tightly", "काहीही करू नये / Do nothing"], ans: 0 },
+                { q: "हेअर ट्रीटमेंटनंतर ग्राहकाला कोणती 'After-care Advice' द्यावी? / What after-care advice should be given to a client following a hair treatment?", options: ["२४-४८ तास तीव्र शॅम्पू किंवा हीट स्टाइलिंग टाळावे, सौम्य शॅम्पू-कंडिशनर वापरावे व केस उन्हापासून वाचवावेत / Avoid harsh shampoos or heat styling for 24–48 hours, use mild products, and protect hair from sun", "लगेच दररोज हीट स्ट्रेटनर वापरावा / Use hot flat iron daily right away", "कंडिशनर कधीच वापरू नये / Never use conditioner", "केस ओलेच बांधून ठेवावेत / Tie wet hair tightly"], ans: 0 },
+                { q: "ओले केस कधीही घट्ट का बांधू नयेत? / Why should clients be advised never to tie wet hair tightly?", options: ["ओले केस अधिक लवचिक व कमकुवत असल्याने ताण पडून सहज तुटू शकतात / Wet hair is stretched and fragile, making it prone to breakage and root strain", "केस लांब होतात / Hair grows longer", "केस काळे होतात / Hair turns black", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "हेअर स्पा किंवा डीप कंडिशनिंग ट्रीटमेंट किती दिवसांच्या अंतराने घेण्याचा सल्ला दिला जातो? / How often is a professional hair spa or deep conditioning treatment recommended?", options: ["दर २ ते ४ आठवड्यांनी (केसांच्या नुकसानानुसार) / Every 2 to 4 weeks depending on hair condition", "दररोज / Every single day", "२ वर्षांतून एकदा / Once every 2 years", "कधीच नाही / Never"], ans: 0 },
+                { q: "दुभंगलेले केस (Split Ends) कायमचे दुरुस्त करण्यासाठी कोणता सल्ला देणे योग्य आहे? / What is the only permanent way to remove existing split ends?", options: ["दर ६ ते ८ आठवड्यांनी केसांची टोके थोडी ट्रिम (Trimming) करणे आणि नंतर मॉइश्चर टिकवून ठेवणे / Regular trimming of split ends every 6–8 weeks combined with moisturizing care", "डिंक लावून चिकटवणे / Gluing them together", "रोज ब्लीच करणे / Bleaching daily", "काहीही न करणे / Doing nothing"], ans: 0 },
+                { q: "हेअर ड्रायर वापरताना केसांचे उष्णतेपासून संरक्षण करण्यासाठी काय लावावे? / What should be applied before blow-drying or heat styling hair?", options: ["हीट प्रोटेक्टंट सीरम किंवा स्प्रे (Heat Protectant) / Heat protectant serum or spray", "हेअर ऑईल जास्त प्रमाणात / Heavy oil before high heat", "ब्लीच / Bleach", "काहीही नाही / Nothing"], ans: 0 },
+                { q: "उपचार पूर्ण झाल्यावर कार्यक्षेत्र (Workstation) आणि साधनांची स्वच्छता कशी करावी? / How should the workstation and tools be maintained after completing the hair treatment?", options: ["कंगवे-ब्रश स्वच्छ करून निर्जंतुक करावेत, वापरलेले टॉवेल लॉन्ड्रीत टाकावेत, स्टीमर बंद करून स्वच्छ करावा आणि ट्रॉली सॅनिटाईझ करावी / Sanitize combs/brushes, place used towels in laundry, turn off/clean steamer, and disinfect trolley", "सर्व साहित्य तसेच अस्वच्छ ठेवावे / Leave station messy", "स्टीमर चालू ठेवावा / Leave steamer on", " वापरलेले तेल पुढच्या ग्राहकाला वापरावे / Reuse leftover oil"], ans: 0 }
+            ],
+                        "Set 10: Chapter 6 Complete Revision & Assessment Practice (91-100)": [
+                { q: "COSMETOLOGY Chapter 6 चा मुख्य उद्देश कोणता आहे? / What is the primary objective of Cosmetology Chapter 6?", options: ["सामान्य केसांच्या समस्यांसाठी हेअर ट्रीटमेंट करणे आणि केसांची रचना समजावून सांगणे / Carrying out hair treatments for common hair problems and illustrating/explaining hair structure", "फक्त नखांचे रोग ओळखणे / Only identifying nail diseases", "फक्त फेशियल करणे / Only doing facials", "फक्त मेहंदी लावणे / Only applying mehendi"], ans: 0 },
+                { q: "केसांच्या कोणत्या थराला रासायनिक आणि उष्णतेच्या प्रक्रियांमुळे सर्वात आधी नुकसान पोहोचते? / Which outermost layer of the hair shaft is first damaged by excessive heat and harsh chemicals?", options: ["क्युटिकल / Cuticle", "मेड्युला / Medulla", "डर्मल पॅपिला / Dermal Papilla", "अ‍ॅरेक्टर पिली / Arrector Pili"], ans: 0 },
+                { q: "हेअर ट्रीटमेंटची योग्य क्रमवार पद्धत (Correct Sequence) कोणती आहे? / Which is the correct sequence for a scalp oil and steam treatment?", options: ["केस व टाळू विश्लेषण ➔ ग्राहक व ट्रॉली तयारी ➔ केसांचा गुंता सोडवणे व सेक्शनिंग ➔ तेल लावणे व मसाज ➔ ५-१० मिनिटे स्टीम ➔ शॅम्पू व कंडिशनर ➔ आफ्टर-केअर सल्ला", "स्टीम ➔ शॅम्पू ➔ तेल लावणे ➔ विश्लेषण", "शॅम्पू ➔ स्टीम ➔ गुंता सोडवणे ➔ मसाज", "कोणताही क्रम नसतो"], ans: 0 },
+                { q: "उत्पादकाच्या निर्देशांचे आणि आरोग्य-सुरक्षा नियमांचे पालन करणे का आवश्यक आहे? / Why must you comply with health and safety standards and manufacturer processes?", options: ["ग्राहक व ब्युटिशियनची सुरक्षितता, स्वच्छता आणि उपचाराचा अचूक परिणाम सुनिश्चित करण्यासाठी / To ensure safety, hygiene, and effective treatment results without adverse reactions", "फक्त कागदपत्रासाठी / Only for paperwork", "वेळ घालवण्यासाठी / To waste time", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "स्काल्प मसाज पूर्ण झाल्यानंतर टाळूला किती मिनिटे वाफ (Steam) द्यावी? / How long should the scalp be steamed after completing the oil massage?", options: ["५ ते १० मिनिटे / 5 to 10 minutes", "१ मिनिट / 1 minute", "३० मिनिटे / 30 minutes", "६० मिनिटे / 60 minutes"], ans: 0 },
+                { q: "टाळूवर तेल लावताना व मसाज करताना नखांचा वापर का करू नये? / Why should only the pads of the fingertips be used instead of fingernails during scalp oiling and massage?", options: ["नखांमुळे टाळूच्या नाजूक त्वचेला ओरखडे पडून संसर्ग होऊ शकतो / Fingernails can scratch the delicate scalp skin and cause infection", "नखे रंगीत होतात म्हणून / Nails get stained", "तेल संपते म्हणून / Oil finishes fast", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "केस आणि टाळूचे विश्लेषण (Analyze Hair & Scalp) करताना कोणती माहिती तपासली जाते? / What is assessed during hair and scalp analysis?", options: ["केसांचा प्रकार (Texture, Porosity, Elasticity, Density), टाळूची स्थिती (कोंडा, तेलकटपणा, कोरडेपणा) आणि कंट्रा-इंडिकेशन्स / Hair type, scalp condition (dandruff, oiliness, dryness), damage level, and contraindications", "फक्त केसांचा रंग / Only hair color", "ग्राहकाचे बूट / Client's shoes", "काहीही तपासत नाहीत / Nothing"], ans: 0 },
+                { q: "थंड पाण्याने शेवटचा रिन्स (Cool Water Final Rinse) करण्याचा केसांवर काय परिणाम होतो? / What does a final cool-water rinse do to the hair cuticle after conditioning?", options: ["उघडलेले क्युटिकल खवले बंद (Seal) होतात, ज्यामुळे केस मऊ, गुळगुळीत आणि चमकदार दिसतात / Closes and flattens the cuticle scales, locking in moisture and adding shine", "केस अधिक फ्रिझी होतात / Makes hair frizzier", "कंडिशनर चिकटून राहतो / Leaves heavy buildup", "काहीही परिणाम होत नाही / No effect"], ans: 0 },
+                { q: "केसांतील मेलेनिन (Melanin) कोणत्या थरामध्ये आढळते? / In which layer of the hair shaft is natural melanin pigment located?", options: ["कॉर्टेक्स / Cortex", "क्युटिकल / Cuticle", "मेड्युला / Medulla", "सेबेशियस ग्रंथी / Sebaceous gland"], ans: 0 },
+                { q: "ग्राहकाला हेअर ट्रीटमेंटनंतर निरोगी केसांसाठी कोणता सल्ला (After-care Advice) द्यावा? / Which home-care advice supports healthy hair and scalp after treatment?", options: ["केसांच्या प्रकारानुसार सौम्य शॅम्पू-कंडिशनर वापरणे, नियमित तेल मसाज करणे, संतुलित आहार घेणे आणि अतिरिक्त हीट स्टाइलिंग टाळणे / Use suitable mild shampoo/conditioner, do regular oil massage, eat a nutritious diet, and minimize heat styling", "दररोज तीव्र रसायने वापरणे / Use harsh chemicals daily", "कधीही कंगवा न फिरवणे / Never comb hair", "उकळत्या पाण्याने रोज केस धुणे / Wash daily with boiling water"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval = null;
+
+        function initSetList() {
+            const setListEl = document.getElementById("set-list");
+            setListEl.innerHTML = "";
+            Object.keys(cosCh6Sets).forEach((setName) => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(setName);
+                setListEl.appendChild(btn);
+            });
+        }
+
+        function showScreen(screenId) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach((id) => {
+                document.getElementById(id).classList.toggle("hidden", id !== screenId);
+            });
+            if (screenId !== "quiz-screen" && timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startQuiz(setName) {
+            currentSet = cosCh6Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = "Time: " + mins + ":" + secs;
+        }
+
+        function renderQuestion() {
+            const item = currentSet[currentIndex];
+            document.getElementById("q-counter").textContent = "Question: " + (currentIndex + 1) + " / " + currentSet.length;
+            document.getElementById("question-text").textContent = item.q;
+
+            const optionsEl = document.getElementById("options-container");
+            optionsEl.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                optionsEl.appendChild(btn);
+            });
+
+            const nextBtn = document.querySelector(".next-btn");
+            nextBtn.textContent = currentIndex === currentSet.length - 1 ? "Submit Test ✔" : "Save & Next ➔";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const reviewEl = document.getElementById("review-container");
+            reviewEl.innerHTML = "<h3 style='margin-bottom: 12px;'>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentSet.forEach((item, idx) => {
+                const picked = userAnswers[idx];
+                const isCorrect = picked === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.className = "review-card" + (isCorrect ? " pass" : "");
+                const pickedText = picked !== null ? item.options[picked] : "उत्तर दिले नाही / Not Answered";
+
+                let html = "<div><strong>Q" + (idx + 1) + ": " + item.q + "</strong></div>";
+                if (isCorrect) {
+                    html += "<div class='ans-correct'>तुमचे उत्तर: " + pickedText + " ✅</div>";
+                } else {
+                    html += "<div class='ans-wrong'>तुमचे उत्तर: " + pickedText + " ❌</div>";
+                    html += "<div class='ans-correct'>बरोबर उत्तर: " + item.options[item.ans] + " ✅</div>";
+                }
+                div.innerHTML = html;
+                reviewEl.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = "Your Score: " + score + " / " + currentSet.length;
+            showScreen("result-screen");
+        }
+
+        initSetList();
+    </script>
+</body>
+</html>

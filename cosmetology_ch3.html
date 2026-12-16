@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 3 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 3</h1>
+        <p>Epilation &amp; Depilation Services, Hair Structure &amp; Growth Cycle</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh3Sets = {
+            "Set 1: Hair Structure & Hair Growth Cycle (1-10)": [
+                { q: "केसांचा त्वचेच्या वर दिसणारा भाग कोणता असतो? / Which part of the hair is visible above the skin surface?", options: ["हेअर शाफ्ट / Hair Shaft", "हेअर फॉलिकल / Hair Follicle", "डर्मल पॅपिला / Dermal Papilla", "सेबेशियस ग्लँड / Sebaceous Gland"], ans: 0 },
+                { q: "त्वचेच्या आत जिथे केसांचे मूळ वाढते त्या पिशवीसारख्या भागाला काय म्हणतात? / What is the tube-like pocket in the skin from which hair grows called?", options: ["हेअर फॉलिकल / Hair Follicle", "क्युटिकल / Cuticle", "मेड्युला / Medulla", "एपिडर्मिस / Epidermis"], ans: 0 },
+                { q: "केसांच्या शाफ्टचे तीन मुख्य थर (Layers) कोणते आहेत? / What are the three main layers of the hair shaft from outside to inside?", options: ["क्युटिकल, कॉर्टेक्स आणि मेड्युला / Cuticle, Cortex, and Medulla", "एपिडर्मिस, डर्मिस आणि सबक्युटिस / Epidermis, Dermis, and Subcutis", "पॅपिला, बल्ब आणि रूट / Papilla, Bulb, and Root", "नेल प्लेट, बेड आणि मॅट्रिक्स / Nail plate, Bed, and Matrix"], ans: 0 },
+                { q: "केसांच्या कोणत्या थरामध्ये केसांचा नैसर्गिक रंग (Melanin) आणि लवचिकता असते? / Which layer of the hair shaft contains melanin pigment and gives strength and elasticity?", options: ["कॉर्टेक्स / Cortex", "क्युटिकल / Cuticle", "मेड्युला / Medulla", "फॉलिकल / Follicle"], ans: 0 },
+                { q: "केसांच्या सर्वात बाहेरील खवल्यांसारख्या (Overlapping scales) संरक्षक थराला काय म्हणतात? / What is the outermost protective layer of overlapping scales on a hair shaft called?", options: ["क्युटिकल / Cuticle", "कॉर्टेक्स / Cortex", "मेड्युला / Medulla", "पॅपिला / Papilla"], ans: 0 },
+                { q: "केस वाढीच्या चक्राचे (Hair Growth Cycle) तीन मुख्य टप्पे कोणते आहेत? / What are the three main stages of the hair growth cycle?", options: ["ॲनाजेन, कॅटाजेन आणि टेलोजेन / Anagen, Catagen, and Telogen", "अल्फा, बीटा आणि गॅमा / Alpha, Beta, and Gamma", "क्लेंजिंग, टोनिंग आणि मॉइश्चरायझिंग / Cleansing, Toning, and Moisturizing", "कटिंग, कलरिंग आणि स्टाइलिंग / Cutting, Coloring, and Styling"], ans: 0 },
+                { q: "केसांच्या सक्रिय वाढीच्या टप्प्याला (Active Growth Phase) काय म्हणतात? / Which phase of the hair growth cycle is the active growing stage?", options: ["ॲनाजेन / Anagen", "कॅटाजेन / Catagen", "टेलोजेन / Telogen", "एक्सोजेन / Exogen"], ans: 0 },
+                { q: "केस वाढीच्या संक्रमणकालीन टप्प्याला (Transitional Phase) काय म्हणतात? / Which phase is the short transitional stage where hair growth slows and detaches from the papilla?", options: ["कॅटाजेन / Catagen", "ॲनाजेन / Anagen", "टेलोजेन / Telogen", "डर्मल / Dermal"], ans: 0 },
+                { q: "केसांच्या विश्रांतीच्या टप्प्याला (Resting Phase) काय म्हणतात? / Which phase is the resting stage before old hair sheds and new hair begins?", options: ["टेलोजेन / Telogen", "ॲनाजेन / Anagen", "कॅटाजेन / Catagen", "पॅपिला / Papilla"], ans: 0 },
+                { q: "केस मुख्यतः कोणत्या प्रथिनापासून (Protein) बनलेले असतात? / What is the primary fibrous protein that makes up human hair?", options: ["केराटिन / Keratin", "कोलेजन / Collagen", "इलास्टिन / Elastin", "मेलेनिन / Melanin"], ans: 0 }
+            ],
+                        "Set 2: Epilation vs Depilation Concepts (11-20)": [
+                { q: "केस मुळासकट (From the root/follicle) काढण्याच्या पद्धतीला काय म्हणतात? / What is the method of removing hair completely from the root/follicle called?", options: ["इपिलेशन / Epilation", "डेपिलेशन / Depilation", "ब्लीचिंग / Bleaching", "शॅम्पूइंग / Shampooing"], ans: 0 },
+                { q: "त्वचेच्या पृष्ठभागावरून (At skin level) केस काढण्याच्या पद्धतीला काय म्हणतात? / What is the removal of hair at the surface level of the skin without removing the root called?", options: ["डेपिलेशन / Depilation", "इपिलेशन / Epilation", "लेझर / Laser", "इलेक्ट्रोलिसिस / Electrolysis"], ans: 0 },
+                { q: "खालीलपैकी कोणती पद्धत 'Epilation' चे उदाहरण आहे? / Which of the following is an example of Epilation?", options: ["वॅक्सिंग, थ्रेडिंग आणि ट्वीझिंग / Waxing, Threading, and Tweezing", "शेव्हिंग आणि डेपिलेटरी क्रीम / Shaving and Depilatory creams", "हेअर ब्लीचिंग / Hair bleaching", "ट्रिमिंग / Trimming"], ans: 0 },
+                { q: "खालीलपैकी कोणती पद्धत 'Depilation' चे उदाहरण आहे? / Which of the following is an example of Depilation?", options: ["शेव्हिंग (Shaving) आणि केमिकल हेअर रिमूव्हल क्रीम / Shaving and chemical depilatory creams", "हॉट वॅक्सिंग / Hot waxing", "थ्रेडिंग / Threading", "ट्वीझिंग / Tweezing"], ans: 0 },
+                { q: "इपिलेशन (जसे की वॅक्सिंग) केल्यानंतर केस पुन्हा उगवण्यास साधारण किती वेळ लागतो? / Approximately how long do results last after epilation (such as waxing)?", options: ["३ ते ६ आठवडे / 3 to 6 weeks", "१ दिवस / 1 day", "२ तास / 2 hours", "१ वर्ष / 1 year"], ans: 0 },
+                { q: "डेपिलेशन (जसे की शेव्हिंग) केल्यानंतर केस लवकर का उगवतात? / Why does hair grow back quickly after depilation (like shaving)?", options: ["कारण केस फक्त त्वचेच्या वरच्या पातळीवर कापले जातात, मूळ आतच राहते / Because hair is only cut at the skin surface while the root remains intact", "कारण केसांचे मूळ कायमचे नष्ट होते / Because the root is destroyed", "कारण त्वचा कोरडी असते / Because skin is dry", "कारण गरम पाणी वापरतात / Because warm water is used"], ans: 0 },
+                { q: "केमिकल डेपिलेटरी क्रीम केसातील कोणते बंध (Bonds) तोडून केस विरघळवतात? / How do chemical depilatory creams remove hair at the skin surface?", options: ["केसांतील केराटिनमधील डायसल्फाइड बंध (Disulfide bonds) तोडून / By breaking down the disulfide bonds in hair keratin", "केस गोठवून / By freezing hair", "मुळासकट ओढून / By pulling from the root", "केस रंगवून / By coloring the hair"], ans: 0 },
+                { q: "तात्पुरत्या (Temporary) आणि कायमस्वरूपी (Permanent) केस काढण्याच्या पद्धतींमध्ये काय फरक आहे? / What is the difference between temporary and permanent hair removal?", options: ["तात्पुरत्या पद्धतीत केस पुन्हा उगवतात; कायमस्वरूपी पद्धतीत (उदा. इलेक्ट्रोलिसिस) फॉलिकल नष्ट केले जाते / Temporary methods allow regrowth; permanent methods destroy the hair follicle/papilla", "दोन्ही पद्धतीत केस कधीच उगवत नाहीत / Neither allows regrowth", "काहीही फरक नाही / No difference", "कायमस्वरूपी पद्धती फक्त पाण्याने करतात / Permanent methods use only water"], ans: 0 },
+                { q: "अनावश्यक केसांना काय म्हणतात? / What is unwanted or excessive hair growth on the body or face termed in cosmetology?", options: ["सुपरफ्लुअस हेअर / Superfluous Hair", "ॲलोपेशिया / Alopecia", "डँड्रफ / Dandruff", "स्प्लिट एंड्स / Split ends"], ans: 0 },
+                { q: "हायपरट्रायकोसिस (Hypertrichosis) म्हणजे काय? / What does 'Hypertrichosis' refer to?", options: ["शरीराच्या कोणत्याही भागावर केसांची असामान्य किंवा जास्त वाढ होणे / Abnormal or excessive hair growth on the body", "पूर्ण टक्कल पडणे / Complete baldness", "केस पांढरे होणे / Graying of hair", "नखे तुटणे / Brittle nails"], ans: 0 }
+            ],
+            "Set 3: Client Consultation & Preparation for Hair Removal (21-30)": [
+                { q: "केस काढण्याची सेवा सुरू करण्यापूर्वी ग्राहकाच्या अपेक्षा तपासणे का आवश्यक आहे? / Why is it important to check client expectations and clarify doubts prior to hair removal?", options: ["ग्राहकाला नेमका कोणता परिणाम हवा आहे हे समजण्यासाठी आणि गैरसमज टाळण्यासाठी / To understand the exact desired outcome and clarify any doubts before starting", "वेळ वाया घालवण्यासाठी / To waste time", "जास्त पैसे घेण्यासाठी / To charge extra", "काहीही गरज नसते / Not necessary"], ans: 0 },
+                { q: "वॅक्सिंग किंवा थ्रेडिंगपूर्वी ग्राहकाची तयारी (Prepare the client) कशी करावी? / How should the client be prepared before starting a hair removal service?", options: ["ग्राहकाला आरामात बसवावे, दागिने काढण्यास सांगावे व कपड्यांच्या संरक्षणासाठी गाऊन/शीट लावावी / Seat the client comfortably, ask to remove jewelry if needed, and drape with protective gown/sheet", "थेट वॅक्स लावण्यास सुरुवात करावी / Apply wax immediately without preparation", "ग्राहकाला उभे ठेवून काम करावे / Perform service while client stands", "काहीही तयारी करू नये / Do no preparation"], ans: 0 },
+                { q: "वॅक्सिंगसाठी केसांची आदर्श लांबी (Ideal Hair Length) साधारण किती असावी? / What is the ideal hair length required for effective waxing?", options: ["सुमारे १/४ इंच (५ ते ६ मिमी) / About 1/4 inch (5 to 6 mm)", "० मिमी (अगदी नुकतेच शेव्ह केलेले) / 0 mm (freshly shaved)", "६ इंच लांब / 6 inches long", "केस नसतानाही वॅक्स करावे / Wax even without hair"], ans: 0 },
+                { q: "वॅक्सिंगपूर्वी कोणते 'Pre-wax Product' त्वचेवर लावतात? / What is the main purpose of applying a pre-wax cleanser/lotion before waxing?", options: ["त्वचेवरील तेल, घाम, मेकअप आणि जंतू काढून त्वचा स्वच्छ करण्यासाठी / To remove surface oil, sweat, makeup, and bacteria so wax adheres properly", "त्वचा खूप तेलकट करण्यासाठी / To make the skin super oily", "वॅक्स घसरून जाण्यासाठी / To make wax slide off", "केस रंगवण्यासाठी / To color the hair"], ans: 0 },
+                { q: "प्री-वॅक्स क्लेंजर लावल्यानंतर त्वचेवरील ओलावा शोषण्यासाठी काय लावतात? / What is lightly dusted on the skin after pre-wax cleansing to absorb excess moisture?", options: ["टॅल्कम पावडर (Pre-wax Powder) / Talcum powder (Pre-wax powder)", "हेअर ऑईल / Hair oil", "मसाज क्रीम / Massage cream", "पाणी / Water"], ans: 0 },
+                { q: "खालीलपैकी कोणत्या स्थितीत (Contraindication) वॅक्सिंग करणे टाळावे? / In which of the following conditions is waxing contraindicated (should be avoided)?", options: ["उन्हाने भाजलेली त्वचा (Sunburn), जखम, व्हेरिकोज व्हेन्स किंवा त्वचेचा संसर्ग / Sunburned skin, open cuts, varicose veins, or active skin infection", "सामान्य निरोगी त्वचा / Normal healthy skin", "१/४ इंच लांबीचे केस / 1/4 inch hair length", "स्वच्छ त्वचा / Clean skin"], ans: 0 },
+                { q: "जर ग्राहक रेटिनॉल (Retinol) किंवा तीव्र अ‍ॅक्ने औषधे (उदा. Isotretinoin) वापरत असेल तर वॅक्सिंग का टाळावे? / Why should facial waxing be avoided if a client uses strong Retinol or acne medications?", options: ["त्वचा अतिशय पातळ व संवेदनशील झाल्यामुळे त्वचेचा थर निघू (Skin lifting) शकतो / Skin becomes fragile and sensitive, risking skin lifting or tearing", "केस खूप जाड होतात / Hair becomes thicker", "वॅक्स थंड होते / Wax gets cold", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "मधुमेह (Diabetes) असलेल्या ग्राहकाचे वॅक्सिंग करताना विशेष काळजी का घ्यावी लागते? / Why is extra caution required when waxing a diabetic client?", options: ["त्वचेची संवेदनशीलता कमी असू शकते आणि जखम बरी होण्यास वेळ लागतो / Reduced skin sensitivity and slower healing if any skin trauma occurs", "त्यांना केस जास्त असतात / They have more hair", "वॅक्स चिकटत नाही / Wax doesn't stick", "काहीही काळजी लागत नाही / No caution needed"], ans: 0 },
+                { q: "ग्राहकाच्या त्वचेची स्थिती आणि संभाव्य ॲलर्जी तपासण्यासाठी वॅक्सिंगपूर्वी काय करावे? / What should be done to check skin sensitivity or allergy before full waxing?", options: ["लहान भागावर पॅच टेस्ट आणि तापमान तपासणी करावी / Perform a small patch test and temperature check", "थेट संपूर्ण पायावर गरम वॅक्स ओतावे / Pour hot wax over entire leg at once", "काहीही विचारू नये / Ask nothing", "फक्त अंदाज बांधावा / Just guess"], ans: 0 },
+                { q: "वॅक्सिंग कन्सल्टेशन कार्डमध्ये कोणत्या नोंदी ठेवणे महत्त्वाचे आहे? / What must be recorded on the client's hair removal consultation card?", options: ["त्वचेचा प्रकार, ॲलर्जी, औषधे, वापरलेला वॅक्स प्रकार आणि ग्राहकाची संमती / Skin type, allergies, medications, wax type used, and client consent", "फक्त बिलाची रक्कम / Only bill amount", "आवडता रंग / Favorite movie", "काहीही लिहू नये / Leave blank"], ans: 0 }
+            ],
+                        "Set 4: Waxing Tools, Materials & Types of Wax (31-40)": [
+                { q: "वॅक्सिंग प्रक्रियेसाठी कोणती मुख्य साधने आणि साहित्य लागतात? / Which tools and materials are required to carry out a waxing service?", options: ["वॅक्स हीटर, वॅक्स (हॉट/कोल्ड), स्पॅच्युला, वॅक्सिंग स्ट्रिप्स, प्री-वॅक्स आणि आफ्टर-वॅक्स लोशन / Wax heater, wax (hot/cold), spatulas, waxing strips, pre-wax, and after-wax lotion", "हेअर ड्रायर आणि रोलर्स / Hair dryer and rollers", "नेल कटर आणि बफर / Nail cutter and buffer", "आयशॅडो पॅलेट / Eyeshadow palette"], ans: 0 },
+                { q: "सॉफ्ट वॅक्स / स्ट्रिप वॅक्स (Strip Wax) त्वचेवरून कसा काढला जातो? / How is soft wax (strip wax) removed from the skin?", options: ["कापडी किंवा नॉन-वोव्हन पेपर स्ट्रिप (Waxing Strip) दाबून केसांच्या विरुद्ध दिशेने ओढून / By pressing a cloth or non-woven strip over it and pulling against hair growth", "पाण्याने धुवून / By washing with water", "कात्रीने कापून / By cutting with scissors", "फक्त बोटांनी खरडून / By scraping with fingernails"], ans: 0 },
+                { q: "हार्ड वॅक्स / स्ट्रिपलेस वॅक्स (Hard Wax / Stripless Wax) कसा काम करतो? / How does hard (stripless) wax work?", options: ["तो केसांभोवती घट्ट होतो आणि स्ट्रिपशिवाय थेट कडा उचलून ओढला जातो / It hardens around the hair and is removed directly without strips", "त्यासाठी प्लास्टिक पिशवी लागते / Requires plastic bags", "तो कधीच सुकत नाही / Never sets", "तो फक्त थंड पाण्यात विरघळतो / Dissolves in cold water"], ans: 0 },
+                { q: "संवेदनशील भागांसाठी (जसे की चेहरा, अंडरआर्म्स, बिकिनी एरिया) कोणता वॅक्स अधिक सुरक्षित मानला जातो? / Which type of wax is gentler and preferred for sensitive areas like face, underarms, and bikini?", options: ["हार्ड वॅक्स / पिल-ऑफ वॅक्स (Hard / Peel-off Wax) / Hard wax / Peel-off wax", "कपडे धुण्याचा साबण / Laundry soap", "डिंक / Paper glue", "मेणबत्तीचे मेण / Candle wax"], ans: 0 },
+                { q: "लाकडी स्पॅच्युला (Wooden Spatula) वापरताना 'No Double Dipping' नियम म्हणजे काय? / What does the 'No Double Dipping' rule mean in waxing hygiene?", options: ["ग्राहकाच्या त्वचेला लावलेला स्पॅच्युला पुन्हा वॅक्सच्या डब्यात बुडवू नये / Never dip a used spatula back into the main wax pot after touching client skin", "वॅक्स दोनदा गरम करू नये / Never heat wax twice", "स्ट्रिप वापरू नये / Never use strips", "ग्लोव्हज घालू नयेत / Never wear gloves"], ans: 0 },
+                { q: "'Double Dipping' केल्यास कोणता गंभीर धोका निर्माण होतो? / What serious risk is caused by double dipping a spatula into the wax pot?", options: ["वॅक्स पॉटमध्ये जंतू आणि रक्ताचा संसर्ग (Cross-contamination) पसरतो / Bacterial and blood-borne cross-contamination of the entire wax pot", "वॅक्स थंड होतो / Wax cools down", "वॅक्सचा रंग निळा होतो / Wax turns blue", "स्पॅच्युला तुटतो / Spatula breaks"], ans: 0 },
+                { q: "वॅक्स हीटरमधील वॅक्सचे तापमान खूप जास्त झाल्यास काय होऊ शकते? / What can happen if the wax in the heater is overheated?", options: ["ग्राहकाची त्वचा गंभीररीत्या भाजू (Thermal Burn) शकते / It can cause severe thermal burns and blistering on the client's skin", "केस लवकर वाढतात / Hair grows faster", "त्वचा थंड होते / Skin feels cold", "वॅक्स घट्ट होते / Wax turns solid"], ans: 0 },
+                { q: "कोल्ड वॅक्स स्ट्रिप्स (Ready-to-use Cold Wax Strips) वापरण्यापूर्वी काय करावे लागते? / What is done before applying ready-to-use cold wax strips?", options: ["दोन्ही तळहातांमध्ये घासून किंचित कोमट केले जाते आणि हळुवार वेगळे केले जाते / Warmed gently between the palms of the hands and separated slowly", "उकळत्या पाण्यात टाकले जाते / Boiled in water", "फ्रीजरमध्ये गोठवले जाते / Frozen in freezer", "भिजवले जाते / Soaked in water"], ans: 0 },
+                { q: "रिका (Rica) किंवा लिपोसोल्युबल वॅक्स साफ करण्यासाठी काय वापरतात? / What is used to remove sticky residue of liposoluble (oil-soluble) wax from the skin?", options: ["आफ्टर-वॅक्स ऑईल किंवा सौम्य क्लेंजिंग ऑईल / After-wax soothing oil or mild cleansing oil", "फक्त थंड पाणी / Only plain cold water", "लिंबाचा रस / Raw lemon juice", "ब्लीच / Bleach"], ans: 0 },
+                { q: "साखर आणि लिंबापासून बनवलेला पारंपारिक वॅक्स (Sugar Wax) कशाने स्वच्छ होतो? / Traditional water-soluble sugar wax is easily cleaned off the skin with?", options: ["कोमट पाणी आणि ओला कापूस/स्पंज / Warm water and damp cotton/sponge", "पेट्रोल / Petrol", "नेलपॉलिश रिमूव्हर / Nail polish remover", "थिनर / Paint thinner"], ans: 0 }
+            ],
+            "Set 5: Wax Application & Removal Technique (41-50)": [
+                { q: "उत्पादकाच्या सूचनांनुसार सॉफ्ट वॅक्स त्वचेवर कोणत्या दिशेने लावावा? / According to standard instructions, in which direction should soft wax be applied?", options: ["केसांच्या वाढीच्या दिशेने (In the direction of hair growth) / In the direction of hair growth", "केसांच्या वाढीच्या विरुद्ध दिशेने / Against the direction of hair growth", "गोल गोल फिरवून / In random circles", "आडव्या दिशेने / Horizontally only"], ans: 0 },
+                { q: "सॉफ्ट वॅक्स स्ट्रिप त्वचेवरून कोणत्या दिशेने ओढून काढावी? / In which direction should the waxing strip be pulled off?", options: ["केसांच्या वाढीच्या विरुद्ध दिशेने, त्वचेला समांतर (Parallel to skin) / Against the direction of hair growth, parallel and close to the skin", "वरच्या दिशेने ९० अंशात ओढून / Straight upward at 90 degrees away from skin", "केसांच्या वाढीच्या दिशेने / In the direction of hair growth", "अतिशय हळूहळू ओढून / Very slowly"], ans: 0 },
+                { q: "वॅक्स स्ट्रिप त्वचेला समांतर (Parallel) न ओढता वरच्या दिशेने ओढल्यास काय होऊ शकते? / What can happen if a waxing strip is pulled upward away from the skin instead of parallel?", options: ["त्वचेला मार बसणे (Bruising), त्वचा सोलणे किंवा केस अर्धवट तुटणे / Skin bruising, skin lifting, or hair breakage instead of root removal", "वॅक्स थंड होते / Wax cools down", "वेदना अजिबात नाहीत / Zero pain", "केस पांढरे होतात / Hair turns white"], ans: 0 },
+                { q: "वॅक्स स्ट्रिप ओढताना दुसऱ्या हाताने त्वचा का ताणून (Support/Stretch) धरावी? / Why must the therapist hold the skin taut (stretched) with the free hand while pulling the strip?", options: ["वेदना कमी करण्यासाठी आणि त्वचा ओढली जाऊन इजा होऊ नये म्हणून / To minimize discomfort and prevent skin bruising or tearing", "वेळ घालवण्यासाठी / To pass time", "वॅक्स सुकवण्यासाठी / To dry the wax", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "स्ट्रिप ओढल्यानंतर लगेच त्या भागावर काय करावे? / What should the therapist do immediately after pulling off a wax strip?", options: ["त्वचेला शांत करण्यासाठी त्या जागेवर स्वच्छ हाताने हलका दाब (Apply gentle pressure) द्यावा / Apply gentle pressure with a clean hand to soothe nerve endings", "जोरात ओरखडावे / Scratch the area hard", "गरम पाणी ओतावे / Pour hot water", "थप्पड मारावी / Slap the skin"], ans: 0 },
+                { q: "स्पॅच्युला त्वचेवर किती अंशाच्या कोनात धरून वॅक्स पसरवावा? / At approximately what angle should the spatula be held when spreading soft wax?", options: ["४५ अंशाच्या कोनात पातळ व एकसमान थरात / At about a 45-degree angle in a thin, even layer", "९० अंशात उभा धरून / Vertically at 90 degrees", "उलटा धरून / Upside down", "जाड गोळा टाकून / In a thick lump"], ans: 0 },
+                { q: "वॅक्स लावताना पट्टीच्या खालच्या टोकावर थोडी जागा (Tab/Free edge) का मोकळी ठेवावी? / Why should a small free edge of the wax strip be left without wax at the bottom?", options: ["स्ट्रिप घट्ट पकडून वेगाने ओढण्यासाठी ग्रिप मिळावी म्हणून / To provide a clean, firm grip for pulling the strip quickly", "पावडर लावण्यासाठी / To apply powder", "वॅक्स वाचवण्यासाठी / To save wax", "सजावटीसाठी / For decoration"], ans: 0 },
+                { q: "एकाच भागावर पुन्हा पुन्हा (अनेक वेळा) सॉफ्ट वॅक्स का लावू नये? / Why should soft wax not be applied repeatedly over the exact same patch of skin?", options: ["त्वचेचा वरचा थर निघून (Skin lifting) जळजळ आणि जखम होऊ शकते / It can strip the top layer of skin, causing rawness, redness, and irritation", "वॅक्स वाया जातो म्हणून / Only to save wax", "केस जास्त वाढतात म्हणून / Hair grows faster", "वॅक्स कडक होतो म्हणून / Wax gets hard"], ans: 0 },
+                { q: "जर एखादे एक-दोन केस वॅक्सिंगनंतर राहिले असतील तर ते कशाने काढावेत? / How should a few stray hairs left after waxing be removed safely?", options: ["निर्जंतुक केलेल्या चिमट्याने (Sterilized Tweezers) केसांच्या वाढीच्या दिशेने ओढून / Using sterilized tweezers, pulling in the direction of hair growth", "पुन्हा ३ वेळा वॅक्स लावून / Re-waxing 3 times", "नखांनी ओढून / Pulling with fingernails", "ब्लेडने खरडून / Scraping with a blade"], ans: 0 },
+                { q: "वॅक्सिंग पूर्ण झाल्यानंतर त्वचेवर कोणते 'After-wax Product' लावतात? / Which product is applied to the skin immediately after completing waxing?", options: ["शांत करणारे आणि थंडावा देणारे आफ्टर-वॅक्स लोशन किंवा अ‍ॅलोव्हेरा जेल / Soothing and cooling after-wax lotion or aloe vera gel", "तीव्र परफ्यूम / Strong perfume", "स्क्रब / Harsh scrub", "ब्लीच क्रीम / Bleach cream"], ans: 0 }
+            ],
+                        "Set 6: Contra-actions & Stopping Waxing Treatment (51-60)": [
+                { q: "वॅक्सिंग दरम्यान 'Contra-action' म्हणजे काय? / What does 'Contra-action' mean during a waxing service?", options: ["उपचारादरम्यान त्वचेवर दिसणारी अनपेक्षित प्रतिकूल प्रतिक्रिया / An unexpected adverse skin reaction during treatment", "ग्राहकाचे स्मितहास्य / Client's smile", "केस सहज निघणे / Smooth hair removal", "वॅक्स सुकणे / Wax drying"], ans: 0 },
+                { q: "वॅक्सिंग करताना ग्राहकाच्या त्वचेवर तीव्र प्रतिकूल परिणाम दिसल्यास ब्युटिशियनने तात्काळ काय करावे? / What must a beautician do if a severe contra-action occurs during waxing?", options: ["उपचार तात्काळ थांबवावा, थंड कॉम्प्रेस द्यावे आणि योग्य सल्ला द्यावा / Stop treatment immediately, apply cool compress, and provide relevant advice", "वेदना होत असतानाही पूर्ण वॅक्सिंग चालू ठेवावे / Continue waxing despite the reaction", "त्यावर गरम स्टीम द्यावी / Apply hot steam", "ग्राहकाला काहीही न सांगता पाठवून द्यावे / Send client away without advice"], ans: 0 },
+                { q: "वॅक्सिंगनंतर त्वचेवर बारीक लाल ठिपके (Pinpoint Bleeding) दिसणे हे काय दर्शवते? / Mild redness or tiny pinpoint dots right after waxing is usually caused by?", options: ["केसांच्या मुळाशी रक्तप्रवाह वाढणे आणि केस मुळापासून निघणे / Increased blood flow and follicle stimulation from root removal", "हाड मोडणे / Broken bone", "कायमचा रोग / Permanent disease", "केसांचा रंग बदलणे / Hair color change"], ans: 0 },
+                { q: "वॅक्सिंग करताना त्वचा निघाल्यास (Skin Lifting) कोणता प्रथमोपचार व सल्ला द्यावा? / What care and advice should be given if minor skin lifting occurs during waxing?", options: ["तात्काळ थांबून थंड कॉम्प्रेस द्यावे, अँटीसेप्टिक जेल लावावे आणि रसायने व ऊन टाळण्याचा सल्ला द्यावा / Stop immediately, cool the area, apply soothing gel, and advise avoiding sun and harsh products", "त्या जागी स्क्रब करावे / Scrub the lifted skin", "गरम तेल लावावे / Apply hot oil", "अल्कोहोल परफ्यूम लावावा / Spray alcohol perfume"], ans: 0 },
+                { q: "वॅक्सिंगनंतर २४ ते ४८ तासांपर्यंत ग्राहकाला कोणती 'After-care Advice' द्यावी? / Which after-care advice should be given to a client for 24-48 hours after waxing?", options: ["गरम आंघोळ, स्टीम, स्विमिंग, थेट सूर्यप्रकाश आणि परफ्यूम टाळावेत / Avoid hot baths, steam, swimming, direct sun exposure, and perfumed products", "लगेच स्विमिंग पूलमध्ये जावे / Go swimming immediately", "कडक उन्हात बसावे / Sit in direct afternoon sun", "तीव्र एक्सफोलिएशन करावे / Do harsh exfoliation right away"], ans: 0 },
+                { q: "इनग्रोन हेअर (Ingrown Hair) म्हणजे काय? / What is an 'Ingrown Hair' that can sometimes occur after hair removal?", options: ["केस त्वचेच्या बाहेर येण्याऐवजी आतच वळून त्वचेखाली वाढणे / A hair that curls back and grows sideways into the skin", "पांढरा केस / White hair", "दुभंगलेला केस / Split end", "केस गळणे / Hair loss"], ans: 0 },
+                { q: "इनग्रोन हेअर (Ingrown Hair) टाळण्यासाठी वॅक्सिंगच्या काही दिवसांनंतर ग्राहकाला काय करण्याचा सल्ला दिला जातो? / How can clients help prevent ingrown hairs several days after waxing?", options: ["सौम्य एक्सफोलिएशन (Gentle Scrubbing) आणि नियमित मॉइश्चरायझिंग करणे / Gentle exfoliation and regular moisturizing once skin has healed", "रोज शेव्हिंग करणे / Shaving daily", "त्वचा कोरडी ठेवणे / Keeping skin completely dry", "घट्ट सिंथेटिक कपडे घालणे / Wearing tight synthetic clothes immediately"], ans: 0 },
+                { q: "वॅक्सिंगनंतर ग्राहकाला घट्ट कपडे न घालण्याचा सल्ला का दिला जातो? / Why are clients advised to wear loose cotton clothing after body waxing?", options: ["घामामुळे आणि घर्षणामुळे उघड्या फॉलिकल्समध्ये संसर्ग होऊ नये म्हणून / To prevent friction and sweat irritation in open hair follicles", "कपडे खराब होऊ नयेत म्हणून / To save clothes", "थंडी वाजू नये म्हणून / To feel cold", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "जर ग्राहकाचे केस अर्धवट तुटत असतील आणि मुळापासून निघत नसतील तर त्याचे कारण काय असू शकते? / What could cause hairs to break at the surface instead of coming out from the root?", options: ["स्ट्रिप चुकीच्या दिशेने ओढणे किंवा वरच्या दिशेने ओढणे / Pulling the strip in the wrong direction or upward instead of parallel", "प्री-वॅक्स क्लेंजर वापरणे / Using pre-wax cleanser", "त्वचा ताणून धरणे / Holding skin taut", "स्वच्छ स्पॅच्युला वापरणे / Using a clean spatula"], ans: 0 },
+                { q: "सेवा बंद करण्याचा (Discontinuing the service) निर्णय ब्युटिशियनने कधी घ्यावा? / When must a beautician discontinue a hair removal service?", options: ["जेव्हा ग्राहकाला तीव्र वेदना, ॲलर्जी किंवा कॉन्ट्रा-ॲक्शनचा त्रास जाणवू लागतो / Whenever the client experiences severe pain, allergic reaction, or contra-action", "कधीच थांबवू नये / Never discontinue", "फोन आल्यावर / When getting a personal call", "फक्त मूड नसेल तेव्हा / Whenever bored"], ans: 0 }
+            ],
+            "Set 7: Threading Tools, Posture & Thread Tension (61-70)": [
+                { q: "थ्रेडिंग (Threading) करण्यासाठी कोणत्या प्रकारचा दोरा वापरणे सर्वात योग्य आहे? / Which type of thread is best suited for facial threading?", options: ["१००% मर्सराइज्ड कॉटन थ्रेड / 100% mercerized cotton thread", "नायलॉन किंवा प्लास्टिकची तार / Nylon or plastic wire", "लोकरीचा जाड दोरा / Thick woolen yarn", "रबर बँड / Rubber band"], ans: 0 },
+                { q: "थ्रेडिंग करताना दोऱ्याचे लूप (Twisted Loop) केसांना कसे पकडते? / How does the twisted cotton thread remove hair during threading?", options: ["दोऱ्याला दिलेल्या पीळमध्ये केस अडकतात आणि मुळापासून बाहेर ओढले जातात / The twisted section traps hairs and lifts them cleanly from the follicle", "दोरा केस कापतो / Thread cuts the hair like scissors", "दोरा केस जाळतो / Thread burns the hair", "दोरा केस रंगवतो / Thread dyes the hair"], ans: 0 },
+                { q: "थ्रेडिंग करताना ब्युटिशियन आणि ग्राहक यांच्यात योग्य अंतर ठेवणे का महत्त्वाचे आहे? / Why is maintaining a comfortable distance from the client important during threading?", options: ["दोऱ्यावर अचूक नियंत्रण व ताण ठेवण्यासाठी आणि स्वच्छतेचा आदर राखण्यासाठी / To maintain proper thread control while respecting hygiene and personal space", "ग्राहकाचा चेहरा दिसू नये म्हणून / So the face isn't visible", "वेळ घालवण्यासाठी / To pass time", "काहीही महत्त्व नाही / No importance"], ans: 0 },
+                { q: "थ्रेडिंग दरम्यान दोऱ्याचा ताण (Tension of the Thread) कसा असावा? / How should the tension of the thread be maintained during threading?", options: ["संतुलित आणि नियंत्रित / Balanced and controlled", "पूर्णपणे सैल / Completely loose", "त्वचा कापेल इतका अतिघट्ट / Extremely tight to slice skin", "दोऱ्याला पीळच न देणे / Without any twist"], ans: 0 },
+                { q: "स्वच्छतेच्या दृष्टीने थ्रेडिंग करताना कोणती पद्धत अधिक आरोग्यदायी मानली जाते? / For better hygiene, which threading technique is preferred over holding thread in the mouth?", options: ["नेक मेथड किंवा हँड मेथड / Neck method or Hand method", "ओला केलेला दोरा वापरणे / Wetting the thread with saliva", "वापरलेला जुना दोरा पुन्हा वापरणे / Reusing old thread from previous client", "जमिनीवर पडलेला दोरा वापरणे / Using thread dropped on floor"], ans: 0 },
+                { q: "प्रत्येक नवीन ग्राहकासाठी थ्रेडिंग दोऱ्याचे काय करावे? / What must be done with the threading thread for every new client?", options: ["नेहमी नवीन स्वच्छ दोरा कापून वापरावा आणि वापरलेला दोरा टाकून द्यावा / Always cut a fresh piece of thread for each client and discard after use", "दिवसभर तोच दोरा सर्वांना वापरावा / Use the same thread for all clients", "दोरा धुवून वाळवावा / Wash and reuse the thread", "खिशात ठेवून पुन्हा वापरावा / Keep in pocket for later"], ans: 0 },
+                { q: "थ्रेडिंग करण्यापूर्वी चेहऱ्याची त्वचा कशी तयार करावी? / How should the skin be prepared before starting threading?", options: ["सौम्य क्लेंजरने त्वचा स्वच्छ करून कोरडी करावी आणि थोडी पावडर लावावी / Cleanse the skin, dry it, and dust lightly with powder", "त्वचेवर जाड तेल लावावे / Apply heavy oil on skin", "त्वचा ओली ठेवावी / Leave skin dripping wet", "स्क्रब करून लगेच थ्रेडिंग करावे / Scrub harshly right before threading"], ans: 0 },
+                { q: "थ्रेडिंग करताना ब्युटिशियनच्या बोटांचे संरक्षण करण्यासाठी काय वापरता येते? / What can protect the therapist's fingers from thread friction cuts?", options: ["फिंगर कॉट्स किंवा फिंगर टेप / Finger cots or protective finger tape", "धातूचे हातमोजे / Metal gloves", "लोखंडी अंगठ्या / Heavy iron rings", "काहीही नाही / Nothing"], ans: 0 },
+                { q: "थ्रेडिंगनंतर त्वचेला थंडावा देण्यासाठी काय लावावे? / What should be applied immediately after threading to soothe the skin?", options: ["अ‍ॅस्ट्रिंजंट लोशन, गुलाबपाणी किंवा अ‍ॅलोव्हेरा जेल / Soothing astringent lotion, rose water, or aloe vera gel", "गरम वॅक्स / Hot wax", "मेकअप फाउंडेशन / Heavy foundation immediately", "ब्लीच / Bleach"], ans: 0 },
+                { q: "थ्रेडिंग प्रक्रियेचा मुख्य फायदा कोणता आहे? / What is a key advantage of threading for facial hair removal?", options: ["रसायनांशिवाय अतिशय अचूक आयब्रो शेपिंग करता येते / Allows very precise eyebrow shaping without using any chemicals", "एकाच सेकंदात संपूर्ण पाय स्वच्छ होतात / Clears full legs in one second", "केस कायमचे पांढरे होतात / Turns hair permanently white", "कोणत्याही कौशल्याची गरज नसते / Requires zero skill"], ans: 0 }
+            ],
+                        "Set 8: Supporting Skin During Threading & Eyebrow Shaping (71-80)": [
+                { q: "थ्रेडिंग दरम्यान ग्राहकाला त्वचा कशी आणि कधी ताणून धरण्यास सांगावे? / Why must the beautician give clear instructions to the client on supporting their skin during threading?", options: ["त्वचा सपाट राहून कापली जाऊ नये आणि केस सहज निघावेत म्हणून / To keep the skin taut so it doesn't get pinched and hair comes out easily", "ग्राहकाला व्यस्त ठेवण्यासाठी / Just to keep client busy", "दोरा तोडण्यासाठी / To break the thread", "काहीही गरज नसते / Not needed"], ans: 0 },
+                { q: "वरच्या पापणीवरील भुवईचे (Upper Eyebrow) थ्रेडिंग करताना ग्राहकाला त्वचा कशी धरायला सांगावी? / How should the client hold their skin when threading the upper eyebrow area?", options: ["कपाळाची त्वचा हाताने वरच्या दिशेने ताणून धरण्यास सांगावे / Stretch the forehead skin gently upward with their fingers", "डोळे घट्ट बंद करून खाली ओढण्यास सांगावे / Pull skin downward tightly", "गाल ओढण्यास सांगावे / Pull cheeks downward", "हात खाली ठेवण्यास सांगावे / Keep hands down"], ans: 0 },
+                { q: "भुवईच्या खालच्या बाजूचे (Lower Eyebrow) थ्रेडिंग करताना ग्राहकाला त्वचा कशी धरण्यास सांगावे? / How should the client support their skin when threading under the eyebrow arch?", options: ["एका हाताने भुवई वर उचलून आणि दुसऱ्या हाताने गालाची त्वचा खाली ताणून धरावी / Lift above the brow with one hand and stretch below on the cheek with the other", "डोळ्याच्या बुबुळावर बोट दाबण्यास सांगावे / Press fingers directly on the eyeball", "मान मागे झुकवण्यास सांगावे / Tilt head backward", "काहीही करू नये / Do nothing"], ans: 0 },
+                { q: "अप्पर लिप (Upper Lip) थ्रेडिंग करताना ग्राहकाला कशी मदत करण्यास सांगावे? / How can a client support the skin during upper lip threading?", options: ["जिभेने ओठांच्या आतून त्वचा ताणून धरण्यास किंवा ओठ आत दाबून धरण्यास सांगावे / Press tongue inside the upper lip or roll lips inward", "जोरात हसण्यास सांगावे / Laugh loudly", "तोंड पूर्ण उघडे ठेवण्यास सांगावे / Keep mouth wide open", "मान हलवत राहण्यास सांगावे / Shake head continuously"], ans: 0 },
+                { q: "चेहऱ्याच्या आकारानुसार संतुलित भुवयांचा आकार कसा ठरवतात? / How are the three key points of a balanced eyebrow shape measured?", options: ["नाकाच्या बाजूपासून सुरुवात, बुबुळाच्या बाहेरील कडेवरून आर्च आणि डोळ्याच्या बाहेरील कोपऱ्यातून शेवट / Nostril side for start, outer iris for arch, and outer eye corner for end", "कानापासून मोजून / Measuring from the ear", "अंदाजाने दोन्ही भुवया वेगवेगळ्या काढून / Guessing two different shapes", "डोळे बंद करून / With eyes closed"], ans: 0 },
+                { q: "गोल चेहऱ्यासाठी (Round Face Shape) कोणत्या प्रकारचा आयब्रो आकार अधिक चांगला दिसतो? / Which eyebrow shape generally complements a round face?", options: ["उंच आर्च असलेला कोनात्मक आकार / High angled arch", "पूर्णपणे गोल आकार / Completely rounded brow", "सरळ आडवी रेषा / Completely flat horizontal brow", "खूप लहान भुवई / Very short brow"], ans: 0 },
+                { q: "लांब चेहऱ्यासाठी (Long Face Shape) कोणता आयब्रो आकार योग्य ठरतो? / Which eyebrow shape helps balance a long face?", options: ["सरळ किंवा सौम्य आर्च असलेला आकार / Flatter or soft low-arch brow", "अतिशय उंच त्रिकोणी आर्च / Extremely high pointed arch", "अर्धवर्तुळाकार / Semicircular brow", "खूप पातळ रेषा / Pencil-thin line"], ans: 0 },
+                { q: "आयब्रो ट्रिमिंग करताना लांब केस कसे कापावेत? / How should long eyebrow hairs be trimmed safely during shaping?", options: ["स्पूली ब्रशने केस वर विंचरून आयब्रो कात्रीने फक्त वाढलेली टोके कापावीत / Brush hairs upward with a spoolie and trim only excess tips", "मोठ्या हेअर कटिंग कात्रीने सर्व केस कापावेत / Cut all hairs off with large shears", "रेझरने साफ करावे / Shave with a razor", "केस अजिबात विंचरू नयेत / Never brush hairs first"], ans: 0 },
+                { q: "जर ग्राहक आपल्या भुवयांच्या नैसर्गिक आकारापेक्षा खूप पातळ आकार मागत असेल, तर ब्युटिशियनने काय करावे? / What should a beautician do if a client asks for overly thin brows?", options: ["व्यावसायिक सल्ला देऊन संतुलित आकार समजावून सांगावा व इच्छेचा आदर करावा / Advise a balanced shape suiting their face while respecting preferences", "ग्राहकावर ओरडावे / Scold the client", "न विचारता सर्व भुवई काढून टाकावी / Remove entire brow without asking", "चेहऱ्यावर हसावे / Laugh at them"], ans: 0 },
+                { q: "दोन्ही भुवया समान (Symmetrical) दिसण्यासाठी थ्रेडिंग करताना काय करावे? / How can you ensure both eyebrows look symmetrical?", options: ["दोन्ही भुवयांचे केस थोडे-थोडे काढत आरशात समोरून तुलना करावी / Work evenly on both brows and check symmetry face-on in the mirror", "एक भुवई पूर्ण संपवून मग दुसरीकडे पहावे / Finish one completely without checking the other", "बाजूला उभे राहून अंदाज घ्यावा / Guess from behind the chair", "आरसा वापरू नये / Never use a mirror"], ans: 0 }
+            ],
+            "Set 9: Tweezing, Bleaching & Alternative Methods (81-90)": [
+                { q: "ट्वीझिंग (Tweezing) म्हणजे काय? / What is Tweezing?", options: ["चिमट्याच्या सहाय्याने एक-एक केस मुळापासून उपटून काढणे / Plucking individual hairs from the follicle using tweezers", "क्रीम लावून केस विरघळवणे / Dissolving hair with cream", "केसांना रंग देणे / Coloring hair", "गरम वाफ देणे / Steaming skin"], ans: 0 },
+                { q: "ट्वीझिंग करताना चिमट्याने केस कोणत्या दिशेने ओढावेत? / In which direction should hair be pulled when tweezing?", options: ["केसांच्या वाढीच्या दिशेने / In the direction of hair growth", "केसांच्या वाढीच्या विरुद्ध दिशेने / Against hair growth", "आडव्या दिशेने / Sideways", "कोणत्याही दिशेने / Any direction"], ans: 0 },
+                { q: "चिमट्याचे (Tweezers) मुख्य प्रकार कोणते आहेत? / Which are common types of tweezers used in salons?", options: ["स्लँटेड, पॉइंटेड आणि फ्लॅट टिप / Slanted tip, Pointed tip, and Flat tip", "गोल आणि चौकोनी / Round and square", "लाकडी आणि कागदी / Wooden and paper", "फक्त इलेक्ट्रिक / Only electric"], ans: 0 },
+                { q: "बारीक किंवा इनग्रोन केस काढण्यासाठी कोणता चिमटा उपयुक्त ठरतो? / Which tweezers are most precise for removing fine or ingrown hairs?", options: ["पॉइंटेड टिप ट्वीझर / Pointed-tip tweezers", "मोठी कात्री / Large hair scissors", "कंगवा / Wide-tooth comb", "ब्रश / Blush brush"], ans: 0 },
+                { q: "प्रत्येक ग्राहकानंतर धातूच्या चिमट्याचे काय करावे? / How must metal tweezers be treated after every client?", options: ["स्वच्छ धुवून मान्य जंतुनाशक किंवा स्टेरिलायझरमध्ये निर्जंतुक करावे / Clean thoroughly and sterilize in an approved sterilizer", "फक्त कपड्याने पुसून ठेवावे / Just wipe with a dry tissue", "तसेच ट्रॉलीवर ठेवावे / Leave unwashed on trolley", "पाण्यात भिजवून ठेवावे / Leave in plain tap water"], ans: 0 },
+                { q: "हेअर ब्लीचिंग (Hair Bleaching) म्हणजे काय? / What does facial hair bleaching do?", options: ["केस काढण्याऐवजी केसांतील रंगद्रव्य फिकट करून ते त्वचेत मिसळून जाते / Lightens hair pigment so it blends with skin tone rather than removing it", "केस मुळापासून उपटून काढते / Pulls hair out from the root", "केस कायमचे नष्ट करते / Permanently destroys follicles", "केस काळे करते / Makes hair darker"], ans: 0 },
+                { q: "इलेक्ट्रिक इपिलेटर कसे कार्य करतो? / How does an electric epilator remove hair?", options: ["फिरणाऱ्या लहान डिस्क/चिमट्यांच्या मदतीने केस मुळापासून ओढून काढतो / Uses rotating discs to grasp and pull multiple hairs from the root", "केस कापतो / Cuts hair at surface", "केस रंगवतो / Colors hair", "त्वचा मसाज करतो / Massages skin"], ans: 0 },
+                { q: "लेझर हेअर रिडक्शन कशावर कार्य करते? / How does Laser Hair Reduction work?", options: ["केसांतील मेलेनिनवर प्रकाश ऊर्जा केंद्रित करून फॉलिकलला निष्क्रिय करते / Targets melanin with concentrated light energy to disable the follicle", "मेण लावून केस ओढते / Pulls hair with wax", "दोऱ्याने केस काढते / Uses cotton thread", "ब्लेडने केस कापते / Shaves hair with a blade"], ans: 0 },
+                { q: "डेपिलेटरी क्रीम वापरण्यापूर्वी कोणती चाचणी अत्यावश्यक आहे? / What test is essential before applying a chemical depilatory cream?", options: ["पॅच टेस्ट / Skin patch test", "वजन तपासणी / Weight check", "उंची मोजमाप / Height check", "काहीही गरज नाही / No test needed"], ans: 0 },
+                { q: "वॅक्सिंग, थ्रेडिंग आणि ट्वीझिंग या तिन्ही पद्धतींमध्ये कोणती गोष्ट समान आहे? / What do waxing, threading, and tweezing all have in common?", options: ["तिन्ही तात्पुरत्या इपिलेशन पद्धती असून केस मुळापासून काढतात / All three are temporary epilation methods removing hair from the root", "तिन्ही डेपिलेशन पद्धती आहेत / All three are depilation methods", "तिन्ही पद्धतीत तीव्र रसायने लागतात / All three use strong chemicals", "तिन्ही कायमस्वरूपी पद्धती आहेत / All three are permanent"], ans: 0 }
+            ],
+                        "Set 10: Chapter 3 Complete Revision & Assessment Practice (91-100)": [
+                { q: "COSMETOLOGY Chapter 3 चा मुख्य विषय कोणता आहे? / What is the core focus of Cosmetology Chapter 3?", options: ["इपिलेशन व डेपिलेशन सेवा देणे आणि केसांची रचना व वाढीचे चक्र समजावून सांगणे / Carrying out epilation and depilation services and explaining hair structure & growth cycle", "फक्त नेल आर्ट करणे / Only doing nail art", "फक्त साडी नेसणे / Only saree draping", "फक्त योग करणे / Only practicing yoga"], ans: 0 },
+                { q: "केसांच्या कोणत्या वाढीच्या टप्प्यात वॅक्सिंग केल्यास सर्वोत्तम परिणाम मिळतो? / During which stage of the hair growth cycle is epilation/waxing most effective?", options: ["ॲनाजेन टप्पा (Anagen - सक्रिय वाढीचा काळ) / Anagen phase (active growth stage)", "केस गळल्यानंतर / After hair has shed", "केस नसताना / When no hair exists", "कोणताही संबंध नाही / No connection"], ans: 0 },
+                { q: "वॅक्स लावण्याची आणि काढण्याची अचूक दिशा कोणती आहे? / What is the correct direction for applying and removing soft wax?", options: ["केसांच्या वाढीच्या दिशेने लावावे आणि वाढीच्या विरुद्ध दिशेने काढावे / Apply in the direction of hair growth and remove against hair growth", "विरुद्ध दिशेने लावावे आणि वाढीच्या दिशेने काढावे / Apply against growth and remove with growth", "दोन्ही वेळा वाढीच्या दिशेने / Both with hair growth", "दोन्ही वेळा विरुद्ध दिशेने / Both against hair growth"], ans: 0 },
+                { q: "थ्रेडिंग करताना त्वचा योग्य प्रकारे ताणून न धरल्यास काय होऊ शकते? / What can happen if the skin is not properly supported during threading?", options: ["त्वचा दोऱ्यात अडकून बारीक कापली (Skin nick) जाऊ शकते / The skin can get pinched or nicked by the moving thread", "केस लवकर वाढतात / Hair grows faster", "दोरा रंगीत होतो / Thread changes color", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "वॅक्सिंग दरम्यान कॉन्ट्रा-ॲक्शन (Contra-action) झाल्यास काय करावे? / What is the standard procedure if a contra-action occurs during waxing?", options: ["वॅक्सिंग तात्काळ थांबवावे, थंड कॉम्प्रेस द्यावे आणि योग्य सल्ला द्यावा / Stop waxing immediately, soothe the skin, and provide relevant advice", "दुर्लक्ष करून वॅक्सिंग पूर्ण करावे / Ignore and finish waxing", "त्यावर गरम वॅक्स पुन्हा लावावे / Apply hot wax again", "ग्राहकाशी वाद घालावा / Argue with client"], ans: 0 },
+                { q: "प्री-वॅक्स प्रॉडक्ट लावण्याचा मुख्य हेतू कोणता आहे? / Why is the correct pre-wax product applied prior to waxing?", options: ["त्वचा स्वच्छ व जंतुमुक्त करून वॅक्स केसांना नीट चिकटण्यासाठी तयार करणे / To cleanse and prepare the skin so wax adheres cleanly to hair", "त्वचा तेलकट करणे / To make skin greasy", "केस रंगवणे / To color hair", "फक्त सुगंध देणे / Only for fragrance"], ans: 0 },
+                { q: "वॅक्सिंग स्ट्रिप ओढताना कोणती काळजी घेणे अत्यावश्यक आहे? / Which technique prevents bruising when removing a waxing strip?", options: ["त्वचा घट्ट ताणून धरून स्ट्रिप त्वचेला समांतर (Parallel) वेगाने ओढणे / Holding skin taut and pulling the strip quickly parallel to the skin", "स्ट्रिप वरच्या दिशेने ओढणे / Pulling the strip straight upward", "हळूहळू ओढणे / Pulling very slowly", "त्वचा सैल सोडणे / Leaving skin loose"], ans: 0 },
+                { q: "ग्राहकाच्या चेहऱ्याला शोभेल असा संतुलित आयब्रो आकार कसा तयार करावा? / How should a well-balanced eyebrow shape be created?", options: ["ग्राहकाच्या गरजा आणि चेहऱ्याच्या रचनेनुसार सुरुवात, आर्च आणि शेवट मोजून आकार देणे / By assessing client needs and facial structure to create a balanced start, arch, and tail", "सर्वांना एकच सरळ आकार देणे / Giving everyone the exact same straight shape", "न विचारता संपूर्ण भुवई काढणे / Removing the entire eyebrow", "डोळे बंद करून काम करणे / Working blindly"], ans: 0 },
+                { q: "वॅक्सिंग किंवा थ्रेडिंगनंतर त्वचेची काळजी घेण्यासाठी कोणता सल्ला देणे योग्य आहे? / Which post-treatment recommendation helps protect freshly epilated skin?", options: ["२४ तास साबण/रसायने, स्टीम, थेट ऊन आणि अस्वच्छ हातांचा स्पर्श टाळावा / Avoid harsh chemicals, steam, direct sun, and touching open follicles for 24 hours", "लगेच गरम स्टीम घ्यावी / Take hot steam immediately", "स्क्रब करावे / Scrub harshly right away", "उन्हात फिरावे / Walk in strong sunlight"], ans: 0 },
+                { q: "हेअर फॉलिकलच्या तळाशी केसांना पोषण आणि रक्तपुरवठा करणारा भाग कोणता असतो? / Which structure at the base of the hair follicle supplies blood and nutrients for hair growth?", options: ["डर्मल पॅपिला / Dermal Papilla", "क्युटिकल / Cuticle", "कॉर्टेक्स / Cortex", "मेड्युला / Medulla"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval = null;
+
+        function initSetList() {
+            const setListEl = document.getElementById("set-list");
+            setListEl.innerHTML = "";
+            Object.keys(cosCh3Sets).forEach((setName) => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(setName);
+                setListEl.appendChild(btn);
+            });
+        }
+
+        function showScreen(screenId) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach((id) => {
+                document.getElementById(id).classList.toggle("hidden", id !== screenId);
+            });
+            if (screenId !== "quiz-screen" && timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startQuiz(setName) {
+            currentSet = cosCh3Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = "Time: " + mins + ":" + secs;
+        }
+
+        function renderQuestion() {
+            const item = currentSet[currentIndex];
+            document.getElementById("q-counter").textContent = "Question: " + (currentIndex + 1) + " / " + currentSet.length;
+            document.getElementById("question-text").textContent = item.q;
+
+            const optionsEl = document.getElementById("options-container");
+            optionsEl.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                optionsEl.appendChild(btn);
+            });
+
+            const nextBtn = document.querySelector(".next-btn");
+            nextBtn.textContent = currentIndex === currentSet.length - 1 ? "Submit Test ✔" : "Save & Next ➔";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const reviewEl = document.getElementById("review-container");
+            reviewEl.innerHTML = "<h3 style='margin-bottom: 12px;'>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentSet.forEach((item, idx) => {
+                const picked = userAnswers[idx];
+                const isCorrect = picked === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.className = "review-card" + (isCorrect ? " pass" : "");
+                const pickedText = picked !== null ? item.options[picked] : "उत्तर दिले नाही / Not Answered";
+
+                let html = "<div><strong>Q" + (idx + 1) + ": " + item.q + "</strong></div>";
+                if (isCorrect) {
+                    html += "<div class='ans-correct'>तुमचे उत्तर: " + pickedText + " ✅</div>";
+                } else {
+                    html += "<div class='ans-wrong'>तुमचे उत्तर: " + pickedText + " ❌</div>";
+                    html += "<div class='ans-correct'>बरोबर उत्तर: " + item.options[item.ans] + " ✅</div>";
+                }
+                div.innerHTML = html;
+                reviewEl.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = "Your Score: " + score + " / " + currentSet.length;
+            showScreen("result-screen");
+        }
+
+        initSetList();
+    </script>
+</body>
+</html>

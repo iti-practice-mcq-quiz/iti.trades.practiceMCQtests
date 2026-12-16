@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 12 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card {
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #dc2626;
+            background: #fef2f2;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .review-card.pass {
+            border-left-color: #16a34a;
+            background: #f0fdf4;
+        }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 12</h1>
+        <p>Create Bindi, Henna &amp; Temporary Tattoo Designing, Drape Saree in Different Styles</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh12Sets = {
+                    "Set 1: Client Consultation & Area Preparation (1-10)": [
+                { q: "बिंदी, मेंदी, टॅटू किंवा साडी ड्रेपिंग सेवा सुरू करण्यापूर्वी पहिली पायरी कोणती असते? / What is the first step before starting bindi, henna, tattoo, or saree draping services?", options: ["ग्राहकाशी सल्लामसलत करणे / Consult the client for service", "थेट मेंदी लावणे / Apply henna directly", "साडी कापणे / Cut the saree", "टॅटू मशीन सुरू करणे / Start tattoo machine"], ans: 0 },
+                { q: "कोणत्याही ब्युटी ट्रीटमेंटपूर्वी उपचार क्षेत्र (Treatment area) कसे असावे? / How should the treatment area be before starting the service?", options: ["अस्वच्छ आणि गोंधळलेले / Dirty and messy", "स्वच्छ आणि नीटनेटके / Clean and tidy", "ओले आणि घसरडे / Wet and slippery", "अंधारी खोली / Dark room"], ans: 1 },
+                { q: "सर्व आवश्यक साहित्य गरजेनुसार कोठे मांडून ठेवावे? / Where should all the required material be set up as per requirement?", options: ["जमिनीवर / On the floor", "ग्राहकाच्या मांडीवर / On the client's lap", "ट्रॉलीमध्ये / In the trolley", "बाहेरच्या बाकावर / On an outside bench"], ans: 2 },
+                { q: "वापरण्यापूर्वी साधने आणि उपकरणे कशी असावीत? / How should tools be prepared before use?", options: ["धुळीने माखलेली / Dusty", "इतरांनी वापरलेली / Used by others", "ओली / Wet", "निर्जंतुक किंवा जंतूविरहित / Sterilized or disinfected"], ans: 3 },
+                { q: "साडी ड्रेपिंग किंवा ड्रेप लावताना कोणती महत्त्वाची गोष्ट तपासावी? / What important thing must be checked while draping the client?", options: ["ग्राहकाच्या सोयीनुसार ड्रेप केले आहे का / If she is draped as per her comfort", "साडी खूप घट्ट बांधली आहे का / If saree is tied too tightly", "फक्त रंग जुळतो का / Only color matching", "ग्राहकाला चालता येत नाही का / If client cannot walk"], ans: 0 },
+                { q: "बिंदी, मेंदी किंवा टॅटू डिझाइन काढल्यानंतर कोणती तपासणी करणे आवश्यक असते? / What check is necessary after creating bindi, henna, or tattoo designs?", options: ["डिझाइन पुसून जाते का ते / If design rubs off", "डिझाइन सममितीय आहेत की नाही ते / If the designs are symmetrical or not", "फक्त वेळ किती लागला ते / Only time taken", "कंगवा स्वच्छ आहे का ते / If comb is clean"], ans: 1 },
+                { q: "चॅप्टर १२ मधील 'Create bindi, henna & temporary tattoo designing, drape saree in different styles' याचा NOS कोड कोणता आहे? / What is the NOS code for Chapter 12?", options: ["NOS: BWS/N0101", "NOS: BWS/N0115", "NOS: BWS/N0127", "NOS: BWS/N0130"], ans: 2 },
+                { q: "ग्राहकाशी सल्लामसलत (Consultation) करताना काय विचारावे? / What should be asked during client consultation?", options: ["ग्राहकाचे बँक बॅलन्स / Client's bank balance", "घराचा पत्ता / Home address", "आवडता पदार्थ / Favorite food", "हवी असलेली डिझाइन, शैली आणि ॲलर्जीची माहिती / Desired design, style, and allergy history"], ans: 3 },
+                { q: "ट्रॉली सेटअप करण्याचा मुख्य फायदा काय असतो? / What is the main benefit of setting up the trolley beforehand?", options: ["सेवा देताना सर्व साहित्य सहज आणि वेळेत उपलब्ध होते / All materials are easily and timely accessible during service", "ट्रॉली जड होते / Trolley becomes heavy", "जागा कमी पडते / Space gets reduced", "ग्राहकाला त्रास होतो / Client gets disturbed"], ans: 0 },
+                { q: "साधने निर्जंतुक (Sterilized) का केली जातात? / Why are tools sterilized or disinfected?", options: ["साधने चमकण्यासाठी / To make tools shine", "संसर्ग आणि त्वचेचे रोग टाळण्यासाठी / To prevent infection and skin diseases", "वजन वाढवण्यासाठी / To increase weight", "रंग बदलण्यासाठी / To change color"], ans: 1 }
+            ],
+            "Set 2: Bindi Designing & Face Shapes (11-20)": [
+                { q: "चेहऱ्याच्या आकारानुसार योग्य आकाराची व प्रकाराची निवड कशासाठी केली जाते? / For which adornment is selection based on face shape important?", options: ["नखांसाठी / Nails", "पायांसाठी / Feet", "बिंदीसाठी / Bindi", "बोटांच्या अंगठीसाठी / Finger rings"], ans: 2 },
+                { q: "गोल चेहरा (Round face) असलेल्या व्यक्तीला कोणती बिंदी अधिक शोभून दिसते? / Which bindi shape suits a round face best?", options: ["खूप मोठी गोल बिंदी / Very large round bindi", "उभी आणि लांबट बिंदी / Vertical and long bindi", "आडवी रेघ / Horizontal line", "त्रिकोणी आडवी बिंदी / Wide horizontal triangle"], ans: 1 },
+                { q: "लांबट चेहरा (Long face) असलेल्या व्यक्तीसाठी कोणती बिंदी योग्य ठरते? / Which bindi is suitable for a long face?", options: ["उभी लांब बिंदी / Vertical long bindi", "गोल किंवा लहान आडवी बिंदी / Round or small horizontal bindi", "खूप पातळ उभी रेघ / Very thin vertical line", "बिंदी लावू नये / No bindi"], ans: 1 },
+                { q: "अंडाकृती चेहऱ्यावर (Oval face) कोणत्या प्रकारची बिंदी उठून दिसते? / Which type of bindi suits an oval face?", options: ["जवळपास सर्वच आकाराच्या बिंदी / Almost all shapes of bindis", "फक्त चौकोनी बिंदी / Only square bindi", "फक्त काळी रेघ / Only black line", "कोणतीही शोभत नाही / None suits"], ans: 0 },
+                { q: "त्रिकोणी किंवा हार्ट-शेप चेहऱ्यासाठी (Heart-shaped face) कोणती बिंदी निवडली जाते? / Which bindi is chosen for a heart-shaped face?", options: ["खूप मोठी त्रिकोणी बिंदी / Very big triangle bindi", "लहान किंवा मध्यम आकाराची बिंदी / Small or medium-sized bindi", "कपाळभर पसरलेली बिंदी / Bindi covering entire forehead", "काटेरी आकाराची बिंदी / Spiky bindi"], ans: 1 },
+                { q: "पारंपरिक किंवा ब्रायडल बिंदी डिझाइन काढण्यासाठी कोणते साहित्य वापरले जाते? / Which material is used to draw traditional or bridal bindi designs?", options: ["हेअर डाय / Hair dye", "नेल पॉलिश / Nail polish", "कुंकू, लिक्विड बिंदी किंवा कॉस्मेटिक कलर आणि खडे / Kumkum, liquid bindi or cosmetic colors and stones", "वॅक्स / Wax"], ans: 2 },
+                { q: "बिंदी डिझाइन लावण्यापूर्वी कपाळाची त्वचा कशी असावी? / How should the forehead skin be before applying a bindi design?", options: ["तेलकट आणि घामाने भिजलेली / Oily and sweaty", "स्वच्छ आणि कोरडी / Clean and dry", "क्रीमने भरलेली / Covered with thick cream", "ओलसर / Wet"], ans: 1 },
+                { q: "ब्रायडल लूकमध्ये भुवयांच्या वर बारीक पांढरे आणि लाल ठिपके काढण्याच्या कलेला काय म्हणतात? / What is the traditional art of drawing tiny red and white dots above eyebrows in bridal looks called?", options: ["नेल आर्ट / Nail art", "बिंदी डिझायनिंग / Bindi designing", "हेअर पर्मिंग / Hair perming", "ब्लिचिंग / Bleaching"], ans: 1 },
+                { q: "स्टोन किंवा स्टिकर बिंदी चिकटत नसल्यास काय वापरावे? / What should be used if a stone or sticker bindi does not stick properly?", options: ["फेव्हिक्विक / Fevikwik", "आय-लॅश ग्लू किंवा स्किन-सेफ बॉडी ग्लू / Eyelash glue or skin-safe body glue", "पाणी / Plain water", "हेअर जेल / Hair gel"], ans: 1 },
+                { q: "बिंदी डिझाइन सममितीय (Symmetrical) असणे का महत्त्वाचे आहे? / Why is it important for a bindi design to be symmetrical?", options: ["चेहऱ्याचे संतुलन आणि सुंदरता टिकवून ठेवण्यासाठी / To maintain facial balance and aesthetic appeal", "वेळ वाया घालवण्यासाठी / To waste time", "रंग वाया जाण्यासाठी / To waste color", "त्वचा लाल होण्यासाठी / To make skin red"], ans: 0 }
+            ],
+                        "Set 3: Henna (Mehndi) Basics & Preparation (21-30)": [
+                { q: "मेंदी (Henna) नैसर्गिकरीत्या कशापासून तयार केली जाते? / What is natural henna made from?", options: ["मेहंदीच्या झाडाची सुकलेली पाने (Lawsonia inermis) / Dried leaves of the henna plant", "रासायनिक पावडर / Chemical powder", "कोळसा / Charcoal", "खडू / Chalk"], ans: 0 },
+                { q: "मेंदीचा कोन बनवण्यासाठी कोणता कागद किंवा शीट वापरली जाते? / Which sheet is commonly used to roll a henna cone?", options: ["वर्तमानपत्र / Newspaper", "सेलोफेन किंवा प्लास्टिक शीट / Cellophane or plastic sheet", "पुठ्ठा / Cardboard", "टिश्यू पेपर / Tissue paper"], ans: 1 },
+                { q: "मेंदीचा गडद रंग येण्यासाठी पेस्ट भिजवताना त्यात कोणते नैसर्गिक तेल मिसळतात? / Which essential oil is added to henna paste to get a darker stain?", options: ["खोबरेल तेल / Coconut oil", "निलगिरी किंवा लवंग तेल / Eucalyptus or clove oil", "मशीन ऑइल / Machine oil", "सूर्यफूल तेल / Sunflower oil"], ans: 1 },
+                { q: "काळी मेंदी (Black Henna) मध्ये कोणते धोकादायक रसायन असू शकते ज्यामुळे ॲलर्जी होते? / Which harmful chemical may be present in black henna that causes severe skin allergies?", options: ["PPD (पॅरा-फेनिलेनेडियामाइन) / PPD (Paraphenylenediamine)", "गुलाब पाणी / Rose water", "लिंबाचा रस / Lemon juice", "साखर / Sugar"], ans: 0 },
+                { q: "मेंदी लावण्यापूर्वी कोणती चाचणी करणे सुरक्षिततेच्या दृष्टीने आवश्यक आहे? / Which test is important for safety before applying henna?", options: ["डोळ्यांची चाचणी / Eye test", "पॅच टेस्ट / Patch test", "रक्त चाचणी / Blood test", "उंची मोजणी / Height measurement"], ans: 1 },
+                { q: "मेंदी काढण्यापूर्वी हात किंवा पाय कसे स्वच्छ करावेत? / How should hands or feet be cleaned before henna application?", options: ["जाड मॉइश्चरायझर लावून / By applying thick moisturizer", "तेलाने मसाज करून / By massaging with oil", "साबण व पाण्याने धुऊन कोरडे करावेत (तेल न लावता) / Wash with soap and water and pat dry without oil", "तसेच धूळकट ठेवावेत / Leave them dusty"], ans: 2 },
+                { q: "मेंदीच्या कोनचे टोक कापताना कोणत्या गोष्टीची काळजी घ्यावी? / What care should be taken while cutting the tip of a henna cone?", options: ["खूप मोठे छिद्र पाडावे / Cut a very wide opening", "डिझाइनच्या गरजेनुसार अतिशय बारीक छिद्र कापावे / Cut a very fine tip according to design needs", "कोन मधोमध कापावा / Cut the cone from the middle", "कात्री वापरू नये / Never use scissors"], ans: 1 },
+                { q: "मेंदी सुकल्यानंतर तिचा रंग गडद होण्यासाठी काय लावले जाते? / What is applied after henna dries to darken the stain?", options: ["लिंबू आणि साखरेचे मिश्रण / Lemon and sugar mixture", "थंड पाणी आणि बर्फ / Cold water and ice", "साबणाचे पाणी / Soapy water", "ब्लीच क्रीम / Bleach cream"], ans: 0 },
+                { q: "मेंदी सुकल्यावर ती हातावरून कशी काढावी? / How should dried henna be removed from the hands?", options: ["लगेच साबण व पाण्याने धुऊन / Immediately washing with soap and water", "हळुवारपणे हाताने किंवा बटर नाइफने खरवडून काढावी (पाणी टाळावे) / Gently scrape off without water", "गरम पाण्यात हात बुडवून / Soaking hands in hot water", "ब्रशने जोरात घासून / Scrubbing hard with a brush"], ans: 1 },
+                { q: "मेंदी काढल्यानंतर लगेच कोणता पदार्थ हातावर लावल्यास रंग अधिक खुलतो? / Applying which substance right after scraping off henna helps deepen the color?", options: ["निलगिरी तेल, बाम किंवा मोहरीचे तेल / Eucalyptus oil, balm, or mustard oil", "हँड सॅनिटायझर / Hand sanitizer", "नेल रिमूव्हर / Nail remover", "शॅम्पू / Shampoo"], ans: 0 }
+            ],
+            "Set 4: Henna Styles & Symmetry (31-40)": [
+                { q: "भारतीय पारंपरिक मेंदी डिझाइनची (Indian Traditional Henna) मुख्य ओळख काय आहे? / What is the main characteristic of Indian traditional henna design?", options: ["अतिशय बारीक जाळी, मोर, कमळ, कैरी आणि पूर्ण भरलेला हात / Intricate net, peacock, lotus, paisley, and full coverage", "फक्त एक सरळ रेषा / Only one straight line", "रिकामी जागा जास्त सोडणे / Leaving mostly empty space", "फक्त इंग्रजी अक्षरे / Only English letters"], ans: 0 },
+                { q: "अरेबिक मेंदी डिझाइन (Arabic Henna) कशी असते? / How is Arabic henna design characterized?", options: ["पूर्ण तळहात गच्च भरलेला / Completely packed palm", "जाड आउटलाइन, वेलबुट्टी आणि मध्ये मोकळी जागा असलेली / Bold outlines, floral vines, and open spaces", "फक्त चौकोनी ठिपके / Only square dots", "फक्त बोटांच्या टोकांवर / Only on fingertips"], ans: 1 },
+                { q: "इंडो-अरेबिक मेंदी (Indo-Arabic Henna) म्हणजे काय? / What is Indo-Arabic henna?", options: ["भारतीय बारीक नक्षीकाम आणि अरेबिक जाड वेलबुट्टी यांचा संगम / A blend of intricate Indian patterns and bold Arabic floral styles", "फक्त पांढरी मेंदी / Only white henna", "फक्त पायांची मेंदी / Only foot henna", "स्टॅम्प मेंदी / Stamp henna"], ans: 0 },
+                { q: "ब्रायडल मेंदी (Bridal Henna) काढताना सममिती (Symmetry) कशी तपासली जाते? / How is symmetry checked while applying bridal henna?", options: ["दोन्ही हातांच्या आणि पायांच्या डिझाइनचा आकार, रेषा आणि संतुलन जुळवून / Matching the pattern scale, lines, and balance on both hands and feet", "फक्त एका हाताकडे पाहून / Looking at only one hand", "मेंदी धुतल्यानंतर / After washing off henna", "तपासण्याची गरज नसते / No need to check"], ans: 0 },
+                { q: "मेंदी डिझाइनमध्ये 'पेस्ली' (Paisley) म्हणजे कोणता आकार असतो? / What shape is a 'Paisley' motif in henna design?", options: ["आंब्याच्या कोयरीचा आकार / Mango-shaped motif", "त्रिकोणी आकार / Triangle shape", "चौकोनी ठोकळा / Square block", "सरळ रेषा / Straight line"], ans: 0 },
+                { q: "मेंदी काढताना स्टायलिस्टने कोणती काळजी घ्यावी जेणेकरून डिझाइन खराब होणार नाही? / What care should the stylist take so the design does not smudge during application?", options: ["मनगटाकडून बोटांकडे किंवा वरून खाली व्यवस्थित क्रमाने काढावे / Work systematically from top to fingertips without resting hand on wet henna", "ओल्या मेंदीवर हात टेकवून बसावे / Rest hand on wet henna", "खूप वेगाने कोन दाबावा / Squeeze cone roughly", "फॅन बंद ठेवावा आणि घाम येऊ द्यावा / Let hands sweat"], ans: 0 },
+                { q: "मेंदी लावताना चूक झाल्यास ती लगेच कशाने पुसावी? / If a mistake happens while applying wet henna, how should it be cleaned immediately?", options: ["ओल्या कापसाच्या बोळ्याने किंवा इअरबडने / With a damp cotton bud or tissue", "हाताच्या बोटाने पसरवून / Smearing with fingers", "ब्लीच लावून / Applying bleach", "पुसू नये / Do not clean"], ans: 0 },
+                { q: "पांढरी मेंदी (White Henna) कशापासून बनलेली असते? / What is white henna typically made of?", options: ["नैसर्गिक हिरव्या पानांपासून / Natural green henna leaves", "बॉडी पेंट किंवा कॉस्मेटिक ग्लू व पांढरा रंग / Body paint or cosmetic adhesive with white pigment", "चुन्यापासून / Lime powder", "पिठापासून / Wheat flour"], ans: 1 },
+                { q: "नैसर्गिक मेंदीचा रंग पूर्ण गडद होण्यासाठी साधारण किती तास लागतात? / How many hours does natural henna take to reach its darkest stain?", options: ["१० मिनिटे / 10 minutes", "२४ ते ४८ तास / 24 to 48 hours", "१ आठवडा / 1 week", "लगेच १ सेकंदात / Immediately in 1 second"], ans: 1 },
+                { q: "मेंदी काढताना ग्राहकाचा हात आरामदायक स्थितीत ठेवण्यासाठी काय वापरावे? / What can be used to keep the client's arm comfortable during long henna sessions?", options: ["स्वच्छ उशी किंवा आर्म-रेस्ट / Clean cushion or armrest", "लोखंडी रॉड / Iron rod", "जड दगड / Heavy stone", "काहीही देऊ नये / Nothing"], ans: 0 }
+            ],
+                        "Set 5: Temporary Tattoo Designing (41-50)": [
+                { q: "तात्पुरता टॅटू (Temporary Tattoo) म्हणजे काय? / What is a temporary tattoo?", options: ["त्वचेच्या वरच्या थरावर काढलेली नक्षी जी काही दिवस टिकते / A non-permanent design applied on the skin surface lasting a few days", "सुईने कायमस्वरूपी केलेला टॅटू / Permanent needle tattoo", "शस्त्रक्रियेने केलेला टॅटू / Surgical tattoo", "फक्त केसांवरचा रंग / Hair color"], ans: 0 },
+                { q: "तात्पुरते टॅटू कोणकोणत्या प्रकारचे असतात? / What are common types of temporary tattoos?", options: ["स्टिन्सिल/एअरब्रश टॅटू, ट्रान्सफर पेपर टॅटू, ग्लिटर टॅटू आणि जॅगुआ टॅटू / Stencil/Airbrush, Transfer paper, Glitter, and Jagua tattoos", "फक्त लेझर टॅटू / Only laser tattoo", "फक्त कायमचे टॅटू / Only permanent tattoo", "कोणताही प्रकार नाही / No types"], ans: 0 },
+                { q: "ग्लिटर टॅटू (Glitter Tattoo) बनवण्यासाठी कोणते साहित्य लागते? / What materials are needed to make a glitter tattoo?", options: ["स्टिन्सिल, स्किन-सेफ बॉडी ग्लू आणि कॉस्मेटिक ग्लिटर / Stencil, skin-safe body glue, and cosmetic glitter", "हेअर कलर आणि ब्लीच / Hair color and bleach", "फेव्हिकॉल आणि वाळू / Fevicol and sand", "नेल पॉलिश रिमूव्हर / Nail polish remover"], ans: 0 },
+                { q: "टॅटू डिझाइन काढण्यापूर्वी त्वचेचा भाग कशाने स्वच्छ करावा? / How should the skin area be cleaned before applying a temporary tattoo?", options: ["अल्कोहोल वाइप किंवा सौम्य क्लिन्झरने तेल काढून / With an alcohol wipe or gentle cleanser to remove oil", "खोबरेल तेल लावून / Applying coconut oil", "बॉडी लोशन लावून / Applying body lotion", "वॅक्स लावून / Applying wax"], ans: 0 },
+                { q: "एअरब्रश टॅटू (Airbrush Tattoo) मध्ये रंग कशाच्या मदतीने फवारला जातो? / How is ink sprayed in an airbrush temporary tattoo?", options: ["एअरब्रश गन आणि स्टिन्सिलच्या मदतीने / Using an airbrush gun and stencil", "कंगव्याने / With a comb", "कापसाने / With cotton", "हाताने शिंपडून / Splashing by hand"], ans: 0 },
+                { q: "ट्रान्सफर पेपर टॅटू (Water-slide transfer tattoo) त्वचेवर कसा लावला जातो? / How is a water-slide transfer temporary tattoo applied?", options: ["ओल्या स्पंज किंवा कापडाने ३० सेकंद दाबून धरून / Pressing with a wet sponge or cloth for about 30 seconds", "गरम इस्त्रीने / With a hot iron", "ब्लो ड्रायरने जाळून / Burning with blow dryer", "कोरड्या कागदाने घासून / Rubbing dry paper"], ans: 0 },
+                { q: "तात्पुरता टॅटू काढताना सममिती (Symmetry) आणि प्लेसमेंट का महत्त्वाची असते? / Why are symmetry and placement important in temporary tattoo designing?", options: ["शरीराच्या भागावर डिझाइन सरळ आणि आकर्षक दिसण्यासाठी / So the design looks aligned and attractive on the body part", "टॅटू लगेच निघून जाण्यासाठी / So tattoo comes off quickly", "त्वचा काळी पडण्यासाठी / To darken skin", "कपडे खराब होण्यासाठी / To stain clothes"], ans: 0 },
+                { q: "जॅगुआ टॅटू (Jagua Tattoo) कोणत्या रंगाचा डाग देतो? / What color stain does a Jagua temporary tattoo leave?", options: ["गडद निळसर-काळा / Dark blue-black", "पिवळा / Yellow", "गुलाबी / Pink", "पांढरा / White"], ans: 0 },
+                { q: "तात्पुरत्या टॅटूसाठी वापरले जाणारे रंग (Inks) कसे असावेत? / What quality must inks used for temporary tattoos have?", options: ["त्वचेसाठी सुरक्षित आणि कॉस्मेटिक दर्जाचे / Skin-safe and cosmetic grade", "भिंती रंगवण्याचे पेंट / Wall paint", "पेनची शाई / Ballpen ink", "प्रिंटरची शाई / Printer ink"], ans: 0 },
+                { q: "तात्पुरता टॅटू काढून टाकायचा असल्यास तो कशाने सहज निघतो? / How can a temporary tattoo be easily removed when desired?", options: ["बेबी ऑइल, मेकअप रिमूव्हर किंवा अल्कोहोल वाइपने / With baby oil, makeup remover, or alcohol wipe", "ब्लेडने खरवडून / Scraping with a blade", "अॅसिडने / With acid", "गरम पाण्याने भाजून / With boiling water"], ans: 0 }
+            ],
+            "Set 6: Saree Draping Basics & Tools (51-60)": [
+                { q: "साडी ड्रेपिंग (Saree Draping) सुरू करण्यापूर्वी कोणते साहित्य ट्रॉलीवर तयार ठेवावे? / Which items should be kept ready on the trolley before starting saree draping?", options: ["सेफ्टी पिन्स, साडी क्लिप्स, पेटीकोट, ब्लाउज आणि चप्पल / Safety pins, saree clips, petticoat, blouse, and footwear", "हेअर ड्रायर आणि रोलर्स / Hair dryer and rollers", "मेनिक्युअर सेट / Manicure set", "फेशियल स्टीमर / Facial steamer"], ans: 0 },
+                { q: "साडी नेसण्यापूर्वी ग्राहकाने चप्पल किंवा हिल्स का घालून पाहाव्यात? / Why should the client wear her footwear/heels before draping the saree?", options: ["साडीची उंची अचूक मोजता यावी म्हणून / To measure the exact floor length of the saree", "चप्पल स्वच्छ करण्यासाठी / To clean the footwear", "वेळ घालवण्यासाठी / To pass time", "कंबर मोजण्यासाठी / To measure waist"], ans: 0 },
+                { q: "साडीचा पेटीकोट (Inskirt) कसा बांधलेला असावा? / How should the saree petticoat (inskirt) be tied?", options: ["खूप सैलसर / Very loose", "कमरेवर घट्ट आणि आरामदायक (ग्राहकाच्या सोयीनुसार) / Firmly and comfortably at the waist as per client's comfort", "गुडघ्यापर्यंत वर / Up to the knees", "नाडी न बांधता / Without tying the drawstring"], ans: 1 },
+                { q: "साडीच्या निऱ्या (Pleats) एकत्र धरून ठेवण्यासाठी कोणती पिन वापरणे सुरक्षित असते? / Which type of pin is safest to hold saree pleats neatly together?", options: ["छोटी गंजलेली पिन / Small rusted pin", "चांगल्या दर्जाची मजबूत सेफ्टी पिन किंवा ब्रोच / Good quality sturdy safety pin or brooch", "कागदाची पिन / Paper clip", "सुई / Sewing needle"], ans: 1 },
+                { q: "ग्राहकाला साडी ड्रेप केल्यानंतर काय विचारून खात्री करावी? / What should be asked to confirm after draping the saree on the client?", options: ["साडी तिच्या सोयीनुसार आणि आरामदायक बांधली गेली आहे का ते / Whether she is draped as per her comfort and can walk easily", "साडीची किंमत किती आहे ते / Price of the saree", "दुकानाचे नाव काय आहे ते / Name of the shop", "ती घरी कधी जाणार आहे ते / When she is going home"], ans: 0 },
+                { q: "साडीचा पदर (Pallu) खांद्यावर सेट करताना तो कसा असावा? / How should the saree pallu be set on the shoulder?", options: ["खूप लांब जमिनीवर फरफटणारा / Dragging heavily on the floor", "ग्राहकाच्या उंची व शैलीनुसार योग्य लांबीचा आणि नीट पिन केलेला / Proper length according to height/style and neatly pinned", "गळ्याभोवती घट्ट गुंडाळलेला / Tightly wrapped around the neck", "पिन न लावता सोडलेला / Left unpinned to fall"], ans: 1 },
+                { q: "साडीच्या निऱ्या (Pleats) कोणत्या दिशेने वळलेल्या असाव्यात (पारंपरिक निवी शैलीत)? / In which direction should the front pleats face in traditional Nivi draping?", options: ["डाव्या बाजूला / Towards the left side", "उजव्या बाजूला / Towards the right side", "मागील बाजूला / Towards the back", "वरच्या बाजूला / Upwards"], ans: 0 },
+                { q: "नाजूक सिल्क किंवा नेटच्या साडीला सेफ्टी पिन लावताना साडी फाटू नये म्हणून काय करावे? / What can be done to prevent tearing delicate silk or net sarees when using safety pins?", options: ["पिनच्या लूपमध्ये लहान कागदाचा तुकडा किंवा मोती अडकवावा / Place a small paper piece or bead inside the pin coil", "मोठी जाड पिन खुपसावी / Push a thick heavy pin", "स्टेपलर वापरावा / Use a stapler", "पिन वाकवावी / Bend the pin"], ans: 0 },
+                { q: "साडी ड्रेपिंग करताना पहिल्या फेऱ्यात (First tuck) साडी कशी खोचावी? / How should the saree be tucked during the first basic round?", options: ["गुडघ्यापर्यंत वर उचलून / Lifted up to the knees", "जमिनीला स्पर्श न करता सरळ आणि समतल रेषेत / Evenly and straight without dragging on the floor", "एका बाजूला उंच आणि एका बाजूला खाली / Unevenly high on one side", "खूप ढिली सोडून / Left hanging loosely"], ans: 1 },
+                { q: "साडी ड्रेपिंगनंतर पदराच्या निऱ्या (Pallu pleats) कशा व्यवस्थित कराव्यात? / How should the pallu pleats be arranged during saree draping?", options: ["समान रुंदीच्या आणि नीट प्रेस केलेल्या / Of equal width and neatly pressed/aligned", "एक निऱ्या जाड आणि एक पातळ / One wide and one narrow", "चुरगळलेल्या स्थितीत / Crumpled", "मोजल्याशिवाय / Randomly bunched"], ans: 0 }
+            ],
+                        "Set 7: Different Styles of Saree Draping (61-70)": [
+                { q: "भारतातील सर्वात प्रचलित आणि सामान्य साडी नेसण्याची शैली कोणती आहे? / Which is the most common and widely worn saree draping style in India?", options: ["निवी शैली / Nivi style", "धोती शैली / Dhoti style", "नऊवारी शैली / Nauvari style", "मुंडुम नेरियाथम / Mundum Neriyathum"], ans: 0 },
+                { q: "पारंपरिक बंगाली साडी ड्रेपिंगमध्ये (Bengali Style) पदर कसा घेतला जातो? / How is the pallu draped in traditional Bengali saree style?", options: ["निऱ्या न पाडता दोन्ही खांद्यांवरून फिरवून आणि टोकाला चावीचा जुडगा बांधून / Without pleats, wrapped over both shoulders with keys tied at the end", "फक्त कंबरेभोवती गुंडाळून / Wrapped only around waist", "पायामधून नेऊन / Passed between legs", "डोक्यावरून ओढून / Pulled over head only"], ans: 0 },
+                { q: "गुजराती शैलीतील साडी ड्रेपिंगला (Gujarati Style) काय म्हणतात? / What is the Gujarati style of saree draping commonly known as?", options: ["सीधा पल्लू / Seedha Pallu", "उल्टा पल्लू / Ulta Pallu", "काष्टा शैली / Kashta style", "मेखला चादोर / Mekhela Chador"], ans: 0 },
+                { q: "महाराष्ट्रातील पारंपरिक नऊवारी साडी नेसण्याच्या पद्धतीला काय म्हणतात? / What is the traditional Maharashtrian 9-yard saree draping style called?", options: ["काष्टा शैली / Kashta style", "बंगाली शैली / Bengali style", "कूर्गी शैली / Coorgi style", "मडिसार शैली / Madisar style"], ans: 0 },
+                { q: "मडिसार (Madisar) साडी ड्रेपिंग कोणत्या राज्याची पारंपरिक शैली आहे? / Madisar saree draping is a traditional style from which state?", options: ["तामिळनाडू / Tamil Nadu", "पंजाब / Punjab", "गुजरात / Gujarat", "आसाम / Assam"], ans: 0 },
+                { q: "लेहेंगा शैलीतील साडी ड्रेपिंगमध्ये (Lehenga Style Saree) साडी कशी नेसली जाते? / How is a saree draped in Lehenga style?", options: ["कंबरेभोवती पूर्ण गोल निऱ्या पाडून घागऱ्यासारखा लूक देऊन / By making pleats all around the waist to look like a lehenga skirt", "पायांना घट्ट बांधून / Tied tightly around legs", "पदराशिवाय / Without a pallu", "फक्त खांद्यावर टाकून / Draped only on shoulder"], ans: 0 },
+                { q: "कूर्गी (Coorgi/Kodagu) शैलीतील साडी ड्रेपिंगचे वैशिष्ट्य काय आहे? / What is a unique feature of the Coorgi (Kodagu) saree draping style?", options: ["निऱ्या पाठीमागे असतात आणि पदर उजव्या खांद्यावर पिन केला जातो / Pleats are tucked at the back and the pallu is pinned over the right shoulder", "पदर डाव्या खांद्यावर असतो / Pallu on left shoulder", "निऱ्या नसतात / No pleats at all", "फक्त ५ मीटरची साडी लागते / Only 5-meter saree is used"], ans: 0 },
+                { q: "बटरफ्लाय शैलीतील साडी ड्रेपिंगमध्ये (Butterfly Style) पदर कसा सेट केला जातो? / How is the pallu set in Butterfly style saree draping?", options: ["खांद्यावर अतिशय बारीक निऱ्या पाडून पिन केला जातो जेणेकरून कंबर व ब्लाउज उठून दिसतो / Pleated very narrowly at the shoulder to highlight the waist and blouse", "खूप रुंद पसरवला जातो / Spread very wide", "डोके झाकले जाते / Covers the head", "कमरेला बांधला जातो / Tied to the waist"], ans: 0 },
+                { q: "धोती शैलीतील साडी (Dhoti Saree) नेसण्यासाठी खाली कोणते वस्त्र घालणे सोयीचे ठरते? / Which bottom wear is commonly worn underneath for a Dhoti style saree drape?", options: ["लेगिंग्ज किंवा फिटेड पँट / Leggings or fitted pants", "खूप मोठा घेरदार घागरा / Very wide flared skirt", "धोतर / Loose dhoti", "काहीही नाही / Nothing"], ans: 0 },
+                { q: "केरळमधील पारंपरिक दोन तुकड्यांच्या साडी संचाला काय म्हणतात? / What is the traditional two-piece saree attire from Kerala called?", options: ["मुंडुम नेरियाथम / Mundum Neriyathum", "मेखला चादोर / Mekhela Chador", "नऊवारी / Nauvari", "फेरन / Pheran"], ans: 0 }
+            ],
+            "Set 8: Hygiene, Safety & Sterilization (71-80)": [
+                { q: "ब्युटी सलूनमध्ये 'निर्जंतुकीकरण' (Sterilization) म्हणजे काय? / What does 'Sterilization' mean in a beauty salon?", options: ["सर्व सूक्ष्मजीव आणि जीवाणू पूर्णपणे नष्ट करण्याची प्रक्रिया / Complete destruction of all microorganisms and bacteria", "फक्त कोरड्या कपड्याने पुसणे / Just wiping with a dry cloth", "पाण्याने धुणे / Rinsing with plain water", "सुगंधी स्प्रे मारणे / Spraying perfume"], ans: 0 },
+                { q: "जंतूनाशक (Disinfection) आणि निर्जंतुकीकरण (Sterilization) यामध्ये काय फरक आहे? / What is the difference between disinfection and sterilization?", options: ["निर्जंतुकीकरणामध्ये सर्व जंतू व बीजाणू नष्ट होतात, तर जंतूनाशक बहुतांश जंतू नष्ट करते / Sterilization kills all microbes including spores, while disinfection kills most pathogens", "दोन्ही पूर्णपणे सारखेच आहेत / Both are completely identical", "जंतूनाशक फक्त धूळ काढते / Disinfection only removes dust", "निर्जंतुकीकरण कपडे धुण्यासाठी आहे / Sterilization is for washing clothes"], ans: 0 },
+                { q: "बिंदी, मेंदी किंवा टॅटू सेवा देताना स्टायलिस्टने कोणती वैयक्तिक स्वच्छता पाळावी? / What personal hygiene must the stylist maintain while providing bindi, henna, or tattoo services?", options: ["सेवेपूर्वी आणि नंतर हात स्वच्छ धुणे व सॅनिटाइझ करणे / Wash and sanitize hands before and after each service", "हाताला मेंदी लागलेली तशीच ठेवणे / Keep dried henna on hands", "नखे खूप लांब व अस्वच्छ ठेवणे / Keep long dirty nails", "मास्क न वापरणे / Never wear a mask"], ans: 0 },
+                { q: "उपचार क्षेत्र (Treatment area) स्वच्छ करताना कोणती काळजी घ्यावी? / What care should be taken while cleaning the treatment area?", options: ["कचरा डस्टबिनमध्ये टाकणे आणि पृष्ठभाग जंतूनाशकाने पुसणे / Dispose of waste in a bin and wipe surfaces with disinfectant", "कचरा खुर्चीखाली लपवणे / Hide waste under the chair", "फक्त झाडू मारणे / Only dry sweeping", "स्वच्छता आठवड्यातून एकदाच करणे / Clean only once a week"], ans: 0 },
+                { q: "एकदाच वापरून फेकून द्यावयाच्या वस्तूंना (Disposable items) काय करावे? / What should be done with single-use disposable items after service?", options: ["धुऊन पुन्हा वापरावे / Wash and reuse them", "योग्य कचराकुंडीत टाकून त्यांची विल्हेवाट लावावी / Dispose of them properly in a covered waste bin", "ट्रॉलीवर तसेच ठेवावे / Leave them on the trolley", "दुसऱ्या ग्राहकाला द्यावे / Give to next client"], ans: 1 },
+                { q: "ग्राहकाला मेंदी किंवा टॅटू लावताना त्वचेवर जखम किंवा पुरळ असल्यास काय करावे? / What should be done if the client has an open wound or rash on the skin area?", options: ["त्या भागावर ट्रीटमेंट करणे टाळावे आणि ग्राहकाला सांगावे / Avoid applying product on that area and inform the client", "जखमेवर थेट मेंदी लावावी / Apply henna directly on the wound", "जखम कापसाने घासावी / Rub the wound with cotton", "ग्राहकाला न सांगता रंग लावावा / Apply color without telling"], ans: 0 },
+                { q: "साडी ड्रेपिंग करताना ग्राहकाची गोपनीयता (Privacy) कशी जपावी? / How should the client's privacy be maintained during saree draping?", options: ["स्वतंत्र बंद ड्रेसिंग रूम किंवा पडद्याची व्यवस्था करून / By providing a private dressing room or curtained area", "सर्वांसमोर मुख्य हॉलमध्ये / In the open main hall", "दरवाजा उघडा ठेवून / Keeping the door open", "कॅमेरा चालू ठेवून / Keeping cameras on"], ans: 0 },
+                { q: "ग्राहकाच्या संवेदनशील त्वचेवर ॲलर्जीची प्रतिक्रिया दिसल्यास प्रथम काय करावे? / What is the first action if a client shows an allergic reaction on the skin?", options: ["सेवा त्वरित थांबवून थंड पाण्याने तो भाग स्वच्छ धुवावा / Stop the service immediately and rinse the area with cool water", "आणखी रंग लावावा / Apply more color", "गरम वाफ द्यावी / Give hot steam", "दुर्लक्ष करावे / Ignore it"], ans: 0 },
+                { q: "सेफ्टी पिन्स किंवा धारदार साधने ट्रॉलीवर कशी ठेवावीत? / How should safety pins or sharp tools be stored on the trolley?", options: ["एका बंद डबीत किंवा सुरक्षित पिन-कुशनमध्ये / In a closed container or safe pin-cushion", "ट्रॉलीवर विखुरलेल्या अवस्थेत / Scattered loosely on the trolley", "ग्राहकाच्या खुर्चीवर / On the client's chair", "जमिनीवर / On the floor"], ans: 0 },
+                { q: "सेवा पूर्ण झाल्यानंतर ट्रॉली आणि कार्यक्षेत्राचे काय करावे? / What should be done to the trolley and work area after completing the service?", options: ["सर्व साधने स्वच्छ व निर्जंतुक करून पुढील सेवेसाठी तयार ठेवावे / Clean and disinfect all tools and reset the area for the next service", "तसेच अस्ताव्यस्त सोडून घरी जावे / Leave it messy and go home", "फक्त दिवा बंद करावा / Only turn off the light", "कचरा तसाच ठेवावा / Leave waste as is"], ans: 0 }
+            ],
+            "Set 9: Client Consultation & Comfort Management (81-90)": [
+                { q: "क्लायंट कन्सल्टेशनमध्ये 'ओपन-एंडेड प्रश्न' (Open-ended questions) विचारण्याचा उद्देश काय असतो? / What is the purpose of asking open-ended questions during client consultation?", options: ["ग्राहकाच्या गरजा, आवड आणि अपेक्षित लूक सविस्तर समजून घेणे / To understand the client's needs, preferences, and desired look in detail", "ग्राहकाला गोंधळात टाकणे / To confuse the client", "फक्त 'हो' किंवा 'नाही' उत्तर घेणे / To get only yes or no answers", "चर्चा लवकर संपवणे / To end discussion quickly"], ans: 0 },
+                { q: "प्रसंगानुसार (Occasion) साडी ड्रेपिंग आणि मेंदीची शैली निवडणे का महत्त्वाचे आहे? / Why is choosing saree draping and henna style according to the occasion important?", options: ["लग्न, सण किंवा ऑफिसनुसार योग्य आणि आरामदायक लूक देण्यासाठी / To provide an appropriate and comfortable look for weddings, festivals, or office", "सर्व प्रसंगी एकच शैली वापरण्यासाठी / To use one style for all events", "वेळ वाचवण्यासाठी / To save time", "कपडे बदलण्यासाठी / To change clothes"], ans: 0 },
+                { q: "ग्राहकाला साडी ड्रेपिंग करताना कंबरेभोवती खूप घट्ट वाटत असल्यास स्टायलिस्टने काय करावे? / What should the stylist do if the client feels the saree drape is too tight around the waist?", options: ["ग्राहकाच्या सोयीनुसार ड्रेप थोडा सैल करून पुन्हा व्यवस्थित सेट करावा / Adjust and loosen the drape slightly as per her comfort", "ग्राहकाला सहन करण्यास सांगावे / Tell the client to tolerate it", "दुर्लक्ष करावे / Ignore her complaint", "साडी काढून टाकावी / Remove the saree"], ans: 0 },
+                { q: "मेंदी किंवा टॅटू काढताना ग्राहकाशी संवाद साधणे (Communication) का आवश्यक आहे? / Why is ongoing communication with the client important during henna or tattoo application?", options: ["डिझाइन आवडत आहे का आणि तिला आरामदायक वाटत आहे का हे तपासण्यासाठी / To check if she likes the design and feels comfortable", "गप्पा मारून काम थांबवण्यासाठी / To stop working and chat", "ग्राहकाला घाबरवण्यासाठी / To scare the client", "वेळ वाढवण्यासाठी / To extend time"], ans: 0 },
+                { q: "ग्राहकाच्या त्वचेचा रंग (Skin tone) आणि पोशाखानुसार कशाची निवड केली जाते? / What is selected according to the client's skin tone and outfit?", options: ["बिंदीचा रंग, खडे आणि तात्पुरत्या टॅटूचे रंग / Bindi color, stones, and temporary tattoo colors", "फक्त चप्पलचा आकार / Only shoe size", "खुर्चीचा रंग / Chair color", "ट्रॉलीची उंची / Trolley height"], ans: 0 },
+                { q: "ग्राहकाला मेंदी किंवा साडी ड्रेपिंगनंतर काय सूचना (Aftercare advice) द्याव्यात? / What aftercare advice should be given to the client after henna or saree draping?", options: ["मेंदीची काळजी कशी घ्यावी आणि साडी सांभाळून कशी चालावे ते सांगावे / How to care for the henna stain and walk safely in the draped saree", "कोणतीही माहिती देऊ नये / Give no information", "लगेच पाण्यात हात घालण्यास सांगावे / Tell to wash hands immediately", "धावण्यास सांगावे / Tell to run"], ans: 0 },
+                { q: "ग्राहक समाधानी आहे की नाही हे कसे तपासावे? / How should client satisfaction be checked at the end of the service?", options: ["आरशात पूर्ण लूक दाखवून ग्राहकाचा अभिप्राय (Feedback) घ्यावा / Show the final look in a mirror and ask for feedback", "पैसे घेऊन लगेच बाहेर पाठवावे / Take payment and send out immediately", "आरसा लपवून ठेवावा / Hide the mirror", "विचारू नये / Do not ask"], ans: 0 },
+                { q: "ग्राहकाच्या शरीराची ठेवण (Body type) आणि उंचीचा विचार कोणत्या सेवेत प्रामुख्याने केला जातो? / In which service are the client's body type and height primarily considered?", options: ["साडी ड्रेपिंग शैली आणि निऱ्यांची रुंदी ठरवताना / While choosing saree draping style and pleat width", "नखे कापताना / While cutting nails", "आयब्रो करताना / While threading eyebrows", "मेनिक्युअर करताना / During manicure"], ans: 0 },
+                { q: "उंच आणि सडपातळ व्यक्तीला साडी नेसवताना कोणती टिप उपयुक्त ठरते? / Which tip is useful when draping a saree on a tall and slender client?", options: ["थोड्या रुंद निऱ्या (Wider pleats) आणि जड बॉर्डर असलेल्या साड्या छान दिसतात / Slightly wider pleats and sarees with heavier borders look flattering", "खूप बारीक निऱ्या पाडाव्यात / Make tiny pleats", "साडी गुडघ्यापर्यंत वर नेसावी / Drape saree up to knees", "पदर अजिबात ठेवू नये / Keep no pallu"], ans: 0 },
+                { q: "कमी उंचीच्या व्यक्तीला साडी नेसवताना कोणती काळजी घ्यावी? / What care should be taken when draping a saree on a petite (short) client?", options: ["मध्यम किंवा बारीक निऱ्या आणि हलक्या बॉर्डरची साडी उंच व आकर्षक लूक देते / Medium/narrow pleats and lightweight borders give a taller, graceful look", "खूप जाड आणि रुंद बॉर्डरची साडी नेसवावी / Use very wide heavy borders", "खूप रुंद निऱ्या पाडाव्यात / Make very wide pleats", "पदर जमिनीवर लोळत ठेवावा / Let pallu drag on floor"], ans: 0 }
+            ],
+            "Set 10: Practical Revision & NOS BWS/N0127 Summary (91-100)": [
+                { q: "NOS BWS/N0127 नुसार सेवेच्या सुरुवातीला कोणत्या दोन गोष्टी तपासणे अनिवार्य आहे? / According to NOS BWS/N0127, which two things are mandatory to check at the start of service?", options: ["उपचार क्षेत्र स्वच्छ आहे का आणि साधने निर्जंतुक आहेत का / If treatment area is clean and tools are sterilized/disinfected", "ग्राहकाचे वय आणि पगार / Client's age and salary", "हवामान आणि तापमान / Weather and temperature", "सलूनचे भाडे / Salon rent"], ans: 0 },
+                { q: "डिझाइनमध्ये 'सममिती' (Symmetry) म्हणजे काय? / What does 'Symmetry' mean in designing?", options: ["दोन्ही बाजूंचे आकार, रेषा आणि नक्षीकाम समान आणि संतुलित असणे / Balanced and matching shapes, lines, and patterns on both sides", "वेडेवाकडे आकार काढणे / Drawing crooked shapes", "फक्त एकाच बाजूला नक्षी काढणे / Drawing only on one side", "रंग एकत्र मिसळणे / Mixing colors randomly"], ans: 0 },
+                { q: "साडी ड्रेपिंग करताना 'Check if she is draped as per her comfort' याचा अर्थ काय? / What does 'Check if she is draped as per her comfort' mean during saree draping?", options: ["ग्राहकाला साडीत सहज चालता, बसता आणि श्वास घेता येत आहे का याची खात्री करणे / Ensuring the client can walk, sit, and breathe comfortably in the saree", "साडी फक्त सुंदर दिसते का ते पाहणे / Checking only if saree looks pretty", "साडी खूप घट्ट बांधणे / Tying saree too tightly", "साडीची घडी घालणे / Folding the saree"], ans: 0 },
+                { q: "कोणत्याही डिझाइन सेवेत ट्रॉलीवर साहित्य कशाच्या आधारे मांडावे? / On what basis should materials be set up in the trolley?", options: ["सेवेच्या गरजेनुसार (As per requirement) / As per requirement", "रंगानुसार / By color", "वजनानुसार / By weight", "किंमतीनुसार / By price"], ans: 0 },
+                { q: "खालीलपैकी कोणता घटक चॅप्टर १२ (NOS: BWS/N0127) चा भाग नाही? / Which of the following is NOT part of Chapter 12 (NOS: BWS/N0127)?", options: ["बिंदी डिझायनिंग / Bindi designing", "मेंदी डिझायनिंग / Henna designing", "साडी ड्रेपिंग / Saree draping", "हेअर रि-बॉन्डिंग आणि पर्मिंग / Hair re-bonding and perming"], ans: 3 },
+                { q: "तात्पुरत्या टॅटूसाठी स्टिन्सिल (Stencil) वापरण्याचा मुख्य फायदा काय? / What is the main advantage of using a stencil for temporary tattoos?", options: ["अचूक, स्वच्छ आणि सममितीय (Symmetrical) आकार लवकर काढता येतो / Accurate, clean, and symmetrical shapes can be created quickly", "त्वचा कापली जाते / Skin gets cut", "रंग जास्त वाया जातो / More ink is wasted", "डिझाइन पुसट होते / Design becomes blurry"], ans: 0 },
+                { q: "ब्रायडल साडी ड्रेपिंगमध्ये पदर डोक्यावरून घ्यायचा असल्यास कोणती काळजी घ्यावी? / What care should be taken if the bridal saree pallu needs to be draped over the head?", options: ["पदर पुरेसा लांब ठेवून केसांच्या पिनांनी (Bobby pins) सुरक्षितपणे पिन करावा / Keep enough pallu length and secure it safely with bobby pins", "पदर खूप आखूड ठेवावा / Keep pallu very short", "पिन अजिबात लावू नये / Do not use any pins", "पदर गळ्याला बांधावा / Tie pallu to neck"], ans: 0 },
+                { q: "ग्राहकाला मेंदी लावताना हाताच्या तळव्यावर आणि मागच्या बाजूला डिझाइन काढताना कोणता क्रम योग्य आहे? / Which sequence is proper when applying henna on both palm and back of the hand?", options: ["आधी तळहात काढून सुकल्यावर मागची बाजू काढावी जेणेकरून डिझाइन खराब होणार नाही / Apply on palm first, let it dry slightly, then apply on the back to prevent smudging", "दोन्ही बाजू एकाच वेळी काढाव्यात / Apply both sides at the exact same time", "आधी मेंदी धुवून मग काढावी / Wash before applying", "कोणत्याही क्रमाने ओरबाडून काढावे / Apply randomly"], ans: 0 },
+                { q: "बिंदी डिझायनिंगमध्ये सममिती राखण्यासाठी स्टायलिस्टने कोणता संदर्भ बिंदू (Reference point) वापरावा? / Which reference point should a stylist use to maintain symmetry in bindi designing?", options: ["नाकाचा मध्यभाग आणि दोन्ही भुवयांचे आतील कोपरे / Center of the nose bridge and inner corners of both eyebrows", "कानाची पाळी / Earlobe", "हनुवटीचा कोपरा / Side of the chin", "गालाचा मध्यभाग / Center of cheek"], ans: 0 },
+                { q: "व्यवसायिक ब्युटी थेरपिस्टची सर्वात महत्त्वाची जबाबदारी कोणती आहे? / What is the most important responsibility of a professional beauty therapist?", options: ["स्वच्छता, निर्जंतुकीकरण, ग्राहकाची सुरक्षितता आणि समाधान सुनिश्चित करणे / Ensuring hygiene, sterilization, client safety, and satisfaction", "फक्त महागडी उत्पादने विकणे / Only selling expensive products", "ग्राहकाशी न बोलणे / Not talking to the client", "घाईघाईने काम उरकणे / Rushing through the work"], ans: 0 }
+            ]
+        };
+            let currentSet = [];
+        let currentQIndex = 0;
+        let userAnswers = [];
+        let selectedOption = null;
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(cosCh12Sets).forEach(setName => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.textContent = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = cosCh12Sets[setName];
+            currentQIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").textContent = `Time: 0${mins}:${secs < 10 ? "0" : ""}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentQIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentQIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").textContent = qObj.q;
+
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentQIndex++;
+            if (currentQIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const card = document.createElement("div");
+                card.className = isCorrect ? "review-card pass" : "review-card";
+                const userText = userAns !== null && userAns !== undefined ? qObj.options[userAns] : "Not Answered";
+                const correctText = qObj.options[qObj.ans];
+
+                card.innerHTML = `<strong>Q${idx + 1}: ${qObj.q}</strong><br>
+                    Your Answer: <span class="${isCorrect ? 'ans-correct' : 'ans-wrong'}">${userText}</span><br>
+                    ${!isCorrect ? `Correct Answer: <span class="ans-correct">${correctText}</span>` : ""}`;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").textContent = `Your Score: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+    

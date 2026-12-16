@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 11 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card {
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #dc2626;
+            background: #fef2f2;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .review-card.pass {
+            border-left-color: #16a34a;
+            background: #f0fdf4;
+        }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 11</h1>
+        <p>Hair Coloring, Perming, Straightening, Re-bonding, Smoothening &amp; Knowledge of Bonds</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh11Sets = {
+                    "Set 1: Client Consultation & Preparation (1-10)": [
+                { q: "कोणतीही केमिकल हेअर ट्रीटमेंट सुरू करण्यापूर्वी पहिली पायरी कोणती असते? / What is the first step before starting any chemical hair treatment?", options: ["क्लायंट कन्सल्टेशन करणे / Carry out client consultation", "थेट केसांना क्रीम लावणे / Apply cream directly to hair", "केस स्ट्रेटनरने गरम करणे / Heat hair with a straightener", "कंडिशनर लावणे / Apply conditioner"], ans: 0 },
+                { q: "हेअर कलरिंग किंवा केमिकल ट्रीटमेंटपूर्वी कशाचे परीक्षण (Analysis) करणे आवश्यक असते? / What must be analyzed before hair coloring or chemical treatment?", options: ["फक्त नखांचे परीक्षण / Only nail analysis", "केस आणि टाळूचे परीक्षण / Hair and scalp analysis", "फक्त चेहऱ्याच्या रंगाचे परीक्षण / Only skin tone analysis", "कोणत्याही परीक्षणाची गरज नसते / No analysis is needed"], ans: 1 },
+                { q: "ग्राहकाच्या केसांची स्थिती, पूर्वीच्या ट्रीटमेंट्स आणि ॲलर्जीची माहिती कोठे नोंदवली जाते? / Where are the client's hair condition, past treatments, and allergy details recorded?", options: ["पावती पुस्तकावर / On the receipt book", "भिंतीवरील कॅलेंडरवर / On the wall calendar", "क्लायंट रेकॉर्ड कार्डमध्ये / In the client record card", "भेटकार्डावर / On a greeting card"], ans: 2 },
+                { q: "हेअर कलरिंगच्या तयारीसाठी स्टायलिस्टने कोणती वस्तू व्यवस्थित मांडून ठेवावी? / What should the stylist assemble neatly while preparing for hair coloring?", options: ["ट्रॉली (Trolley) आणि आवश्यक साधने / Assemble the trolley and required tools", "फक्त मसाज बेड / Only a massage bed", "पेडिक्युअर टब / Pedicure tub", "वॅक्स हिटर / Wax heater"], ans: 0 },
+                { q: "केमिकल ट्रीटमेंट सुरू करण्यापूर्वी साधने व उपकरणे कशी असावीत? / How should tools and equipment be prepared before use?", options: ["ओली आणि धुळीने भरलेली / Wet and dusty", "इतरांनी वापरलेली तशीच / Used directly after another client", "गंजलेली / Rusted", "स्वच्छ आणि निर्जंतुक (Clean and sterilized) / Clean and sterilized"], ans: 3 },
+                { q: "स्टायलिंग टूल्स आणि उत्पादने निवडताना कोणती बाब तपासावी? / What must be checked when identifying styling tools and products?", options: ["फक्त त्यांचा रंग आकर्षक आहे का ते / Only if their color is attractive", "ती सुरक्षित आणि उद्देशासाठी योग्य (Safe and fit for purpose) आहेत का ते / That they are safe and fit for purpose", "ती सर्वात स्वस्त आहेत का ते / Only if they are cheapest", "त्यांची मुदत संपली आहे का ते / If they are expired"], ans: 1 },
+                { q: "हेअर कलरिंगच्या मिश्रणातील घटक (Ingredients) कोणत्या प्रमाणात मिसळावेत? / In what proportion should hair coloring ingredients be mixed?", options: ["उत्पादकाने सांगितलेल्या अचूक प्रमाणात (Mentioned ratio) / In the mentioned ratio", "अंदाजाने कितीही / Randomly in any amount", "फक्त अर्धे प्रमाण / Always half quantity", "पाणी मिसळून पातळ करावे / Diluted with plain water"], ans: 0 },
+                { q: "मिसळलेले हेअर कलरिंगचे मिश्रण कोठे ठेवावे? / Where should the mixed hair coloring product be placed during the service?", options: ["जमिनीवर कोपऱ्यात / On the floor in a corner", "ग्राहकाच्या हातात / In the client's hand", "स्टायलिस्टला सहज वापरता येईल अशा ठिकाणी (ट्रॉलीवर) / In a convenient place for ease of use by the stylist", "वॉश बेसिनच्या आत / Inside the wash basin"], ans: 2 },
+                { q: "हेअर कलर लावण्यापूर्वी ग्राहकाच्या कपड्यांचे संरक्षण कसे करावे? / How should the client's clothes be protected before applying hair color?", options: ["कपडे बदलण्यास सांगून / By asking them to remove clothes", "संरक्षक केप आणि टॉवेल लावून / By draping with a protective cape and towel", "कोणत्याही संरक्षणाशिवाय / Without any protection", "फक्त कागद ठेवून / By placing paper sheets"], ans: 1 },
+                { q: "हेअर कलरिंग किंवा स्ट्रेटनिंगपूर्वी पॅच टेस्ट (Patch Test) का केली जाते? / Why is a patch test performed before hair coloring or chemical services?", options: ["केसांची लांबी मोजण्यासाठी / To measure hair length", "कंगव्याची स्वच्छता तपासण्यासाठी / To check comb cleanliness", "वेळ घालवण्यासाठी / To pass time", "त्वचेची ॲलर्जी किंवा संवेदनशीलता तपासण्यासाठी / To check for skin allergy or sensitivity"], ans: 3 }
+            ],
+            "Set 2: Knowledge of Hair Bonds (11-20)": [
+                { q: "केसांमध्ये मुख्यतः कोणते प्रथिन (Protein) आढळते? / Which protein is hair primarily made of?", options: ["केराटिन (Keratin) / Keratin", "कोलॅजेन (Collagen) / Collagen", "मेलॅनिन (Melanin) / Melanin", "इलास्टिन (Elastin) / Elastin"], ans: 0 },
+                { q: "केसांच्या कॉर्टेक्स (Cortex) थरात प्रामुख्याने कोणते तीन प्रकारचे साइड बंध (Side Bonds) असतात? / Which three main side bonds are found in the hair cortex?", options: ["ऑक्सिजन, कार्बन आणि नायट्रोजन बंध / Oxygen, Carbon, and Nitrogen bonds", "हायड्रोजन, सॉल्ट आणि डायसल्फाइड बंध / Hydrogen, Salt, and Disulfide bonds", "आयर्न, कॉपर आणि झिंक बंध / Iron, Copper, and Zinc bonds", "कॅल्शियम, सोडियम आणि पोटॅशियम बंध / Calcium, Sodium, and Potassium bonds"], ans: 1 },
+                { q: "पाणी किंवा उष्णतेमुळे केसांमधील कोणता कमकुवत बंध सहज तुटतो? / Which weak physical bond in hair is easily broken by water or heat?", options: ["डायसल्फाइड बंध (Disulfide bond) / Disulfide bond", "पेप्टाइड बंध (Peptide bond) / Peptide bond", "हायड्रोजन बंध (Hydrogen bond) / Hydrogen bond", "कोव्हॅलेंट बंध (Covalent bond) / Covalent bond"], ans: 2 },
+                { q: "केसांमधील 'सॉल्ट बॉण्ड' (Salt Bond) कशामुळे तुटतो? / What causes the salt bond in hair to break?", options: ["फक्त थंड हवेमुळे / Only cold air", "फक्त तेल लावल्यामुळे / Only applying hair oil", "साध्या ब्रशिंगमुळे / Simple brushing", "pH पातळीतील बदलामुळे (अति आम्ल किंवा अल्कधर्मी) / Changes in pH level (strong acid or alkali)"], ans: 3 },
+                { q: "केसांमधील सर्वात मजबूत रासायनिक साइड बंध कोणता असतो? / Which is the strongest chemical side bond in hair?", options: ["डायसल्फाइड बंध (Disulfide bond) / Disulfide bond", "हायड्रोजन बंध (Hydrogen bond) / Hydrogen bond", "सॉल्ट बंध (Salt bond) / Salt bond", "वॉटर बंध (Water bond) / Water bond"], ans: 0 },
+                { q: "पर्मिंग (Perming), रि-बॉन्डिंग (Re-bonding) आणि स्ट्रेटनिंगमध्ये कोणता बंध तोडून पुन्हा जोडला जातो? / Which bond is broken and rebuilt during perming, re-bonding, and straightening?", options: ["फक्त हायड्रोजन बंध / Only hydrogen bond", "डायसल्फाइड बंध (Disulfide bond) / Disulfide bond", "फक्त सॉल्ट बंध / Only salt bond", "कोणताही बंध तुटत नाही / No bond is broken"], ans: 1 },
+                { q: "केस सुकल्यानंतर किंवा थंड झाल्यावर कोणते बंध आपोआप पुन्हा जोडले जातात? / Which bonds automatically reform when the hair dries or cools down?", options: ["डायसल्फाइड बंध / Disulfide bonds", "पेप्टाइड बंध / Peptide bonds", "हायड्रोजन आणि सॉल्ट बंध / Hydrogen and Salt bonds", "सल्फर बंध / Sulfur bonds"], ans: 2 },
+                { q: "केसांमधील डायसल्फाइड बंध दोन कोणत्या अणूंना जोडतो? / Which two atoms are joined by a disulfide bond in hair?", options: ["दोन हायड्रोजन अणू / Two hydrogen atoms", "दोन ऑक्सिजन अणू / Two oxygen atoms", "दोन कार्बन अणू / Two carbon atoms", "दोन सल्फर (Sulfur) अणू / Two sulfur atoms"], ans: 3 },
+                { q: "केसांची ताकद आणि लवचिकता (Strength and Elasticity) मुख्यतः कोणत्या बंधावर अवलंबून असते? / Hair strength and elasticity mainly depend on which bond?", options: ["डायसल्फाइड बंध (Disulfide bond) / Disulfide bond", "फक्त हायड्रोजन बंध / Only hydrogen bond", "फक्त सॉल्ट बंध / Only salt bond", "कंडिशनरच्या थरावर / Conditioner layer"], ans: 0 },
+                { q: "केसांना ब्लो-ड्राय किंवा तात्पुरते आयर्निंग केल्यावर कोणता बंध तात्पुरता बदलतो? / Which bond temporarily changes during blow-drying or temporary thermal ironing?", options: ["डायसल्फाइड बंध (Disulfide bond) / Disulfide bond", "हायड्रोजन बंध (Hydrogen bond) / Hydrogen bond", "पेप्टाइड बंध (Peptide bond) / Peptide bond", "मेटॅलिक बंध (Metallic bond) / Metallic bond"], ans: 1 }
+            ],
+                        "Set 3: Hair Coloring Process & Techniques (21-30)": [
+                { q: "हेअर कलरिंगमध्ये 'सेक्शनिंग पॅटर्न' (Sectioning Pattern) कशाच्या आधारे निवडले जाते? / On what basis is the sectioning pattern chosen during hair coloring?", options: ["फक्त कंगव्याच्या रंगावरून / Only by the comb's color", "खुर्चीच्या उंचीनुसार / By chair height", "ग्राहकाला हव्या असलेल्या लूकनुसार (Desired look) / According to the desired look", "सलूनच्या वेळेनुसार / By salon closing time"], ans: 2 },
+                { q: "हेअर कलरचे मिश्रण केसांवर कसे लावावे? / How should the hair color mixture be applied to the hair?", options: ["सर्व केसांवर एकत्र थापून / Piling all hair together randomly", "निवडलेल्या सेक्शनिंग पॅटर्ननुसार (Sectioning pattern) / According to the sectioning pattern", "फक्त कानाजवळच्या केसांवर / Only near the ears", "फक्त डोक्याच्या मध्यभागी / Only at the crown"], ans: 1 },
+                { q: "हेअर कलर लावल्यानंतर प्रक्रियेदरम्यान स्टायलिस्टने काय करणे आवश्यक आहे? / What must the stylist do while the hair color is developing?", options: ["ग्राहकाला एकटे सोडून बाहेर जाणे / Leave the client unattended", "लगेच गरम वाफ देणे / Apply continuous hot steam", "कलर सुकण्यासाठी फॅन लावणे / Blow cold air to dry color", "नियमित तपासणी आणि वेळेचे नियंत्रण (Monitor and time development) / Regular monitoring and timing the development"], ans: 3 },
+                { q: "हेअर कलरचा डेव्हलपमेंट टाइम पूर्ण झाल्यावर पुढची पायरी कोणती असते? / What is the next step after hair color development time is complete?", options: ["केस स्वच्छ धुऊन कंडिशनर लावणे / Rinse the coloring product and apply conditioner", "थेट स्ट्रेटनर फिरवणे / Apply straightener immediately", "तेल लावून ठेवणे / Apply hair oil", "रि-बॉन्डिंग क्रीम लावणे / Apply rebonding cream"], ans: 0 },
+                { q: "केसांचा नैसर्गिक रंग कोणत्या रंगद्रव्यामुळे (Pigment) ठरतो? / Which pigment determines the natural color of hair?", options: ["केराटिन (Keratin) / Keratin", "मेलॅनिन (Melanin) / Melanin", "सेबम (Sebum) / Sebum", "हिमोग्लोबिन (Hemoglobin) / Hemoglobin"], ans: 1 },
+                { q: "कायमस्वरूपी हेअर कलरमध्ये (Permanent Hair Color) क्यूटिकल उघडण्यासाठी कोणता घटक वापरला जातो? / Which ingredient opens the hair cuticle in permanent hair color?", options: ["साधे मीठ / Common salt", "खोबरेल तेल / Coconut oil", "अमोनिया किंवा अमोनिया पर्याय / Ammonia or ammonia substitute", "गुलाब पाणी / Rose water"], ans: 2 },
+                { q: "हेअर कलरिंगमध्ये डेव्हलपर (Developer) म्हणून कोणते रसायन वापरले जाते? / Which chemical is used as a developer in oxidative hair coloring?", options: ["सोडियम क्लोराइड / Sodium chloride", "अल्कोहोल / Alcohol", "ॲसिटोन / Acetone", "हायड्रोजन पेरॉक्साइड (Hydrogen Peroxide) / Hydrogen peroxide"], ans: 3 },
+                { q: "केसांच्या कोणत्या थरामध्ये हेअर कलरचे रसायन जाऊन नैसर्गिक रंग बदलते? / In which layer of hair does permanent color penetrate to change natural pigment?", options: ["कॉर्टेक्स (Cortex) / Cortex", "मेड्युला (Medulla) / Medulla", "फक्त बाह्य क्यूटिकल / Only outer cuticle", "फॉलिकलच्या बाहेर / Outside the follicle"], ans: 0 },
+                { q: "कलरिंगनंतर केसांना कंडिशनर लावण्याचा मुख्य फायदा काय असतो? / What is the main benefit of applying conditioner after rinsing hair color?", options: ["केसांचा रंग पूर्णपणे काढून टाकणे / To strip out the color", "क्यूटिकल बंद करणे आणि केसांचा pH संतुलित करणे / To close the cuticle and balance hair pH", "केस कोरडे व खरखरीत करणे / To make hair dry and rough", "केसांची वाढ थांबवणे / To stop hair growth"], ans: 1 },
+                { q: "केस दोन ते तीन धुण्यांपर्यंत टिकणाऱ्या हेअर कलरला काय म्हणतात? / What is hair color that lasts for only 2 to 3 washes called?", options: ["कायमस्वरूपी कलर (Permanent color) / Permanent hair color", "ब्लिचिंग (Bleaching) / Bleaching", "तात्पुरता हेअर कलर (Temporary hair color) / Temporary hair color", "रि-बॉन्डिंग (Re-bonding) / Re-bonding"], ans: 2 }
+            ],
+            "Set 4: Deep Cleansing & Hair Preparation (31-40)": [
+                { q: "रि-बॉन्डिंग किंवा स्मूदनिंग सुरू करण्यापूर्वी केसांवर कोणती स्वच्छता प्रक्रिया केली जाते? / Which cleansing step is performed on hair before starting re-bonding or smoothening?", options: ["फक्त पाण्याने धुणे / Rinsing with plain water only", "तेल मसाज करणे / Hot oil massage", "ड्राय शाम्पू लावणे / Applying dry shampoo", "डीप क्लिन्झिंग (Deep cleansing) / Deep cleansing"], ans: 3 },
+                { q: "डीप क्लिन्झिंग शाम्पू वापरण्याचा मुख्य उद्देश काय असतो? / What is the main purpose of using a deep cleansing (clarifying) shampoo?", options: ["केसांवरील धूळ, तेल आणि जुन्या उत्पादनांचे थर काढून टाकणे / To remove dirt, oil, and product buildup", "केसांना गडद काळा रंग देणे / To dye hair black", "केस कुरळे करणे / To curl the hair", "टाळू कोरडी पाडणे / To dehydrate the scalp"], ans: 0 },
+                { q: "डीप क्लिन्झिंग केल्यानंतर स्ट्रेटनिंग आयर्न वापरण्यापूर्वी केस कसे असावेत? / How should the hair be prepared after deep cleansing before using a straightening iron?", options: ["पूर्ण ओले आणि पाणी टपकणारे / Dripping wet", "पूर्णपणे कोरडे केलेले (Dry hair) / Completely dried", "तेलाने माखलेले / Coated with oil", "जेल लावलेले / Coated with styling gel"], ans: 1 },
+                { q: "ओल्या केसांवर गरम स्ट्रेटनिंग आयर्न वापरल्यास काय होऊ शकते? / What happens if a hot straightening iron is used on wet hair?", options: ["केस अधिक मजबूत होतात / Hair becomes stronger", "रंग अधिक चमकदार होतो / Color gets brighter", "केस जळून गंभीर नुकसान (Heat damage) होऊ शकते / Hair can burn and suffer severe heat damage", "काहीही परिणाम होत नाही / Nothing happens"], ans: 2 },
+                { q: "डीप क्लिन्झिंगनंतर केस सुकवल्यावर ते कशाने सरळ केले जातात? / After deep cleansing and drying, what tool is used to straighten the hair?", options: ["कर्लिंग रॉड (Curling rod) / Curling rod", "पर्म रोलर्स (Perm rollers) / Perm rollers", "क्रिमपर (Crimper) / Crimper", "स्ट्रेटनिंग आयर्न (Straightening iron) / Straightening iron"], ans: 3 },
+                { q: "केसांचे छोटे आणि पातळ सेक्शन घेऊन आयर्निंग का केले जाते? / Why are thin, small sections taken during hair ironing?", options: ["प्रत्येक केसाला समान उष्णता मिळून अचूक सरळपणा येण्यासाठी / To ensure even heat distribution and uniform straightening", "वेळ वाया घालवण्यासाठी / To waste time", "कंगवा तुटू नये म्हणून / To keep comb from breaking", "कमी वीज वापरण्यासाठी / To use less electricity"], ans: 0 },
+                { q: "केसांना उष्णतेपासून वाचवण्यासाठी ब्लो-ड्राय किंवा आयर्निंगपूर्वी काय लावावे? / What should be applied before blow-drying or ironing to protect hair from heat?", options: ["खोबरेल तेल / Coconut oil", "हीट प्रोटेक्टर स्प्रे किंवा सीरम / Heat protectant spray or serum", "हेअर ब्लीच / Hair bleach", "न्यूट्रलायझर / Neutralizer"], ans: 1 },
+                { q: "टाळूवर जखम किंवा संसर्ग (Scalp infection) आढळल्यास काय करावे? / What should be done if cuts, abrasions, or infection are found on the scalp?", options: ["तात्काळ स्ट्रेटनिंग क्रीम लावावी / Apply straightening cream immediately", "जास्त उष्णतेने आयर्निंग करावे / Iron at maximum heat", "केमिकल ट्रीटमेंट पुढे ढकलावी किंवा टाळावी / Postpone or avoid chemical treatment", "दुर्लक्ष करून काम सुरू करावे / Ignore and proceed"], ans: 2 },
+                { q: "अतिशय खराब झालेल्या (Over-processed / Severely damaged) केसांवर स्ट्रेटनिंग करणे का टाळावे? / Why should straightening be avoided on severely damaged or over-processed hair?", options: ["क्रीमचा रंग बदलतो / Cream changes color", "मशीन बंद पडते / Machine stops working", "केस खूप वेगाने वाढतात / Hair grows too fast", "केस तुटण्याचा (Breakage) मोठा धोका असतो / High risk of hair breakage"], ans: 3 },
+                { q: "रि-बॉन्डिंग प्रक्रियेपूर्वी केसांची लवचिकता तपासण्यासाठी कोणती चाचणी करतात? / Which test is performed before re-bonding to check hair elasticity and strength?", options: ["इलास्टिसिटी किंवा स्ट्रँड टेस्ट / Elasticity or strand test", "पॅच टेस्ट / Patch test", "ब्लड टेस्ट / Blood test", "वॉटर टेस्ट / Water test"], ans: 0 }
+            ],
+                        "Set 5: Straightening & Smoothening Procedure (41-50)": [
+                { q: "स्ट्रेटनिंग किंवा स्मूदनिंग क्रीम लावताना टाळूपासून (Scalp) किती अंतर सोडावे? / How much gap from the scalp should be left while applying straightening or smoothening cream?", options: ["थेट टाळूवर घासून / Rubbed directly on the scalp", "अर्धा ते एक इंच अंतर सोडून / Leaving about 0.5 to 1 inch away from scalp", "फक्त केसांच्या टोकांना / Only at the very tips", "फक्त कपाळावर / Only on the forehead"], ans: 1 },
+                { q: "स्ट्रेटनिंग क्रीम केसांवर किती वेळ ठेवावी? / How long should straightening cream be left on the hair?", options: ["रात्रभर ठेवावी / Overnight", "फक्त १० सेकंद / Only 10 seconds", "उत्पादकाच्या सूचनेनुसार (Manufacturer instructions) आणि केसांच्या पोतानुसार / According to manufacturer instructions and hair texture", "तासन्तास तपासणी न करता / For hours without checking"], ans: 2 },
+                { q: "स्ट्रेटनिंग क्रीमने केसांचे बंध सैल झाले आहेत की नाही हे तपासण्याच्या चाचणीला काय म्हणतात? / What is the test used to check if straightening cream has sufficiently softened the bonds called?", options: ["पॅच टेस्ट / Patch test", "स्मोक टेस्ट / Smoke test", "कलर टेस्ट / Color test", "नॉट टेस्ट किंवा स्ट्रँड स्ट्रेच टेस्ट / Knot test or strand stretch test"], ans: 3 },
+                { q: "स्ट्रेटनिंग क्रीमचा योग्य वेळ पूर्ण झाल्यावर पुढची पायरी कोणती असते? / What is the next step once the straightening cream processing time is over?", options: ["केस स्वच्छ पाण्याने पूर्णपणे धुणे (Rinse off) / Rinse the cream thoroughly from the hair", "क्रीम तशीच ठेवून न्यूट्रलायझर लावणे / Apply neutralizer directly over the cream", "केस बांधून ठेवणे / Tie the hair tightly", "तेल लावून ठेवणे / Apply oil"], ans: 0 },
+                { q: "स्ट्रेटनिंग क्रीम धुऊन काढल्यानंतर केसांचे बंध पुन्हा जोडण्यासाठी कोणते उत्पादन लावले जाते? / Which product is applied after rinsing straightening cream to rebuild the hair bonds?", options: ["डीप क्लिन्झिंग शाम्पू / Deep cleansing shampoo", "न्यूट्रलायझर (Neutralizer) / Neutralizer", "हेअर ब्लीच / Hair bleach", "हेअर स्प्रे / Hair spray"], ans: 1 },
+                { q: "न्यूट्रलायझर (Neutralizer) लावण्याचे मुख्य कार्य कोणते आहे? / What is the main function of applying a neutralizer?", options: ["केसांचा रंग बदलणे / To change hair color", "केस कुरळे करणे / To curl straight hair", "केसांचे डायसल्फाइड बंध नवीन आकारात पुन्हा स्थिर करणे / To rebuild and lock disulfide bonds in the new shape", "टाळू स्वच्छ करणे / To clean the scalp"], ans: 2 },
+                { q: "न्यूट्रलायझर लावताना केस कसे ठेवले पाहिजेत? / How should the hair be kept while the neutralizer is processing?", options: ["अंबाडा घालून / Tied in a bun", "वेणी घालून / Braided tightly", "रोलर्स गुंडाळून / Wrapped on rollers", "पूर्णपणे सरळ आणि न वाकवता / Completely straight without bending or tucking behind ears"], ans: 3 },
+                { q: "न्यूट्रलायझर धुऊन काढल्यानंतर केसांचे नुकसान नियंत्रित करण्यासाठी काय लावावे? / What should be applied after rinsing the neutralizer to control damage?", options: ["हेअर मास्क आणि सीरम (Hair mask and serum) / Hair mask and serum", "पुन्हा स्ट्रेटनिंग क्रीम / Straightening cream again", "अमोनिया सोल्यूशन / Ammonia solution", "ब्लीच पावडर / Bleach powder"], ans: 0 },
+                { q: "रि-बॉन्डिंग आणि स्मूदनिंग यामधील मुख्य फरक कोणता आहे? / What is the main difference between hair re-bonding and smoothening?", options: ["स्मूदनिंग कायमची असते आणि रि-बॉन्डिंग १ दिवसाची असते / Smoothening is permanent and re-bonding lasts 1 day", "रि-बॉन्डिंग अतिशय सरळ (Pin-straight) लूक देते, तर स्मूदनिंग नैसर्गिक मऊ सरळपणा देते / Re-bonding gives pin-straight hair, while smoothening gives a softer, natural straight look", "रि-बॉन्डिंगमध्ये क्रीम वापरत नाहीत / No cream is used in re-bonding", "दोन्हीमध्ये काहीही फरक नाही / There is no difference"], ans: 1 },
+                { q: "ट्रीटमेंट पूर्ण झाल्यावर ग्राहकाकडून कशाची खात्री करून घ्यावी? / What should be confirmed with the client once the finish result is ready?", options: ["फक्त पुढच्या महिन्याचे पैसे / Only next month's payment", "सलूनच्या स्वच्छतेचे प्रमाणपत्र / Salon cleaning certificate", "अंतिम निकालाबद्दल ग्राहकाचे समाधान (Client satisfaction) / Check the client on satisfaction with the finish result", "कंगव्याची किंमत / Price of the comb"], ans: 2 }
+            ],
+            "Set 6: Hair Perming Basics & Process (51-60)": [
+                { q: "केसांना कायमस्वरूपी कुरळे (Curls/Waves) करण्याच्या रासायनिक प्रक्रियेला काय म्हणतात? / What is the chemical process of creating permanent curls or waves in hair called?", options: ["हेअर पर्मिंग (Hair Perming) / Hair perming", "हेअर रि-बॉन्डिंग (Re-bonding) / Hair re-bonding", "हेअर ब्लीचिंग (Bleaching) / Hair bleaching", "हेअर ट्रिमिंग (Trimming) / Hair trimming"], ans: 0 },
+                { q: "हेअर पर्मिंगमध्ये केसांना आकार देण्यासाठी कोणती साधने वापरली जातात? / Which tools are used to wrap and shape hair during perming?", options: ["फ्लॅट आयर्न / Flat iron", "पर्म रॉड्स किंवा रोलर्स (Perm rods/rollers) / Perm rods or rollers", "नेल फाइलर / Nail filer", "स्पॅटुला / Spatula"], ans: 1 },
+                { q: "पर्मिंग प्रक्रियेत पर्म लोशन (Perm Lotion) केसांवर काय कार्य करते? / What action does perm lotion perform on the hair?", options: ["केसांना सरळ करते / Straightens the hair", "केस काळे करते / Colors the hair black", "डायसल्फाइड बंध तोडून केसांना रॉडचा आकार घेण्यास मऊ बनवते / Breaks disulfide bonds so hair takes the shape of the rod", "केस सुकवते / Dries the hair"], ans: 2 },
+                { q: "पर्मिंगमध्ये केसांच्या टोकांचे संरक्षण करण्यासाठी कोणता कागद वापरतात? / Which paper is used to protect hair ends while wrapping them on perm rods?", options: ["वर्तमानपत्राचा कागद / Newspaper", "सँडपेपर / Sandpaper", "कार्बन पेपर / Carbon paper", "एंड पेपर्स (End papers) / End papers"], ans: 3 },
+                { q: "पर्मिंगचे कुरळेपण (Curl size) प्रामुख्याने कशावर अवलंबून असते? / What does the size of the curl in perming mainly depend on?", options: ["पर्म रॉडच्या आकारावर (Size of perm rod) / Size of the perm rod", "शाम्पूच्या रंगावर / Color of the shampoo", "टॉवेलच्या लांबीवर / Length of the towel", "खुर्चीच्या प्रकारावर / Type of chair"], ans: 0 },
+                { q: "लहान आकाराचा पर्म रॉड वापरल्यास कशा प्रकारचे कर्ल्स तयार होतात? / What type of curls are produced when using a small-sized perm rod?", options: ["खूप सैल लाटा (Loose waves) / Very loose waves", "घट्ट आणि बारीक कर्ल्स (Tight curls) / Tight, small curls", "पूर्ण सरळ केस / Pin-straight hair", "कर्ल्स होतच नाहीत / No curls at all"], ans: 1 },
+                { q: "पर्म लोशनचा वेळ पूर्ण झाल्यावर रॉड्स काढण्यापूर्वी काय करावे? / What should be done after perm lotion processing time before removing the rods?", options: ["थेट रॉड्स ओढून काढावेत / Pull rods out immediately", "स्ट्रेटनर लावावा / Apply flat iron", "रॉड्ससह केस धुऊन टिपून घ्यावेत आणि न्यूट्रलायझर लावावे / Rinse hair with rods in, blot excess water, and apply neutralizer", "तेल लावावे / Apply oil"], ans: 2 },
+                { q: "पर्मिंगमध्ये न्यूट्रलायझर वापरण्याचा उद्देश काय असतो? / What is the purpose of using a neutralizer in hair perming?", options: ["केसांचे कर्ल्स काढून टाकणे / To remove curls", "केस धुणे / To shampoo hair", "केस विंचरणे / To detangle hair", "तुटलेले डायसल्फाइड बंध नवीन कुरळ्या आकारात कायम करणे / To reform broken disulfide bonds into the new curled shape"], ans: 3 },
+                { q: "पर्मिंग केल्यानंतर किमान किती तास केस धुऊ नयेत असा सल्ला दिला जातो? / For how many hours is a client advised not to wash hair after perming?", options: ["२४ ते ४८ तास / 24 to 48 hours", "फक्त १० मिनिटे / Only 10 minutes", "१ महिना / 1 month", "लगेच सलूनमध्ये धुवावे / Immediately at salon"], ans: 0 },
+                { q: "कोणत्या प्रकारच्या केसांवर पर्मिंग करणे टाळावे? / On which type of hair should perming be avoided?", options: ["निरोगी नैसर्गिक केसांवर / Healthy virgin hair", "अतिशय कोरड्या, तुटणाऱ्या किंवा नुकत्याच ब्लीच केलेल्या केसांवर / Severely dry, brittle, or freshly bleached hair", "मध्यम लांबीच्या केसांवर / Medium-length hair", "जाड निरोगी केसांवर / Thick healthy hair"], ans: 1 }
+            ],
+            "Set 7: Tools, Safety & Hygiene in Chemical Work (61-70)": [
+                { q: "हेअर कलर किंवा स्ट्रेटनिंग क्रीम मिसळण्यासाठी कोणत्या प्रकारची वाटी (Bowl) वापरावी? / Which type of bowl should be used for mixing hair color or chemical creams?", options: ["लोखंडाची वाटी / Iron bowl", "तांब्याची वाटी / Copper bowl", "नॉन-मेटॅलिक (प्लास्टिक किंवा काचेची) वाटी / Non-metallic (plastic or glass) bowl", "ॲल्युमिनियमची वाटी / Aluminum bowl"], ans: 2 },
+                { q: "केमिकल मिश्रणासाठी धातूची (Metal) भांडी का वापरू नयेत? / Why must metallic bowls or tools not be used with hair chemicals?", options: ["धातूची भांडी जड असतात / Metal bowls are heavy", "धातूची भांडी महाग असतात / Metal bowls are expensive", "त्यात रंग दिसत नाही / Color is not visible", "रसायनांची धातूशी अभिक्रिया होऊन केस खराब होऊ शकतात / Chemicals can react with metal and damage the hair"], ans: 3 },
+                { q: "केमिकल ट्रीटमेंट करताना ब्युटिशियनने स्वतःच्या हातांच्या संरक्षणासाठी काय घालावे? / What must a beautician wear to protect their hands during chemical treatments?", options: ["डिस्पोजेबल ग्लोव्हज (हातमोजे) / Disposable gloves", "सोन्याच्या अंगठ्या / Gold rings", "लोकरीचे मोजे / Woolen mittens", "काहीही घालू नये / Nothing"], ans: 0 },
+                { q: "स्ट्रेटनिंग आयर्न (Straightening Iron) वापरण्यापूर्वी काय तपासावे? / What should be checked before using an electric straightening iron?", options: ["फक्त त्याचे वजन / Only its weight", "त्याची वायर, प्लग आणि तापमान नियंत्रण सुस्थितीत आहे का ते / That its cord, plug, and temperature control are in safe working order", "फक्त बॉक्सचा रंग / Only the box color", "वायर ओली आहे का ते / If the cord is wet"], ans: 1 },
+                { q: "पाण्याच्या संपर्कात येणाऱ्या ठिकाणी विजेची उपकरणे वापरताना कोणती काळजी घ्यावी? / What precaution must be taken when using electrical tools near water?", options: ["ओल्या हातांनी प्लग लावावा / Plug in with wet hands", "उपकरण पाण्यात बुडवून स्वच्छ करावे / Submerge tool in water to clean", "कोरड्या हातांनी उपकरणे हाताळावीत आणि पाण्यापासून दूर ठेवावीत / Handle with dry hands and keep away from water", "कमी दर्जाची वायर वापरावी / Use damaged wires"], ans: 2 },
+                { q: "जर ग्राहकाच्या डोळ्यात चुकून हेअर कलर किंवा केमिकल गेले तर तात्काळ काय करावे? / What should be done immediately if hair color or chemical enters the client's eye?", options: ["डोळा चोळावा / Rub the eye hard", "डोळ्यात शाम्पू टाकावा / Put shampoo in the eye", "दुर्लक्ष करावे / Ignore it", "स्वच्छ थंड पाण्याने डोळा भरपूर धुवावा आणि गरज पडल्यास डॉक्टरांचा सल्ला घ्यावा / Rinse eye immediately with plenty of cool clean water and seek medical advice if needed"], ans: 3 },
+                { q: "वापरलेले कंगवे, ब्रश आणि क्लिप्स पुढच्या ग्राहकासाठी वापरण्यापूर्वी काय करावे? / What must be done to used combs, brushes, and clips before using them on the next client?", options: ["स्वच्छ धुऊन निर्जंतुक (Clean and sterilize) करावेत / Clean and sterilize them", "फक्त कपड्याने पुसून ठेवावेत / Only wipe with a cloth", "तसेच ट्रॉलीवर ठेवावेत / Leave them on the trolley as is", "तेल लावून ठेवावेत / Coat them with oil"], ans: 0 },
+                { q: "केमिकल उत्पादनांचे डबे वापरल्यानंतर कसे ठेवावेत? / How should chemical product containers be stored after use?", options: ["उघडे ठेवून उन्हात / Open in direct sunlight", "झाकण घट्ट बंद करून थंड व कोरड्या जागी / Tightly closed in a cool, dry place", "ग्राहकांच्या खुर्चीवर / On client chairs", "पाण्याच्या बादलीत / In a water bucket"], ans: 1 },
+                { q: "कोणतेही रासायनिक उत्पादन वापरण्यापूर्वी त्यावरील कोणती माहिती वाचणे अनिवार्य आहे? / What information on a chemical product must be read before use?", options: ["फक्त उत्पादनाची किंमत / Only the price", "फक्त कंपनीचे नाव / Only the company logo", "उत्पादकाच्या सूचना आणि एक्सपायरी डेट / Manufacturer instructions and expiry date", "वाचण्याची गरज नाही / No need to read"], ans: 2 },
+                { q: "सलूनमध्ये केमिकलचा उग्र वास कमी करण्यासाठी कशाची व्यवस्था असावी? / What facility should be present in a salon to reduce strong chemical fumes?", options: ["सर्व खिडक्या-दरवाजे बंद ठेवणे / Keeping all windows and doors sealed", "जास्त हीटर लावणे / Turning on extra heaters", "अंधार ठेवणे / Keeping the room dark", "योग्य वायुविजन (Proper Ventilation / Exhaust fan) / Proper ventilation"], ans: 3 }
+            ],
+            "Set 8: Post-Process Advice & Home Care (71-80)": [
+                { q: "ट्रीटमेंट पूर्ण झाल्यानंतर ग्राहकाला कोणता विशेष सल्ला देणे आवश्यक आहे? / What specific advice must be provided to the client after the process is complete?", options: ["प्रक्रियेनंतरची विशिष्ट काळजी (Specific after-process advice) / Specific after-process advice", "सलूनच्या हिशोबाची माहिती / Salon accounting details", "इतर ग्राहकांची माहिती / Information about other clients", "कोणताही सल्ला देऊ नये / No advice needed"], ans: 0 },
+                { q: "रि-बॉन्डिंग किंवा स्मूदनिंगनंतर ग्राहकाला किमान किती दिवस केस न धुण्याचा सल्ला दिला जातो? / For how many days is a client usually advised not to wash hair after re-bonding or smoothening?", options: ["१ महिना / 1 month", "२ ते ३ दिवस (४८ ते ७२ तास) / 2 to 3 days (48 to 72 hours)", "फक्त १ तास / Only 1 hour", "अर्धा तास / Half an hour"], ans: 1 },
+                { q: "रि-बॉन्डिंग किंवा स्मूदनिंगनंतर सुरुवातीचे काही दिवस केस कसे ठेवण्याचा सल्ला दिला जातो? / How should the client keep their hair for the first few days after re-bonding/smoothening?", options: ["घट्ट रबर बँडने बांधून / Tied tightly with a rubber band", "अंबाडा घालून / Tied in a bun", "मोकळे, सरळ आणि कानामागे न अडकवता / Loose, straight, and without tucking behind ears or tying", "केसांना क्लिप लावून / Pinned tightly with clips"], ans: 2 },
+                { q: "केमिकल ट्रीटमेंट (कलर, स्मूदनिंग, पर्मिंग) केलेल्या केसांसाठी कोणता शाम्पू वापरण्याचा सल्ला द्यावा? / Which type of shampoo should be recommended for chemically treated hair?", options: ["कपडे धुण्याचा साबण / Laundry detergent", "अतिशय कडक क्लिन्झिंग शाम्पू रोज / Harsh clarifying shampoo daily", "बेकिंग सोडा / Baking soda", "सल्फेट-फ्री (Sulfate-free) आणि सौम्य शाम्पू / Sulfate-free and mild shampoo"], ans: 3 },
+                { q: "केमिकल ट्रीटमेंटनंतर केसांचा ओलावा आणि मऊपणा टिकवून ठेवण्यासाठी घरच्या घरी काय वापरावे? / What should be used at home after chemical treatment to maintain moisture and softness?", options: ["कंडिशनर, हेअर मास्क आणि सीरम / Conditioner, hair mask, and serum", "फक्त गरम पाणी / Only hot water", "लिंबाचा रस रोज / Raw lemon juice daily", "हेअर ब्लीच / Hair bleach"], ans: 0 },
+                { q: "कलर केलेल्या केसांचा रंग लवकर फिका पडू नये म्हणून कोणते पाणी वापरणे टाळावे? / Which type of water should be avoided on colored hair to prevent quick fading?", options: ["थंड पाणी / Cool water", "अतिशय गरम पाणी (Hot water) / Very hot water", "कोमट पाणी / Lukewarm water", "स्वच्छ पाणी / Clean water"], ans: 1 },
+                { q: "केमिकल ट्रीटमेंटनंतर लगेचच कोणती दुसरी प्रक्रिया करणे टाळावे? / What should be avoided immediately after a chemical hair treatment?", options: ["केस विंचरणे / Gentle combing", "सीरम लावणे / Applying serum", "पुन्हा दुसरी केमिकल ट्रीटमेंट किंवा जास्त उष्णतेचे स्टायलिंग / Another chemical service or excessive heat styling", "सिल्क उशीवर झोपणे / Sleeping on a silk pillowcase"], ans: 2 },
+                { q: "पोहण्याच्या तलावातील (Swimming pool) क्लोरीनयुक्त पाण्यापासून ट्रीटेड केसांचे संरक्षण कसे करावे? / How should treated hair be protected from chlorinated swimming pool water?", options: ["केस मोकळे सोडून तासन्तास पोहणे / Swim with loose unprotected hair", "नंतर केस न धुणे / Do not rinse hair afterward", "ब्लिच लावून पोहणे / Apply bleach before swimming", "स्विमिंग कॅप घालून आणि आधी लिव्ह-इन कंडिशनर लावून / Wear a swimming cap and apply leave-in conditioner beforehand"], ans: 3 },
+                { q: "केसांना नियमित डीप कंडिशनिंग हेअर मास्क किती वेळा लावण्याचा सल्ला दिला जातो? / How often is a deep conditioning hair mask generally recommended at home?", options: ["आठवड्यातून एकदा किंवा दोनदा / Once or twice a week", "वर्षातून एकदा / Once a year", "कधीच नाही / Never", "दिवसातून पाच वेळा / Five times a day"], ans: 0 },
+                { q: "ग्राहकाला लेखी स्वरूपात आफ्टर-केअर कार्ड देण्याचा फायदा काय होतो? / What is the benefit of giving the client a written after-care instruction card?", options: ["कागद वाया जातो / Paper is wasted", "ग्राहक घरी योग्य काळजी घेऊ शकतो आणि ट्रीटमेंटचा परिणाम दीर्घकाळ टिकतो / Client follows proper home care and treatment results last longer", "ग्राहक पुन्हा सलूनमध्ये येत नाही / Client never returns", "ट्रीटमेंट खराब होते / Treatment fails"], ans: 1 }
+            ],
+                        "Set 9: Troubleshooting & Precautions (81-90)": [
+                { q: "जर स्ट्रेटनिंग क्रीम केसांवर गरजेपेक्षा जास्त वेळ राहिली (Over-processing) तर काय होऊ शकते? / What happens if straightening cream is left on the hair for too long (over-processing)?", options: ["केस अधिक जाड होतात / Hair becomes thicker", "केस नैसर्गिकरीत्या कुरळे होतात / Hair becomes naturally curly", "केस कमकुवत होऊन तुटू किंवा जळू शकतात / Hair becomes weak, gummy, and may break or burn", "काहीही होत नाही / Nothing happens"], ans: 2 },
+                { q: "जर स्ट्रेटनिंग क्रीम केसांवर कमी वेळ राहिली (Under-processing) तर काय परिणाम दिसतो? / What is the result if straightening cream is rinsed off too early (under-processing)?", options: ["केस गळून पडतात / All hair falls out", "केसांचा रंग निळा होतो / Hair turns blue", "टाळूला थंडी वाजते / Scalp feels cold", "केस नीट सरळ होत नाहीत आणि पुन्हा वेव्ही राहतात / Hair does not straighten properly and remains wavy"], ans: 3 },
+                { q: "आयर्निंग करताना तापमान (Temperature) कशाच्या आधारावर सेट करावे? / On what basis should the temperature of the straightening iron be set?", options: ["केसांचा पोत आणि स्थिती (पातळ, जाड किंवा रंगवलेले केस) / Hair texture and condition (fine, coarse, or colored)", "फक्त खोलीच्या तापमानानुसार / Only room temperature", "नेहमी जास्तीत जास्त तापमानावर / Always maximum temperature", "सर्वात कमी तापमानावर / Always minimum temperature"], ans: 0 },
+                { q: "बारीक किंवा रंगवलेल्या (Fine/Colored) केसांसाठी आयर्नचे तापमान कसे असावे? / How should the iron temperature be set for fine or color-treated hair?", options: ["अतिशय उच्च तापमान / Extremely high temperature", "कमी ते मध्यम तापमान / Low to medium temperature", "आयर्न बंद ठेवून / With iron switched off", "तापमानाचा काही संबंध नाही / Temperature does not matter"], ans: 1 },
+                { q: "जाड आणि खूप कुरळ्या (Coarse/Virgin) केसांसाठी आयर्नचे तापमान कसे असावे? / How should the iron temperature be set for thick, coarse virgin hair?", options: ["अतिशय थंड / Ice cold", "फक्त वारा देणे / Cold air only", "तुलनेने जास्त (नियंत्रित) तापमान / Higher controlled temperature", "काहीही फरक पडत नाही / Makes no difference"], ans: 2 },
+                { q: "न्यूट्रलायझर लावण्यापूर्वी केसांमधून स्ट्रेटनिंग क्रीम नीट धुऊन न काढल्यास काय होऊ शकते? / What happens if straightening cream is not thoroughly rinsed before applying neutralizer?", options: ["केस अधिक चमकदार होतात / Hair becomes shinier", "वेळ वाचतो / Saves time safely", "रंग पक्का होतो / Color locks in", "रासायनिक अभिक्रिया होऊन केस खराब किंवा गरम होऊ शकतात / Chemical reaction can overheat and damage the hair"], ans: 3 },
+                { q: "पॅच टेस्ट केल्यानंतर किती वेळ त्वचेचे निरीक्षण करावे? / For how long should the skin be observed after applying a patch test?", options: ["२४ ते ४८ तास / 24 to 48 hours", "फक्त ५ सेकंद / Only 5 seconds", "१ मिनिट / 1 minute", "१० दिवस / 10 days"], ans: 0 },
+                { q: "पॅच टेस्टच्या जागी लालसरपणा, खाज किंवा सूज आल्यास काय करावे? / What must be done if redness, itching, or swelling appears at the patch test site?", options: ["क्रीमचे प्रमाण वाढवावे / Increase cream quantity", "ती केमिकल ट्रीटमेंट अजिबात करू नये / Do not perform that chemical treatment", "दुर्लक्ष करून ट्रीटमेंट करावी / Ignore and proceed", "गरम पाण्याने केस धुवावेत / Wash with hot water"], ans: 1 },
+                { q: "मेटॅलिक हेअर डाय (Metallic hair dye) लावलेल्या केसांवर रासायनिक रि-बॉन्डिंग का करू नये? / Why should chemical re-bonding not be done over hair previously colored with metallic dyes?", options: ["रंग जास्त छान दिसतो / Color looks better", "क्रीम वाया जाते / Cream gets wasted", "तीव्र रासायनिक अभिक्रिया होऊन केस जळू किंवा वितळू शकतात / Severe chemical reaction can burn or melt the hair", "फक्त वेळ जास्त लागतो / Only takes more time"], ans: 2 },
+                { q: "केसांचे नुकसान कमी करण्यासाठी आणि चमक वाढवण्यासाठी ट्रीटमेंटच्या शेवटी कोणती दोन उत्पादने लावली जातात? / Which two products are applied at the end of the process to control damage and add shine?", options: ["ब्लीच आणि डेव्हलपर / Bleach and developer", "अमोनिया आणि सल्फर / Ammonia and sulfur", "शाम्पू आणि साबण / Shampoo and soap", "हेअर मास्क आणि सीरम / Hair mask and serum"], ans: 3 }
+            ],
+            "Set 10: Complete Chapter 11 Revision (91-100)": [
+                { q: "हेअर कलरिंग प्रक्रियेचा योग्य क्रम कोणता आहे? / What is the correct sequence of the hair coloring process?", options: ["कन्सल्टेशन → सेक्शनिंग → कलर लावणे → वेळ तपासणे → धुणे व कंडिशनर / Consultation → Sectioning → Application → Timing → Rinse & Conditioner", "कलर लावणे → धुणे → कन्सल्टेशन → सेक्शनिंग / Application → Rinse → Consultation → Sectioning", "कंडिशनर → कलर लावणे → कन्सल्टेशन / Conditioner → Application → Consultation", "धुणे → स्ट्रेटनिंग → कन्सल्टेशन / Rinse → Straightening → Consultation"], ans: 0 },
+                { q: "स्ट्रेटनिंग/स्मूदनिंग प्रक्रियेचा योग्य क्रम कोणता आहे? / What is the correct sequence of the straightening/smoothening process?", options: ["न्यूट्रलायझर → क्रीम → डीप क्लिन्झिंग / Neutralizer → Cream → Deep cleansing", "डीप क्लिन्झिंग → सुकवून आयर्निंग → क्रीम लावणे → धुणे → न्यूट्रलायझर → मास्क व सीरम / Deep cleansing → Dry & Iron → Apply cream → Rinse → Neutralizer → Mask & Serum", "मास्क → आयर्निंग → शाम्पू / Mask → Ironing → Shampoo", "क्रीम → कन्सल्टेशन → डीप क्लिन्झिंग / Cream → Consultation → Deep cleansing"], ans: 1 },
+                { q: "कोणत्या NOS कोड्स अंतर्गत हेअर कलरिंग, पर्मिंग, स्ट्रेटनिंग आणि रि-बॉन्डिंग येतात? / Under which NOS codes do hair coloring, perming, straightening, and re-bonding fall in the syllabus?", options: ["BWS/N0101, BWS/N0102 / BWS/N0101, BWS/N0102", "CSC/N0401, CSC/N0402 / CSC/N0401, CSC/N0402", "BWS/N0209, BWS/N0210, BWS/N0211 / BWS/N0209, BWS/N0210, BWS/N0211", "ELE/N0301, ELE/N0302 / ELE/N0301, ELE/N0302"], ans: 2 },
+                { q: "रासायनिक प्रक्रियेमध्ये केसांचा आकार कायमस्वरूपी बदलण्यासाठी कोणता बंध बदलला जातो? / Which bond is permanently altered to change hair shape in chemical services?", options: ["हायड्रोजन बंध (Hydrogen bond) / Hydrogen bond", "सॉल्ट बंध (Salt bond) / Salt bond", "वॉटर बंध (Water bond) / Water bond", "डायसल्फाइड बंध (Disulfide bond) / Disulfide bond"], ans: 3 },
+                { q: "केसांचे परीक्षण करताना केसांची सच्छिद्रता (Porosity) तपासणे का महत्त्वाचे आहे? / Why is checking hair porosity important during hair analysis?", options: ["केस रसायन आणि ओलावा किती वेगाने शोषून घेतात हे समजण्यासाठी / To understand how quickly hair absorbs chemicals and moisture", "केसांची लांबी मोजण्यासाठी / To measure hair length", "केसांची संख्या मोजण्यासाठी / To count hair strands", "टाळूचा रंग पाहण्यासाठी / To check scalp color"], ans: 0 },
+                { q: "अतिशय सच्छिद्र (High Porosity) केसांवर केमिकलचा परिणाम कसा होतो? / How do chemicals act on high-porosity hair?", options: ["अजिबात शोषले जात नाहीत / Not absorbed at all", "खूप वेगाने शोषले जातात, त्यामुळे कमी वेळ लागतो / Absorbed very quickly, requiring shorter processing time", "तासन्तास वेळ लागतो / Takes hours to process", "रंग लागतच नाही / Color never develops"], ans: 1 },
+                { q: "न्यूट्रलायझर लावल्यानंतर तो धुण्यापूर्वी किती वेळ केसांवर ठेवला जातो? / Generally, how long is a neutralizer left on the hair before rinsing?", options: ["२ तास / 2 hours", "फक्त ५ सेकंद / Only 5 seconds", "उत्पादकाच्या सूचनेनुसार (साधारण १० ते १५ मिनिटे) / According to manufacturer instructions (usually 10–15 minutes)", "रात्रभर / Overnight"], ans: 2 },
+                { q: "केसांवर हेअर मास्क लावण्याचा मुख्य हेतू काय असतो? / What is the main purpose of applying a hair mask at the end of chemical services?", options: ["केसांचे बंध पुन्हा तोडणे / To break hair bonds again", "केस कोरडे करणे / To dry out hair", "रंग काढून टाकणे / To remove hair color", "केसांना खोलवर पोषण आणि ओलावा देऊन नुकसान नियंत्रित करणे / To deeply nourish, moisturize, and control damage"], ans: 3 },
+                { q: "हेअर सीरम केसांवर कधी आणि कसे लावावे? / When and how should hair serum be applied?", options: ["ओलसर किंवा कोरड्या केसांच्या मध्यभागापासून टोकांपर्यंत थोड्या प्रमाणात / In small amount on damp or dry hair from mid-lengths to ends", "थेट टाळूवर भरपूर प्रमाणात / Heavily on the scalp", "शाम्पू करण्यापूर्वी / Before shampooing", "स्ट्रेटनिंग क्रीममध्ये मिसळून / Mixed into straightening cream"], ans: 0 },
+                { q: "कोणत्याही ट्रीटमेंटपूर्वी आणि नंतर सर्व साधने निर्जंतुक (Sterilize) का करावीत? / Why must all tools and equipment be cleaned and sterilized before use?", options: ["साधने चमकवण्यासाठी / Only to make tools shiny", "साधनांचे वजन वाढवण्यासाठी / To increase tool weight", "फक्त तपासणी अधिकाऱ्याला दाखवण्यासाठी / Only to show inspectors", "संसर्ग (Infection) रोखण्यासाठी आणि स्वच्छता व सुरक्षितता राखण्यासाठी / To prevent infection and maintain hygiene and safety"], ans: 3 }
+            ]
+        };
+                let currentSetName = "";
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let timeLeft = 300;
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+            if (screenId !== "quiz-screen" && timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function renderSetButtons() {
+            const setList = document.getElementById("set-list");
+            setList.innerHTML = "";
+            Object.keys(cosCh11Sets).forEach((setName) => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startSet(setName);
+                setList.appendChild(btn);
+            });
+        }
+
+        function startSet(setName) {
+            currentSetName = setName;
+            currentQuestions = cosCh11Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            updateTimerDisplay();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+            renderQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
+        }
+
+        function renderQuestion() {
+            const item = currentQuestions[currentIndex];
+            document.getElementById("q-counter").textContent = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").textContent = item.q;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                optionsContainer.appendChild(btn);
+            });
+
+            const nextBtn = document.querySelector(".next-btn");
+            nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "Submit Test ✔" : "Save & Next ➔";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const reviewContainer = document.getElementById("review-container");
+            reviewContainer.innerHTML = "";
+
+            currentQuestions.forEach((item, idx) => {
+                const chosen = userAnswers[idx];
+                const isCorrect = chosen === item.ans;
+                if (isCorrect) score++;
+
+                const card = document.createElement("div");
+                card.className = "review-card" + (isCorrect ? " pass" : "");
+                const chosenText = chosen !== null ? item.options[chosen] : "Not Answered";
+                card.innerHTML = `
+                    <div><strong>Q${idx + 1}:</strong> ${item.q}</div>
+                    <div class="${isCorrect ? "ans-correct" : "ans-wrong"}">Your Answer: ${chosenText}</div>
+                    ${!isCorrect ? `<div class="ans-correct">Correct Answer: ${item.options[item.ans]}</div>` : ""}
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            document.getElementById("score-text").textContent = `${currentSetName} — Score: ${score} / ${currentQuestions.length}`;
+            showScreen("result-screen");
+        }
+
+        renderSetButtons();
+    </script>
+</body>
+</html>

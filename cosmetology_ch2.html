@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 2 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 2</h1>
+        <p>Prepare &amp; Maintain Work Area and Health &amp; Safety at Workplace</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh2Sets = {
+            "Set 1: Salon Cleaning & Work Area Preparation (1-10)": [
+                { q: "सलूनची स्वच्छता करण्यासाठी कोणती साधने आणि साहित्य निवडणे आवश्यक आहे? / Which materials and equipment should be selected for salon cleaning?", options: ["योग्य ब्रश, मॉप, व्हॅक्यूम क्लिनर आणि मान्यताप्राप्त जंतुनाशक द्रावण / Suitable brushes, mops, vacuum cleaner, and approved disinfectants", "फक्त साधा कोरडा कागद / Only plain dry paper", "तेलकट कापड / Oily rags", "कोणतेही रसायन न तपासता / Any random chemical without checking"], ans: 0 },
+                { q: "काम सुरू करण्यापूर्वी ट्रॉली (Trolley) कशी तयार करावी? / How should the salon trolley be set up before starting a treatment?", options: ["स्वच्छ करून आवश्यकतेनुसार सर्व साहित्य व साधने व्यवस्थित मांडून ठेवावीत / Clean and arrange all required materials and tools neatly as per requirement", "ट्रॉलीवर जुने वापरलेले कापूस आणि कचरा ठेवावा / Leave used cotton and trash on the trolley", "सर्व बाटल्यांची झाकणे उघडी ठेवावीत / Keep all bottle caps open", "ट्रॉली अस्ताव्यस्त ठेवावी / Leave the trolley cluttered"], ans: 0 },
+                { q: "निर्जंतुक केलेली साधने (Sterilized Tools) ट्रॉलीवर कुठे ठेवावीत? / Where should sterilized and disinfected tools be placed on the trolley?", options: ["जंतुनाशक द्रावणाने स्वच्छ केलेल्या निर्जंतुक ट्रेमध्ये (Disinfected Tray) / In a disinfected tray as per standard operating process", "थेट जमिनीवर / Directly on the floor", "अस्वच्छ टॉवेलवर / On a dirty towel", "कचराकुंडीच्या कडेला / On the edge of the dustbin"], ans: 0 },
+                { q: "प्रत्येक ग्राहकानंतर कार्यक्षेत्र (Work Area) स्वच्छ करणे का गरजेचे आहे? / Why is it essential to clean and sanitize the work area after every client?", options: ["जंतूंचा प्रसार (Cross-infection) रोखण्यासाठी आणि स्वच्छ वातावरण राखण्यासाठी / To prevent cross-infection and maintain a hygienic environment", "फक्त वेळ घालवण्यासाठी / Only to pass time", "वीज बिल वाढवण्यासाठी / To increase electricity bill", "फर्निचरचा रंग काढण्यासाठी / To fade furniture color"], ans: 0 },
+                { q: "सलूनमधील फरशी दिवसातून किती वेळा आणि कशी स्वच्छ करावी? / How should salon floors be maintained during working hours?", options: ["केस झाडून नियमितपणे जंतुनाशक द्रावणाने पुसून कोरडी ठेवावी / Sweep cut hair regularly, mop with disinfectant, and keep dry", "आठवड्यातून फक्त एकदाच झाडावी / Sweep only once a week", "दिवसभर केस व पाणी तसेच राहू द्यावे / Leave hair and water on the floor all day", "फरशीवर तेल सांडून ठेवावे / Leave oil spilled on the floor"], ans: 0 },
+                { q: "ग्राहकासाठी वापरली जाणारी फेशियल बेड किंवा खुर्ची कशी तयार करावी? / How should a facial bed or styling chair be prepared for a new client?", options: ["पृष्ठभाग सॅनिटाईझ करून स्वच्छ डिस्पोजेबल शीट किंवा धुतलेला टॉवेल अंथरावा / Sanitize the surface and cover with a clean disposable sheet or fresh towel", "आधीच्या ग्राहकाची शीट तशीच ठेवावी / Keep the previous client's sheet", "ओल्या कपड्याने पुसून लगेच बसवावे / Seat client on a wet chair", "काहीही तपासू नये / Do not check anything"], ans: 0 },
+                { q: "सलूनमध्ये धूळ आणि केसांचे तुकडे जमा होऊ नयेत म्हणून कोणते उपकरण उपयुक्त ठरते? / Which equipment helps remove fine dust and cut hair quickly from salon floors?", options: ["व्हॅक्यूम क्लिनर किंवा मऊ ब्रिसल झाडू / Vacuum cleaner or soft-bristle broom", "हेअर कर्लर / Hair curler", "नेल फाईल / Nail file", "स्टीमर / Facial steamer"], ans: 0 },
+                { q: "ट्रॉलीवर उत्पादने ठेवताना लेबल कोणत्या बाजूला असावे? / How should product bottles be placed on the trolley for safe and easy identification?", options: ["उत्पादनाचे नाव आणि लेबल स्पष्ट दिसेल अशा बाजूने / With the product name and label clearly facing forward", "लेबल मागे लपवून / With labels hidden backward", "लेबल फाडून / With labels torn off", "बाटल्या उलट्या ठेवून / Upside down"], ans: 0 },
+                { q: "सलूनमध्ये काम करताना हात पुसण्यासाठी काय वापरणे सर्वात सुरक्षित असते? / What is most hygienic for drying hands after washing in a salon?", options: ["डिस्पोजेबल पेपर टॉवेल किंवा स्वच्छ वैयक्तिक टॉवेल / Disposable paper towels or clean individual towels", "दिवसभर सर्वांनी वापरलेला एकच ओला रुमाल / One shared damp cloth used all day", "ग्राहकाचा गाऊन / The client's gown", "पडदा / Window curtains"], ans: 0 },
+                { q: "'Standard Operating Procedure' (SOP) नुसार कार्यक्षेत्र तयार करण्याचा मुख्य फायदा काय आहे? / What is the main benefit of setting up the work area according to SOP?", options: ["काम वेगाने, सुरक्षितपणे आणि कोणत्याही गोंधळाशिवाय पूर्ण होते / Work is completed efficiently, safely, and without confusion", "साधने हरवतात / Tools get misplaced", "ग्राहक नाराज होतात / Clients get annoyed", "वेळ वाया जातो / Wastes time"], ans: 0 }
+            ],
+                        "Set 2: Sterilization & Disinfection Methods (11-20)": [
+                { q: "'Sterilization' (निर्जंतुकीकरण) आणि 'Disinfection' (जंतुनाशक प्रक्रिया) यातील मुख्य फरक कोणता? / What is the main difference between sterilization and disinfection?", options: ["स्टेरिलायझेशनमध्ये सर्व सूक्ष्मजीव व बीजाणू (Spores) नष्ट होतात; डिसइन्फेक्शनमध्ये बहुतेक रोगजंतू नष्ट होतात / Sterilization destroys all microorganisms including spores; disinfection kills most pathogens", "दोन्हीमध्ये काहीही फरक नाही / There is no difference", "डिसइन्फेक्शन फक्त त्वचेवर करतात / Disinfection is only for skin", "स्टेरिलायझेशन फक्त पाण्याने होते / Sterilization uses only plain water"], ans: 0 },
+                { q: "ऑटोक्लेव्ह (Autoclave) उपकरण कोणत्या तत्त्वावर कार्य करते? / On what principle does an Autoclave sterilizer operate?", options: ["उच्च दाबाखालील वाफ (Steam under pressure) / Moist heat (steam under pressure)", "अतिशीत हवा / Freezing air", "फक्त थंड पाणी / Only cold water", "चुंबकीय लहरी / Magnetic waves"], ans: 0 },
+                { q: "ऑटोक्लेव्हमध्ये निर्जंतुकीकरणासाठी सामान्य तापमान आणि दाब किती असतो? / What is the standard temperature and pressure typically used in an Autoclave?", options: ["121°C तापमान आणि 15 psi दाब (सुमारे 15-20 मिनिटे) / 121°C at 15 psi pressure (for about 15–20 minutes)", "10°C तापमान / 10°C temperature", "0°C तापमान / 0°C temperature", "500°C तापमान / 500°C temperature"], ans: 0 },
+                { q: "UV (अल्ट्राव्हायोलेट) स्टेरिलायझर कॅबिनेटचा मुख्य उपयोग काय आहे? / What is the primary use of a UV Sterilizer Cabinet in a salon?", options: ["स्वच्छ केलेल्या साधनांना निर्जंतुक स्थितीत सुरक्षित साठवून ठेवणे / Maintaining cleanliness and storing already sanitized tools germ-free", "ओले टॉवेल सुकवणे / Drying wet towels", "वॅक्स गरम करणे / Heating wax", "पाणी थंड करणे / Cooling water"], ans: 0 },
+                { q: "ग्लास बीड स्टेरिलायझरमध्ये (Glass Bead Sterilizer) उष्णता टिकवण्यासाठी काय वापरतात? / What is filled inside a Glass Bead Sterilizer to transfer dry heat to small metal tools?", options: ["लहान काचेचे मणी (Glass Beads) / Tiny glass beads", "वाळू / Sand", "साखर / Sugar", "साबणाचे पाणी / Soapy water"], ans: 0 },
+                { q: "जंतुनाशक द्रावणात (Disinfectant Solution) साधने बुडवण्यापूर्वी काय करणे आवश्यक आहे? / What must be done to tools before immersing them in a liquid disinfectant solution?", options: ["केस, क्रीम आणि धूळ काढून साबण-पाण्याने धुवून स्वच्छ करावे / Remove hair, cream, and debris and wash thoroughly with soap and water", "थेट घाणेरडी साधने द्रावणात टाकावीत / Put dirty tools directly into the solution", "साधनांना तेल लावावे / Apply oil to the tools", "काहीही करण्याची गरज नाही / Nothing is needed"], ans: 0 },
+                { q: "जंतुनाशक द्रावण (Chemical Disinfectant) तयार करताना कोणती काळजी घ्यावी? / What precaution must be taken when preparing a chemical disinfectant solution?", options: ["उत्पादकाच्या निर्देशानुसार पाण्याचे आणि रसायनाचे अचूक प्रमाण (Dilution ratio) घ्यावे / Follow manufacturer's exact dilution ratio of water and chemical", "अंदाजाने कितीही रसायन ओतावे / Pour random amounts by guessing", "गरम उकळत्या पाण्यात ब्लीच मिसळावे / Mix bleach with boiling water", "उघड्या हातांनी रसायन ढवळावे / Stir chemical with bare hands"], ans: 0 },
+                { q: "स्प्रे बाटलीत भरलेल्या जंतुनाशक द्रावणावर काय लिहिलेले असावे? / What must be written on any spray bottle containing a disinfectant solution?", options: ["रसायनाचे नाव, सौम्यीकरण तारीख आणि धोक्याची सूचना (Proper Label) / Chemical name, date prepared, and hazard warning label", "काहीही लिहू नये / Leave it completely blank", "'पिण्याचे पाणी' असे लिहावे / Label it 'Drinking Water'", "ग्राहकाचे नाव / Client's name"], ans: 0 },
+                { q: "प्लास्टिकचे कंगवे आणि ब्रश निर्जंतुक करण्यासाठी कोणती पद्धत सर्वात योग्य आहे? / Which method is most suitable for disinfecting plastic combs and brushes?", options: ["स्वच्छ धुवून मान्यताप्राप्त जंतुनाशक द्रावणात (उदा. Barbicide/Quats) ठराविक वेळ बुडवून ठेवणे / Washing and immersing in an approved liquid disinfectant for the recommended contact time", "उकळत्या तेलात टाकणे / Boiling in oil", "आगीवर धरणे / Holding over open flame", "फक्त कोरड्या कपड्याने पुसणे / Wiping with a dry cloth only"], ans: 0 },
+                { q: "'Contact Time' (संपर्क वेळ) म्हणजे जंतुनाशक प्रक्रियेत काय? / What does 'Contact Time' mean when using a disinfectant?", options: ["जंतू नष्ट होण्यासाठी साधने किंवा पृष्ठभाग जंतुनाशकाच्या संपर्कात ओले राहण्याचा आवश्यक वेळ / The specific time a surface or tool must remain wet with disinfectant to kill pathogens", "ग्राहकाशी बोलण्याचा वेळ / Time spent talking to a client", "सलून उघडण्याची वेळ / Salon opening time", "फोनवर बोलण्याचा वेळ / Time spent on phone calls"], ans: 0 }
+            ],
+            "Set 3: Safe Waste Disposal (21-30)": [
+                { q: "सलूनमधील कचऱ्याची सुरक्षित विल्हेवाट लावणे का महत्त्वाचे आहे? / Why is safe disposal of salon waste critical?", options: ["संसर्ग, दुर्गंधी आणि पर्यावरणीय प्रदूषण टाळण्यासाठी / To prevent infections, bad odor, and environmental contamination", "फक्त जागा भरण्यासाठी / Only to fill space", "कचरा साठवून ठेवण्यासाठी / To store waste for months", "काहीही महत्त्व नाही / No importance"], ans: 0 },
+                { q: "सलूनमधील कचराकुंडी (Dustbin) कशी असावी? / What type of dustbin is recommended for a beauty salon?", options: ["आतून प्लास्टिक पिशवी लावलेली आणि पायाने उघडणारे झाकण (Pedal-operated lid) असलेली / Lined with a disposable bag and fitted with a foot-pedal operated lid", "उघडी आणि झाकण नसलेली / Open without any lid", "गळकी बास्केट / Leaking wire basket", "कागदी बॉक्स / Open cardboard box"], ans: 0 },
+                { q: "वापरलेले रेझर ब्लेड, सुया किंवा तुटलेली काच कशात टाकावी? / Where should used razor blades, lancets, or broken glass be disposed of?", options: ["कडक पंचर-प्रूफ 'शार्प्स कंटेनर' (Sharps Box) मध्ये / In a rigid, puncture-proof Sharps container", "साध्या प्लास्टिक पिशवीत / In a thin plastic bag", "उघड्या कचराकुंडीत / In an open dustbin", "वॉशबेसिनमध्ये / In the washbasin"], ans: 0 },
+                { q: "रसायने लावलेले कापूस, हातमोजे आणि रक्त लागलेल्या पट्ट्या कोणत्या श्रेणीत येतात? / Cotton swabs with blood or bodily fluids fall under which waste category?", options: ["जैव-वैद्यकीय / संसर्गजन्य कचरा (Bio-medical / Infectious waste) / Bio-medical / Infectious waste", "सुका कागद कचरा / Dry paper waste", "पुनर्वापर करण्यायोग्य धातू / Recyclable metal", "स्वयंपाकघरातील कचरा / Kitchen compost"], ans: 0 },
+                { q: "उरलेली रासायनिक उत्पादने (उदा. हेअर कलर किंवा ब्लीच पेस्ट) थेट नाल्यात किंवा बेसिनमध्ये का ओतू नयेत? / Why should leftover chemical mixtures not be poured carelessly without following guidelines?", options: ["पाईप खराब होऊ शकतात आणि जलप्रदूषण होऊ शकते / They can damage plumbing and cause water/environmental pollution", "पाणी रंगीत होते म्हणून / Only because water changes color", "बेसिन चमकते म्हणून / Because the sink shines", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "सलूनमधील कचराकुंडी दिवसातून कधी रिकामी करावी? / How often should salon waste bins be emptied?", options: ["किमान दिवसातून एकदा (किंवा भरल्यावर लगेच) / At least once a day (or immediately when three-quarters full)", "महिन्यातून एकदा / Once a month", "वर्षातून एकदा / Once a year", "कधीच नाही / Never"], ans: 0 },
+                { q: "कचऱ्याची पिशवी हाताळताना कोणती वैयक्तिक सुरक्षा साधने वापरावीत? / Which protective gear should be worn when handling and disposing of salon waste?", options: ["डिस्पोजेबल ग्लोव्हज (हातमोजे) / Disposable gloves", "उघडे हात / Bare hands", "दागिने / Heavy jewelry", "काहीही नाही / Nothing"], ans: 0 },
+                { q: "रिकाम्या झालेल्या एरोसोल स्प्रे कॅन (उदा. हेअर स्प्रे कॅन) ची विल्हेवाट कशी लावावी? / How should empty pressurized aerosol spray cans (like hair spray) be disposed of?", options: ["कधीही जाळू नये किंवा पंक्चर करू नये; स्थानिक कचरा नियमांनुसार विल्हेवाट लावावी / Never burn or puncture; dispose of according to local hazardous/recyclable waste rules", "आगीत टाकून जाळावे / Throw into a fire", "हातोडीने फोडावे / Smash with a hammer", "उष्ण हीटरवर ठेवावे / Place on a hot heater"], ans: 0 },
+                { q: "कापलेले केस (Cut Hair) फरशीवरून गोळा केल्यानंतर कुठे टाकावेत? / Where should swept cut hair be disposed of?", options: ["झाकण असलेल्या कचराकुंडीतील पिशवीत / In a lined, covered waste bin", "खिडकीतून बाहेर रस्त्यावर / Out the window onto the street", "बेसिनच्या पाईपमध्ये / Down the washbasin drain", "ग्राहकाच्या बॅगमध्ये / In the client's bag"], ans: 0 },
+                { q: "कचरा व्यवस्थापन नियमांचे पालन केल्याने सलूनला कोणता फायदा होतो? / What is a direct benefit of proper waste management in a salon?", options: ["स्वच्छ, आरोग्यदायी आणि दुर्गंधीमुक्त वातावरण राहते / Maintains a clean, hygienic, and odor-free salon environment", "कीटक आणि उंदीर वाढतात / Attracts pests and rodents", "संसर्ग वाढतो / Increases infections", "ग्राहक कमी होतात / Reduces clients"], ans: 0 }
+            ],
+                        "Set 4: Mixing & Using Chemicals Safely (31-40)": [
+                { q: "रसायने मिसळताना आणि वापरताना कोणाच्या सूचनांचे काटेकोर पालन करावे? / Whose instructions must be strictly followed when mixing and applying salon chemicals?", options: ["उत्पादकाच्या सूचनांचे (Manufacturer's Instructions) / Manufacturer's instructions", "अनोळखी व्यक्तीच्या / A stranger's guess", "स्वतःच्या अंदाजाने / Personal guesswork", "कोणत्याही सूचना पाळू नयेत / Ignore all instructions"], ans: 0 },
+                { q: "रसायने मोजण्यासाठी आणि मिसळण्यासाठी कोणत्या प्रकारचे भांडे (Bowl) वापरावे? / What type of bowl should be used for mixing hair color or bleach?", options: ["नॉन-मेटॅलिक (प्लास्टिक किंवा काचेचे) बाऊल आणि ब्रश / Non-metallic (plastic or glass) bowl and brush", "लोखंडी किंवा तांब्याचे भांडे / Iron or copper bowl", "ॲल्युमिनियमचे भांडे / Aluminum bowl", "स्टीलचा डबा / Rusty steel tin"], ans: 0 },
+                { q: "धातूच्या भांड्यात (Metal Bowl) ब्लीच किंवा हेअर डाय का मिसळू नये? / Why should bleach or hair dye NEVER be mixed in a metal bowl?", options: ["रसायनाची धातूशी अभिक्रिया (Chemical Reaction) होऊन केसांचे व त्वचेचे नुकसान होऊ शकते / Chemicals react with metal, causing unpredictable results and damaging hair/skin", "भांडे खूप जड असते / The bowl is too heavy", "रंग जास्त टिकतो / Color lasts longer", "वेळ वाचतो / Saves time"], ans: 0 },
+                { q: "रसायनांची बाटली उघडताना चेहरा बाटलीच्या अगदी वर का धरू नये? / Why should you keep your face away when opening chemical bottles?", options: ["तीव्र वाफ किंवा उडणारे थेंब डोळे आणि नाकाला इजा करू शकतात / Strong fumes or splashes can irritate or injure eyes and respiratory tract", "बाटलीचे झाकण तुटते / Bottle cap breaks", "रसायनाचा रंग बदलतो / Chemical changes color", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "दोन वेगवेगळ्या कंपनीची किंवा प्रकारची रसायने एकत्र का मिसळू नयेत? / Why should two incompatible chemicals never be mixed together?", options: ["विषारी वायू किंवा अतिरिक्त उष्णता निर्माण होऊ शकते / It can produce toxic fumes or dangerous heat/reactions", "जास्त फायदा होतो / Gives better results", "सुगंध छान येतो / Smells pleasant", "पैसे वाचतात / Saves money"], ans: 0 },
+                { q: "रसायने हाताळताना हातांचे संरक्षण करण्यासाठी कोणते ग्लोव्हज (हातमोजे) सर्वात योग्य आहेत? / Which gloves are best for protecting hands from salon chemicals and allergies?", options: ["डिस्पोजेबल नायट्राईल (Nitrile) किंवा विनाईल (Vinyl) ग्लोव्हज / Disposable Nitrile or Vinyl gloves", "लोकरीचे हातमोजे / Woolen gloves", "फाटलेले ग्लोव्हज / Torn gloves", "हातमोजे न घालणे / No gloves"], ans: 0 },
+                { q: "रसायनांची साठवणूक (Storage) कशी करावी? / How should salon chemicals be stored safely?", options: ["थंड, कोरड्या आणि हवेशीर जागी, थेट सूर्यप्रकाशापासून दूर / In a cool, dry, ventilated place away from direct sunlight and heat", "उन्हात खिडकीजवळ / In direct sunlight near a window", "हीटरच्या बाजूला / Next to a heater", "पिण्याच्या पाण्याच्या बाटल्यांसोबत / Next to drinking water bottles"], ans: 0 },
+                { q: "उरलेले मिश्रित हेअर कलर किंवा ब्लीच पेस्ट नंतर वापरण्यासाठी साठवून ठेवता येते का? / Can leftover mixed hair dye or bleach paste be stored for future use?", options: ["नाही, रासायनिक अभिक्रिया सुरू झाल्यामुळे ते लगेच सुरक्षितपणे टाकून द्यावे / No, once mixed it loses effectiveness and can build pressure; discard safely", "होय, ६ महिने ठेवता येते / Yes, store for 6 months", "फ्रिजमध्ये ठेवून पुन्हा वापरावे / Store in fridge and reuse", "बाटली घट्ट बंद करून उन्हात ठेवावे / Seal tightly in sunlight"], ans: 0 },
+                { q: "रसायने वापरताना डोळ्यांचे संरक्षण करण्यासाठी काय वापरता येते? / What protects the eyes from accidental chemical splashes during mixing?", options: ["सेफ्टी गॉगल्स (Protective Eyewear) / Protective safety goggles", "काळा गॉगल / Dark sunglasses", "काहीही नाही / Nothing", "रुमाल / Blindfold"], ans: 0 },
+                { q: "रासायनिक उत्पादनाचा दर्जा खराब झाला आहे हे कशावरून ओळखावे? / How can you tell if a cosmetic or chemical product has spoiled?", options: ["रंग बदलणे, दुर्गंधी येणे, घट्ट होणे किंवा थर वेगळे होणे / Change in color, foul smell, clumping, or separation of layers", "बाटली नवीन दिसणे / Bottle looks brand new", "किंमत जास्त असणे / High price", "एक्सपायरी डेट पुढच्या वर्षाची असणे / Expiry date is next year"], ans: 0 }
+            ],
+            "Set 5: Equipment Maintenance & Electrical Safety (41-50)": [
+                { q: "सलूनमधील उपकरणे (उदा. हेअर ड्रायर, स्ट्रेटनर, स्टीमर) वापरण्यापूर्वी काय तपासावे? / What must be checked before using electrical salon equipment?", options: ["वायर/केबल कापलेली नाही ना, प्लग सुरक्षित आहे ना आणि उपकरण स्वच्छ आहे ना ते तपासावे / Check that cords are intact, plugs are safe, and the device is clean", "वायर पाण्यात भिजवून तपासावी / Dip wire in water first", "काहीही तपासू नये / Do not check anything", "तुटलेली वायर चिकटपट्टीने गुंडाळून वापरावी / Use frayed wires recklessly"], ans: 0 },
+                { q: "हेअर ड्रायरच्या मागील जाळीमध्ये (Air Filter/Vent) अडकलेली धूळ व केस नियमित का स्वच्छ करावेत? / Why must the rear air intake filter of a hair dryer be cleaned regularly?", options: ["मोटर जास्त गरम होणे (Overheating) आणि आग लागण्याचा धोका टाळण्यासाठी / To prevent motor overheating and fire hazards", "आवाज वाढवण्यासाठी / To make it louder", "हवा बंद करण्यासाठी / To block airflow", "वजन वाढवण्यासाठी / To make it heavier"], ans: 0 },
+                { q: "फेशियल स्टीमरमध्ये (Facial Steamer) कोणते पाणी वापरणे सर्वात योग्य असते? / Which type of water is best to use in a facial steamer to prevent mineral buildup?", options: ["डिस्टिल्ड वॉटर (Distilled Water) / Distilled water", "खारट पाणी / Salty water", "गढूळ पाणी / Muddy water", "साबणाचे पाणी / Soapy water"], ans: 0 },
+                { q: "फेशियल स्टीमर वापरल्यानंतर त्यातील गरम पाणी कधी रिकामे करावे? / When should the water jar of a facial steamer be emptied and cleaned?", options: ["उपकरण बंद करून पाणी पूर्णपणे थंड झाल्यावर / After turning off and letting the water cool down completely", "स्टीमर चालू असतानाच / While it is still plugged in and boiling", "कधीच रिकामे करू नये / Never empty it", "ग्राहकाच्या हातावर ओतावे / Pour onto client's hand"], ans: 0 },
+                { q: "वॅक्स हीटर (Wax Heater) स्वच्छ करताना कोणती काळजी घ्यावी? / What precaution should be taken when cleaning a wax heater?", options: ["प्लग काढून हीटर कोमट असताना योग्य वॅक्स क्लीनरने पुसावे; पाण्यात बुडवू नये / Unplug, clean while slightly warm with wax cleaner, and never immerse in water", "संपूर्ण हीटर पाण्याच्या बादलीत बुडवावा / Immerse the entire electric heater in water", "चालू स्विचवर लोखंडी सुरीने खरडावे / Scrape with a metal knife while plugged in", "कधीच स्वच्छ करू नये / Never clean it"], ans: 0 },
+                { q: "उपकरणांमध्ये बिघाड आढळल्यास (उदा. ठिणग्या उडणे किंवा जळका वास येणे) काय करावे? / What should you do if an appliance sparks, overheats, or smells like burning?", options: ["तात्काळ स्विच बंद करून प्लग काढावा आणि दुरुस्तीसाठी वेगळे ठेवावे / Immediately turn off, unplug, tag as faulty, and send for repair", "तसेच वापरत राहावे / Keep using it anyway", "त्यावर पाणी ओतावे / Pour water on it", "दुसऱ्या ग्राहकाला वापरायला द्यावे / Give it to another client"], ans: 0 },
+                { q: "हेअर क्लिपर आणि ट्रिमरच्या ब्लेडची देखभाल कशी करावी? / How should hair clipper and trimmer blades be maintained?", options: ["ब्रशने केस साफ करून निर्जंतुक करावे आणि ब्लेड ऑईलचे थेंब टाकावेत / Brush off hair, disinfect, and apply clipper lubricating oil", "पाण्यात भिजवून ठेवावे / Soak in water overnight", "मातीत ठेवावे / Store in dirt", "कधीही तेल लावू नये / Never oil the blades"], ans: 0 },
+                { q: "गरम हेअर स्ट्रेटनर किंवा कर्लिंग रॉड कामादरम्यान कुठे ठेवावा? / Where should a hot hair straightener or curling iron be placed during styling?", options: ["उष्णतारोधक मॅटवर (Heat-resistant Mat) / On a heat-resistant mat", "प्लास्टिकच्या पिशवीवर / On a plastic bag", "ग्राहकाच्या खांद्यावर / On the client's shoulder", "कागदाच्या ढिगाऱ्यावर / On a pile of paper"], ans: 0 },
+                { q: "सलूनमध्ये एकाच सॉकेटला अनेक जड विद्युत उपकरणे (Overloading) का जोडू नयेत? / Why should multiple heavy appliances not be overloaded into a single electrical socket?", options: ["शॉर्ट सर्किट आणि विद्युत आग लागण्याचा धोका असतो / Risk of overheating, short circuit, and electrical fire", "वीज मोफत मिळते / Electricity becomes free", "उपकरणे थंड राहतात / Appliances stay cold", "काहीही धोका नसतो / No risk at all"], ans: 0 },
+                { q: "सलूनमधील उपकरणांची नियमित तपासणी आणि देखभाल (Maintenance) का आवश्यक आहे? / Why is routine maintenance of salon equipment essential?", options: ["उपकरणांचे आयुष्य वाढते, अचूक काम होते आणि अपघात टळतात / Extends equipment life, ensures safe performance, and prevents accidents", "उपकरणे लवकर खराब होतात / Breaks equipment faster", "खर्च वाढतो / Wastes money", "काम थांबते / Stops work"], ans: 0 }
+            ],
+                        "Set 6: Environmental Conditions at Workplace (51-60)": [
+                { q: "उपचारादरम्यान सलूनमधील तापमान (Heating/Cooling) कसे असावे? / How should the room temperature be maintained during beauty treatments?", options: ["ग्राहक आणि कर्मचाऱ्यांसाठी आरामदायी व मध्यम / Comfortable and moderate for both client and therapist", "अतिशय गोठवणारे थंड / Freezing cold", "अतिशय उष्ण व गुदमरवणारे / Extremely hot and suffocating", "तापमानाकडे लक्ष देऊ नये / Ignore room temperature"], ans: 0 },
+                { q: "सलूनमध्ये योग्य प्रकाशयोजना (Lighting) असणे का महत्त्वाचे आहे? / Why is proper lighting important in a beauty salon?", options: ["त्वचा, केस आणि मेकअपचे रंग अचूक दिसण्यासाठी व कामात चूक होऊ नये म्हणून / To accurately assess skin, hair, and makeup tones and avoid errors", "फक्त वीज खर्च करण्यासाठी / Only to use electricity", "ग्राहकाला डोळे बंद करायला लावण्यासाठी / To blind the client", "अंधार ठेवण्यासाठी / To keep the room dark"], ans: 0 },
+                { q: "मेकअप आणि हेअर कलरिंगसाठी कोणत्या प्रकारचा प्रकाश सर्वात उत्तम मानला जातो? / Which type of lighting is ideal for accurate makeup and hair color matching?", options: ["नैसर्गिक दिवसाचा प्रकाश किंवा संतुलित पांढरा प्रकाश (Natural Daylight / Neutral White Light) / Natural daylight or balanced neutral white lighting", "गडद निळा किंवा लाल दिवा / Dim blue or red light", "मेणबत्तीचा प्रकाश / Candlelight", "पूर्ण अंधार / Complete darkness"], ans: 0 },
+                { q: "सलूनमध्ये वायुवीजन (Ventilation) का अत्यावश्यक आहे? / Why is good ventilation vital in a salon environment?", options: ["ताजी हवा खेळती राहण्यासाठी आणि रसायनांचे तीव्र वास बाहेर जाण्यासाठी / To circulate fresh air and remove chemical fumes and odors", "धूळ आत साठवण्यासाठी / To trap dust inside", "आवाज वाढवण्यासाठी / To increase noise", "खोली गरम करण्यासाठी / To heat up the room"], ans: 0 },
+                { q: "सलूनमध्ये आरामदायी वातावरण (Client Comfort) निर्माण करण्यासाठी काय करता येते? / What helps create a calm and comfortable environment for clients during facial or spa services?", options: ["शांत व सौम्य संगीत, स्वच्छ सुगंध, आरामदायी तापमान आणि मऊ प्रकाश / Soft soothing music, clean fresh air, comfortable temperature, and gentle lighting", "मोठ्याने गोंगाट आणि आरडाओरडा / Loud shouting and noise", "उग्र धूर / Heavy smoke", "अस्वच्छ बेडशीट / Dirty bedsheets"], ans: 0 },
+                { q: "वॅक्सिंग किंवा फेशियल करताना थेट थंड एसी (AC) ची हवा ग्राहकावर पडल्यास काय होऊ शकते? / What can happen if cold AC air blows directly onto a client during waxing or facials?", options: ["ग्राहकाला थंडी वाजून अस्वस्थ वाटू शकते आणि वॅक्स लवकर कडक होऊ शकते / The client feels uncomfortable/chilled and wax may harden too quickly", "वॅक्स वितळते / Wax melts", "खोली गरम होते / Room heats up", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "सलूनमध्ये आर्द्रता (Humidity) जास्त झाल्यास काय समस्या येऊ शकते? / What problem can excessive humidity cause in a salon?", options: ["बुरशी (Mold) वाढू शकते, फरशी निसरडी होते आणि केसांचा फ्रिझ वाढतो / Promotes mold growth, slippery floors, and hair frizz", "सर्व काही खूप कोरडे होते / Everything becomes super dry", "वीज निर्माण होते / Generates electricity", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "एखाद्या ग्राहकाला खोलीत खूप थंडी किंवा गरमी वाटत असल्यास ब्युटिशियनने काय करावे? / What should a beautician do if a client feels too cold or too warm during a service?", options: ["तापमान तपासून ब्लँकेट देणे किंवा एसी/फॅन समायोजित करणे / Check comfort, offer a clean blanket, or adjust AC/fan settings", "ग्राहकाकडे दुर्लक्ष करणे / Ignore the client", "ग्राहकाला बाहेर जाण्यास सांगणे / Tell client to leave", "रागावणे / Get annoyed"], ans: 0 },
+                { q: "सलूनमध्ये ध्वनी प्रदूषण (Noise Level) कसे नियंत्रित ठेवावे? / How should noise levels be managed in a salon?", options: ["उपकरणे काळजीपूर्वक हाताळावीत आणि संगीत सौम्य आवाजात ठेवावे / Handle tools gently and keep background music at a low, pleasant volume", "टीव्ही आणि स्पीकर फुल आवाजात ठेवावेत / Blast TV and speakers at maximum volume", "जोरात ओरडून बोलावे / Shout across the room", "दरवाजे जोरात आपटावेत / Slam doors loudly"], ans: 0 },
+                { q: "कामाच्या ठिकाणी सुरक्षित आणि आरामदायी वातावरण ठेवण्याची जबाबदारी कोणाची असते? / Who is responsible for maintaining health, safety, and comfort at the workplace?", options: ["सलूनमधील प्रत्येक कर्मचारी आणि व्यवस्थापनाची सामूहिक जबाबदारी / Every staff member and management collectively", "फक्त ग्राहकाची / Only the client", "फक्त सुरक्षा रक्षकाची / Only the security guard", "कोणाचीही नाही / Nobody"], ans: 0 }
+            ],
+            "Set 7: First Aid & Emergency Response (61-70)": [
+                { q: "प्रथमोपचार (First Aid) म्हणजे काय? / What is First Aid?", options: ["डॉक्टर येण्यापूर्वी जखमी किंवा आजारी व्यक्तीला दिलेली तात्काळ प्राथमिक मदत / Immediate initial care given to an injured or ill person before professional medical help arrives", "मोठी शस्त्रक्रिया / Major surgery", "कायमस्वरूपी उपचार / Permanent hospital treatment", "सौंदर्य उपचार / Beauty treatment"], ans: 0 },
+                { q: "सलूनच्या प्रथमोपचार पेटीत (First Aid Kit) खालीलपैकी कोणत्या वस्तू असणे आवश्यक आहे? / Which items must be kept in a salon First Aid Kit?", options: ["निर्जंतुक कापूस, बँडेज, अँटीसेप्टिक लोशन, कात्री, बर्न क्रीम आणि ग्लोव्हज / Sterile cotton, bandages, antiseptic lotion, scissors, burn cream, and gloves", "लिपस्टिक आणि नेलपॉलिश / Lipstick and nail polish", "हेअर कलर आणि ब्लीच / Hair dye and bleach", "जुनी वर्तमानपत्रे / Old newspapers"], ans: 0 },
+                { q: "थ्रेडिंग किंवा मॅनिक्युअर करताना ग्राहकाला थोडे कापून रक्त आल्यास काय करावे? / What should be done if a client gets a minor cut and bleeds slightly during threading or manicure?", options: ["हातमोजे घालून स्वच्छ कापसाने दाब देऊन रक्त थांबवावे, अँटीसेप्टिक लावावे व बँडेज लावावे / Wear gloves, apply gentle pressure with sterile cotton to stop bleeding, apply antiseptic, and cover with a bandage", "उघड्या हाताने रक्त पुसावे / Wipe blood with bare hands", "तसेच सोडून द्यावे / Leave it bleeding", "ग्राहकाच्या कपड्याने पुसावे / Wipe with client's clothes"], ans: 0 },
+                { q: "गरम वॅक्स किंवा स्टीममुळे त्वचा थोडी भाजल्यास (Minor Burn) सर्वात आधी काय करावे? / What is the immediate first aid for a minor burn from hot wax or steam?", options: ["भाजलेल्या भागावर १०-१५ मिनिटे थंड (बर्फाचे नव्हे) वाहते पाणी सोडावे / Cool the burn under cool (not ice-cold) running water for 10–15 minutes", "थेट बर्फाचा खडा घासावा / Rub ice directly on the burn", "फोड फोडावेत / Pop any blisters", "टूथपेस्ट किंवा लोणी लावावे / Apply toothpaste or butter"], ans: 0 },
+                { q: "सलूनमध्ये ग्राहकाला चक्कर आल्यास (Fainting) काय करावे? / What should you do if a client feels dizzy or faints in the salon?", options: ["सुरक्षितपणे झोपवून पाय थोडे वर करावेत, घट्ट कपडे सैल करावेत आणि ताजी हवा मिळू द्यावी / Lay them down safely, elevate legs slightly, loosen tight clothing, and ensure fresh air", "बळजबरीने उभे करावे / Force them to stand up", "लगेच चहा किंवा अन्न तोंडात घालावे / Force food or drink into an unconscious person's mouth", "एकटे सोडून निघून जावे / Leave them alone"], ans: 0 },
+                { q: "आगीच्या धोक्यापासून बचावासाठी सलूनमध्ये कोणती व्यवस्था असावी? / What fire safety arrangements should be present in a salon?", options: ["कार्यरत फायर एक्स्टिंग्विशर, स्मोक डिटेक्टर आणि मोकळा आपत्कालीन मार्ग (Emergency Exit) / Working fire extinguishers, smoke detectors, and an unobstructed emergency exit", "सर्व दरवाजांना कुलूप / Locked emergency exits", "एक्सपायर झालेले एक्स्टिंग्विशर / Expired extinguishers", "मार्गात बॉक्स ठेवलेले / Boxes blocking exits"], ans: 0 },
+                { q: "फायर एक्स्टिंग्विशर वापरण्याच्या 'PASS' पद्धतीचा पूर्ण अर्थ काय आहे? / What does 'PASS' stand for when operating a fire extinguisher?", options: ["Pull (पिन ओढा), Aim (आगीच्या मुळाशी रोख धरा), Squeeze (हँडल दाबा), Sweep (बाजूने फिरवा) / Pull, Aim, Squeeze, Sweep", "Push, Ask, Stop, Sit", "Paint, Add, Spray, Save", "Pass, Alert, Sleep, Stand"], ans: 0 },
+                { q: "कोणाच्या कपड्यांना आग लागल्यास कोणता नियम पाळावा? / Which rule should be followed if a person's clothes catch fire?", options: ["थांबा, जमिनीवर लोळा आणि आग विझवा (Stop, Drop, and Roll) / Stop, Drop, and Roll", "वेगाने पळत सुटावे / Run fast outside", "पंख्यासमोर उभे राहावे / Stand in front of a fan", "काहीही करू नये / Do nothing"], ans: 0 },
+                { q: "आपत्कालीन संपर्क क्रमांक (Emergency Numbers) सलूनमध्ये कुठे लावलेले असावेत? / Where should emergency contact numbers (Ambulance, Fire, Police, Doctor) be displayed?", options: ["रिसेप्शन आणि स्टाफ एरियामध्ये सहज दिसेल अशा ठिकाणी / Prominently displayed at reception and staff areas", "डायरीत लपवून / Hidden inside a drawer", "कचराकुंडीत / In the trash bin", "लावण्याची गरज नाही / No need to display"], ans: 0 },
+                { q: "प्रथमोपचार पेटीतील साहित्याची तपासणी कधी करावी? / How often should the First Aid Kit be inspected?", options: ["नियमितपणे (दर महिन्याला) वापरलेल्या व कालबाह्य वस्तू बदलण्यासाठी / Regularly (monthly) to restock used items and replace expired supplies", "कधीच तपासू नये / Never inspect it", "फक्त अपघात झाल्यावर / Only after an emergency happens", "५ वर्षांतून एकदा / Once every 5 years"], ans: 0 }
+            ],
+                        "Set 8: Health & Safety Regulations (71-80)": [
+                { q: "कामाच्या ठिकाणी आरोग्य आणि सुरक्षिततेची जबाबदारी पार पाडण्यासाठी कोणते कायदे असतात? / What is the main purpose of workplace Health and Safety regulations?", options: ["कर्मचारी आणि ग्राहकांचे अपघात, आजार आणि धोक्यांपासून संरक्षण करणे / To protect employees and clients from accidents, illnesses, and workplace hazards", "फक्त दंड वसूल करणे / Only to collect fines", "सलून बंद करणे / To close salons", "पगार कमी करणे / To cut wages"], ans: 0 },
+                { q: "'Hazard' (धोका) आणि 'Risk' (जोखीम) यातील फरक काय आहे? / What is the difference between a 'Hazard' and a 'Risk'?", options: ["धोका म्हणजे इजा पोहोचवू शकणारी गोष्ट (उदा. ओली फरशी), आणि जोखीम म्हणजे त्यातून इजा होण्याची शक्यता / Hazard is something with potential to cause harm (e.g., wet floor); Risk is the likelihood of harm occurring", "दोन्ही शब्द निरर्थक आहेत / Both are meaningless", "धोका फक्त बाहेर असतो / Hazards only exist outdoors", "जोखीम कधीच नसते / Risks never exist"], ans: 0 },
+                { q: "'Risk Assessment' (जोखीम मूल्यांकन) म्हणजे काय? / What does 'Risk Assessment' mean in a salon?", options: ["कामाच्या ठिकाणचे संभाव्य धोके ओळखणे आणि ते टाळण्यासाठी उपाययोजना करणे / Identifying potential workplace hazards and taking steps to control or eliminate them", "ग्राहकांचे पैसे मोजणे / Counting client money", "केसांची लांबी मोजणे / Measuring hair length", "जाहिरात करणे / Advertising"], ans: 0 },
+                { q: "PPE चा पूर्ण अर्थ काय आहे? / What is the full form of PPE in workplace safety?", options: ["पर्सनल प्रोटेक्टिव्ह इक्विपमेंट / Personal Protective Equipment", "पब्लिक पार्लर एज्युकेशन / Public Parlor Education", "प्रोफेशनल प्रोडक्ट एक्स्पर्ट / Professional Product Expert", "पार्लर प्रॅक्टिस एक्झाम / Parlor Practice Exam"], ans: 0 },
+                { q: "सलूनमधील PPE ची उदाहरणे कोणती आहेत? / Which of the following are examples of PPE used in a salon?", options: ["डिस्पोजेबल ग्लोव्हज, फेस मास्क, ॲप्रन आणि सेफ्टी गॉगल्स / Disposable gloves, face mask, protective apron, and safety goggles", "उंच टाचेची सँडल आणि दागिने / High heels and jewelry", "मोबाईल आणि हेडफोन / Mobile phone and headphones", "लिपस्टिक आणि काजळ / Lipstick and kajal"], ans: 0 },
+                { q: "सलूनमध्ये अपघात घडल्यास त्याची नोंद कुठे ठेवली जाते? / Where should any workplace accident or injury be recorded?", options: ["ॲक्सिडेंट बुक / अपघात नोंदवहीमध्ये (Accident Log Book) / In the salon Accident Log Book", "ग्राहकाच्या बिलावर / On a client's receipt", "कुठेही नोंद ठेवू नये / Nowhere", "वर्तमानपत्रात / In the newspaper"], ans: 0 },
+                { q: "गरोदर (Pregnant) ब्युटिशियन किंवा ग्राहकासाठी रासायनिक उपचारांदरम्यान कोणती विशेष काळजी घ्यावी? / What special precaution is needed for pregnant staff or clients around salon chemicals?", options: ["तीव्र रसायनांचा संपर्क टाळावा, उत्तम वायुवीजन ठेवावे आणि डॉक्टरांचा सल्ला घ्यावा / Minimize exposure to harsh chemicals, ensure strong ventilation, and follow medical advice", "बंद खोलीत तीव्र अमोनिया वापरावा / Use strong ammonia in a closed room", "कोणतीही काळजी घेऊ नये / Take no precautions", "पॅच टेस्ट टाळावी / Skip patch tests"], ans: 0 },
+                { q: "सलूनमधील वायुप्रदूषण व ॲलर्जी कमी करण्यासाठी कोणती सवय उपयुक्त ठरते? / Which practice reduces airborne chemical exposure and respiratory allergies in a salon?", options: ["वापरानंतर रसायनांच्या बाटल्या लगेच बंद करणे आणि एक्झॉस्ट फॅन चालू ठेवणे / Capping chemical bottles immediately after use and running exhaust ventilation", "बाटल्या उघड्या ठेवणे / Leaving bottles uncapped", "खिडक्या बंद करणे / Sealing all windows", "हवेत जास्त रसायने फवारणे / Spraying excess aerosols"], ans: 0 },
+                { q: "'COSHH' नियमावली कशाशी संबंधित आहे? / What do COSHH regulations relate to in professional beauty/salon standards?", options: ["आरोग्यास हानिकारक पदार्थांचे नियंत्रण (Control of Substances Hazardous to Health) / Control of Substances Hazardous to Health", "केसांच्या कटिंगचे प्रकार / Types of haircuts", "मेहंदीचे प्रकार / Types of mehendi", "फेशियल मसाजच्या पायऱ्या / Facial massage steps"], ans: 0 },
+                { q: "सुरक्षित कामाच्या संस्कृतीमुळे (Safety Culture) सलूनमध्ये काय साध्य होते? / What does a strong workplace safety culture achieve?", options: ["अपघातांचे प्रमाण शून्यावर येते आणि ग्राहक व कर्मचारी सुरक्षित राहतात / Minimizes accidents and keeps both clients and staff safe and confident", "काम बंद पडते / Stops all business", "खर्च अनाठायी वाढतो / Wastes money", "ग्राहक घाबरतात / Scares clients"], ans: 0 }
+            ],
+            "Set 9: Handling Tools, Products & Contra-actions (81-90)": [
+                { q: "ग्राहकावर उपचार सुरू असताना अचानक लालसरपणा, सूज किंवा तीव्र जळजळ दिसल्यास त्याला काय म्हणतात? / An unexpected adverse skin reaction (like redness, swelling, or burning) during a treatment is called?", options: ["कॉन्ट्रा-ॲक्शन / Contra-action", "आफ्टर-केअर / After-care", "रिलॅक्सेशन / Relaxation", "कन्सल्टेशन / Consultation"], ans: 0 },
+                { q: "उपचारादरम्यान 'Contra-action' झाल्यास ब्युटिशियनने तात्काळ काय करावे? / What must a beautician do immediately if a contra-action occurs during a treatment?", options: ["उपचार तात्काळ थांबवावा, उत्पादन स्वच्छ थंड पाण्याने काढून टाकावे व योग्य सल्ला द्यावा / Stop the treatment immediately, remove product with cool water, and provide appropriate advice", "उपचार पूर्ण होईपर्यंत थांबावे / Continue the treatment until finished", "आणखी क्रीम लावावी / Apply more cream", "ग्राहकाला दोष द्यावा / Blame the client"], ans: 0 },
+                { q: "तीक्ष्ण साधने (उदा. कात्री, क्युटिकल निपर) दुसऱ्या सहकाऱ्याला देताना कशी द्यावीत? / How should sharp tools like scissors be handed over to another person?", options: ["पाती बंद करून हँडलची बाजू समोरच्या व्यक्तीकडे करून द्यावी / Closed, with the handles facing toward the receiver", "उघडी टोके समोरच्या व्यक्तीकडे करून द्यावीत / Open blades pointing toward the receiver", "हवेत फेकून द्यावीत / Toss them across the table", "खिशात टाकून द्यावीत / Put in pocket"], ans: 0 },
+                { q: "कोल्ड स्टेरिलायझेशन (Cold Sterilization) म्हणजे काय? / What is Cold Sterilization / Chemical Disinfection?", options: ["उष्णतेऐवजी विशेष जंतुनाशक रसायनाच्या द्रावणात साधने बुडवून निर्जंतुक करणे / Disinfecting/sterilizing heat-sensitive tools by immersing them in approved chemical solutions", "साधने बर्फात ठेवणे / Putting tools in ice", "फ्रीजरमध्ये ठेवणे / Storing in freezer", "थंड वाऱ्यावर ठेवणे / Blowing cold air"], ans: 0 },
+                { q: "उत्पादनांची गुणवत्ता टिकवण्यासाठी त्यांना कधीही कोणत्या हातांनी स्पर्श करू नये? / How should you avoid contaminating bulk creams or masks in jars?", options: ["अस्वच्छ किंवा उघड्या बोटांनी (नेहमी स्वच्छ स्पॅच्युला वापरावा) / Never touch with bare fingers (always use a clean spatula)", "स्वच्छ स्पॅच्युलाने / With a clean spatula", "लाकडी डिस्पोजेबल स्टिकने / With a disposable wooden stick", "निर्जंतुक चमच्याने / With a sterilized spoon"], ans: 0 },
+                { q: "सलूनमधील इलेक्ट्रिक वायर जमिनीवर मोकळी पडली असल्यास कोणता धोका असतो? / What hazard does a loose electrical cord lying across a walkway create?", options: ["पाय अडकून पडण्याचा (Tripping Hazard) आणि वायर तुटण्याचा धोका / Tripping hazard and risk of cord damage", "वीज बचत होते / Saves electricity", "फरशी स्वच्छ राहते / Keeps floor clean", "काहीही धोका नसतो / No hazard"], ans: 0 },
+                { q: "वॅक्सिंग करण्यापूर्वी वॅक्सचे तापमान कोणाच्या त्वचेवर तपासावे? / Where should wax temperature be tested before applying it to a client?", options: ["ब्युटिशियनने स्वतःच्या मनगटाच्या आतील बाजूवर (Inner Wrist) / On the inside of the beautician's own wrist", "थेट ग्राहकाच्या चेहऱ्यावर / Directly on the client's face", "तोंडात बोट घालून / With a finger in mouth", "तपासण्याची गरज नाही / No need to test"], ans: 0 },
+                { q: "प्रत्येक ग्राहकानंतर स्पंज (Facial Sponge) किंवा पफचे काय करावे? / What should be done with facial sponges after use on a client?", options: ["डिस्पोजेबल स्पंज फेकून द्यावेत किंवा धुण्यायोग्य स्पंज योग्य प्रकारे धुवून निर्जंतुक करावेत / Discard disposable sponges or thoroughly wash and sanitize reusable ones", "तसेच पुसून दुसऱ्या ग्राहकाला वापरावेत / Wipe and reuse on next client immediately", "पाण्यात भिजवून ठेवावेत / Leave soaking in dirty water", "ट्रॉलीवर टाकून द्यावेत / Leave on trolley"], ans: 0 },
+                { q: "सलूनमध्ये कीटक किंवा उंदीर होऊ नयेत म्हणून काय करावे? / How can pest infestation be prevented in a salon?", options: ["अन्नपदार्थ कार्यक्षेत्रात न खाणे, कचरा दररोज साफ करणे आणि स्वच्छता राखणे / Avoid eating in work areas, empty trash daily, and maintain strict cleanliness", "उघडे अन्न ट्रॉलीवर ठेवणे / Leave open food on trolleys", "कचरा आठवडाभर साठवणे / Store trash for a week", "कोपरे अस्वच्छ ठेवणे / Leave corners dirty"], ans: 0 },
+                { q: "ग्राहकाला खुर्चीवर बसवल्यानंतर सुरक्षिततेसाठी कोणती खात्री करावी? / What safety check should be made after adjusting a hydraulic chair for a client?", options: ["खुर्चीचे लॉक (Brake/Lock) व्यवस्थित लागले आहे ना ते तपासावे / Ensure the chair's hydraulic lock/brake is engaged so it doesn't spin unexpectedly", "खुर्ची फिरती ठेवावी / Leave it spinning freely", "खुर्ची एका बाजूला झुकवावी / Tilt it sideways", "काहीही तपासू नये / Check nothing"], ans: 0 }
+            ],
+                        "Set 10: Chapter 2 Complete Revision (91-100)": [
+                { q: "COSMETOLOGY Chapter 2 चा मुख्य विषय कोणता आहे? / What is the main focus of Cosmetology Chapter 2?", options: ["कार्यक्षेत्र तयार करणे, स्वच्छता/निर्जंतुकीकरण आणि कामाच्या ठिकाणी आरोग्य व सुरक्षा राखणे / Preparing and maintaining the work area and maintaining health and safety at the workplace", "फक्त मेहंदी काढणे / Only applying mehendi", "फक्त केस कापणे / Only cutting hair", "फक्त साडी नेसणे / Only saree draping"], ans: 0 },
+                { q: "कार्यक्षेत्र तयार करताना ट्रॉलीवर साधने कोणत्या क्रमाने मांडावीत? / In what order should tools and products be arranged on a trolley?", options: ["उपचाराच्या पायऱ्यांनुसार सुटसुटीत व सुरक्षित क्रमाने / In a neat, logical sequence following the treatment steps", "सर्व वस्तू एकत्र ढीग करून / Piled together randomly", "जड काचेच्या बाटल्या कडेवर ठेवणे / Heavy glass bottles on the edge", "कोणताही क्रम न ठेवता / Without any order"], ans: 0 },
+                { q: "निर्जंतुकीकरण झालेल्या साधनांना उघड्या हातांनी का स्पर्श करू नये? / Why should sterilized tools not be touched with bare unwashed hands?", options: ["हातावरील जंतू पुन्हा साधनांना लागू शकतात / Bacteria from hands can re-contaminate the sterilized tools", "साधने गरम असतात म्हणून / Only because tools are hot", "साधनांचा रंग जातो / Color fades", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "रसायने मिसळताना आणि वापरताना उत्पादकाच्या सूचनांचे पालन का करावे? / Why is following manufacturer instructions vital when mixing chemicals?", options: ["सुरक्षितता राखण्यासाठी, रासायनिक अपघात टाळण्यासाठी आणि अचूक निकाल मिळण्यासाठी / To ensure safety, prevent chemical burns/reactions, and achieve accurate results", "वेळ घालवण्यासाठी / To waste time", "उत्पादन लवकर संपवण्यासाठी / To finish product faster", "काहीही कारण नाही / No reason"], ans: 0 },
+                { q: "सलूनमधील कचऱ्याची सुरक्षित विल्हेवाट लावण्याची योग्य पद्धत कोणती? / Which is the correct method for safe waste disposal in a salon?", options: ["धारदार वस्तू शार्प्स बॉक्समध्ये, संसर्गजन्य कचरा बायो-वेस्ट पिशवीत आणि सुका कचरा झाकलेल्या डब्यात टाकणे / Sharps in sharps box, bio-waste in designated bags, and general waste in covered lined bins", "सर्व कचरा एकत्र जाळणे / Burn all waste together", "कचराकुंडी उघडी ठेवणे / Keep bins uncovered", "रसायने बेसिनमध्ये ओतणे / Pour chemicals down drains"], ans: 0 },
+                { q: "उपकरणांची नियमित तपासणी करताना तुटलेली इलेक्ट्रिक केबल आढळल्यास काय करावे? / What action should be taken if a damaged electrical cord is found during equipment inspection?", options: ["उपकरण तात्काळ वापरातून काढून टाकावे आणि अधिकृत तंत्रज्ञाकडून दुरुस्त करून घ्यावे / Remove the appliance from service immediately and have it repaired by a qualified technician", "तसेच वापरत राहावे / Continue using it", "ओल्या कापडाने गुंडाळावे / Wrap with a wet cloth", "लपवून ठेवावे / Hide it"], ans: 0 },
+                { q: "सलूनमध्ये योग्य प्रकाश, तापमान आणि वायुवीजन राखल्याने काय साध्य होते? / What does maintaining proper heating, lighting, and ventilation achieve?", options: ["ग्राहकाला आराम मिळतो आणि ब्युटिशियनला सुरक्षित व अचूक काम करता येते / Ensures client comfort and allows safe, accurate work for the therapist", "फक्त सजावट होते / Only decoration", "काम कठीण होते / Makes work harder", "वीज वाया जाते / Wastes power"], ans: 0 },
+                { q: "प्रथमोपचार पेटी (First Aid Kit) आणि फायर एक्स्टिंग्विशर सलूनमध्ये असणे का बंधनकारक आहे? / Why are a First Aid Kit and Fire Extinguisher mandatory in a salon?", options: ["आपत्कालीन परिस्थितीत तात्काळ जीवित आणि वित्तहानी टाळण्यासाठी / To provide immediate care and prevent severe injury or damage during emergencies", "फक्त तपासणी अधिकाऱ्यांना दाखवण्यासाठी / Only to show inspectors", "कोपऱ्यात धूळ खात ठेवण्यासाठी / To gather dust in a corner", "गरज नसते / Not mandatory"], ans: 0 },
+                { q: "कामाच्या ठिकाणी चांगले आरोग्य टिकवण्यासाठी ब्युटिशियनने काय करावे? / How can a beautician maintain good health at the workplace?", options: ["योग्य शारीरिक मुद्रा (Ergonomics), स्वच्छता, PPE चा वापर आणि नियमित विश्रांती घेणे / Maintain good posture, hygiene, use PPE, and take short breaks", "सतत वाकून काम करणे / Work hunched over all day", "मास्क व ग्लोव्हज न वापरणे / Avoid masks and gloves", "पाणी न पिणे / Skip drinking water"], ans: 0 },
+                { q: "प्रत्येक ग्राहकानंतर कार्यक्षेत्र आणि उपकरणे स्वच्छ करून ठेवण्याची प्रक्रिया कोणत्या व्यावसायिक सवयीचा भाग आहे? / Cleaning and resetting the work area and equipment after every client reflects which professional habit?", options: ["उच्च दर्जाची स्वच्छता आणि स्टँडर्ड ऑपरेटिंग प्रोसिजर (SOP) चे पालन / High hygiene standards and adherence to Standard Operating Procedures (SOP)", "आळशीपणा / Laziness", "वेळेचा अपव्यय / Waste of time", "निष्काळजीपणा / Carelessness"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval = null;
+
+        function initSetList() {
+            const setListEl = document.getElementById("set-list");
+            setListEl.innerHTML = "";
+            Object.keys(cosCh2Sets).forEach((setName) => {
+                const btn = document.createElement("button");
+                btn.className = "btn";
+                btn.textContent = setName;
+                btn.onclick = () => startQuiz(setName);
+                setListEl.appendChild(btn);
+            });
+        }
+
+        function showScreen(screenId) {
+            ["set-screen", "quiz-screen", "result-screen"].forEach((id) => {
+                document.getElementById(id).classList.toggle("hidden", id !== screenId);
+            });
+            if (screenId !== "quiz-screen" && timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startQuiz(setName) {
+            currentSet = cosCh2Sets[setName];
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+            const secs = String(timeLeft % 60).padStart(2, "0");
+            document.getElementById("timer").textContent = "Time: " + mins + ":" + secs;
+        }
+
+        function renderQuestion() {
+            const item = currentSet[currentIndex];
+            document.getElementById("q-counter").textContent = "Question: " + (currentIndex + 1) + " / " + currentSet.length;
+            document.getElementById("question-text").textContent = item.q;
+
+            const optionsEl = document.getElementById("options-container");
+            optionsEl.innerHTML = "";
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    userAnswers[currentIndex] = idx;
+                    renderQuestion();
+                };
+                optionsEl.appendChild(btn);
+            });
+
+            const nextBtn = document.querySelector(".next-btn");
+            nextBtn.textContent = currentIndex === currentSet.length - 1 ? "Submit Test ✔" : "Save & Next ➔";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            const reviewEl = document.getElementById("review-container");
+            reviewEl.innerHTML = "<h3 style='margin-bottom: 12px;'>Answer Review (उत्तरांची तपासणी):</h3>";
+
+            currentSet.forEach((item, idx) => {
+                const picked = userAnswers[idx];
+                const isCorrect = picked === item.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement("div");
+                div.className = "review-card" + (isCorrect ? " pass" : "");
+                const pickedText = picked !== null ? item.options[picked] : "उत्तर दिले नाही / Not Answered";
+
+                let html = "<div><strong>Q" + (idx + 1) + ": " + item.q + "</strong></div>";
+                if (isCorrect) {
+                    html += "<div class='ans-correct'>तुमचे उत्तर: " + pickedText + " ✅</div>";
+                } else {
+                    html += "<div class='ans-wrong'>तुमचे उत्तर: " + pickedText + " ❌</div>";
+                    html += "<div class='ans-correct'>बरोबर उत्तर: " + item.options[item.ans] + " ✅</div>";
+                }
+                div.innerHTML = html;
+                reviewEl.appendChild(div);
+            });
+
+            document.getElementById("score-text").textContent = "Your Score: " + score + " / " + currentSet.length;
+            showScreen("result-screen");
+        }
+
+        initSetList();
+    </script>
+</body>
+</html>

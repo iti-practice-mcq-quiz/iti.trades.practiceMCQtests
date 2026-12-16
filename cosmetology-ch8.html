@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetology Chapter 8 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .option-btn:hover { border-color: #94a3b8; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .review-card { padding: 14px; margin-bottom: 12px; border-radius: 8px; border-left: 5px solid #dc2626; background: #fef2f2; font-size: 15px; line-height: 1.5; }
+        .review-card.pass { border-left-color: #16a34a; background: #f0fdf4; }
+        .ans-wrong { color: #dc2626; font-weight: bold; }
+        .ans-correct { color: #16a34a; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Cosmetology - Chapter 8</h1>
+        <p>Demonstrate Basic Yogic Exercises for Stamina Building and Correcting Body Posture (NOS: BWS/N2201)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="cosmetology.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save &amp; Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="cosmetology.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const cosCh8Sets = {
+                    "Set 1: Basic Yogic Exercises & Rules (1-10)": [
+                { q: "What is the NOS code for 'Demonstrate basic yogic exercises for stamina building and correcting body posture'? / 'स्टॅमिना वाढवण्यासाठी आणि शारीरिक ठेवण सुधारण्यासाठी मूलभूत योगासने सादर करणे' यासाठी NOS कोड कोणता आहे?", options: ["NOS:BWS/N2201", "NOS:BWS/N1101", "NOS:YOG/N2201", "NOS:BWS/N3305"], ans: 0 },
+                { q: "Which two physical aspects are primarily improved by the basic yogic exercises listed in NOS:BWS/N2201? / NOS:BWS/N2201 मध्ये दिलेल्या मूलभूत योगासनांमुळे प्रामुख्याने कोणत्या दोन शारीरिक बाबी सुधारतात?", options: ["Height and skin color / उंची आणि त्वचेचा रंग", "Stamina and body posture / स्टॅमिना आणि शारीरिक ठेवण", "Hair growth and eyesight / केसांची वाढ आणि दृष्टी", "Weight gain and appetite / वजन वाढणे आणि भूक"], ans: 1 },
+                { q: "What is the very first guideline to follow before practicing yoga? / योगाभ्यास करण्यापूर्वी पाळण्याची सर्वात पहिली मार्गदर्शक सूचना कोणती आहे?", options: ["Buy expensive clothes / महागडे कपडे खरेदी करा", "Ensure health condition is fit for practicing yoga / योगाभ्यास करण्यासाठी आरोग्याची स्थिती योग्य असल्याची खात्री करा", "Drink two liters of water / दोन लिटर पाणी प्या", "Run for 30 minutes / ३० मिनिटे धावा"], ans: 1 },
+                { q: "In what order should yoga practices be performed? / योगाभ्यास कोणत्या क्रमाने करावा?", options: ["Randomly / कसाही (अव्यवस्थित)", "Follow specific sequence / विशिष्ट क्रमाने", "Reverse order / उलट्या क्रमाने", "Only favorite poses / फक्त आवडती आसने"], ans: 1 },
+                { q: "Why is wearing loose clothes recommended during yoga? / योगासने करताना सैल कपडे घालण्याची शिफारस का केली जाते?", options: ["For fashion / फॅशनसाठी", "To allow free and comfortable body movement / शरीराची हालचाल मोकळेपणाने आणि आरामात होण्यासाठी", "To hide body posture / शारीरिक ठेवण लपवण्यासाठी", "To increase body weight / शरीराचे वजन वाढवण्यासाठी"], ans: 1 },
+                { q: "Along with being loose, what other quality must yoga clothes have? / सैल असण्यासोबतच योगासनांच्या कपड्यांमध्ये कोणता दुसरा गुण असणे आवश्यक आहे?", options: ["They must be dark-colored / ते गडद रंगाचे असावेत", "They must be clean / ते स्वच्छ असावेत", "They must be made of silk / ते रेशमी असावेत", "They must be brand new / ते अगदी नवीन असावेत"], ans: 1 },
+                { q: "Which approach is correct when transitioning into a yoga posture? / योगासनाच्या स्थितीत जाताना कोणता दृष्टिकोन योग्य आहे?", options: ["Proceed slowly and carefully / हळुवारपणे आणि काळजीपूर्वक पुढे जाणे", "Move with sudden jerks / अचानक झटका देऊन हालचाल करणे", "Finish as fast as possible / शक्य तितक्या लवकर पूर्ण करणे", "Copy others forcefully / इतरांची जबरदस्तीने नक्कल करणे"], ans: 0 },
+                { q: "What happens if you apply force or strain during yogic exercises? / योगासने करताना जोर लावल्यास किंवा ताण दिल्यास काय होऊ शकते?", options: ["Faster stamina building / स्टॅमिना लवकर वाढतो", "It violates yoga guidelines and can cause injury / हे योगाच्या नियमांच्या विरुद्ध आहे आणि त्यामुळे दुखापत होऊ शकते", "Instant posture correction / शारीरिक ठेवण लगेच सुधारते", "Better breathing / श्वासोच्छ्वास सुधारतो"], ans: 1 },
+                { q: "When should you relax briefly during a yoga session? / योगासनांच्या सत्रादरम्यान थोडा वेळ विश्रांती कधी घ्यावी?", options: ["Only at the end of the month / फक्त महिन्याच्या शेवटी", "Between each practice / प्रत्येक योगासनाच्या दरम्यान", "Never during the session / सत्रादरम्यान कधीही घेऊ नये", "Only before wearing clothes / फक्त कपडे घालण्यापूर्वी"], ans: 1 },
+                { q: "Which of the following is a strict 'Do Not' in yoga practice? / खालीलपैकी कोणती गोष्ट योगाभ्यासात कटाक्षाने 'करू नये' अशी आहे?", options: ["Practicing on a yoga mat / योगा मॅटवर सराव करणे", "Checking awareness / जागरूकता तपासणे", "Practicing under the influence of alcohol / मद्याच्या प्रभावाखाली सराव करणे", "Breathing through the nose / नाकाने श्वास घेणे"], ans: 2 }
+            ],
+            "Set 2: Yoga Equipment, Accessories & Breathing (11-20)": [
+                { q: "Why must yoga be practiced on suitable yoga mats? / योगाभ्यास योग्य योगा मॅटवर का करणे आवश्यक आहे?", options: ["For decoration / सजावटीसाठी", "To prevent slipping and provide cushioning / घसरू नये आणि शरीराला आधार मिळावा यासाठी", "To make exercises harder / व्यायाम कठीण करण्यासाठी", "To keep clothes dirty / कपडे खराब होण्यासाठी"], ans: 1 },
+                { q: "What should you do with your watch before starting yoga? / योगासने सुरू करण्यापूर्वी घड्याळाचे काय करावे?", options: ["Set a loud alarm / मोठा अलार्म लावावा", "Remove it / ते काढून ठेवावे", "Wear it tightly / ते घट्ट बांधावे", "Check it every second / प्रत्येक सेकंदाला पाहावे"], ans: 1 },
+                { q: "Why is it necessary to remove spectacles before performing certain yogic exercises? / काही योगासने करण्यापूर्वी चष्मा काढून ठेवणे का आवश्यक आहे?", options: ["To see better / चांगले दिसण्यासाठी", "To prevent breakage and facial injury / चष्मा तुटू नये आणि चेहऱ्याला दुखापत होऊ नये यासाठी", "To improve eyesight instantly / दृष्टी लगेच सुधारण्यासाठी", "Because spectacles are heavy / कारण चष्मा जड असतो"], ans: 1 },
+                { q: "Should jewellery be worn while performing yoga? / योगासने करताना दागिने घालावेत का?", options: ["Yes, gold jewellery only / हो, फक्त सोन्याचे दागिने", "No, remove any jewellery / नाही, कोणतेही दागिने काढून ठेवावेत", "Yes, heavy necklaces / हो, जड हार घालावेत", "Only rings are allowed / फक्त अंगठ्या चालतात"], ans: 1 },
+                { q: "What is the general rule for breathing during yoga? / योगाभ्यासादरम्यान श्वासोच्छ्वासाचा सामान्य नियम कोणता आहे?", options: ["Breathe through the mouth / तोंडाने श्वास घ्यावा", "Always breathe through the nose both in and out / नेहमी नाकाने श्वास आत घ्यावा आणि बाहेर सोडावा", "Breathe very fast / खूप वेगाने श्वास घ्यावा", "Inhale through nose, exhale through mouth always / नेहमी नाकाने घेऊन तोंडाने सोडावा"], ans: 1 },
+                { q: "When can you breathe differently than through the nose during yoga? / योगाभ्यासादरम्यान नाकाऐवजी वेगळ्या पद्धतीने श्वास कधी घेता येतो?", options: ["Whenever you feel tired / जेव्हा थकवा जाणवेल तेव्हा", "Unless specified otherwise for a particular technique / एखाद्या विशिष्ट तंत्रासाठी वेगळी सूचना दिली असल्यास", "Every morning / दररोज सकाळी", "Never / कधीही नाही"], ans: 1 },
+                { q: "Which substance is strictly prohibited before practicing yoga? / योगाभ्यास करण्यापूर्वी कोणत्या पदार्थाचे सेवन कटाक्षाने निषिद्ध आहे?", options: ["Plain water / साधे पाणी", "Mind-altering drugs / मानसिक स्थिती बदलणारे अंमली पदार्थ", "Lemon juice / लिंबू सरबत", "Herbal tea / हर्बल चहा"], ans: 1 },
+                { q: "What is the final point mentioned in the guidelines of NOS:BWS/N2201? / NOS:BWS/N2201 च्या मार्गदर्शक तत्त्वांमध्ये नमूद केलेला शेवटचा मुद्दा कोणता आहे?", options: ["Drink milk / दूध प्यावे", "Check awareness / जागरूकता तपासणे", "Sleep immediately / लगेच झोपावे", "Take bath / आंघोळ करावी"], ans: 1 },
+                { q: "What does 'Check awareness' mean during yoga practice? / योगाभ्यासादरम्यान 'जागरूकता तपासणे' म्हणजे काय?", options: ["Checking mobile notifications / मोबाईल नोटिफिकेशन्स तपासणे", "Focusing mindfully on body movements and breathing / शरीराच्या हालचाली आणि श्वासावर पूर्ण लक्ष केंद्रित करणे", "Looking around the room / खोलीत इकडे-तिकडे पाहणे", "Talking to friends / मित्रांशी बोलणे"], ans: 1 },
+                { q: "Which of these is a benefit of basic yogic exercises as per the title? / शीर्षकानुसार मूलभूत योगासनांचा खालीलपैकी कोणता फायदा आहे?", options: ["Correcting body posture / शारीरिक ठेवण सुधारणे", "Increasing blood pressure / रक्तदाब वाढवणे", "Causing muscle strain / स्नायूंवर ताण आणणे", "Losing awareness / जागरूकता कमी करणे"], ans: 0 }
+            ],
+                        "Set 3: Safety Precautions & Hygiene (21-30)": [
+                { q: "If a person is suffering from a severe fever or injury, what should they do? / जर एखाद्या व्यक्तीला तीव्र ताप किंवा दुखापत झाली असेल, तर तिने काय करावे?", options: ["Practice hard yoga poses / कठीण योगासने करावीत", "Avoid yoga until health condition is fit / आरोग्याची स्थिती योग्य होईपर्यंत योगाभ्यास टाळावा", "Use force to stretch / ताण देऊन व्यायाम करावा", "Take alcohol before yoga / योगापूर्वी मद्यपान करावे"], ans: 1 },
+                { q: "Why is following a specific sequence important in yoga? / योगामध्ये विशिष्ट क्रमाचे पालन करणे का महत्त्वाचे आहे?", options: ["To save time / वेळ वाचवण्यासाठी", "To prepare the body gradually and safely / शरीराला हळूहळू आणि सुरक्षितपणे तयार करण्यासाठी", "To impress the trainer / प्रशिक्षकाला प्रभावित करण्यासाठी", "It is not important / ते महत्त्वाचे नाही"], ans: 1 },
+                { q: "What problem can tight clothes cause during yogic exercises? / योगासने करताना घट्ट कपड्यांमुळे कोणती समस्या उद्भवू शकते?", options: ["Better posture / चांगली शारीरिक ठेवण", "Restricted movement and breathing discomfort / हालचालीत अडथळा आणि श्वास घेण्यास त्रास", "Faster relaxation / लवकर विश्रांती", "Increased stamina / स्टॅमिना वाढतो"], ans: 1 },
+                { q: "Why should yoga clothes be clean? / योगासनांचे कपडे स्वच्छ का असावेत?", options: ["For hygiene and a fresh, comfortable feel / स्वच्छतेसाठी आणि ताजेतवाने, आरामदायी वाटण्यासाठी", "To look rich / श्रीमंत दिसण्यासाठी", "Because dirty clothes are heavy / कारण घाण कपडे जड असतात", "No specific reason / कोणतेही विशेष कारण नाही"], ans: 0 },
+                { q: "What is the opposite of 'Proceed slowly and carefully'? / 'हळुवारपणे आणि काळजीपूर्वक पुढे जाणे' याच्या विरुद्ध काय आहे?", options: ["Relaxing briefly / थोडा वेळ विश्रांती घेणे", "Rushing and moving carelessly / घाई करणे आणि निष्काळजीपणे हालचाल करणे", "Breathing through the nose / नाकाने श्वास घेणे", "Checking awareness / जागरूकता तपासणे"], ans: 1 },
+                { q: "What does 'Avoid force or strain' teach a yoga practitioner? / 'जोर लावणे किंवा ताण देणे टाळा' हे योगाभ्यास करणाऱ्याला काय शिकवते?", options: ["Never exercise / कधीही व्यायाम करू नका", "Respect body limits and avoid overstretching / शरीराच्या मर्यादा ओळखा आणि अति ताण देऊ नका", "Always feel pain / नेहमी वेदना सहन करा", "Skip relaxation / विश्रांती टाळा"], ans: 1 },
+                { q: "How long should the relaxation be between each practice? / प्रत्येक योगासनाच्या दरम्यान विश्रांती किती वेळ असावी?", options: ["For 2 hours / २ तास", "Briefly (a short period) / थोडा वेळ", "For an entire day / पूर्ण दिवस", "No relaxation needed / विश्रांतीची गरज नाही"], ans: 1 },
+                { q: "What helps normalize breathing and heart rate between two yoga poses? / दोन योगासनांच्या दरम्यान श्वासोच्छ्वास आणि हृदयाचे ठोके सामान्य होण्यास कशामुळे मदत होते?", options: ["Lifting weights / वजन उचलल्याने", "Relaxing briefly between each practice / प्रत्येक सरावाच्या दरम्यान थोडा वेळ विश्रांती घेतल्याने", "Drinking soda / सोडा प्यायल्याने", "Wearing a watch / घड्याळ घातल्याने"], ans: 1 },
+                { q: "Which surface is UNSUITABLE for practicing yoga? / योगाभ्यास करण्यासाठी कोणता पृष्ठभाग अयोग्य आहे?", options: ["Clean yoga mat / स्वच्छ योगा मॅट", "Slippery marble floor without a mat / मॅटशिवाय निसरडी मार्बलची फरशी", "Non-slip exercise mat / न घसरणारी व्यायामाची मॅट", "Cushioned yoga mat / मऊ योगा मॅट"], ans: 1 },
+                { q: "Which of the following items is safe to keep on while doing yoga? / योगासने करताना खालीलपैकी कोणती वस्तू अंगावर ठेवणे सुरक्षित आहे?", options: ["Gold chain / सोन्याची साखळी", "Wristwatch / हातातील घड्याळ", "Clean & loose cotton t-shirt / स्वच्छ आणि सैल सुती टी-शर्ट", "Metal bangles / धातूच्या बांगड्या"], ans: 2 }
+            ],
+            "Set 4: Practical Scenarios & Body Awareness (31-40)": [
+                { q: "What happens if you wear a wristwatch during floor-based yoga exercises? / जमिनीवर बसून किंवा झोपून योगासने करताना हातात घड्याळ घातल्यास काय होऊ शकते?", options: ["Time passes faster / वेळ वेगाने जातो", "It can press against the wrist and cause pain or damage / ते मनगटावर दाबले जाऊन वेदना किंवा नुकसान होऊ शकते", "Stamina increases / स्टॅमिना वाढतो", "Posture improves / ठेवण सुधारते"], ans: 1 },
+                { q: "How many nostrils are used in normal yoga breathing? / सामान्य योगासनांच्या श्वासोच्छ्वासात नाकाचा वापर कसा केला जातो?", options: ["Nose for both inhaling and exhaling / श्वास आत घेण्यासाठी आणि बाहेर सोडण्यासाठी नाकाचा वापर", "Mouth for inhaling, nose for exhaling / श्वास घेण्यासाठी तोंड, सोडण्यासाठी नाक", "Only mouth / फक्त तोंड", "Breath is not important / श्वास महत्त्वाचा नाही"], ans: 0 },
+                { q: "Why is breathing through the nose preferred in yoga? / योगामध्ये नाकाने श्वास घेणे का पसंत केले जाते?", options: ["It filters, warms, and regulates airflow / ते हवा शुद्ध करते, उबदार करते आणि हवेचा प्रवाह नियंत्रित करते", "It makes loud noises / त्यामुळे मोठा आवाज होतो", "It dries the throat / त्यामुळे घसा कोरडा पडतो", "It stops awareness / त्यामुळे जागरूकता थांबते"], ans: 0 },
+                { q: "Why must alcohol be avoided before yoga practice? / योगाभ्यासापूर्वी मद्यपान का टाळावे?", options: ["It impairs balance, coordination, and awareness / त्यामुळे संतुलन, समन्वय आणि जागरूकता बिघडते", "It makes yoga mats dirty / त्यामुळे योगा मॅट खराब होतात", "It loosens clothes / त्यामुळे कपडे सैल होतात", "It improves flexibility / त्यामुळे लवचिकता वाढते"], ans: 0 },
+                { q: "What are 'mind-altering drugs' in the context of yoga safety? / योगाच्या सुरक्षिततेच्या संदर्भात 'माइंड-अल्टरिंग ड्रग्स' म्हणजे काय?", options: ["Healthy vitamins / आरोग्यदायी जीवनसत्त्वे", "Substances that affect mental alertness and perception / मानसिक सतर्कता आणि जाणीवेवर परिणाम करणारे अंमली पदार्थ", "Pure water / शुद्ध पाणी", "Herbal oils / औषधी तेले"], ans: 1 },
+                { q: "What is 'stamina' which basic yogic exercises help to build? / मूलभूत योगासने वाढवण्यास मदत करतात तो 'स्टॅमिना' म्हणजे काय?", options: ["Ability to sustain prolonged physical or mental effort / दीर्घकाळ शारीरिक किंवा मानसिक श्रम सहन करण्याची क्षमता", "Ability to sleep all day / दिवसभर झोपण्याची क्षमता", "Ability to eat fast / वेगाने खाण्याची क्षमता", "Ability to lift heavy cars / जड गाड्या उचलण्याची क्षमता"], ans: 0 },
+                { q: "What does 'correcting body posture' refer to? / 'शारीरिक ठेवण सुधारणे' म्हणजे काय?", options: ["Aligning the spine and body properly while sitting, standing, or moving / बसताना, उभे राहताना किंवा चालताना पाठीचा कणा आणि शरीर योग्य स्थितीत ठेवणे", "Wearing tight belts / घट्ट पट्टे बांधणे", "Bending the back permanently / पाठ कायमची वाकवणे", "Walking on hands / हातांवर चालणे"], ans: 0 },
+                { q: "What is the role of NOS:BWS/N2201? / NOS:BWS/N2201 ची भूमिका काय आहे?", options: ["It is a National Occupational Standard for demonstrating basic yogic exercises / मूलभूत योगासने सादर करण्यासाठी हे एक राष्ट्रीय व्यावसायिक मानक आहे", "It is a brand of yoga mats / हा योगा मॅटचा एक ब्रँड आहे", "It is a type of medicine / हा एक प्रकारचा औषधी उपचार आहे", "It is a music album / हा एक संगीताचा अल्बम आहे"], ans: 0 },
+                { q: "What should a practitioner do if they feel sharp pain during a pose? / एखादे आसन करताना तीव्र वेदना जाणवल्यास अभ्यासकाने काय करावे?", options: ["Push harder / अधिक जोर लावावा", "Stop immediately and relax, avoiding strain / ताण टाळून लगेच थांबावे आणि विश्रांती घ्यावी", "Hold breath / श्वास रोखून धरावा", "Ignore the pain completely / वेदनांकडे पूर्णपणे दुर्लक्ष करावे"], ans: 1 },
+                { q: "Which combination of habits is IDEAL for a yoga session? / योगासनांच्या सत्रासाठी सवयींची कोणती जोडी आदर्श आहे?", options: ["Tight jeans + bare floor / घट्ट जीन्स + मोकळी जमीन", "Loose clean clothes + suitable yoga mat / सैल स्वच्छ कपडे + योग्य योगा मॅट", "Heavy jewellery + fast movements / जड दागिने + वेगवान हालचाली", "Mouth breathing + no rest / तोंडाने श्वास + विश्रांती नाही"], ans: 1 }
+            ],
+                        "Set 5: Health Check, Sequence & Movement (41-50)": [
+                { q: "Before demonstrating basic yogic exercises, whose health condition must be checked? / मूलभूत योगासने सादर करण्यापूर्वी कोणाच्या आरोग्याची स्थिती तपासली पाहिजे?", options: ["Only the neighbor's / फक्त शेजाऱ्यांची", "The practitioner's / योगाभ्यास करणाऱ्या व्यक्तीची", "Nobody's / कोणाचीही नाही", "Only the mat seller's / फक्त मॅट विक्रेत्याची"], ans: 1 },
+                { q: "True or False: You can skip the specific sequence and do advanced poses first. / चूक की बरोबर: तुम्ही विशिष्ट क्रम वगळून आधी कठीण आसने करू शकता.", options: ["True / बरोबर", "False, you must follow a specific sequence / चूक, तुम्ही विशिष्ट क्रमाचे पालन केले पाहिजे", "True, if wearing loose clothes / बरोबर, जर सैल कपडे घातले असतील तर", "True, in the evening / बरोबर, संध्याकाळी"], ans: 1 },
+                { q: "Which type of fabric is best suited for yoga clothes? / योगासनांच्या कपड्यांसाठी कोणत्या प्रकारचे कापड सर्वात योग्य आहे?", options: ["Stiff plastic / कडक प्लास्टिक", "Breathable, clean, and loose fabric / हवा खेळती राहणारे, स्वच्छ आणि सैल कापड", "Heavy wool / जड लोकर", "Tight leather / घट्ट चामडे"], ans: 1 },
+                { q: "How does proceeding slowly and carefully benefit the body? / हळुवारपणे आणि काळजीपूर्वक पुढे गेल्याने शरीराला कसा फायदा होतो?", options: ["It prevents muscle tears and improves balance / स्नायू फाटण्यापासून बचाव होतो आणि संतुलन सुधारते", "It wastes energy / ऊर्जा वाया जाते", "It causes dizziness / चक्कर येते", "It reduces stamina / स्टॅमिना कमी होतो"], ans: 0 },
+                { q: "What does 'strain' mean in the instruction 'Avoid force or strain'? / 'जोर लावणे किंवा ताण देणे टाळा' या सूचनेत 'स्ट्रेन' म्हणजे काय?", options: ["Excessive physical tension or overexertion / अनावश्यक शारीरिक ताण किंवा अतिश्रम", "Gentle breathing / हळुवार श्वासोच्छ्वास", "Peaceful mind / शांत मन", "Proper alignment / योग्य शारीरिक ठेवण"], ans: 0 },
+                { q: "What is the benefit of relaxing briefly between each practice? / प्रत्येक योगासनाच्या दरम्यान थोडा वेळ विश्रांती घेतल्याने काय फायदा होतो?", options: ["Body recovers energy for the next pose / पुढील आसनासाठी शरीराला पुन्हा ऊर्जा मिळते", "You fall asleep / झोप लागते", "Sequence is broken / क्रम तुटतो", "Awareness decreases / जागरूकता कमी होते"], ans: 0 },
+                { q: "What should you check about a yoga mat before using it? / योगा मॅट वापरण्यापूर्वी त्याबद्दल काय तपासावे?", options: ["That it is suitable, clean, and non-slippery / ती योग्य, स्वच्छ आणि न घसरणारी आहे याची खात्री करावी", "That it is made of glass / ती काचेची आहे का", "That it is very small / ती खूप लहान आहे का", "That it is wet / ती ओलसर आहे का"], ans: 0 },
+                { q: "Which of these accessories MUST be removed before yoga? / योगापूर्वी खालीलपैकी कोणती वस्तू काढणे आवश्यक आहे?", options: ["Rings, bangles, and necklaces (jewellery) / अंगठ्या, बांगड्या आणि गळ्यातील हार (दागिने)", "Loose trousers / सैल पायजमा", "Hair band / केसांचा बँड", "Yoga mat / योगा मॅट"], ans: 0 },
+                { q: "Unless specified otherwise, exhaling during yoga should be done through: / इतर काही सूचना नसल्यास, योगाभ्यासादरम्यान श्वास बाहेर सोडणे कशाद्वारे केले पाहिजे?", options: ["The nose / नाकाद्वारे", "The mouth / तोंडाद्वारे", "Both mouth and nose together / तोंड आणि नाक दोन्हीद्वारे एकत्र", "No exhalation needed / श्वास बाहेर सोडण्याची गरज नाही"], ans: 0 },
+                { q: "Why is 'Check awareness' essential in basic yogic exercises? / मूलभूत योगासनांमध्ये 'जागरूकता तपासणे' का आवश्यक आहे?", options: ["It connects mind and body, ensuring safe and effective practice / ते मन आणि शरीर यांना जोडते, ज्यामुळे सुरक्षित आणि प्रभावी सराव होतो", "It helps count the clock seconds / घड्याळाचे सेकंद मोजण्यास मदत होते", "It increases force / त्यामुळे जोर वाढतो", "It replaces the yoga mat / त्यामुळे योगा मॅटची गरज राहत नाही"], ans: 0 }
+            ],
+            "Set 6: Posture Alignment & Safe Practice (51-60)": [
+                { q: "What should be the primary focus while performing yogic exercises for posture correction? / शारीरिक ठेवण सुधारण्यासाठी योगासने करताना मुख्य लक्ष कशावर असावे?", options: ["Speed of movement / हालचालींच्या वेगावर", "Proper alignment, slow pace, and awareness / योग्य शारीरिक संरेखन, संथ गती आणि जागरूकतेवर", "Holding breath forcefully / जबरदस्तीने श्वास रोखण्यावर", "Looking at others / इतरांकडे पाहण्यावर"], ans: 1 },
+                { q: "Which of the following is NOT allowed before or during yoga? / योगापूर्वी किंवा योगादरम्यान खालीलपैकी कशास परवानगी नाही?", options: ["Drinking water beforehand / आधी पाणी पिणे", "Consuming alcohol or mind-altering drugs / मद्य किंवा अंमली पदार्थांचे सेवन करणे", "Wearing clean clothes / स्वच्छ कपडे घालणे", "Using a yoga mat / योगा मॅट वापरणे"], ans: 1 },
+                { q: "Why should spectacles be removed during inverted or bending poses? / वाकून किंवा उलटे होऊन करायच्या आसनांमध्ये चष्मा का काढावा?", options: ["They can fall off, break, and injure the eyes or face / तो खाली पडून फुटू शकतो आणि डोळ्यांना किंवा चेहऱ्याला इजा होऊ शकते", "They block nasal breathing / त्यामुळे नाकाने श्वास घेण्यास अडथळा येतो", "They make clothes dirty / त्यामुळे कपडे खराब होतात", "They reduce stamina / त्यामुळे स्टॅमिना कमी होतो"], ans: 0 },
+                { q: "What does 'Ensure health condition is fit' imply for a beginner? / नवीन शिकणाऱ्यासाठी 'आरोग्याची स्थिती योग्य असल्याची खात्री करा' याचा अर्थ काय होतो?", options: ["Consult a doctor or trainer if having medical issues before starting / सुरू करण्यापूर्वी काही वैद्यकीय समस्या असल्यास डॉक्टर किंवा प्रशिक्षकांचा सल्ला घ्यावा", "Start immediately without checking / न तपासता लगेच सुरू करावे", "Do only hardest poses / फक्त सर्वात कठीण आसने करावीत", "Ignore body pain / शारीरिक वेदनांकडे दुर्लक्ष करावे"], ans: 0 },
+                { q: "How does following a specific sequence help in stamina building? / विशिष्ट क्रमाचे पालन केल्याने स्टॅमिना वाढवण्यास कशी मदत होते?", options: ["It gradually increases endurance without exhausting the body / ते शरीराला न थकवता हळूहळू सहनशक्ती वाढवते", "It stops breathing / त्यामुळे श्वास थांबतो", "It causes sudden fatigue / त्यामुळे अचानक थकवा येतो", "It skips warm-up / त्यामुळे वॉर्म-अप वगळला जातो"], ans: 0 },
+                { q: "What happens if you do not relax briefly between practices? / प्रत्येक सरावाच्या दरम्यान थोडा वेळ विश्रांती न घेतल्यास काय होते?", options: ["Muscles get fatigued quickly and form suffers / स्नायू लवकर थकतात आणि आसनाची स्थिती बिघडते", "Stamina doubles instantly / स्टॅमिना लगेच दुप्पट होतो", "Breathing becomes slower / श्वास संथ होतो", "Awareness increases / जागरूकता वाढते"], ans: 0 },
+                { q: "Which of the following describes the correct breathing pattern for general yoga? / सामान्य योगासाठी खालीलपैकी कोणता श्वासोच्छ्वासाचा नमुना योग्य आहे?", options: ["Inhale through nose, exhale through nose / नाकाने श्वास आत घेणे, नाकानेच बाहेर सोडणे", "Inhale through mouth, exhale through mouth / तोंडाने श्वास आत घेणे, तोंडानेच बाहेर सोडणे", "Hold breath for 5 minutes / ५ मिनिटे श्वास रोखणे", "Panting rapidly / वेगाने धापा टाकणे"], ans: 0 },
+                { q: "Why are suitable yoga mats better than a bed or sofa? / बेड किंवा सोफ्यापेक्षा योग्य योगा मॅट का चांगल्या असतात?", options: ["Mats provide a firm, stable, and non-slip surface for posture alignment / मॅट शारीरिक ठेवण सुधारण्यासाठी मजबूत, स्थिर आणि न घसरणारा पृष्ठभाग देतात", "Beds are too cold / बेड खूप थंड असतात", "Sofas are too hard / सोफे खूप कडक असतात", "Mats are heavier / मॅट जड असतात"], ans: 0 },
+                { q: "Which action violates 'Proceed slowly and carefully'? / कोणती कृती 'हळुवारपणे आणि काळजीपूर्वक पुढे जा' या नियमाचे उल्लंघन करते?", options: ["Bouncing or jerking into a stretch / झटका देऊन किंवा उड्या मारत शरीर ताणणे", "Moving smoothly with breath / श्वासासोबत शांतपणे हालचाल करणे", "Taking time to settle in a pose / आसनात स्थिर होण्यासाठी वेळ घेणे", "Listening to body signals / शरीराचे संकेत ओळखणे"], ans: 0 },
+                { q: "What is the key risk of practicing yoga under the influence of mind-altering drugs? / अंमली पदार्थांच्या प्रभावाखाली योगाभ्यास करण्याचा मुख्य धोका काय आहे?", options: ["Loss of pain perception, leading to severe self-injury / वेदनांची जाणीव नष्ट होते, ज्यामुळे स्वतःला गंभीर दुखापत होऊ शकते", "Clothes become tight / कपडे घट्ट होतात", "Mat slips away / मॅट घसरते", "Improved focus / लक्ष केंद्रित होते"], ans: 0 }
+            ],
+
+            "Set 7: Mindful Practice & Injury Prevention (61-70)": [
+                { q: "Which item should NOT be on your body during yoga? / योगाभ्यासादरम्यान तुमच्या शरीरावर कोणती वस्तू नसावी?", options: ["Loose t-shirt / सैल टी-शर्ट", "Jewellery like rings or chains / अंगठी किंवा साखळीसारखे दागिने", "Clean track pants / स्वच्छ ट्रॅक पँट", "Cotton socks (if needed) / सुती मोजे (गरज असल्यास)"], ans: 1 },
+                { q: "What does 'Check awareness' help you notice during practice? / सरावादरम्यान 'जागरूकता तपासणे' तुम्हाला काय लक्षात घेण्यास मदत करते?", options: ["Body tension, breath rhythm, and posture alignment / शरीरातील ताण, श्वासाची लय आणि शारीरिक ठेवण", "Outside traffic noise / बाहेरील वाहतुकीचा आवाज", "Time on your wristwatch / हातातील घड्याळाची वेळ", "Color of the wall / भिंतीचा रंग"], ans: 0 },
+                { q: "How do basic yogic exercises help in correcting body posture? / मूलभूत योगासने शारीरिक ठेवण सुधारण्यास कशी मदत करतात?", options: ["By strengthening core muscles and improving spinal flexibility / मुख्य स्नायूंना बळकट करून आणि पाठीच्या कण्याची लवचिकता वाढवून", "By forcing bones to bend / हाडांना जबरदस्तीने वाकवून", "By wearing heavy watches / जड घड्याळे घालून", "By skipping rest periods / विश्रांतीचा वेळ टाळून"], ans: 0 },
+                { q: "If a yoga instruction specifies mouth exhalation for a special technique, what should you do? / जर एखाद्या विशिष्ट तंत्रासाठी तोंडाने श्वास सोडण्याची सूचना दिली असेल, तर तुम्ही काय करावे?", options: ["Follow the specified instruction / दिलेली विशिष्ट सूचना पाळावी", "Still exhale only through the nose / तरीही फक्त नाकानेच श्वास सोडावा", "Stop breathing / श्वास घेणे थांबवावे", "Leave the class / वर्ग सोडून जावे"], ans: 0 },
+                { q: "Why is cleanliness of yoga clothes emphasized? / योगासनांच्या कपड्यांच्या स्वच्छतेवर का भर दिला जातो?", options: ["To prevent skin irritation and maintain a fresh environment / त्वचेची जळजळ टाळण्यासाठी आणि प्रसन्न वातावरण राखण्यासाठी", "To make clothes loose / कपडे सैल करण्यासाठी", "To build stamina / स्टॅमिना वाढवण्यासाठी", "To avoid using a mat / मॅटचा वापर टाळण्यासाठी"], ans: 0 },
+                { q: "Which statement is TRUE regarding force in yoga? / योगामध्ये जोर लावण्याबाबत कोणते विधान सत्य आहे?", options: ["Yoga should never involve force or strain / योगामध्ये कधीही जोर लावणे किंवा ताण देणे नसावे", "More force means faster results / जास्त जोर म्हणजे जलद परिणाम", "Force is required in every pose / प्रत्येक आसनात जोर लावणे आवश्यक आहे", "Strain improves awareness / ताणामुळे जागरूकता वाढते"], ans: 0 },
+                { q: "What is the purpose of relaxing briefly after a strenuous pose? / कठीण आसनानंतर थोडा वेळ विश्रांती घेण्याचा उद्देश काय असतो?", options: ["To let the muscles and nervous system settle / स्नायू आणि मज्जासंस्था शांत होण्यासाठी", "To check your phone / फोन तपासण्यासाठी", "To wear jewellery again / पुन्हा दागिने घालण्यासाठी", "To change clothes / कपडे बदलण्यासाठी"], ans: 0 },
+                { q: "What could happen if you practice yoga on a bare, hard floor without a mat? / मॅटशिवाय मोकळ्या, कठीण जमिनीवर योगाभ्यास केल्यास काय होऊ शकते?", options: ["Discomfort to joints (knees, spine) and risk of slipping / सांध्यांना (गुडघे, पाठीचा कणा) त्रास आणि घसरण्याचा धोका", "Better stamina / चांगला स्टॅमिना", "Cleaner clothes / स्वच्छ कपडे", "Improved awareness / सुधारित जागरूकता"], ans: 0 },
+                { q: "Who is responsible for ensuring their health condition is fit before practicing? / सराव करण्यापूर्वी आरोग्याची स्थिती योग्य असल्याची खात्री करण्याची जबाबदारी कोणाची असते?", options: ["The practitioner (and instructor) / योगाभ्यास करणाऱ्याची (आणि प्रशिक्षकाची)", "The mat manufacturer / मॅट बनवणाऱ्याची", "The watch company / घड्याळ कंपनीची", "No one / कोणाचीही नाही"], ans: 0 },
+                { q: "Which set of items must be removed before yoga? / योगापूर्वी कोणत्या वस्तूंचा संच काढून ठेवणे आवश्यक आहे?", options: ["Spectacles, watches, jewellery / चष्मा, घड्याळे, दागिने", "Yoga mat, loose shirt, water bottle / योगा मॅट, सैल शर्ट, पाण्याची बाटली", "Clean clothes, socks, towel / स्वच्छ कपडे, मोजे, टॉवेल", "None of the above / यापैकी काहीही नाही"], ans: 0 }
+            ],
+            "Set 8: Sector Standards & Daily Benefits (71-80)": [
+                { q: "In NOS:BWS/N2201, what does 'BWS' typically stand for in skill standards? / NOS:BWS/N2201 मध्ये, कौशल्य मानकांमध्ये 'BWS' चा अर्थ सामान्यतः काय असतो?", options: ["Beauty & Wellness Sector / ब्युटी अँड वेलनेस सेक्टर (सौंदर्य आणि आरोग्य क्षेत्र)", "Basic Weight System / बेसिक वेट सिस्टम", "Body Work Studio / बॉडी वर्क स्टुडिओ", "Breathing & Walking Society / ब्रीदिंग अँड वॉकिंग सोसायटी"], ans: 0 },
+                { q: "Why is a specific sequence followed in yogic exercises? / योगासनांमध्ये विशिष्ट क्रमाचे पालन का केले जाते?", options: ["Each pose prepares the body for the next pose safely / प्रत्येक आसन शरीराला पुढील आसनासाठी सुरक्षितपणे तयार करते", "To make it confusing / गोंधळ निर्माण करण्यासाठी", "To avoid breathing / श्वास घेणे टाळण्यासाठी", "To waste time / वेळ वाया घालवण्यासाठी"], ans: 0 },
+                { q: "What kind of movement is discouraged in basic yogic exercises? / मूलभूत योगासनांमध्ये कोणत्या प्रकारच्या हालचालींना परावृत्त केले जाते?", options: ["Fast, jerky, and forceful movements / वेगवान, झटका देणाऱ्या आणि जबरदस्तीच्या हालचाली", "Slow and controlled movements / संथ आणि नियंत्रित हालचाली", "Mindful movements / जागरूक हालचाली", "Gentle stretching / हळुवार ताण देणे"], ans: 0 },
+                { q: "How does building stamina through yoga help in daily life? / योगाद्वारे स्टॅमिना वाढवल्याने दैनंदिन जीवनात कशी मदत होते?", options: ["Reduces fatigue and improves work efficiency / थकवा कमी होतो आणि कामाची कार्यक्षमता वाढते", "Makes you sleepy all day / दिवसभर झोप येते", "Causes body pain / अंगदुखी होते", "Reduces focus / लक्ष कमी होते"], ans: 0 },
+                { q: "What is the risk of wearing spectacles during supine (lying on back) or prone (lying on stomach) poses? / पाठीवर किंवा पोटावर झोपून करायच्या आसनांमध्ये चष्मा घातल्यास कोणता धोका असतो?", options: ["Frame bending or glass breaking on the face / फ्रेम वाकण्याचा किंवा काच फुटून चेहऱ्याला लागण्याचा धोका", "Better vision / चांगली दृष्टी", "Faster breathing / वेगवान श्वास", "Improved posture / सुधारित ठेवण"], ans: 0 },
+                { q: "Which of these is an example of 'mind-altering drugs' to be avoided? / टाळाव्या लागणाऱ्या 'माइंड-अल्टरिंग ड्रग्स'चे खालीलपैकी कोणते उदाहरण आहे?", options: ["Narcotics, hallucinogens, or sedatives / अंमली पदार्थ, भ्रम निर्माण करणारी औषधे किंवा गुंगी आणणारी औषधे", "Fresh fruit juice / ताज्या फळांचा रस", "Lukewarm water / कोमट पाणी", "Herbal soup / हर्बल सूप"], ans: 0 },
+                { q: "What does 'awareness' in yoga primarily connect? / योगातील 'जागरूकता' प्रामुख्याने कशाला जोडते?", options: ["Body, breath, and mind / शरीर, श्वास आणि मन यांना", "Watch, spectacles, and jewellery / घड्याळ, चष्मा आणि दागिने यांना", "Alcohol and drugs / मद्य आणि अंमली पदार्थांना", "Tight clothes and shoes / घट्ट कपडे आणि बूट यांना"], ans: 0 },
+                { q: "What should you do if a yoga mat is torn or slippery? / जर योगा मॅट फाटलेली किंवा निसरडी असेल तर तुम्ही काय करावे?", options: ["Replace it with a suitable, safe yoga mat / ती बदलून योग्य आणि सुरक्षित योगा मॅट वापरावी", "Use it anyway / ती तशीच वापरावी", "Practice without any mat / मॅटशिवाय सराव करावा", "Wear shoes on it / त्यावर बूट घालून सराव करावा"], ans: 0 },
+                { q: "Why should you avoid heavy jewellery like bangles or chains during yoga? / योगासने करताना बांगड्या किंवा साखळीसारखे जड दागिने का टाळावेत?", options: ["They can scratch the skin, get tangled, or restrict movement / ते त्वचेला ओरखडू शकतात, अडकू शकतात किंवा हालचालीत अडथळा आणू शकतात", "They increase stamina / त्यामुळे स्टॅमिना वाढतो", "They help in breathing / ते श्वास घेण्यास मदत करतात", "They make the mat clean / त्यामुळे मॅट स्वच्छ राहते"], ans: 0 },
+                { q: "Which breathing habit should be avoided unless instructed? / सूचना दिल्याशिवाय श्वासोच्छ्वासाची कोणती सवय टाळावी?", options: ["Breathing through the mouth / तोंडाने श्वास घेणे", "Breathing smoothly through the nose / नाकाने शांतपणे श्वास घेणे", "Slow nasal inhalation / नाकाने हळू श्वास आत घेणे", "Slow nasal exhalation / नाकाने हळू श्वास बाहेर सोडणे"], ans: 0 }
+            ],
+                        "Set 9: Signs of Strain & Guideline Order (81-90)": [
+                { q: "Which of the following is a sign of 'strain' during yoga? / योगाभ्यासादरम्यान 'ताण' आल्याचे खालीलपैकी कोणते लक्षण आहे?", options: ["Shaking muscles, sharp pain, and gasping for breath / स्नायू थरथरणे, तीव्र वेदना होणे आणि श्वास घेण्यास त्रास होणे", "Calm and steady breathing / शांत आणि स्थिर श्वासोच्छ्वास", "Gentle warmth in muscles / स्नायूंमध्ये सौम्य उबदारपणा", "Relaxed facial expression / चेहऱ्यावर शांत भाव"], ans: 0 },
+                { q: "What is the best way to transition out of a yoga pose? / योगासनाच्या स्थितीतून बाहेर पडण्याचा सर्वोत्तम मार्ग कोणता आहे?", options: ["Slowly and carefully / हळुवारपणे आणि काळजीपूर्वक", "By dropping down suddenly / अचानक खाली पडून", "By holding breath and jumping / श्वास रोखून उडी मारून", "As fast as possible / शक्य तितक्या वेगाने"], ans: 0 },
+                { q: "How does poor body posture affect health? / चुकीच्या शारीरिक ठेवणीचा आरोग्यावर काय परिणाम होतो?", options: ["Causes back pain, neck strain, and reduced lung capacity / पाठदुखी, मानेचा ताण आणि फुफ्फुसांची क्षमता कमी होते", "Increases stamina / स्टॅमिना वाढतो", "Improves digestion / पचन सुधारते", "Enhances awareness / जागरूकता वाढते"], ans: 0 },
+                { q: "Which clothing rule applies to yoga? / योगासाठी कपड्यांचा कोणता नियम लागू होतो?", options: ["Clean & loose / स्वच्छ आणि सैल", "Dirty & tight / अस्वच्छ आणि घट्ट", "Heavy & stiff / जड आणि कडक", "Formal & tight / औपचारिक आणि घट्ट"], ans: 0 },
+                { q: "What is the role of brief relaxation between practices? / प्रत्येक सरावाच्या दरम्यान थोड्या विश्रांतीची भूमिका काय असते?", options: ["Prevents overexertion and maintains steady energy / अतिश्रम टाळते आणि ऊर्जा स्थिर ठेवते", "Ends the yoga session / योगासन सत्र संपवते", "Replaces breathing / श्वासोच्छ्वासाची जागा घेते", "Makes clothes dirty / कपडे खराब करते"], ans: 0 },
+                { q: "Before starting a yoga session, checking if a person has high blood pressure or recent surgery falls under: / योगासन सत्र सुरू करण्यापूर्वी एखाद्या व्यक्तीला उच्च रक्तदाब आहे का किंवा नुकतीच शस्त्रक्रिया झाली आहे का हे तपासणे कशाच्या अंतर्गत येते?", options: ["Ensuring health condition is fit for practicing yoga / योगाभ्यास करण्यासाठी आरोग्याची स्थिती योग्य असल्याची खात्री करणे", "Removing jewellery / दागिने काढणे", "Choosing a yoga mat / योगा मॅट निवडणे", "Breathing through the nose / नाकाने श्वास घेणे"], ans: 0 },
+                { q: "Why must alcohol and mind-altering drugs be strictly avoided? / मद्य आणि मानसिक स्थिती बदलणारे अंमली पदार्थ कटाक्षाने का टाळावेत?", options: ["They impair judgment, balance, and physiological safety / ते निर्णयक्षमता, संतुलन आणि शारीरिक सुरक्षितता बिघडवतात", "They are expensive / ते महाग असतात", "They make clothes loose / त्यामुळे कपडे सैल होतात", "They improve posture / त्यामुळे ठेवण सुधारते"], ans: 0 },
+                { q: "What does 'N2201' represent in 'NOS:BWS/N2201'? / 'NOS:BWS/N2201' मधील 'N2201' काय दर्शवते?", options: ["The specific unique unit/standard number / विशिष्ट युनिट किंवा मानक क्रमांक", "Number of yoga poses / योगासनांची संख्या", "Minutes of relaxation / विश्रांतीची मिनिटे", "Price of a yoga mat / योगा मॅटची किंमत"], ans: 0 },
+                { q: "When practicing yoga, where should your awareness be? / योगाभ्यास करताना तुमची जागरूकता कोठे असावी?", options: ["On your own body and breath / तुमच्या स्वतःच्या शरीरावर आणि श्वासावर", "On your wristwatch / तुमच्या हातातील घड्याळावर", "On outside distractions / बाहेरील गोष्टींवर", "On mobile messages / मोबाईल मेसेजवर"], ans: 0 },
+                { q: "Which practice ensures safety for both the body and personal belongings? / कोणती कृती शरीर आणि वैयक्तिक वस्तू या दोन्हींची सुरक्षितता सुनिश्चित करते?", options: ["Removing spectacles, watches, and jewellery before practice / सरावापूर्वी चष्मा, घड्याळे आणि दागिने काढून ठेवणे", "Wearing everything while exercising / सर्व काही घालून व्यायाम करणे", "Practicing with force / जोर लावून सराव करणे", "Skipping the sequence / क्रम वगळणे"], ans: 0 }
+            ],
+            "Set 10: Complete Guidelines Review (91-100)": [
+                { q: "What are the two main objectives of NOS:BWS/N2201? / NOS:BWS/N2201 चे दोन मुख्य उद्दिष्टे कोणती आहेत?", options: ["Stamina building and correcting body posture / स्टॅमिना वाढवणे आणि शारीरिक ठेवण सुधारणे", "Weight loss and hair styling / वजन कमी करणे आणि केशरचना करणे", "Makeup application and skin care / मेकअप करणे आणि त्वचेची काळजी घेणे", "Fast running and swimming / वेगाने धावणे आणि पोहणे"], ans: 0 },
+                { q: "How many total safety/practice guidelines are listed in the right column of the given image? / दिलेल्या प्रतिमेच्या उजव्या स्तंभात एकूण किती सुरक्षा/सराव मार्गदर्शक तत्त्वे सूचीबद्ध आहेत?", options: ["11 guidelines / ११ मार्गदर्शक तत्त्वे", "5 guidelines / ५ मार्गदर्शक तत्त्वे", "20 guidelines / २० मार्गदर्शक तत्त्वे", "3 guidelines / ३ मार्गदर्शक तत्त्वे"], ans: 0 },
+                { q: "Which guideline comes immediately after 'Proceed slowly and carefully' in the image? / प्रतिमेमध्ये 'Proceed slowly and carefully' च्या लगेच नंतर कोणती मार्गदर्शक सूचना येते?", options: ["Avoid force or strain / जोर लावणे किंवा ताण देणे टाळा", "Check awareness / जागरूकता तपासा", "Wear clean & loose clothes / स्वच्छ आणि सैल कपडे घाला", "Remove spectacles / चष्मा काढा"], ans: 0 },
+                { q: "Which guideline comes immediately before 'Check awareness' in the image? / प्रतिमेमध्ये 'Check awareness' च्या लगेच आधी कोणती मार्गदर्शक सूचना येते?", options: ["Avoid practice any yoga technique under the influence of alcohol or mind-altering drugs / मद्य किंवा अंमली पदार्थांच्या प्रभावाखाली कोणतेही योग तंत्र करणे टाळा", "Follow specific sequence / विशिष्ट क्रमाचे पालन करा", "Relax briefly between each practice / प्रत्येक सरावाच्या दरम्यान थोडा वेळ विश्रांती घ्या", "Yoga must be practiced on suitable yoga mats / योगाभ्यास योग्य योगा मॅटवरच केला पाहिजे"], ans: 0 },
+                { q: "Which guideline appears right after 'Yoga must be practiced on suitable yoga mats'? / 'Yoga must be practiced on suitable yoga mats' च्या लगेच नंतर कोणती मार्गदर्शक सूचना येते?", options: ["Remove spectacles, watches or any jewellery / चष्मा, घड्याळे किंवा कोणतेही दागिने काढा", "Ensure health condition is fit / आरोग्याची स्थिती योग्य असल्याची खात्री करा", "Proceed slowly and carefully / हळुवारपणे आणि काळजीपूर्वक पुढे जा", "Follow specific sequence / विशिष्ट क्रमाचे पालन करा"], ans: 0 },
+                { q: "Which of the following is a correct summary of clothing and mat requirements? / कपडे आणि मॅटच्या आवश्यकतांचा खालीलपैकी कोणता सारांश बरोबर आहे?", options: ["Clean, loose clothes and a suitable yoga mat / स्वच्छ, सैल कपडे आणि योग्य योगा मॅट", "Tight clothes and no mat / घट्ट कपडे आणि मॅट नाही", "Clean clothes and a wet floor / स्वच्छ कपडे आणि ओली फरशी", "Loose clothes and a bed / सैल कपडे आणि बेड"], ans: 0 },
+                { q: "Why is checking awareness placed at the end of the guideline list? / मार्गदर्शक तत्त्वांच्या यादीच्या शेवटी 'जागरूकता तपासणे' का दिले आहे?", options: ["Because continuous self-awareness sustains safe and mindful practice throughout / कारण सततची आत्म-जागरूकता संपूर्ण सरावादरम्यान सुरक्षित आणि सजग सराव टिकवून ठेवते", "Because it is the least important / कारण ते सर्वात कमी महत्त्वाचे आहे", "Because it is done only after going home / कारण ते फक्त घरी गेल्यावर केले जाते", "Because it replaces breathing / कारण ते श्वासाची जागा घेते"], ans: 0 },
+                { q: "What is the key takeaway regarding pace and effort in yoga? / योगातील वेग आणि प्रयत्नांबाबत मुख्य बोध काय आहे?", options: ["Slow, careful pace with zero force or strain / कोणताही जोर किंवा ताण न देता संथ आणि काळजीपूर्वक गती", "Fast pace with maximum strain / जास्तीत जास्त ताणासह वेगवान गती", "Sudden movements with breath holding / श्वास रोखून अचानक हालचाली", "Continuous exercise without brief relaxation / थोडीही विश्रांती न घेता सतत व्यायाम"], ans: 0 },
+                { q: "If a trainee forgets to remove their watch and jewellery, what should the demonstrator do? / जर एखादा प्रशिक्षणार्थी आपले घड्याळ आणि दागिने काढण्यास विसरला, तर प्रशिक्षकाने काय करावे?", options: ["Politely ask them to remove them before starting the exercises / व्यायाम सुरू करण्यापूर्वी त्यांना नम्रपणे ते काढण्यास सांगावे", "Ignore it / त्याकडे दुर्लक्ष करावे", "Ask them to wear spectacles too / त्यांना चष्मा देखील घालण्यास सांगावे", "Tell them to exercise faster / त्यांना वेगाने व्यायाम करण्यास सांगावे"], ans: 0 },
+                { q: "Overall, following all 11 guidelines of NOS:BWS/N2201 ensures: / एकंदरीत, NOS:BWS/N2201 च्या सर्व ११ मार्गदर्शक तत्त्वांचे पालन केल्याने काय सुनिश्चित होते?", options: ["Safe, injury-free, and effective yoga practice for stamina and posture / स्टॅमिना आणि शारीरिक ठेवणीसाठी सुरक्षित, दुखापतमुक्त आणि प्रभावी योगाभ्यास", "Rapid weight gain / वेगाने वजन वाढणे", "Muscle strain and fatigue / स्नायूंवर ताण आणि थकवा", "Distracted mind / विचलित मन"], ans: 0 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let selectedOption = null;
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById('set-list');
+        for (let setName in cosCh8Sets) {
+            let btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startSet(setName);
+            setListDiv.appendChild(btn);
+        }
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            clearInterval(timerInterval);
+        }
+
+        function startSet(setName) {
+            currentQuestions = cosCh8Sets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            timeLeft = 300;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            let optionsDiv = document.getElementById('options-container');
+            optionsDiv.innerHTML = '';
+            qData.options.forEach((opt, idx) => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(idx, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectOption(idx, btnElement) {
+            selectedOption = idx;
+            let allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            let reviewHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                let uAns = userAnswers[idx];
+                let cAns = qData.ans;
+                let isCorrect = (uAns === cAns);
+                if (isCorrect) score++;
+
+                reviewHTML += `
+                    <div class="review-card ${isCorrect ? 'pass' : ''}">
+                        <strong>Q${idx + 1}:</strong> ${qData.q}<br>
+                        <span class="${isCorrect ? 'ans-correct' : 'ans-wrong'}">
+                            Your Answer: ${uAns !== null && uAns !== undefined ? qData.options[uAns] : 'Not Answered'}
+                        </span><br>
+                        ${!isCorrect ? `<span class="ans-correct">Correct Answer: ${qData.options[cAns]}</span>` : ''}
+                    </div>
+                `;
+            });
+
+            document.getElementById('score-text').innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            document.getElementById('review-container').innerHTML = reviewHTML;
+        }
+    </script>
+</body>
+</html>
