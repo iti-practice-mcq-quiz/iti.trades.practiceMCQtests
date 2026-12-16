@@ -1,0 +1,258 @@
+="<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 5 - Practice of Making Seams</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 5</h1>
+        <p>Practice of Making Seams (शिलाईचे विविध प्रकार)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh5Sets = {
+            "Set 1: Introduction to Seams & Plain Seam (1-10)": [
+                { q: "ड्रेस मेकिंगमध्ये 'सीम' (Seam) म्हणजे काय? / What is a 'Seam' in dressmaking?", options: ["कापडाच्या दोन किंवा अधिक थरांना शिलाईने एकत्र जोडणारी रेषा / Line where two or more layers of fabric are joined by stitching", "कापडाची कापलेली कड / Raw cut edge of fabric", "बटन लावण्याची जागा / Button placement", "इस्त्रीची घडी / Ironing crease"], ans: 0 },
+                { q: "सर्वात मूलभूत आणि सर्वाधिक वापरली जाणारी शिलाई कोणती आहे? / Most basic and widely used seam in garment construction?", options: ["साधी शिलाई / प्लेन सीम (Plain Seam)", "फ्रेंच सीम / French Seam", "फ्लॅट फेल्ड सीम / Flat-Felled Seam", "पाईप्ड सीम / Piped Seam"], ans: 0 },
+                { q: "प्लेन सीम शिवताना कापडाचे दोन्ही तुकडे कसे ठेवले जातात? / How are two fabric pieces placed when sewing a Plain Seam?", options: ["सरळ बाजू एकमेकांसमोर (Right Sides Together) ठेवून / Placed with Right Sides Together (RST)", "उलट बाजू एकमेकांसमोर / Wrong sides together", "एक सरळ व एक उलटी बाजू / One right and one wrong side", "तिरके ठेवून / Placed diagonally"], ans: 0 },
+                { q: "'Seam Allowance' (शिलाई मार्जिन) म्हणजे काय? / What is 'Seam Allowance'?", options: ["कापडाच्या कापलेल्या कडेपासून शिलाईच्या रेषेपर्यंतचे अंतर / Distance between raw cut edge and stitching line", "गळ्याची खोली / Neckline depth", "बाहीची लांबी / Sleeve length", "खिशाची रुंदी / Pocket width"], ans: 0 },
+                { q: "ISO मानकांनुसार 'Superimposed Seam' कोणत्या वर्गात येते? / According to ISO 4916, 'Superimposed Seam' belongs to which class?", options: ["क्लास १ (Class 1 / SSa)", "क्लास २ / Class 2", "क्लास ३ / Class 3", "क्लास ४ / Class 4"], ans: 0 },
+                { q: "प्लेन सीम शिवल्यानंतर तिची शिलाई मार्जिन कशा प्रकारे इस्त्री (Press) केली जाते? / How is a standard Plain Seam pressed after stitching?", options: ["दोन्ही कडा दोन्ही बाजूंना उघडून (Pressed Open / Flat)", "गुंडाळून / Rolled up", "न इस्त्री करता तसेच सोडतात / Never pressed", "कापून टाकतात / Cut off completely"], ans: 0 },
+                { q: "गोलाकार भाग (उदा. आर्महोल) शिवल्यानंतर शिलाई मार्जिन कशी प्रेस केली जाते? / How are seam allowances pressed on curved seams like armholes?", options: ["एकाच बाजूला झुकवून (Pressed to one side)", "उघडून / Pressed open", "ताणून / Stretched tightly", "पिळून / Twisted"], ans: 0 },
+                { q: "चांगल्या सीमची (Good Seam) मुख्य वैशिष्ट्ये कोणती आहेत? / Characteristics of a well-made seam?", options: ["टाके एकसारखे, ताण संतुलित, सुरकुत्याविरहित व स्वच्छ फिनिशिंग / Even stitches, balanced tension, pucker-free & neatly pressed", "वाकडी रेषा व सैल दोरे / Crooked line and loose threads", "कापड गोळा झालेले / Gathered and puckered fabric", "धागे बाहेर निघालेले / Fraying raw edges"], ans: 0 },
+                { q: "गोलाकार भागातील शिलाई मार्जिन वळवल्यानंतर सुरकुत्या पडू नयेत म्हणून काय करतात? / What is done to curved seam allowances so they lie flat?", options: ["क्लिपिंग आणि नॉचिंग / Clipping inward curves & Notching outward curves", "जाड गोंद लावणे / Applying thick glue", "दोरा ओढणे / Pulling thread", "डबल शिलाई मारणे / Double stitching"], ans: 0 },
+                { q: "खूप जाड कापडाच्या शिलाई मार्जिनमधील जाडी (Bulk) कमी करण्यासाठी काय केले जाते? / Technique that reduces bulk in thick enclosed seams?", options: ["लेयरिंग / ग्रेडिंग / Layering / Grading the seam allowances", "दुमडणे / Folding twice", "जाड कापड जोडणे / Adding extra cloth", "शिलाई उसवणे / Ripping seam"], ans: 0 }
+            ],
+                        "Set 2: French Seam & Flat-Felled Seam (11-20)": [
+                { q: "फ्रेंच सीम (French Seam) म्हणजे काय? / What is a 'French Seam'?", options: ["दोन टप्प्यांत शिवली जाणारी बंद शिलाई ज्यात कच्च्या कडा पूर्ण आत लपवल्या जातात / Self-enclosed seam stitched twice so raw edges stay hidden", "एकाच शिलाईची कच्ची सीम / Single raw seam", "लेदरसाठी वापरली जाणारी सीम / Leather seam", "फक्त बटणासाठी सीम / Button seam"], ans: 0 },
+                { q: "फ्रेंच सीम प्रामुख्याने कोणत्या प्रकारच्या कापडांसाठी सर्वात योग्य असते? / For which fabrics is a French Seam best suited?", options: ["पातळ, पारदर्शक व सहज धागे निघणाऱ्या कापडांसाठी (शिफॉन, जॉर्जेट) / Lightweight, sheer & easily fraying fabrics (Chiffon, Georgette)", "जाड डेनिम व लेदरसाठी / Heavy denim and leather", "लोकरीच्या कोटसाठी / Thick wool coats", "कॅनव्हास बॅगसाठी / Canvas bags"], ans: 0 },
+                { q: "फ्रेंच सीम शिवताना पहिली शिलाई कोणत्या बाजूने मारली जाते? / Which sides are placed together for the FIRST stitch of a French Seam?", options: ["उलट बाजू एकमेकांसमोर (Wrong Sides Together) ठेवून सरळ बाजूवर पहिली शिलाई मारतात / Wrong Sides Together (stitching on right side first)", "सरळ बाजू एकमेकांसमोर / Right sides together", "तिरक्या बाजू / Diagonal sides", "कसेही चालते / Any side"], ans: 0 },
+                { q: "फ्रेंच सीम कापडाच्या कोणत्या भागावर सहसा वापरू नये? / Where should a French Seam generally be avoided?", options: ["खूप जाड कापडावर किंवा जास्त गोलाकार भागांवर (जाडी वाढते) / Very heavy fabrics or tight curves (due to bulk)", "सरळ साईड सीमवर / Straight side seams", "पातळ सुती कपड्यांवर / Thin cotton garments", "उशीच्या अभ्र्यावर / Pillowcases"], ans: 0 },
+                { q: "जीन्स, शर्ट आणि कामाचे कपडे यांत वापरली जाणारी अत्यंत मजबूत व सपाट शिलाई कोणती? / Strong, flat seam used on jeans, shirts & workwear?", options: ["फ्लॅट-फेल्ड सीम (Flat-Felled Seam / Run and Fell Seam)", "फ्रेंच सीम / French Seam", "रफल सीम / Ruffle Seam", "साधी कच्ची सीम / Unfinished Plain Seam"], ans: 0 },
+                { q: "फ्लॅट-फेल्ड सीमचे मुख्य वैशिष्ट्य काय आहे? / Key visual feature of a Flat-Felled Seam?", options: ["कच्च्या कडा आत दुमडलेल्या असतात व बाहेर समांतर दोन शिलाई रेषा दिसतात / Raw edges enclosed inside & two parallel topstitch rows show", "दोरे बाहेर लोंबतात / Threads hang loose", "अजिबात शिलाई दिसत नाही / Invisible stitch", "फक्त हाताने शिवतात / Hand-sewn only"], ans: 0 },
+                { q: "ISO मानकांनुसार फ्लॅट-फेल्ड सीम कोणत्या वर्गात येते? / To which ISO seam class does Flat-Felled Seam belong?", options: ["क्लास २ (Class 2 / Lapped Seam - LSc)", "क्लास १ / Class 1", "क्लास ५ / Class 5", "क्लास ६ / Class 6"], ans: 0 },
+                { q: "फ्लॅट-फेल्ड सीम शिवण्यासाठी कारखान्यांमध्ये कोणते खास यंत्र वापरले जाते? / Specialized industrial machine used for flat-felled seams?", options: ["फीड-ऑफ-द-आर्म मशीन (Feed-off-the-Arm Machine)", "बटण मशीन / Button machine", "काज मशीन / Buttonhole machine", "हँड निटिंग मशीन / Hand knitting machine"], ans: 0 },
+                { q: "लहान मुलांचे कपडे व अंतरवस्त्रांसाठी फ्लॅट-फेल्ड सीम का पसंतीची असते? / Why is Flat-Felled Seam preferred for children's wear?", options: ["आतील बाजू पूर्ण गुळगुळीत असल्याने त्वचेला टोचत नाही व टिकाऊ असते / Completely smooth inside, non-irritating & very durable", "खूप महाग असते म्हणून / Very expensive", "लवकर फाटते म्हणून / Tears quickly", "इस्त्री करावी लागत नाही म्हणून / Needs no ironing"], ans: 0 },
+                { q: "रन अँड फेल सीम (Run and Fell Seam) हे कोणत्या सीमचे दुसरे नाव आहे? / 'Run and Fell Seam' is another name for which seam?", options: ["फ्लॅट-फेल्ड सीम / Flat-Felled Seam", "लॅप्ड सीम / Lapped Seam", "स्लॉट सीम / Slot Seam", "पाईप्ड सीम / Piped Seam"], ans: 0 }
+            ],
+               "Set 3: Lapped, Piped, Slot & Princess Seams (21-30)": [
+                { q: "लॅप्ड सीम (Lapped Seam) कशी शिवली जाते? / How is a 'Lapped Seam' constructed?", options: ["एका तुकड्याची दुमडलेली कड दुसऱ्या तुकड्याच्या सरळ बाजूवर ठेवून वरून शिलाई मारली जाते / Folded edge laid over right side of another & topstitched", "दोन्ही तुकडे उलटे ठेवून / Both placed wrong side up", "फक्त पिन लावून / Only pinned", "गोंद लावून / Glued only"], ans: 0 },
+                { q: "लॅप्ड सीमचा वापर पोशाखात प्रामुख्याने कुठे केला जातो? / Where is a Lapped Seam commonly used in garments?", options: ["योक (Yoke) जोडण्यासाठी, लेदर/फेल्ट कपड्यांवर आणि सजावटीच्या पट्ट्यांवर / Attaching yokes, sewing leather/felt & decorative panels", "पातळ शिफॉन साडीवर / Thin chiffon saree", "मोज्यांवर / On socks", "टायवर / On neckties"], ans: 0 },
+                { q: "लेदर किंवा रेक्झीन (Vinyl) सारख्या न उसवणाऱ्या जाड साहित्यासाठी लॅप्ड सीम का योग्य असते? / Why is Lapped Seam ideal for leather or vinyl?", options: ["या साहित्याचे धागे निघत नाहीत आणि जाडी कमी राहून सपाट शिलाई मिळते / Edges do not fray, reducing bulk & giving flat finish", "लेदर पाण्यात विरघळते / Leather dissolves in water", "सुई लागत नाही / Needs no needle", "दोरा लागत नाही / Needs no thread"], ans: 0 },
+                { q: "पाईप्ड सीम (Piped / Corded Seam) म्हणजे काय? / What is a 'Piped / Corded Seam'?", options: ["दोन कापडांच्या शिलाईमध्ये तिरक्या पट्टीची किंवा दोरीची पायपिंग घालून शिवलेली सीम / Seam with folded bias strip or corded piping inserted between layers", "पाण्याच्या पाईपची शिलाई / Water pipe sewing", "फक्त कडेची शिलाई / Edge stitch only", "अदृश्य शिलाई / Blind stitch"], ans: 0 },
+                { q: "पाईप्ड सीम पोशाखात कशासाठी वापरली जाते? / Why is a Piped Seam used in garments and home furnishings?", options: ["गळा, कफ, प्रिन्सेस लाईन आणि कुशन कव्हरला आकर्षक व मजबूत कड देण्यासाठी / Adds decorative contrast & strength to necklines, cuffs & cushions", "कापड लपवण्यासाठी / To hide fabric", "वजन वाढवण्यासाठी / To add weight", "खिशात ठेवण्यासाठी / To put in pocket"], ans: 0 },
+                { q: "स्लॉट सीम (Slot Seam) कशी दिसते? / How does a 'Slot Seam' look from the outside?", options: ["दोन दुमडलेल्या कडा समोरासमोर येऊन त्यांच्या मधून खालच्या कापडाची पट्टी दिसते / Two folded edges meet with a decorative underlay strip showing", "एकच साधी रेषा / Single plain line", "झिगझॅग रेषा / Zigzag line", "बटणहोलसारखी / Like buttonhole"], ans: 0 },
+                { q: "प्रिन्सेस सीम (Princess Seam) पोशाखात काय कार्य करते? / Purpose of a 'Princess Seam' in women's garments?", options: ["डार्ट्सऐवजी खांद्यापासून किंवा आर्महोलपासून कंबरेपर्यंत गोलाकार शिलाई देऊन फिटिंग देणे / Replaces darts with contoured seams from shoulder/armhole to hem", "पॅन्टची लांबी वाढवण्यासाठी / To lengthen pants", "बाही जोडण्यासाठी / To attach sleeves", "कॉलर कडक करण्यासाठी / To stiffen collar"], ans: 0 },
+                { q: "प्रिन्सेस सीम शिवताना वक्र भागांवर (Curves) कोणती काळजी घेणे अत्यावश्यक आहे? / Crucial step when sewing curved Princess Seams?", options: ["नॉचेस अचूक जुळवणे आणि शिलाईनंतर वक्र कडांवर छोटे कट्स देणे / Matching notches accurately & clipping/notching curves", "कापड जोरात ओढणे / Pulling fabric tightly", "इस्त्री न करणे / Skipping pressing", "जाड दोरा ओढणे / Pulling thick thread"], ans: 0 },
+                { q: "'Welt Seam' (वेल्ट सीम) कोणत्या सीमसारखी दिसते पण अधिक हलकी असते? / Which seam looks like a flat-felled seam outside with less bulk?", options: ["वेल्ट सीम / सिंगल टॉपस्टिच सीम (Welt Seam)", "फ्रेंच सीम / French Seam", "रफल सीम / Ruffle Seam", "लेस सीम / Lace Seam"], ans: 0 },
+                { q: "'Counter Seam' प्रामुख्याने कोणत्या प्रकारच्या पोशाखांमध्ये वापरली जाते? / Where is a 'Counter Seam' traditionally used?", options: ["रिव्हर्सिबल (दोन्ही बाजूंनी घालता येणारे) कोट आणि रेनकोटमध्ये / Reversible garments, heavy coats & raincoats", "पातळ नाईटीमध्ये / Thin nightwear", "साडीच्या फॉलमध्ये / Saree fall", "रुमालावर / Handkerchiefs"], ans: 0 }
+            ],
+                        "Set 4: Seam Finishes & Edge Neatening (31-40)": [
+                { q: "'Seam Finish' (सीम फिनिश) म्हणजे काय? / What is a 'Seam Finish'?", options: ["कापडाच्या आतील कच्च्या कडांचे धागे निघू नयेत व पोशाख आतून स्वच्छ दिसावा म्हणून केलेली प्रक्रिया / Method to prevent raw seam edges from fraying & give neat interior", "बटन लावणे / Attaching buttons", "पोशाख पॅक करणे / Packing garment", "कापड कापणे / Cutting cloth"], ans: 0 },
+                { q: "गारमेंट उद्योगात सीम फिनिशिंगसाठी सर्वाधिक वापरले जाणारे यंत्र कोणते? / Machine most commonly used in garment industry for seam finishing?", options: ["ओव्हरलॉक / सर्जर मशीन (Overlock / Serger Machine)", "बटण मशीन / Button machine", "एम्ब्रॉयडरी मशीन / Embroidery machine", "फ्युजिंग मशीन / Fusing machine"], ans: 0 },
+                { q: "'Pinked Seam Finish' कशी केली जाते? / How is a 'Pinked Seam Finish' created?", options: ["पिंकिंग कात्रीने शिलाई मार्जिनच्या कडांना नागमोडी आकारात कापून / Trimming raw seam edges with zigzag-bladed pinking shears", "गुलाबी रंग लावून / Painting pink color", "हाताने शिवून / Hand sewing", "गरम इस्त्रीने जाळून / Burning with iron"], ans: 0 },
+                { q: "पिंकिंग कात्रीने केलेली सीम फिनिश कोणत्या कापडांसाठी योग्य असते? / For which fabrics is a Pinked Seam Finish suitable?", options: ["घट्ट विणीच्या आणि कमी धागे निघणाऱ्या कापडांसाठी (टॅफेटा, फेल्ट) / Firmly woven fabrics that do not fray easily (Taffeta, Felt)", "खूप सैल विणीच्या जाळीदार कापडावर / Loosely woven raveling fabrics", "निटेड टी-शर्टवर / Knitted T-shirts", "लेसवर / On lace"], ans: 0 },
+                { q: "'Turned and Stitched / Clean Finished Seam' कशी बनवतात? / How is a 'Turned and Stitched' seam made?", options: ["उघडलेल्या शिलाई मार्जिनच्या कडा १/४ इंच आत दुमडून त्यावर सरळ शिलाई मारतात / Turn raw edge under by 1/4 inch and edge-stitch", "कडा तशाच सोडतात / Leave edges raw", "कात्रीने कापून टाकतात / Cut edges off", "पिन लावून ठेवतात / Leave pins in"], ans: 0 },
+                { q: "महागड्या जॅकेट किंवा कोटमध्ये शिलाईच्या कडांना तिरक्या पट्टीने गुंडाळून फिनिश करण्याच्या पद्धतीला काय म्हणतात? / Couture seam finish enclosing raw edges with bias binding?", options: ["बाउंड सीम फिनिश / हाँगकाँग फिनिश (Bound Seam / Hong Kong Finish)", "पिंक्ड फिनिश / Pinked finish", "रॉ फिनिश / Raw finish", "फेल्ड फिनिश / Felled finish"], ans: 0 },
+                { q: "हाँगकाँग फिनिश आणि साध्या बाउंड फिनिशमध्ये काय फरक आहे? / What distinguishes a 'Hong Kong Finish' from standard bound seam?", options: ["हाँगकाँग फिनिशमध्ये तिरकी पट्टी फक्त वरच्या बाजूला दुमडलेली असते व खालची कड मोकळी राहते / Only one edge of bias strip is turned under to reduce bulk", "दोन्ही पूर्णपणे एकसारख्या आहेत / Both are identical", "त्यात दोरा नसतो / Uses no thread", "ती फक्त प्लास्टिकची असते / Made of plastic"], ans: 0 },
+                { q: "घरगुती मशीनवर ओव्हरलॉक नसेल तर धागे निघू नयेत म्हणून कोणता टाका वापरतात? / Stitch on domestic machine preventing fraying when serger is unavailable?", options: ["झिगझॅग स्टिच / ओव्हरकास्ट स्टिच (Zigzag / Overcast Stitch)", "फक्त साधा टाका / Only straight stitch", "बास्टिंग टाका / Basting stitch", "हँड हेमिंग / Hand hemming"], ans: 0 },
+                { q: "'Overcasting' म्हणजे काय? / What is 'Overcasting' in hand or machine sewing?", options: ["कापडाच्या कापलेल्या कडेवरून तिरपे टाके घालून धागे उसवणे थांबवणे / Diagonal stitches worked over raw edges to prevent raveling", "बटन लावणे / Sewing buttons", "कापड रंगवणे / Dyeing fabric", "कॉलर कापणे / Cutting collar"], ans: 0 },
+                { q: "'Self-Bound Seam' कशी तयार केली जाते? / How is a 'Self-Bound Seam' made?", options: ["एका बाजूची मार्जिन लहान कापून दुसऱ्या बाजूची लांब मार्जिन तिच्याभोवती गुंडाळून शिवतात / One seam allowance trimmed narrow & wider one folded over it", "वेगळी पट्टी जोडून / Adding separate ribbon", "लेस लावून / Attaching lace", "दोरी घालून / Inserting cord"], ans: 0 }
+            ],
+                        "Set 5: Pressing, Seam Tools & Quality Check (41-50)": [
+                { q: "शिलाई उद्योगात 'Pressing as you go' (शिवताना प्रत्येक टप्प्यावर इस्त्री करणे) का महत्त्वाचे आहे? / Why is 'Pressing as you go' essential?", options: ["पुढील शिलाई जोडण्यापूर्वी जुनी शिलाई सपाट बसून व्यावसायिक फिनिशिंग मिळण्यासाठी / Flattens seams before crossing them, ensuring professional shape & fit", "वेळ वाया घालवण्यासाठी / To waste time", "वीज बिल वाढवण्यासाठी / To increase electricity bill", "कापड जाळण्यासाठी / To scorch fabric"], ans: 0 },
+                { q: "'Pressing' (दाब देणे) आणि 'Ironing' (घासणे) यात मुख्य फरक काय आहे? / Key difference between 'Pressing' and 'Ironing'?", options: ["प्रेसिंगमध्ये इस्त्री उचलून खाली ठेवली जाते; आयर्निंगमध्ये इस्त्री पुढे-मागे सरकवली जाते / Pressing lifts & lowers iron in place; ironing glides iron back & forth", "दोन्ही एकच आहेत / Both are identical", "प्रेसिंग थंड पाण्याने करतात / Pressing uses cold water", "आयर्निंग हाताने करतात / Ironing uses hands only"], ans: 0 },
+                { q: "गोलाकार शिलाई (उदा. प्रिन्सेस सीम किंवा स्लीव्ह कॅप) अचूक प्रेस करण्यासाठी कोणते साधन वापरले जाते? / Rounded tool used to press curved seams?", options: ["टेलर्स हॅम (Tailor's Ham)", "पिन कुशन / Pin cushion", "सीम रिपर / Seam ripper", "फ्रेंच कर्व्ह / French curve"], ans: 0 },
+                { q: "बाही किंवा पॅन्टच्या पायघोळातील लांब व अरुंद शिलाई उघडून प्रेस करण्यासाठी कोणते लाकडी साधन वापरतात? / Narrow board used to press seams in sleeves?", options: ["स्लीव्ह बोर्ड / सीम रोल (Sleeve Board / Seam Roll)", "कटिंग बोर्ड / Cutting mat", "रुलर / Ruler", "लूम / Loom"], ans: 0 },
+                { q: "जाड कापडाच्या शिलाईवर इस्त्री केल्यानंतर ती शिलाई अगदी सपाट बसण्यासाठी कोणते लाकडी साधन वापरतात? / Heavy wooden tool pressed onto steamed seams?", options: ["टेलर्स क्लॅपर (Tailor's Clapper)", "सीम रिपर / Seam ripper", "थिंबल / Thimble", "ट्रेसिंग व्हील / Tracing wheel"], ans: 0 },
+                { q: "चुकीची शिलाई उसवण्यासाठी कोणते साधन वापरले जाते? / Which tool is designed to unpick unwanted seam stitches safely?", options: ["सीम रिपर / स्टिच ओपनर (Seam Ripper)", "पिंकिंग कात्री / Pinking shears", "मोठा चाकू / Large knife", "सुई / Needle"], ans: 0 },
+                { q: "'Understitching' का केली जाते? / Why is 'Understitching' performed on necklines and facings?", options: ["फेसिंग पोशाखाच्या बाहेरील बाजूला उलटून दिसू नये व आतल्या बाजूला नीट राहावे म्हणून / Keeps facing rolled cleanly to the inside so it doesn't peek out", "बटन लावण्यासाठी / To attach buttons", "खिशाची लांबी वाढवण्यासाठी / To lengthen pocket", "लेस जोडण्यासाठी / To attach lace"], ans: 0 },
+                { q: "'Topstitching' म्हणजे काय? / What is 'Topstitching'?", options: ["पोशाखाच्या सरळ बाजूने शिलाईच्या कडेवर मारलेली मजबूत व सजावटीची शिलाई / Decorative and functional stitching sewn on visible right side", "कच्चा टाका / Temporary basting", "उलट बाजूची शिलाई / Inside hidden stitch", "हातशिलाई / Hand stitch"], ans: 0 },
+                { q: "'Staystitching' पोशाखाच्या कोणत्या भागावर केली जाते? / Where is 'Staystitching' applied on cut garment pieces?", options: ["गळा आणि आर्महोलसारख्या तिरक्या व गोलाकार कडांवर जेणेकरून कापड ताणले जाऊ नये / Along curved/bias edges like necklines & armholes to prevent stretching", "सरळ हेमवर / Straight hem", "खिशाच्या आत / Inside pocket", "बेल्टवर / On belt"], ans: 0 },
+                { q: "'Basting' (कच्चा टाका) म्हणजे काय? / What is 'Basting' in seam preparation?", options: ["कायमस्वरूपी शिलाई करण्यापूर्वी कापडाचे थर तात्पुरते धरून ठेवण्यासाठी घातलेले लांब टाके / Temporary long stitches used to hold fabric layers together", "अत्यंत बारीक टाके / Tiny permanent stitches", "ओव्हरलॉक शिलाई / Overlock stitching", "काज करणे / Making buttonholes"], ans: 0 }
+            ],
+                        "Set 6: Seam Strength, Stitch Density & Thread Selection (51-60)": [
+                { q: "शिलाईची मजबुती (Seam Strength) प्रामुख्याने कोणत्या घटकांवर अवलंबून असते? / On which factors does seam strength primarily depend?", options: ["कापडाचा प्रकार, दोऱ्याची जाडी व ताकद, प्रति इंच टाके (SPI) आणि सीमचा प्रकार / Fabric type, thread strength, SPI & seam construction", "फक्त कापडाचा रंग / Only fabric color", "मशीनचा रंग / Machine color", "टेबलाची लांबी / Table length"], ans: 0 },
+                { q: "डेनिम किंवा जाड कॅनव्हास कापड शिवताना कोणता दोरा वापरणे योग्य असते? / Which thread is best suited for heavy denim or canvas seams?", options: ["पॉलिस्टर कोअर-स्पन दोरा (Polyester Core-Spun Thread - 20/2 किंवा 30/3)", "अत्यंत पातळ रेशमी दोरा / Ultra-thin silk thread", "लोकर धागा / Wool yarn", "कच्चा सुती दोरा / Weak raw cotton thread"], ans: 0 },
+                { q: "'Seam Slippage' (सीम स्लिपेज) हा दोष कशामुळे उद्भवतो? / What causes the defect known as 'Seam Slippage'?", options: ["सैल विणीच्या व गुळगुळीत कापडातील धागे ताणामुळे बाजूला सरकून फट पडणे / Yarns in loosely woven fabrics pulling apart along seam under stress", "कापड जास्त जाड असणे / Fabric being too thick", "बटन मोठे असणे / Large buttons", "कॉलर कडक असणे / Stiff collar"], ans: 0 },
+                { q: "'Seam Slippage' टाळण्यासाठी कोणता उपाय केला जातो? / How can 'Seam Slippage' be prevented in loosely woven fabrics?", options: ["शिलाई मार्जिन जास्त ठेवणे, बारीक सुई व योग्य SPI वापरणे आणि ओव्हरलॉक करणे / Wider seam allowance, finer needle, proper SPI & overlocking", "खूप मोठे टाके घालणे / Use very long stitches", "जाड सुई वापरणे / Use very thick needle", "मार्जिन पूर्ण कापून टाकणे / Trim margin to zero"], ans: 0 },
+                { q: "'Seam Grinning' (सीम ग्रिनिंग) म्हणजे काय? / What does 'Seam Grinning' mean in garment quality inspection?", options: ["शिलाई ओढल्यावर दोन कापडांच्या मधून शिलाईचा दोरा स्पष्ट दिसणे / Stitching thread becomes visible between layers when seam is pulled", "कापडावर हसण्याचे चित्र असणे / Smiley print on fabric", "शिलाई खूप घट्ट असणे / Seam too tight", "दोरा तुटणे / Thread breaking"], ans: 0 },
+                { q: "'Seam Grinning' कसे टाळता येते? / How is 'Seam Grinning' avoided?", options: ["योग्य दोरा ताण आणि प्रति इंच पुरेसे टाके (SPI) ठेवून / By maintaining proper thread tension and adequate SPI", "ताण खूप सैल सोडून / Leaving tension very loose", "खूप मोठे टाके ठेवून / Using very long stitch length", "एकच टाका मारून / Sewing one stitch only"], ans: 0 },
+                { q: "निटेड (Knitted / Stretchable) कापडावर साधी लॉक स्टिच शिलाई मारल्यास काय होऊ शकते? / What happens if a tight lock stitch is sewn on stretchy knitted fabric?", options: ["कापड ताणल्यावर शिलाईचा दोरा तुटतो (Seam Cracking / Popping)", "कापड आकसते / Fabric shrinks", "रंग बदलतो / Color changes", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "स्ट्रेचेबल कापडावर सीम क्रॅकिंग टाळण्यासाठी कोणती शिलाई किंवा मशीन वापरतात? / Which stitch/machine prevents seam cracking on stretch fabrics?", options: ["चेन स्टिच, नॅरो झिगझॅग स्टिच किंवा ओव्हरलॉक मशीन / Chain stitch, narrow zigzag stitch, or overlock machine", "बकरम पट्टी / Buckram strip", "जाड तार / Thick wire", "कागद लावून / Gluing paper"], ans: 0 },
+                { q: "कमीत कमी किती इंच शिलाई मार्जिन (Seam Allowance) सामान्यतः पोशाखात ठेवणे सुरक्षित असते? / Standard seam allowance commonly used in basic apparel patterns?", options: ["१/२ इंच ते ५/८ इंच (१.२ ते १.५ सेमी) / 1/2 inch to 5/8 inch (1.2 to 1.5 cm)", "३ इंच / 3 inches", "५ इंच / 5 inches", "१/१६ इंच / 1/16 inch"], ans: 0 },
+                { q: "'Easing a Seam' म्हणजे काय? / What does 'Easing a Seam' mean in dressmaking?", options: ["दोन असमान लांबीच्या कडा चुण्या न पडता एकमेकांत अचूक बसवून शिवणे / Joining two slightly unequal edges smoothly without pleats", "दोन्ही तुकडे कापून लहान करणे / Cutting both pieces shorter", "मोठ्या चुण्या पाडणे / Making large pleats", "दोरा सैल सोडणे / Leaving thread loose"], ans: 0 }
+            ],
+                        "Set 7: Seam Allowance Treatments (61-70)": [
+                { q: "आतल्या बाजूला वळलेल्या गोलाकार शिलाईवर (Inward Curve - उदा. गळा) कोणती प्रक्रिया केली जाते? / Treatment done on an inward curved seam allowance before turning?", options: ["क्लिपिंग (Clipping - शिलाई रेषेपर्यंत लहान सरळ कट्स देणे) / Clipping (small straight snips to stitching line)", "नॉचिंग (त्रिकोणी तुकडे कापणे) / Notching (cutting wedges)", "गोंद लावणे / Gluing", "दोरा ओढणे / Pulling thread"], ans: 0 },
+                { q: "बाहेरील बाजूला वळलेल्या गोलाकार शिलाईवर (Outward Curve - उदा. गोल कॉलर) जाडी कमी करण्यासाठी काय करतात? / Treatment removing excess bulk from outward curved seam allowance?", options: ["नॉचिंग (Notching - लहान 'V' आकाराचे त्रिकोणी तुकडे कापून काढणे) / Notching (cutting small V-shaped wedges)", "क्लिपिंग / Clipping", "कापड जोडणे / Adding extra cloth", "इस्त्री न करणे / Not pressing"], ans: 0 },
+                { q: "कोपरा (Corner - उदा. कॉलरचे टोक) पलटवल्यानंतर तो टोकदार व सपाट दिसावा म्हणून काय करतात? / How is a sharp outward corner trimmed before turning right side out?", options: ["कोपऱ्यावरील जास्तीची शिलाई मार्जिन तिरकी कापून कमी करणे / Trimming corner seam allowance diagonally close to stitching", "कोपरा दुमडून आत भरणे / Stuffing excess corner inside", "कोपऱ्यावर गाठ मारणे / Tying knot at corner", "कोपरा फाडणे / Tearing corner"], ans: 0 },
+                { q: "'Grading / Layering' कोणत्या भागांमध्ये केले जाते? / Where is 'Grading / Layering' of seam allowances applied?", options: ["कॉलर, कफ आणि फेसिंगसारख्या बंद शिलाईमध्ये जेथे कापडाचे अनेक थर येतात / Enclosed seams like collars, cuffs & facings with multiple layers", "साध्या एकपदरी रुमालावर / Single layer handkerchief", "सरळ साईड सीमवर / Straight open side seam", "कुठेही नाही / Nowhere"], ans: 0 },
+                { q: "'Grading' करताना कोणता नियम पाळला जातो? / Which rule is followed while grading enclosed seam allowances?", options: ["बाहेरील बाजूला लागून असणारी मार्जिन सर्वात रुंद व आतील मार्जिन सर्वात अरुंद कापली जाते / Leave seam allowance closest to outer garment widest & trim inner narrower", "सर्व थर सारखेच जाड ठेवतात / Keep all layers equally thick", "बाहेरील थर सर्वात लहान कापतात / Trim outer layer shortest", "शिलाई रेषा कापून टाकतात / Cut through stitching line"], ans: 0 },
+                { q: "कोपरा पलटवताना टोक नीट बाहेर काढण्यासाठी कोणते सुरक्षित साधन वापरावे? / Safe tool used to push out sharp corners gently after turning?", options: ["पॉइंट टर्नर किंवा बोथट लाकडी काडी / Point turner or blunt turning tool", "धारदार कात्रीचे टोक / Sharp scissor tips", "सुईचे टोक / Sharp needle point", "चाकू / Knife"], ans: 0 },
+                { q: "गोलाकार गळ्याची किंवा आर्महोलची शिलाई वळवल्यानंतर तिला अचूक आकार देण्यासाठी हाताने हलके चोळून इस्त्री करण्याच्या क्रियेला काय म्हणतात? / Rolling seam line slightly toward underside before pressing?", options: ["फेव्हरिंग द सीम (Favoring the Seam)", "बास्टिंग / Basting", "नॉचिंग / Notching", "गैदरिंग / Gathering"], ans: 0 },
+                { q: "'Clip' देताना कात्रीचे टोक शिलाईच्या रेषेपासून किती अंतरावर थांबले पाहिजे? / How close to stitching line should clips be cut without damaging seam?", options: ["शिलाईच्या रेषेपासून सुमारे १/८ इंच (२–३ मिमी) अलीकडे / About 1/8 inch (2–3 mm) away from stitching line", "थेट शिलाईचा दोरा कापून / Cutting right through stitches", "१ इंच लांब / 1 inch away", "५ इंच लांब / 5 inches away"], ans: 0 },
+                { q: "'Enclosed Seam' (बंद शिलाई) म्हणजे काय? / What is an 'Enclosed Seam'?", options: ["दोन कापडांच्या थरांच्या आत लपलेली शिलाई (कॉलर, कफ, फेसिंग) / Seam enclosed between two layers of fabric (collar, cuff, facing)", "उघडी साईड सीम / Open side seam", "कच्ची कड / Raw edge", "ओव्हरलॉक कड / Overlocked edge"], ans: 0 },
+                { q: "शिलाई मार्जिनवर 'Pinked Finish' केल्यानंतरही जर धागे निघत असतील तर काय करावे? / What can be done if pinked edges still show slight fraying?", options: ["पिंकिंगच्या १/४ इंच आत एक सरळ शिलाई (Stitched and Pinked Finish) मारावी / Sew a row of straight stitching 1/4 inch from edge before pinking", "कापड फेकून द्यावे / Throw fabric away", "तेल लावावे / Apply oil", "पाणी टाकावे / Pour water"], ans: 0 }
+            ],
+                        "Set 8: Industrial Seam Classifications ISO 4916 (71-80)": [
+                { q: "आंतरराष्ट्रीय मानक संस्थेने (ISO 4916) शिलाईचे (Seams) एकूण किती मुख्य वर्ग केले आहेत? / Into how many main classes are seams categorized according to ISO 4916?", options: ["८ वर्ग (Class 1 ते Class 8) / 8 classes (Class 1 to Class 8)", "२ वर्ग / 2 classes", "फक्त १ वर्ग / Only 1 class", "५० वर्ग / 50 classes"], ans: 0 },
+                { q: "ISO सीम क्लास १ (Superimposed Seam) मध्ये कापडाचे तुकडे कसे जोडले जातात? / How are fabric plies arranged in ISO Seam Class 1?", options: ["दोन किंवा अधिक तुकडे एकमेकांवर ठेवून त्यांच्या कडा एकत्र जोडून शिवतात / Two or more plies placed on top of each other with edges aligned", "फक्त एका तुकड्याची कड दुमडून / Folding single ply only", "पायपिंग घालून / Inserting piping", "बटण लावून / Attaching button"], ans: 0 },
+                { q: "ISO सीम क्लास २ (Lapped Seam) चे मुख्य वैशिष्ट्य काय आहे? / What is the structure of ISO Seam Class 2 (Lapped Seam)?", options: ["दोन तुकड्यांच्या कडा विरुद्ध दिशेने एकमेकांवर चढवून एकत्र शिवल्या जातात / Two or more plies lapped over each other facing opposite directions", "एकाच कापडावर नक्षीकाम करणे / Embroidery on single cloth", "कापडाची कड मोकळी सोडणे / Leaving edge raw", "दोरी बांधणे / Tying cord"], ans: 0 },
+                { q: "ISO सीम क्लास ३ (Bound Seam) कशासाठी वापरला जातो? / How is ISO Seam Class 3 (Bound Seam) formed?", options: ["कापडाच्या कडेला दुसरी पट्टी (Binding Strip) गुंडाळून कड बंद केली जाते / Edge of one ply is enclosed by wrapping a binding strip around it", "दोन तुकडे पिन लावून / Pinning two plies", "कापड फाडून / Tearing fabric", "इस्त्री करून / Pressing only"], ans: 0 },
+                { q: "ISO सीम क्लास ४ (Flat Seam) चे मुख्य वैशिष्ट्य काय आहे? / Key characteristic of ISO Seam Class 4 (Flat Seam)?", options: ["दोन कापडांच्या कडा समोरासमोर (Butted together) ठेवून झिगझॅग किंवा फ्लॅटलॉक शिलाईने जोडल्या जातात / Two fabric edges are butted together without overlapping and flatlocked", "जाड गाठ मारून / Thick knot", "दोन इंच ओव्हरलॅप करून / 2-inch overlap", "फक्त गोंद लावून / Glued only"], ans: 0 },
+                { q: "स्पोर्ट्सवेअर आणि जिमच्या कपड्यांमध्ये 'Flatlock Seam' (Class 4) का वापरली जाते? / Why is Flatlock Seam widely used in sportswear and activewear?", options: ["शिलाई पूर्णपणे सपाट व लवचिक असल्याने त्वचेवर घासून रॅशेस येत नाहीत / Completely flat and stretchy, preventing chafing against skin", "ती खूप कडक असते / It is very stiff", "लवकर तुटते / Breaks easily", "सुई लागत नाही / Needs no needle"], ans: 0 },
+                { q: "ISO सीम क्लास ५ (Ornamental Stitching) मध्ये कशाचा समावेश होतो? / What does ISO Seam Class 5 (Ornamental Stitching) represent?", options: ["कापडाच्या मुख्य भागावर सजावटीसाठी मारलेल्या समांतर शिलाई रेषा किंवा पिनटक्स / Decorative rows of stitches sewn across fabric body (e.g., pin tucks)", "कापड कापणे / Cutting fabric", "बटनहोल कापणे / Cutting buttonhole", "कापड धुणे / Washing fabric"], ans: 0 },
+                { q: "ISO सीम क्लास ६ (Edge Neatening) मध्ये कोणते काम केले जाते? / What is the purpose of ISO Seam Class 6 (Edge Neatening)?", options: ["एकाच कापडाच्या कडेचे धागे निघू नयेत म्हणून कड दुमडून किंवा ओव्हरलॉक करून फिनिश करणे / Finishing raw edge of a single ply (serging/hem folding) to prevent fraying", "कॉलर जोडणे / Attaching collar", "खिसा लावणे / Attaching pocket", "झिप लावणे / Attaching zipper"], ans: 0 },
+                { q: "जीन्सच्या साईड सीमवर कोणती सीम आणि शिलाई वापरली जाते? / Which seam type is standard on classic denim jeans?", options: ["फ्लॅट-फेल्ड सीम (Class 2 - LSc) डबल चेन स्टिचसह / Flat-felled seam with double chain stitch", "पातळ फ्रेंच सीम / Thin French seam", "कच्ची साधी सीम / Unfinished plain seam", "रफल सीम / Ruffle seam"], ans: 0 },
+                { q: "शर्टचे खांदे (Shoulder Seam) व आर्महोल जोडताना कोणत्या सीमचा सर्वाधिक वापर होतो? / Which seam is commonly used for shirt yokes and armholes?", options: ["लॅप्ड सीम किंवा टॉपस्टिच केलेली प्लेन सीम / Lapped seam or topstitched plain seam", "स्लॉट सीम / Slot seam", "बकरम सीम / Buckram seam", "लेदर सीम / Leather seam"], ans: 0 }
+            ],
+                        "Set 9: Practical Seam Making & Troubleshooting (81-90)": [
+                { q: "दोन तुकडे जोडताना शिलाईच्या शेवटी एक तुकडा लांब व एक आखूड झाला तर काय कारण असू शकते? / What causes one fabric layer to end up longer than the other?", options: ["फीड डॉग खालचा थर वेगाने पुढे ढकलतो किंवा तुकडे वेडेवाकडे कापलेले असणे / Differential feeding or pieces cut inaccurately without pinning", "दोऱ्याचा रंग वेगळा असणे / Different thread color", "सुई नवीन असणे / New needle", "टेबल मोठे असणे / Big table"], ans: 0 },
+                { q: "दोन थर एकमेकांवर सरकू नयेत म्हणून शिलाई करताना टाचण्या (Pins) कशा लावाव्यात? / How should pins be inserted before sewing?", options: ["शिलाई रेषेला काटकोनात लावाव्यात आणि त्यांचे डोके उजव्या बाजूला ठेवावे / Perpendicular to seam line with pin heads facing right edge", "शिलाई रेषेवर आडव्या ठेवाव्यात / Parallel directly on stitching line", "कापडात लपवून ठेवाव्यात / Hidden inside cloth", "टाचण्या वापरू नयेत / Never use pins"], ans: 0 },
+                { q: "मशीन चालवताना टाचणीवरून (Over Pins) सुई का नेऊ नये? / Why should you never sew directly over pins?", options: ["सुई टाचणीवर आदळून तुटू शकते व डोळ्याला इजा करू शकतो / Needle can strike pin and shatter, risking eye injury or hook damage", "टाचणी वितळते / Pin melts", "दोरा रंग बदलतो / Thread changes color", "कापड ओले होते / Fabric gets wet"], ans: 0 },
+                { q: "फ्रेंच सीम बनवताना पहिली शिलाई मारल्यानंतर शिलाई मार्जिन किती कापून कमी केली जाते? / In a French Seam, how narrow is seam allowance trimmed after first stitch?", options: ["सुमारे १/८ इंच (३ मिमी) पर्यंत कापून कमी केली जाते / Trimmed down to about 1/8 inch (3 mm) so raw edges stay hidden", "२ इंच ठेवतात / Left at 2 inches", "अजिबात कापत नाहीत / Not trimmed at all", "शिलाई कापून टाकतात / Cut off stitching"], ans: 0 },
+                { q: "जर फ्रेंच सीममधील पहिली शिलाई मार्जिन खूप रुंद ठेवली तर काय होते? / Defect occurring if first seam allowance in French Seam is too wide?", options: ["दुसऱ्या शिलाईनंतर कापडाचे कच्चे धागे सरळ बाजूला बाहेर डोकावतात / Raw frayed threads poke out onto the right side", "शिलाई अदृश्य होते / Seam becomes invisible", "कापड मऊ होते / Fabric becomes softer", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "पाईप्ड सीम शिवताना पायपिंग दोरीच्या अगदी जवळ शिलाई मारण्यासाठी कोणता फूट वापरतात? / Presser foot essential for stitching close to cord in Piped Seam?", options: ["झिपर फूट किंवा पायपिंग फूट (Zipper Foot / Piping Foot)", "बटनहोल फूट / Buttonhole foot", "हेमिंग फूट / Hemming foot", "गॅदरिंग फूट / Gathering foot"], ans: 0 },
+                { q: "तिरक्या पट्टीवर (Bias Strip) बनवलेली पायपिंग सरळ पट्टीपेक्षा चांगली का असते? / Why is bias-cut piping preferred over straight-grain piping?", options: ["तिरकी पट्टी लवचिक असल्याने गोलाकार कडांवर सुरकुत्या न पडता सहज वळते / Bias strips stretch smoothly around curved edges without puckering", "ती स्वस्त असते / It is cheaper", "ती लवकर फाटते / Tears easily", "तिला इस्त्री लागत नाही / Needs no pressing"], ans: 0 },
+                { q: "शिलाई सॅम्पल तयार करताना नमुन्याचा मानक आकार साधारण किती ठेवला जातो? / Standard practice swatch size used when making seam samples?", options: ["६ इंच x ६ इंच किंवा ८ इंच x ६ इंच / 6\" x 6\" or 8\" x 6\" swatches", "१ इंच x १ इंच / 1\" x 1\"", "५० इंच x ५० इंच / 50\" x 50\"", "१०० मीटर / 100 meters"], ans: 0 },
+                { q: "सीम सॅम्पल फाईलमध्ये नमुना लावताना कोणती माहिती लिहिणे आवश्यक असते? / What details should be documented next to each seam sample?", options: ["सीमचे नाव, कापडाचा प्रकार, शिलाई मार्जिन, उपयोग आणि बनवण्याची पद्धत / Seam name, fabric type, seam allowance, uses & construction steps", "फक्त तारीख / Only date", "दुकानाचा पत्ता / Shop address", "काहीही नाही / Nothing"], ans: 0 },
+                { q: "शिलाईच्या सुरुवातीला आणि शेवटी दोऱ्याचे शेपूट किती लांब कापून स्वच्छ करावे? / How neatly should thread tails be trimmed during final finishing?", options: ["बॅक-टॅक पक्का केल्यानंतर अगदी मुळाशी स्वच्छ कापावे / Trimmed flush to fabric after secure back-tacking, leaving no loose threads", "५ इंच लांब सोडावे / Leave 5 inches long", "दाताने तोडावे / Bite with teeth", "जाळून टाकावे / Burn with matchstick"], ans: 0 }
+            ],
+                        "Set 10: Mixed Revision - Ch 5 (91-100)": [
+                { q: "पोशाखातील सर्वाधिक ताण येणाऱ्या भागांवर (उदा. आसन / Crotch Seam) शिलाई अधिक मजबूत करण्यासाठी काय करतात? / How is a high-stress seam like a pant crotch seam reinforced?", options: ["डबल स्टिचिंग करणे (प्रथम शिलाईवर दुसरी शिलाई मारणे) आणि लहान टाका ठेवणे / Double stitching (sewing a second row directly over) with shorter stitch length", "मोठा कच्चा टाका घालणे / Long basting stitch", "फक्त पिन लावणे / Only pinning", "कापड कापणे / Cutting fabric"], ans: 0 },
+                { q: "'Topstitched Plain Seam' कोठे सर्वाधिक दिसून येते? / Where is a 'Topstitched Plain Seam' commonly seen?", options: ["शर्ट, कुर्ता, पॅन्टचे खिसे आणि कॅज्युअल कपड्यांवर / Shirts, kurtas, trouser pockets & casual wear", "मच्छरदाणीवर / Mosquito nets", "टॉवेलवर / Towels", "उशीच्या आत / Inside pillows"], ans: 0 },
+                { q: "'Double-Stitched Seam' आणि 'French Seam' यात काय फरक आहे? / Difference between 'Double-Stitched Seam' and 'French Seam'?", options: ["डबल-स्टिच्ड सीममध्ये कच्च्या कडा उघड्या राहतात, तर फ्रेंच सीममध्ये कच्च्या कडा पूर्ण आत लपलेल्या असतात / Double-stitched leaves raw edges exposed; French encloses them completely", "दोन्ही पूर्णपणे एकच आहेत / Both are identical", "डबल-स्टिचमध्ये दोरा नसतो / No thread in double-stitch", "फ्रेंच सीम हातानेच करतात / French seam is hand-only"], ans: 0 },
+                { q: "'Welt Seam' बनवताना एका बाजूची शिलाई मार्जिन कापून लहान का केली जाते? / Why is one seam allowance trimmed narrower when constructing a 'Welt Seam'?", options: ["दुसरी रुंद मार्जिन तिच्यावर दुमडून टॉपस्टिच केल्यावर आत जाडी वाढू नये म्हणून / So wider seam allowance covers it cleanly without creating a bulky ridge", "कापड वाचवण्यासाठी / To save cloth", "दोरा वाचवण्यासाठी / To save thread", "वेळ वाचवण्यासाठी / To save time"], ans: 0 },
+                { q: "जाड लोकरीच्या किंवा कोटच्या कापडावर न उसवणाऱ्या कडांसाठी कोणती सीम फिनिश योग्य असते? / Which seam finish is ideal for heavy woolens that do not fray?", options: ["पिंक्ड फिनिश किंवा रॉ एज (Pinked or clean-cut edge without folding)", "दुमडून शिवलेली फिनिश / Turned and stitched", "फ्रेंच सीम / French seam", "सेल्फ-बाउंड फिनिश / Self-bound finish"], ans: 0 },
+                { q: "'Mock French Seam' म्हणजे काय? / What is a 'Mock French Seam'?", options: ["साधी प्लेन सीम शिवून दोन्ही मार्जिनच्या कडा आतल्या बाजूला एकमेकांसमोर दुमडून एकत्र शिवणे / Sewing plain seam first, then folding both raw edges inward & stitching together", "खोटा टाका / Fake stitch", "ओव्हरलॉक शिलाई / Overlock seam", "स्लॉट सीम / Slot seam"], ans: 0 },
+                { q: "'Mock French Seam' कोठे उपयोगी पडते? / Where is a 'Mock French Seam' especially useful?", options: ["गोलाकार आर्महोलसारख्या भागांवर जेथे नेहमीची फ्रेंच सीम शिवणे कठीण असते / On curved armholes where a traditional French seam is difficult to construct", "सरळ रुमालावर / Straight handkerchief", "लेदर बॅगवर / Leather bag", "जीन्सवर / On jeans"], ans: 0 },
+                { q: "'Hairline Seam' प्रामुख्याने कोणत्या भागांसाठी वापरली जाते? / Where is an enclosed 'Hairline Seam' used?", options: ["पातळ कापडाचे कॉलर आणि कफ जेथे आतील शिलाई मार्जिन बाहेरून दिसू नये / Sheer collars & cuffs where seam allowances must be trimmed ultra-narrow", "केसांची वेणी बांधण्यासाठी / Tying hair", "जाड कॅनव्हासवर / Heavy canvas", "पॅन्टच्या खिशावर / Pant pocket"], ans: 0 },
+                { q: "पोशाखाची गुणवत्ता तपासताना सीममध्ये कोणता दोष नसावा? / Which defect must be absent when inspecting seam quality?", options: ["सुटलेले टाके (Skipped stitches), सुरकुत्या (Puckering), सैल दोरे किंवा असमान मार्जिन / Skipped stitches, puckering, loose threads, or uneven seam allowance", "सरळ शिलाई / Straight stitching", "स्वच्छ इस्त्री / Neat pressing", "मजबूत बॅक-टॅक / Secure back-tack"], ans: 0 },
+                { q: "विविध प्रकारच्या सीम्स (Seams) बनवण्याचा सराव करण्याचे मुख्य उद्दिष्ट काय आहे? / Primary objective of practicing different types of seams?", options: ["कापडाचा प्रकार आणि पोशाखाच्या गरजेनुसार योग्य, मजबूत व सुबक सीम निवडून शिवण्याचे कौशल्य आत्मसात करणे / Mastering how to select & sew the right strong, neat seam for fabric & design", "फक्त कापड कापणे / Only cutting fabric", "सुया तोडणे / Breaking needles", "मशीन बंद ठेवणे / Keeping machine off"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in drmCh5Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh5Sets[setName];
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+         

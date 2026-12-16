@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 6 - Introducing Fullness</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 6</h1>
+        <p>Making Samples - Introducing Fullness (पोशाखात फुगवटा व घेरा)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh6Sets = {
+            "Set 1: Introduction to Fullness & Darts (1-10)": [
+                { q: "ड्रेस मेकिंगमध्ये 'Introducing Fullness' म्हणजे काय? / What does 'Introducing Fullness' mean in dressmaking?", options: ["पोशाखाला शरीराच्या उंचवट्यानुसार योग्य आकार, सुटसुटीतपणा किंवा आकर्षक घेरा देण्यासाठी जास्तीचे कापड समाविष्ट करणे / Incorporating extra fabric to provide shape, ease, or decorative volume", "कापड कापून फेकून देणे / Cutting away fabric", "पोशाख घट्ट करणे / Making garment tight", "बटण लावणे / Attaching buttons"], ans: 0 },
+                { q: "सपाट कापडाला शरीराच्या त्रिमितीय (3D) उंचवट्यानुसार आकार देण्यासाठी सर्वाधिक वापरले जाणारे साधन कोणते? / Which device shapes flat fabric to fit 3D contours of the human body?", options: ["डार्ट्स (Darts)", "हेमिंग / Hemming", "पायपिंग / Piping", "बटनहोल / Buttonhole"], ans: 0 },
+                { q: "डार्टचे (Dart) दोन मुख्य टोक कोणती असतात? / What are the two main ends of a standard single-pointed dart?", options: ["रुंद बाजू (Base / Wide End) आणि निमुळते टोक (Point / Apex)", "गोल आणि चौकोनी / Round and square", "डावा आणि उजवा / Left and right", "सरळ आणि उलटा / Straight and reverse"], ans: 0 },
+                { q: "डार्ट शिवताना शिलाई नेहमी कोणत्या दिशेने मारावी? / In which direction should a single-pointed dart always be stitched?", options: ["रुंद बाजूकडून (Base) निमुळत्या टोकाकडे (Point) / From wide base toward pointed tip", "टोकाकडून रुंद बाजूकडे / From point to wide base", "मध्यभागातून दोन्हीकडे / From center outward", "कसेही चालते / Any direction"], ans: 0 },
+                { q: "डार्टच्या निमुळत्या टोकावर दोरा घट्ट करण्यासाठी कोणती योग्य पद्धत वापरतात? / How is thread secured cleanly at the pointed tip of a dart without puckering?", options: ["शेवटचे २-३ टाके कापडाच्या अगदी कडेवरून घेऊन दोऱ्याच्या दोन टोकांना गाठ मारणे / Stitch last 2-3 stitches along fold edge & tie thread ends in a knot", "टोकावर जोरात बॅक-टॅक करणे / Heavy back-tack right at tip", "दोरा तसाच लांब सोडणे / Leave long untied threads", "कात्रीने कापड कापणे / Cut fabric at tip"], ans: 0 },
+                { q: "'Double-Pointed Dart' (फिश डार्ट) पोशाखाच्या कोणत्या भागात सर्वाधिक वापरला जातो? / Where is a 'Double-Pointed Dart' (Fish Dart) commonly used?", options: ["वन-पीस ड्रेस, लांब कुर्ता किंवा ब्लेझरच्या कंबरेला आकार देण्यासाठी / At waistline of fitted dresses, long kurtas, or jackets", "शर्टच्या कॉलरवर / On shirt collar", "खिशावर / On pocket", "बाहीच्या कफवर / On sleeve cuff"], ans: 0 },
+                { q: "उभे डार्ट्स (Vertical Darts) इस्त्री करताना कोणत्या दिशेला झुकवून प्रेस करावेत? / Toward which direction are vertical darts pressed?", options: ["पोशाखाच्या मध्यभागाकडे (Center Front किंवा Center Back कडे)", "बाहेरील कडेकडे / Toward side seams", "वरच्या बाजूला / Upward", "उघडून / Pressed open"], ans: 0 },
+                { q: "आडवे डार्ट्स (Horizontal Darts - उदा. बस्ट डार्ट) इस्त्री करताना कोणत्या दिशेला प्रेस करावेत? / Toward which direction are horizontal darts pressed?", options: ["खालच्या दिशेला (Downward - हेमकडे) / Downward toward hem", "वरच्या दिशेला / Upward toward neckline", "डाव्या बाजूला / To the left", "उजव्या बाजूला / To the right"], ans: 0 },
+                { q: "जाड कापडावर डार्ट शिवल्यानंतर जाडी कमी करण्यासाठी काय करतात? / How is bulk reduced in a wide dart sewn on heavy fabric?", options: ["डार्टच्या मधोमध कापून दोन्ही बाजू उघडून प्रेस करणे / Slashing dart down center fold and pressing open", "डार्ट तीनदा दुमडणे / Folding dart three times", "डार्ट काढून टाकणे / Removing dart", "गोंद लावणे / Gluing it"], ans: 0 },
+                { q: "'Dart Intake' (डार्ट इनटेक) म्हणजे काय? / What is 'Dart Intake'?", options: ["डार्टच्या रुंद बाजूच्या दोन शिलाई रेषांमधील कापडाची रुंदी / Width of fabric taken up between two stitching lines at wide end", "डार्टची लांबी / Length of dart", "सुईचा नंबर / Needle size", "शिलाई मार्जिन / Seam allowance"], ans: 0 }
+            ],
+                        "Set 2: Pleats & Their Types (11-20)": [
+                { q: "'Pleats' (प्लीट्स / घड्या) म्हणजे काय? / What are 'Pleats' in garment construction?", options: ["पोशाखात नियंत्रित घेरा व हालचालीसाठी सोय देण्यासाठी कापड दुमडून तयार केलेल्या सुबक घड्या / Folds of fabric doubled back upon themselves to provide controlled fullness & movement", "कापडावर पडलेल्या चुकून सुरकुत्या / Accidental wrinkles", "बटणाची जागा / Button placement", "शिलाईची कड / Seam edge"], ans: 0 },
+                { q: "एकाच दिशेने (सर्व डावीकडे किंवा सर्व उजवीकडे) वळलेल्या सलग घड्यांना काय म्हणतात? / What are pleats folded in one continuous direction called?", options: ["नाईफ प्लीट्स (Knife Pleats)", "बॉक्स प्लीट्स / Box Pleats", "इनव्हर्टेड प्लीट्स / Inverted Pleats", "अकॉर्डियन प्लीट्स / Accordion Pleats"], ans: 0 },
+                { q: "'Box Pleat' (बॉक्स प्लीट) कशी तयार होते? / How is a 'Box Pleat' formed?", options: ["दोन नाईफ प्लीट्स एकमेकांच्या विरुद्ध दिशेला (बाहेरच्या बाजूला) वळवल्यास वरच्या बाजूला सपाट चौकोनी पट्टी तयार होते / Two knife pleats turned away from each other on right side, forming a flat box-like panel", "दोन घड्या एकमेकांसमोर वळवून / Two folds turned toward each other", "फक्त गोलाकार पट्टीने / Round strip", "दोरा ओढून / Pulling thread"], ans: 0 },
+                { q: "'Inverted Pleat' (इनव्हर्टेड प्लीट) कशी दिसते? / How is an 'Inverted Pleat' formed?", options: ["दोन घड्या पोशाखाच्या सरळ बाजूला एकमेकांसमोर (Inward) येऊन मधोमध एक उभी रेषा तयार होते / Two folds turned toward each other on right side meeting at a central crease", "घड्या बाहेरच्या बाजूला वळतात / Folds turn outward", "घड्या तिरक्या असतात / Folds are diagonal", "प्लीट नसतेच / No pleat"], ans: 0 },
+                { q: "एक प्लीट तयार करण्यासाठी सामान्यतः प्लीटच्या दिसणाऱ्या रुंदीच्या किती पट जास्त कापड लागते? / How much fabric is typically required to form one standard full pleat?", options: ["प्लीटच्या रुंदीच्या ३ पट कापड (एक वरचा भाग आणि दोन आतील दुमडलेले थर) / 3 times the finished width of the pleat (underlap + overlap)", "१ पट कापड / 1 time width", "१० पट कापड / 10 times width", "अर्धे कापड / Half width"], ans: 0 },
+                { q: "पंख्यासारख्या बारीक, एकसारख्या व कायमस्वरूपी इस्त्री केलेल्या घड्यांना काय म्हणतात? / What are narrow, uniform pleats pressed sharply like a folding fan called?", options: ["अकॉर्डियन प्लीट्स (Accordion Pleats)", "बॉक्स प्लीट्स / Box Pleats", "किक प्लीट / Kick Pleat", "रफल / Ruffle"], ans: 0 },
+                { q: "'Kick Pleat' (किक प्लीट) पोशाखात कोठे वापरली जाते? / Where is a 'Kick Pleat' commonly placed in a garment?", options: ["घट्ट पेन्सिल स्कर्ट किंवा लांब कोटच्या खालच्या कडेला चालताना पाऊल सहज टाकता यावे म्हणून / At bottom hem of a narrow skirt or long coat to allow ease in walking", "कॉलरवर / On collar", "खांद्यावर / On shoulder", "खिशात / Inside pocket"], ans: 0 },
+                { q: "कंबरेपासून खालच्या हेमकडे रुंद होत जाणाऱ्या पंख्यासारख्या प्लीट्सना काय म्हणतात? / What are pleats that are narrow at waist and flare out wider toward hem called?", options: ["सनरे प्लीट्स / सनबर्स्ट प्लीट्स (Sunray / Sunburst Pleats)", "नाईफ प्लीट्स / Knife pleats", "पिन टक्स / Pin tucks", "गॅदर्स / Gathers"], ans: 0 },
+                { q: "'Edge Stitching' प्लीट्सवर का केली जाते? / Why are pleats often edge-stitched along their outer folds?", options: ["प्लीट्सच्या घड्या कायमस्वरूपी तीक्ष्ण व जागेवर व्यवस्थित राहाव्यात म्हणून / To keep pleat folds crisp, sharp, and permanently in place", "दोरा संपवण्यासाठी / To finish thread", "कापड फाडण्यासाठी / To tear cloth", "बटन लावण्यासाठी / To attach buttons"], ans: 0 },
+                { q: "स्कूल युनिफॉर्मच्या स्कर्टवर प्रामुख्याने कोणत्या प्लीट्स वापरल्या जातात? / Which pleats are most commonly used on school uniform skirts?", options: ["नाईफ प्लीट्स किंवा बॉक्स प्लीट्स (Knife Pleats or Box Pleats)", "सनरे प्लीट्स / Sunray pleats", "स्मॉकिंग / Smocking", "गोडेट्स / Godets"], ans: 0 }
+            ],
+                        "Set 3: Tucks & Their Variations (21-30)": [
+                { q: "'Tucks' (टक्स / निऱ्या) म्हणजे काय? / What are 'Tucks' in dressmaking?", options: ["पोशाखाच्या सरळ बाजूवर सजावटीसाठी व सुटसुटीतपणासाठी कापड दुमडून पूर्ण लांबीवर किंवा ठराविक अंतरापर्यंत मारलेल्या सरळ शिलाई घड्या / Stitched folds of fabric used for decoration, shaping, or releasing controlled fullness", "कापडाचे छिद्र / Holes in fabric", "कच्ची कड / Raw edge", "झिपरची शिलाई / Zipper stitch"], ans: 0 },
+                { q: "'Pleats' आणि 'Tucks' यात मुख्य फरक कोणता आहे? / What is the main difference between 'Pleats' and 'Tucks'?", options: ["प्लीट्स फक्त वरच्या कडेला शिवून खालून मोकळ्या सोडतात, तर टक्स संपूर्ण किंवा ठराविक लांबीपर्यंत शिलाईने बंद केलेले असतात / Pleats are stitched only at top edge and hang free; tucks are stitched along their entire or partial length", "दोन्ही पूर्णपणे एकच आहेत / Both are identical", "टक्समध्ये दोरा नसतो / Tucks use no thread", "प्लीट्स फक्त लेदरवर करतात / Pleats are leather-only"], ans: 0 },
+                { q: "अत्यंत बारीक (सुमारे १/१६ इंच रुंद) सजावटीच्या टक्सना काय म्हणतात? / What are extremely narrow decorative tucks (about 1/16 inch wide) called?", options: ["पिन टक्स (Pin Tucks)", "बॉक्स टक्स / Box Tucks", "रिलीज्ड टक्स / Released Tucks", "शेल टक्स / Shell Tucks"], ans: 0 },
+                { q: "ज्या टक्सच्या मधोमध दोरी (Cord) घालून उठावदार नक्षी तयार केली जाते त्यांना काय म्हणतात? / What are tucks stitched over a thin cord for a raised decorative effect called?", options: ["कॉर्डेड टक्स (Corded Tucks)", "ब्लाइंड टक्स / Blind Tucks", "क्रॉस टक्स / Cross Tucks", "गॅदर्स / Gathers"], ans: 0 },
+                { q: "'Blind Tucks' (ब्लाईंड टक्स) म्हणजे काय? / What are 'Blind Tucks'?", options: ["असे रुंद टक्स ज्यात एका टकची दुमडलेली कड पुढच्या टकच्या शिलाई रेषेला पूर्णपणे झाकून टाकते / Wide tucks where the fold of one tuck meets or covers the stitching line of the next tuck", "डोळे बंद करून शिवलेले टक्स / Stitched blindfolded", "अदृश्य दोऱ्याचे टक्स / Invisible thread tucks", "उलट बाजूचे टक्स / Inside tucks"], ans: 0 },
+                { q: "'Spaced Tucks' (स्पेस्ड टक्स) मध्ये काय वैशिष्ट्य असते? / What is the feature of 'Spaced Tucks'?", options: ["दोन टक्सच्या शिलाईमध्ये ठराविक मोकळे अंतर (Space) सोडलेले असते / A visible space of flat fabric is left between adjacent tucks", "टक्स एकमेकांवर चढलेले असतात / Tucks overlap completely", "फक्त एकच टक असतो / Only one tuck", "तिरके टक्स असतात / Diagonal tucks"], ans: 0 },
+                { q: "उभे आणि आडवे टक्स एकमेकांना छेदून चौकटीची नक्षी तयार करणाऱ्या टक्सना काय म्हणतात? / What are vertical and horizontal tucks stitched crossing each other in a grid pattern called?", options: ["क्रॉस टक्स (Cross Tucks)", "शेल टक्स / Shell Tucks", "पिन टक्स / Pin Tucks", "नाईफ प्लीट्स / Knife Pleats"], ans: 0 },
+                { q: "'Shell Tucks' (शेल टक्स) कसे तयार केले जातात? / How are 'Shell Tucks' created?", options: ["बारीक टकवर ठराविक अंतरावर हाताने किंवा मशीनने घट्ट टाके मारून शंखासारखा (Scalloped) आकार दिला जातो / Narrow tucks caught at regular intervals with tight hand or machine stitches to form a scalloped shell edge", "शिंपले चिकटवून / Gluing seashells", "कात्रीने कापून / Cutting with scissors", "लोखंडी साच्याने / Iron mold"], ans: 0 },
+                { q: "'Released Tucks' (रिलीज्ड टक्स) पोशाखात कोठे वापरले जातात? / Where are 'Released Tucks' (stitched partially and left open at the end) used?", options: ["ब्लाउजचे खांदे, कंबर किंवा लहान मुलींच्या फ्रॉकच्या योकखाली फुगवटा सोडण्यासाठी / At shoulders, waistline, or below a yoke to release soft fullness into the body", "पॅन्टच्या खालच्या हेमवर / At pant hem", "कॉलरच्या टोकावर / At collar tip", "रुमालावर / On handkerchief"], ans: 0 },
+                { q: "कमी-जास्त रुंदीच्या टक्सच्या समूहाला (उदा. रुंद पासून बारीक होत जाणारे) काय म्हणतात? / What is a group of tucks arranged in varying widths (e.g., wide to narrow) called?", options: ["ग्रॅज्युएटेड टक्स (Graduated Tucks)", "कॉर्डेड टक्स / Corded Tucks", "पिन टक्स / Pin Tucks", "किक प्लीट्स / Kick Pleats"], ans: 0 }
+            ],
+                        "Set 4: Gathers, Shirring & Smocking (31-40)": [
+                { q: "'Gathers' (चुण्या) म्हणजे काय? / What are 'Gathers' in dressmaking?", options: ["लांब कापड दोऱ्याने ओढून लहान जागेत एकत्र करून तयार केलेल्या मऊ, लहान घड्या / Soft, tiny folds formed by drawing up fabric fullness along threads to fit a smaller section", "जाड इस्त्रीच्या घड्या / Hard pressed pleats", "डार्ट्स / Darts", "बटनहोल / Buttonholes"], ans: 0 },
+                { q: "मशीनवर चांगले व एकसारखे 'Gathers' पाडण्यासाठी टाक्याची लांबी कशी ठेवावी? / How should stitch length be set on a machine to sew gathering rows?", options: ["सर्वात मोठा टाका (४ ते ५ मिमी) आणि वरच्या दोऱ्याचा ताण थोडा सैल / Longest stitch length (4–5 mm) with slightly loosened upper tension", "सर्वात बारीक टाका (१ मिमी) / Shortest stitch (1 mm)", "रिव्हर्स स्टिच / Reverse stitch", "झिगझॅग टाका / Zigzag stitch"], ans: 0 },
+                { q: "चुण्या एकसारख्या व वळण न घेता बसाव्यात म्हणून किती समांतर शिलाई रेषा मारणे सर्वोत्तम असते? / How many parallel rows of gathering stitches are recommended for smooth gathers?", options: ["दोन समांतर रेषा (शिलाई रेषेच्या दोन्ही बाजूला १/४ इंच अंतरावर) / Two parallel rows (about 1/4 inch apart straddling the seam line)", "फक्त एक रेषा / Only one row", "दहा रेषा / Ten rows", "एकही रेषा नाही / Zero rows"], ans: 0 },
+                { q: "चुण्या ओढताना कोणता दोरा हळुवार ओढला जातो? / Which thread ends are gently pulled to draw up gathers on a fabric piece?", options: ["खालच्या बॉबिनचे दोरे (Bobbin Threads)", "सुई तुटलेला दोरा / Broken needle thread", "दोरा कापून टाकतात / Cut threads", "कापडाचा धागा / Fabric yarn"], ans: 0 },
+                { q: "गॅदर्स पाडण्यासाठी सामान्यतः किती पट जास्तीचे कापड घेतले जाते? / How much extra fabric width is typically required for standard soft gathers?", options: ["तयार मापाच्या २ ते २.५ पट कापड / 2 to 2.5 times the finished width", "१ पट कापड / 1 time width", "१० पट कापड / 10 times width", "निम्मे कापड / Half width"], ans: 0 },
+                { q: "'Shirring' (शिरिंग) म्हणजे काय? / What is 'Shirring'?", options: ["अनेक समांतर रांगांमध्ये चुन्या पाडून तयार केलेला लवचिक व सजावटीचा फुगवटा / Multiple parallel rows of gathers used to draw fabric together decoratively", "फक्त एक डार्ट / Single dart", "बॉक्स प्लीट / Box pleat", "लेदर कटिंग / Leather cutting"], ans: 0 },
+                { q: "मशीनवर 'Elastic Shirring' करताना इलास्टिक दोरा कोठे भरला जातो? / Where is elastic thread wound when sewing elastic shirring on a machine?", options: ["बॉबिनमध्ये (हाताने हलक्या ताणावर गुंडाळून) / Wound onto the bobbin by hand with light, even tension", "वरच्या स्पूल पिनवर / On top spool pin", "सुईच्या टोकावर / On needle tip", "प्रेशर फूटवर / On presser foot"], ans: 0 },
+                { q: "'Smocking' (स्मॉकिंग) म्हणजे काय? / What is 'Smocking'?", options: ["चुण्या पाडलेल्या कापडावर हाताने सजावटीचे भरतकाम टाके घालून फुगवटा नियंत्रित करण्याची कला / Decorative hand-embroidery technique worked over gathered fabric to hold fullness", "मशीनने काज करणे / Machine buttonholing", "कापड रंगवणे / Fabric dyeing", "इस्त्री करणे / Ironing"], ans: 0 },
+                { q: "स्मॉकिंगसाठी कापडावर समान अंतरावर ठिपके उमटवण्यासाठी कोणते साधन वापरतात? / Which tool is used to mark evenly spaced dots on fabric for hand smocking?", options: ["स्मॉकिंग ट्रान्सफर पेपर किंवा डोटेड ग्रिड पॅटर्न / Smocking transfer paper or dotted grid stencil", "पिंकिंग कात्री / Pinking shears", "सीम रिपर / Seam ripper", "फिंगर गार्ड / Finger guard"], ans: 0 },
+                { q: "लहान मुलींचे फ्रॉक आणि पारंपरिक ब्लाउजच्या छातीवर (Bodice) कोणती कला अधिक लोकप्रिय आहे? / Which fullness technique is traditionally popular on children's dresses and peasant blouses?", options: ["स्मॉकिंग आणि गॅदर्स (Smocking and Gathers)", "फ्लॅट-फेल्ड सीम / Flat-felled seam", "किक प्लीट / Kick pleat", "वेल्ट सीम / Welt seam"], ans: 0 }
+            ],
+                        "Set 5: Godets, Ruffles, Flounces & Gores (41-50)": [
+                { q: "'Godet' (गोडेट) म्हणजे काय? / What is a 'Godet' in garment construction?", options: ["स्कर्ट किंवा ड्रेसच्या खालच्या बाजूला अधिक घेरा व फ्लेअर देण्यासाठी शिलाईमध्ये जोडलेला त्रिकोणी कापडाचा तुकडा / Triangular or wedge-shaped piece of fabric inserted into a seam or slash to add flare at the hem", "गोलाकार बटण / Round button", "शर्टचा कफ / Shirt cuff", "खिशाचे झाकण / Pocket flap"], ans: 0 },
+                { q: "'Ruffle' (रफल / झालर) आणि 'Flounce' (फ्लाउन्स) यात मुख्य फरक कोणता? / What is the main difference between a 'Ruffle' and a 'Flounce'?", options: ["रफल सरळ कापडाच्या पट्टीला चुन्या पाडून बनवतात, तर फ्लाउन्स वर्तुळाकार कापून चुन्या न पाडता लहरीसारखा घेरा देतात / Ruffle is a straight strip gathered along one edge; flounce is cut circularly so it ripples without gathering", "दोन्ही एकच आहेत / Both are identical", "फ्लाउन्स फक्त लोखंडाचे असते / Flounce is made of iron", "रफल शिवता येत नाही / Ruffle cannot be sewn"], ans: 0 },
+                { q: "'Gore' (गोअर / कळी) म्हणजे काय? / What is a 'Gore' in skirt or dressmaking?", options: ["कंबरेला अरुंद व खाली हेमकडे रुंद होत जाणारी कापडाची उभी पट्टी (कळी), ज्या जोडून पॅनेल स्कर्ट बनतो / Vertical tapered panel narrower at waist and wider at hem, joined to form a flared gored skirt", "कॉलरचा भाग / Collar part", "बाहीचे टोक / Sleeve cuff", "झिपरचा दात / Zipper tooth"], ans: 0 },
+                { q: "'Cowl' (काउल) हा प्रकार कसा तयार होतो? / How is a 'Cowl' neckline or drape formed?", options: ["कापड तिरके (Bias) कापून गळ्याभोवती नैसर्गिक व मऊ लहरीसारख्या घड्या पडू देऊन / Cutting fabric on the true bias so soft, draped folds fall naturally around neckline", "जाड बकरम लावून / Using stiff buckram", "टक्स मारून / Stitching tight tucks", "दोरी बांधून / Tying a rope"], ans: 0 },
+                { q: "'Peplum' (पेप्लम) म्हणजे काय? / What is a 'Peplum'?", options: ["टॉप किंवा जॅकेटच्या कंबरेला जोडलेला लहान व घेरेदार झालरसारखा भाग / Short flared ruffle or gathered skirt panel attached at waistline of a top or jacket", "पॅन्टचा खिसा / Pant pocket", "टोपीचा भाग / Hat brim", "मोज्याची कड / Sock cuff"], ans: 0 },
+                { q: "फुग्याच्या बाहीमध्ये (Puff Sleeve) फुगवटा आणण्यासाठी कोणती पद्धत वापरली जाते? / Which fullness method is used at sleeve cap and cuff to create a 'Puff Sleeve'?", options: ["गॅदर्स (चुण्या) पाडून / Gathering the sleeve cap and/or lower edge", "किक प्लीट / Kick pleat", "गोडेट / Godet", "स्लॉट सीम / Slot seam"], ans: 0 },
+                { q: "पोशाखात फुगवटा आणताना कापडाचा 'Grain' (धाग्याची दिशा) तपासणे का महत्त्वाचे आहे? / Why is checking fabric grain important when introducing fullness?", options: ["प्लीट्स, टक्स आणि गॅदर्स सरळ व समतोल पडण्यासाठी आणि पोशाख एका बाजूला वाकडा होऊ नये म्हणून / Ensures pleats, tucks, and gathers hang evenly without twisting or sagging", "रंग तपासण्यासाठी / To check color", "किंमत मोजण्यासाठी / To count price", "सुई निवडण्यासाठी / To choose needle"], ans: 0 },
+                { q: "फुगवटा सॅम्पल तयार करताना कोणता नमुना सर्वोत्तम मानला जातो? / Which practice sample is commonly made in Chapter 6 training?", options: ["डार्ट्स, नाईफ प्लीट्स, बॉक्स प्लीट्स, पिन टक्स आणि गॅदर्सचे स्वतंत्र व एकत्रित बॉडिस सॅम्पल्स / Individual and mini-bodice samples showing darts, pleats, pin tucks, and gathers", "फक्त साधी सरळ शिलाई / Only plain straight seam", "फक्त बटणहोल / Only buttonhole", "फक्त इस्त्री / Only ironing"], ans: 0 },
+                { q: "ज्या कापडात नैसर्गिकरीत्या मऊ लहरी (Drape) पडतात, त्यावर कोणती फुगवटा पद्धत अधिक शोभते? / Which fullness techniques look best on soft, fluid fabrics like chiffon or rayon?", options: ["गॅदर्स, काउल आणि फ्लाउन्स (Gathers, Cowl, and Flounces)", "कडक बॉक्स प्लीट्स / Stiff box pleats", "जाड लेदर टक्स / Heavy leather tucks", "किक प्लीट / Kick pleat"], ans: 0 },
+                { q: "कडक व घट्ट विणीच्या कापडांवर (उदा. कॉटन पॉपलिन, टॅफेटा) कोणती फुगवटा पद्धत अधिक सुबक दिसते? / Which fullness methods hold crisp shapes best on firm fabrics like cotton poplin?", options: ["नाईफ प्लीट्स, बॉक्स प्लीट्स आणि पिन टक्स / Knife pleats, box pleats, and pin tucks", "मऊ काउल ड्रेप / Soft cowl drape", "शिफॉन रफल / Chiffon ruffle", "निटेड रिबिंग / Knitted ribbing"], ans: 0 }
+            ],
+                        "Set 6: Dart Manipulation & Fitting Principles (51-60)": [
+                { q: "'Dart Point' किंवा 'Apex' म्हणजे काय? / What is the 'Apex' (Bust Point) in pattern making and dart placement?", options: ["शरीराच्या उंचवट्याचा सर्वोच्च केंद्रबिंदू, ज्याच्या दिशेने डार्ट निमुळता होत जातो / Highest point of a body curve (such as bust), toward which a dart points", "गळ्याची खोली / Neckline depth", "खांद्याची रुंदी / Shoulder width", "स्कर्टची लांबी / Skirt length"], ans: 0 },
+                { q: "डार्टचे निमुळते टोक (Dart Tip) थेट 'Apex' बिंदूपर्यंत नेण्याऐवजी किती अंतरावर थांबवले जाते? / How far short of the exact bust apex is a bust dart normally ended?", options: ["सुमारे १/२ ते १ इंच (१.२ ते २.५ सेमी) अलीकडे जेणेकरून कापडाला अणकुचीदार टोक येऊ नये / About 1/2 to 1 inch short of apex to create a smooth contour without a sharp point", "५ इंच लांब / 5 inches away", "थेट केंद्रबिंदूच्या पलीकडे / Past the apex", "डार्ट शिवलाच जात नाही / Dart is not stitched"], ans: 0 },
+                { q: "'Dart Manipulation' (डार्ट मॅनिप्युलेशन) म्हणजे काय? / What is 'Dart Manipulation' in pattern drafting?", options: ["डार्टचे माप आणि फिटिंग न बदलता डार्टला एका ठिकाणाहून दुसऱ्या ठिकाणी हलवण्याची कला / Moving a dart from one seam location to another around apex without changing fit", "डार्ट कापून फेकणे / Throwing dart away", "बटन लावणे / Attaching buttons", "कापड रंगवणे / Dyeing cloth"], ans: 0 },
+                { q: "'French Dart' (फ्रेंच डार्ट) पोशाखावर कोठून सुरू होतो? / Where does a 'French Dart' originate on a bodice?", options: ["कंबरेच्या जवळच्या साईड सीमपासून तिरक्या रेषेत छातीच्या दिशेने जातो / Starts diagonally from lower side seam near waist toward bust apex", "गळ्याच्या मध्यभागातून / Center neckline", "कॉलरमधून / From collar", "बाहीच्या टोकातून / Sleeve cuff"], ans: 0 },
+                { q: "'Contour Dart' कशासाठी वापरला जातो? / What is a 'Contour Dart' (Double-ended waist dart) used for?", options: ["पुढच्या आणि मागच्या बॉडिसला कंबरेपाशी शरीराच्या आकारानुसार चपखल बसवण्यासाठी / Shaping both front and back bodices closely to hollow of waist", "कॉलर कडक करण्यासाठी / Stiffening collar", "खिसा जोडण्यासाठी / Attaching pocket", "बाही लांब करण्यासाठी / Lengthening sleeve"], ans: 0 },
+                { q: "डार्ट शिवल्यानंतर टोकावर सुरकुत्या (Puckering) येऊ नयेत म्हणून काय काळजी घ्यावी? / How is bubbling or puckering prevented at the pointed tip of a dart?", options: ["शेवटचे टाके कापडाच्या घडीला अगदी समांतर आणून बाहेर काढावेत आणि टेलर्स हॅमवर प्रेस करावे / Taper stitching smoothly off fold edge and press over tailor's ham", "अचानक काटकोनात वळण घ्यावे / Turn abruptly at 90 degrees", "दोरा जोरात ओढावा / Pull thread tightly", "सपाट टेबलावर जोरात घासावे / Rub hard on flat table"], ans: 0 },
+                { q: "गोलाकार डार्ट (Curved Dart) प्रामुख्याने कुठे वापरला जातो? / Where is a slightly curved dart typically used?", options: ["खांदा, कंबर किंवा पोटाच्या भागावर अधिक नैसर्गिक आकार देण्यासाठी / Along waist or shoulder to follow natural body curves smoothly", "सरळ रुमालावर / Straight handkerchief", "पॅन्टच्या खालच्या हेमवर / Pant hem", "बेल्टवर / On belt"], ans: 0 },
+                { q: "डार्टमधील जास्तीचे कापड कापून काढल्यास त्याचे धागे निघू नयेत म्हणून काय करावे? / If excess fabric inside a wide slashed dart is trimmed, how are raw edges finished?", options: ["ओव्हरलॉक किंवा झिगझॅग शिलाईने कडा बंद कराव्यात / Overlock or zigzag trimmed raw edges to prevent fraying", "कडा तशाच कच्च्या सोडाव्यात / Leave edges raw", "गोंद लावावा / Apply glue", "जाळून टाकावे / Burn edges"], ans: 0 },
+                { q: "'Dart Tuck' (डार्ट टक) म्हणजे काय? / What is a 'Dart Tuck'?", options: ["डार्टसारखीच शिलाई पण निमुळत्या टोकापर्यंत बंद न करता मध्यभागीच थांबवून पुढील फुगवटा मोकळा सोडणे / Stitched like a dart at base, stopped short of a point so soft fullness releases", "बंद केलेला टक / Fully closed tuck", "बॉक्स प्लीट / Box pleat", "रफल / Ruffle"], ans: 0 },
+                { q: "कपड्याच्या उलट बाजूवर डार्टच्या रेषा उमटवण्यासाठी कोणते साधन वापरतात? / Which tool transfers dart stitching lines onto the wrong side of fabric?", options: ["ट्रेसिंग व्हील आणि कार्बन पेपर किंवा टेलर्स चॉक / Tracing wheel with carbon paper or tailor's chalk", "पिंकिंग कात्री / Pinking shears", "सीम रिपर / Seam ripper", "थिंबल / Thimble"], ans: 0 }
+            ],
+                 "Set 7: Pleat Calculations, Marking & Pressing (61-70)": [
+                { q: "'Underlay' आणि 'Overlap' हे शब्द कशाशी संबंधित आहेत? / With which fullness technique are 'Overlap' and 'Underlay' associated?", options: ["प्लीट्स (Pleats)", "गॅदर्स / Gathers", "स्मॉकिंग / Smocking", "पायपिंग / Piping"], ans: 0 },
+                { q: "जर स्कर्टचा कंबरेचा घेर ३० इंच असेल आणि पूर्ण नाईफ प्लीट्सचा स्कर्ट बनवायचा असेल, तर अंदाजे किती रुंद कापड लागेल? / If finished waist is 30 inches, how much fabric width is needed for full touching knife pleats?", options: ["९० इंच (३० × ३ पट) / 90 inches (30 × 3 times width)", "३० इंच / 30 inches", "४५ इंच / 45 inches", "१५ इंच / 15 inches"], ans: 0 },
+                { q: "प्लीट्स शिवताना घड्या हलून वेड्यावाकड्या होऊ नयेत म्हणून प्रथम काय करावे? / What should be done before permanently stitching pleats so folds stay aligned?", options: ["प्लीट्सच्या रेषा मोजून पिन लावाव्यात, कच्चा टाका घालावा आणि हलकी इस्त्री करावी / Pin along fold/placement lines, baste in place, and press lightly", "थेट वेगाने मशीन चालवावी / Sew immediately at high speed", "कापड ओले करावे / Soak fabric in water", "कापड ताणावे / Stretch fabric"], ans: 0 },
+                { q: "नाजूक कापडावर प्लीट्स इस्त्री करताना इस्त्रीची चमक किंवा डाग पडू नयेत म्हणून काय वापरतात? / What is placed between iron and delicate fabric when pressing pleats to prevent shine?", options: ["प्रेसिंग क्लॉथ (Pressing Cloth - सुती मलमलचा कपडा) / Damp or dry cotton pressing cloth", "प्लास्टिक शीट / Plastic sheet", "वर्तमानपत्र / Newspaper", "काळा कागद / Black paper"], ans: 0 },
+                { q: "'Stay-tape' किंवा कंबरपट्टी (Waistband) प्लीट्सच्या वरच्या कडेला का जोडली जाते? / Why is a waistband or stay-tape attached along the top edge of pleated skirts?", options: ["प्लीट्सचा भार पेलण्यासाठी आणि कंबरेचा आकार ताणला जाऊ नये म्हणून / To support weight of pleats and prevent waistline from stretching", "सजावटीसाठी फक्त / Only for decoration", "प्लीट्स लपवण्यासाठी / To hide pleats", "लांबी कमी करण्यासाठी / To shorten length"], ans: 0 },
+                { q: "'Accordion Pleats' तयार करण्यासाठी औद्योगिक स्तरावर कोणती पद्धत वापरली जाते? / How are permanent 'Accordion Pleats' usually set professionally?", options: ["विशेष प्लीटिंग पेपर मोल्ड्स आणि स्टीम हीट सेटिंगद्वारे / Using specialized cardboard pleating moulds and industrial steam heat-setting", "हाताने दोरा बांधून / Tying with string", "गोंद लावून / Applying glue", "थंड पाण्यात बुडवून / Soaking in cold water"], ans: 0 },
+                { q: "'Cartridge Pleats' (कार्ट्रिज प्लीट्स) कोठे वापरल्या जातात? / Where are 'Cartridge Pleats' (round, unpressed vertical folds) traditionally used?", options: ["ऐतिहासिक किंवा पारंपरिक भारी स्कर्टच्या कंबरेला जास्त जाडी न वाढवता फुगवटा देण्यासाठी / At waist of heavy period or traditional skirts to control fullness without flat bulk", "शर्टच्या कॉलरवर / Shirt collar", "मोज्यांवर / Socks", "रुमालावर / Handkerchief"], ans: 0 },
+                { q: "'Crystal Pleats' म्हणजे काय? / What are 'Crystal Pleats'?", options: ["अत्यंत बारीक (सुमारे १/८ इंच रुंद) उभ्या अकॉर्डियन प्लीट्स / Very fine, tiny vertical accordion pleats (about 1/8 inch wide)", "काचेचे तुकडे / Glass pieces", "मोठे बॉक्स प्लीट्स / Wide box pleats", "तिरक्या घड्या / Diagonal folds"], ans: 0 },
+                { q: "प्लीट्स स्कर्टचा खालचा घेर (Hem) केव्हा दुमडून शिवावा? / When should the bottom hem of a pleated skirt be finished?", options: ["प्लीट्सच्या घड्या पक्क्या शिवून प्रेस करण्यापूर्वी (सरळ पट्टी असतानाच हेम करावा) / Before folding and pressing pleats so hem turns up smoothly inside each pleat", "स्कर्ट पूर्ण विकल्यानंतर / After selling skirt", "हेम करूच नये / Never hem", "फक्त पिंकिंग करून / Only pinking"], ans: 0 },
+                { q: "'Double Box Pleat' कशी तयार होते? / How is a 'Double Box Pleat' constructed?", options: ["एका बॉक्स प्लीटच्या आत दोन बाजूंनी दुहेरी घड्या देऊन अधिक फुगवटा दिला जातो / Two folds tucked under each side of a box pleat for extra depth and fullness", "दोन साधे टक्स / Two simple tucks", "एकच नाईफ प्लीट / Single knife pleat", "गॅदर्स / Gathers"], ans: 0 }
+            ],
+                        "Set 8: Gathering, Shirring & Elastic Application (71-80)": [
+                { q: "मशीनवर चुण्या पाडताना कोणता खास प्रेशर फूट वापरल्यास कापड आपोआप चुण्या पाडत शिवले जाते? / Which specialized presser foot automatically gathers fabric as you sew?", options: ["गॅदरिंग फूट किंवा रफलर अटॅचमेंट (Gathering Foot / Ruffler Attachment)", "झिपर फूट / Zipper foot", "बटनहोल फूट / Buttonhole foot", "टेफ्लॉन फूट / Teflon foot"], ans: 0 },
+                { q: "जाड कापडावर (उदा. डेनिम किंवा कॉर्डरॉय) चुण्या पाडण्यासाठी कोणती पद्धत सर्वात मजबूत ठरते? / Which gathering method works best on heavy fabrics where regular thread might break?", options: ["झिगझॅग स्टिच ओव्हर ए कॉर्ड (जाड दोरीवरून झिगझॅग शिलाई मारून ती दोरी ओढणे) / Zigzagging over a strong cord and pulling the cord to gather", "खूप पातळ दोरा ओढणे / Pulling ultra-thin thread", "हाताने पिळणे / Twisting by hand", "पिन लावणे / Only pinning"], ans: 0 },
+                { q: "चुण्या पाडलेला भाग आणि सपाट भाग एकत्र जोडताना कोणता भाग वरच्या बाजूला (प्रेशर फूटकडे) ठेवून शिवावा? / When attaching a gathered piece to a flat piece, which layer should face UP toward the presser foot?", options: ["चुण्या पाडलेला भाग (Gathered side UP) जेणेकरून चुण्या गुळगुळीत राहतात व दबल्या जात नाहीत ते पाहता येते / Gathered side UP so you can see & guide gathers evenly", "सपाट भाग वर / Flat side up", "दोन्ही उलटे / Both upside down", "कोणताही फरक नाही / No difference"], ans: 0 },
+                { q: "चुण्या पाडल्यानंतर दोन समांतर शिलाई रेषांच्या मधोमध मुख्य शिलाई का मारली जाते? / Why is the permanent seam stitched right between the two parallel gathering threads?", options: ["चुण्या जागेवर घट्ट स्थिर राहतात आणि खालची कच्ची शिलाई रेषा नंतर सहज काढता येते / Locks gathers evenly in place while allowing lower basting thread to be removed cleanly", "दोरा वाचतो / Saves thread", "वेळ वाचतो / Saves time", "सुई गरम होत नाही / Needle stays cool"], ans: 0 },
+                { q: "गॅदर्स इस्त्री करताना इस्त्री कशी वापरावी? / How should a gathered seam be pressed without flattening the soft fullness?", options: ["फक्त इस्त्रीचे टोक वापरून शिलाई मार्जिनच्या दिशेने हलका दाब द्यावा, चुण्यांवर दाबू नये / Press only into seam allowance using tip of iron without crushing gathers", "जोरात दाब देऊन चपटे करावे / Press flat with heavy weight", "इस्त्री करूच नये / Never press", "रोलर फिरवावा / Use heavy roller"], ans: 0 },
+                { q: "स्कर्ट किंवा पॅन्टच्या कंबरेला इलास्टिक लावून चुण्या पाडण्याच्या दोन प्रमुख पद्धती कोणत्या? / What are the two most common methods of applying elastic for waist fullness?", options: ["केसिंगमधून इलास्टिक ओवणे (Casing) किंवा इलास्टिक ताणून थेट कापडावर शिवणे / Threading elastic through a casing or stitching stretched elastic directly onto fabric", "गोंद लावणे / Gluing elastic", "पिन लावून ठेवणे / Pinning elastic", "दोरी बांधणे / Tying rope"], ans: 0 },
+                { q: "इलास्टिक केसिंगमधून ओवल्यानंतर इलास्टिक गोल फिरून पिळू नये म्हणून काय करतात? / How do you prevent elastic inside a casing from twisting during wear and washing?", options: ["इलास्टिक पूर्ण ताणून मधोमध एक उभी शिलाई (Stitch-in-the-ditch) मारणे / Stretch elastic fully and stitch vertically in the ditch at side seams", "इलास्टिक कापणे / Cut elastic", "तेल लावणे / Apply oil", "खूप घट्ट गाठ मारणे / Tie huge knot"], ans: 0 },
+                { q: "'Ruffler Attachment' चा मुख्य उपयोग काय आहे? / What is the primary use of a 'Ruffler Attachment' on a sewing machine?", options: ["मोठ्या प्रमाणावर एकसारख्या बारीक चुण्या किंवा सूक्ष्म प्लीट्स वेगाने तयार करणे / Rapidly creating uniform ruffles or tiny pleats in high volume", "बटण लावणे / Attaching buttons", "कापड कापणे / Cutting fabric", "झिप लावणे / Attaching zippers"], ans: 0 },
+                { q: "'Smocking' करताना पारंपरिक भरतकामाचे कोणते टाके वापरले जातात? / Which embroidery stitches are commonly used in traditional smocking?", options: ["केबल स्टिच, हनीकॉम्ब स्टिच, वेव्ह स्टिच आणि स्टेम स्टिच / Cable stitch, Honeycomb stitch, Wave stitch, and Stem stitch", "फक्त साधा धावदोरा / Only running stitch", "चेन मशीन शिलाई / Machine chain stitch", "ओव्हरलॉक टाका / Overlock stitch"], ans: 0 },
+                { q: "स्मॉकिंग केल्यानंतर कापड पूर्णपणे आकसून कितीपट लहान होते? / Approximately how much width is required before gathering for traditional hand smocking?", options: ["तयार मापाच्या २.५ ते ३ पट कापड लागते / 2.5 to 3 times the finished smocked width", "१ पट कापड / 1 time width", "निम्मे कापड / Half width", "१० पट कापड / 10 times width"], ans: 0 }
+            ],
+                        "Set 9: Sample Making Procedure & Standards (81-90)": [
+                { q: "सॅम्पल बनवताना प्रत्येक सॅम्पलवर 'Grainline' का दर्शवली जाते? / Why is the 'Grainline' marked on training sample swatches?", options: ["कापड उभ्या धाग्यावर (Lengthwise Grain) कापले आहे याची खात्री होण्यासाठी / Confirms fabric is cut on lengthwise grain so folds & stitches hang properly", "नाव लिहिण्यासाठी / To write name", "नक्षीसाठी / For decoration", "किंमत लिहिण्यासाठी / For price"], ans: 0 },
+                { q: "डार्ट सॅम्पल (Dart Sample) बनवण्यासाठी सामान्यतः किती आकाराचा कापडाचा तुकडा घेतला जातो? / Standard swatch size used to practice a basic single-pointed dart sample?", options: ["६ इंच x ६ इंच किंवा ८ इंच x ६ इंच / 6\" x 6\" or 8\" x 6\" swatch", "१ इंच x १ इंच / 1\" x 1\"", "४० इंच x ४० इंच / 40\" x 40\"", "१०० सेमी / 100 cm"], ans: 0 },
+                { q: "सॅम्पल तयार करण्यासाठी कोणत्या रंगाचा व प्रकारचा कपडा वापरणे प्रशिक्षणार्थींसाठी सर्वोत्तम असते? / Which fabric type and color are ideal for beginners making Chapter 6 samples?", options: ["मध्यम जाडीचा फिकट रंगाचा सुती पॉपलिन किंवा कॅलिको विरुद्ध रंगाच्या दोऱ्यासह / Medium-weight light-colored cotton poplin/muslin with contrasting thread", "काळे मखमली कापड / Black velvet", "निसरडे शिफॉन / Slippery chiffon", "जाड लेदर / Thick leather"], ans: 0 },
+                { q: "सॅम्पल बनवताना विरुद्ध रंगाचा दोरा (Contrasting Thread) का वापरला जातो? / Why is contrasting colored thread recommended when making training samples?", options: ["टाक्यांची लांबी, सरळपणा आणि दोऱ्याचा ताण स्पष्ट दिसून चुका त्वरित ओळखता याव्यात म्हणून / Makes stitch length, straightness & tension clearly visible for inspection", "दोरा स्वस्त असतो म्हणून / Thread is cheaper", "रंगीत कपडे बनवण्यासाठी / To make colorful clothes", "सुई खराब होऊ नये म्हणून / To protect needle"], ans: 0 },
+                { q: "'Knife Pleats' चा सॅम्पल तयार करताना कोणता क्रम योग्य आहे? / Correct sequence for making a Knife Pleats sample?", options: ["कापड कापणे → प्लीट रेषा आखणे → घड्या दुमडून पिन लावणे → कच्चा टाका → इस्त्री → शिलाई / Cut fabric → mark lines → fold & pin pleats → baste → press → stitch", "आधी शिलाई मारणे व नंतर कापणे / Stitch first, cut later", "इस्त्री न करता फक्त कापणे / Cut without pressing", "दोरा न घालता मशीन चालवणे / Run without thread"], ans: 0 },
+                { q: "'Godet' शिलाईमध्ये जोडताना कोपऱ्यावर सुरकुत्या पडू नयेत म्हणून काय काळजी घ्यावी? / Precaution needed when sewing the pointed top apex of a Godet into a seam?", options: ["शिलाई रेषा टोकाजवळ निमुळती आणून पिव्होट करावे आणि आतील कोपऱ्यावर लहान क्लिप द्यावा / Taper seam smoothly to top point, pivot carefully & clip inner corner", "कोपरा कापून टाकावा / Cut off the tip", "जाड गाठ मारावी / Tie thick knot", "जोरात कापड खेचावे / Pull fabric hard"], ans: 0 },
+                { q: "'Circular Flounce' (वर्तुळाकार झालर) कापण्यासाठी कोणता आकार आखला जातो? / What geometric shape is drafted to cut a circular flounce?", options: ["दोन समकेंद्री वर्तुळे (Concentric Circles - आतील वर्तुळ शिलाईसाठी व बाहेरील घेऱ्यासाठी) / Two concentric circles (inner circle for seam, outer circle for hem)", "सरळ आयत / Straight rectangle", "त्रिकोण / Triangle", "षटकोन / Hexagon"], ans: 0 },
+                { q: "'Pin Tucks' शिवताना अनेक टक्स अगदी एकसारख्या अंतरावर येण्यासाठी कोणते साधन उपयुक्त ठरते? / Which machine accessory helps sew perfectly spaced parallel Pin Tucks?", options: ["ट्विन नीडल (Twin Needle) आणि पिनटक फूट (Pintuck Foot)", "बटनहोल फूट / Buttonhole foot", "झिपर फूट / Zipper foot", "रोलर फूट / Roller foot"], ans: 0 },
+                { q: "सॅम्पल तयार झाल्यानंतर त्याचे अंतिम मूल्यांकन कोणत्या निकषांवर केले जाते? / On which criteria are Chapter 6 fullness samples evaluated?", options: ["अचूक मापे, समांतरता, टाक्यांचा समतोल ताण, स्वच्छ इस्त्री आणि दोऱ्याचे तुकडे नसणे / Accurate dimensions, uniform spacing, balanced tension, neat pressing & clean threads", "फक्त कापडाचा आकार / Only fabric size", "कागदाचा रंग / Paper color", "मशीनचा वेग / Machine speed"], ans: 0 },
+                { q: "प्रॅक्टिकल फाईलमध्ये सॅम्पल चिकटवताना ते कसे लावावे? / How should fabric samples be mounted in a practical record book?", options: ["फक्त वरची कड चिकटवून जेणेकरून परीक्षक सॅम्पलची उलट आणि सरळ दोन्ही बाजू तपासू शकतील / Attached only along top edge so examiners can inspect both sides", "पूर्ण सॅम्पलला मागून गोंद लावून चिकटवणे / Glued flat completely", "घडी घालून खिशात ठेवणे / Folded in pocket", "पिनने हाताला टोचेल असे लावणे / Attached with open sharp pins"], ans: 0 }
+            ],
+              "Set 10: Mixed Revision - Ch 6 (91-100)": [
+                { q: "शरीराला अचूक फिटिंग देण्यासाठी सर्वाधिक वापरले जाणारे फुगवटा साधन कोणते? / Which fullness method is primarily functional for shaping fabric to body curves rather than decorative volume?", options: ["डार्ट्स (Darts)", "रफल्स / Ruffles", "फ्लाउन्स / Flounce", "पिन टक्स / Pin tucks"], ans: 0 },
+                { q: "'Box Pleat' च्या उलट बाजूला कोणती प्लीट तयार होते? / When a Box Pleat is viewed from the reverse (wrong) side, what pleat structure does it form?", options: ["इनव्हर्टेड प्लीट (Inverted Pleat)", "अकॉर्डियन प्लीट / Accordion pleat", "सनरे प्लीट / Sunray pleat", "गॅदर्स / Gathers"], ans: 0 },
+                { q: "'Inverted Pleat' च्या उलट बाजूला कोणती प्लीट दिसते? / When an Inverted Pleat is viewed from the wrong side, what pleat structure does it form?", options: ["बॉक्स प्लीट (Box Pleat)", "नाईफ प्लीट / Knife pleat", "पिन टक / Pin tuck", "गोडेट / Godet"], ans: 0 },
+                { q: "'Yoke' असलेल्या शर्ट किंवा फ्रॉकमध्ये योकच्या खाली कोणती फुगवटा पद्धत वापरतात? / Which fullness methods are commonly placed directly below a shoulder or waist yoke?", options: ["गॅदर्स, बॉक्स प्लीट किंवा रिलीज्ड टक्स / Gathers, box pleats, or released tucks", "किक प्लीट / Kick pleat", "फिश डार्ट / Fish dart", "कॉलर / Collar"], ans: 0 },
+                { q: "'Bishop Sleeve' मध्ये मनगटाजवळ फुगवटा नियंत्रित करण्यासाठी काय वापरतात? / How is generous fullness at the wrist of a 'Bishop Sleeve' controlled?", options: ["गॅदर्स (चुण्या) पाडून कफला जोडले जाते / Gathered into a fitted wrist cuff", "किक प्लीट / Kick pleat", "गोडेट / Godet", "बकरम पट्टी / Buckram strip"], ans: 0 },
+                { q: "'Dirndl Skirt' मध्ये कंबरेला कोणती पद्धत वापरली जाते? / Which fullness technique gathers a straight rectangular skirt panel into a waistband in a 'Dirndl Skirt'?", options: ["गॅदर्स (Gathers) किंवा इलास्टिक शिरिंग / Gathers or elastic shirring", "फिश डार्ट / Fish dart", "किक प्लीट / Kick pleat", "कॉर्डेड टक / Corded tuck"], ans: 0 },
+                { q: "'Peasant Blouse' च्या गळ्याभोवती कोणता फुगवटा असतो? / Which fullness method is used around the neckline of a traditional 'Peasant Blouse'?", options: ["गॅदर्स / ड्रॉस्ट्रिंग केसिंग किंवा स्मॉकिंग / Gathers, drawstring casing, or smocking", "बॉक्स प्लीट / Box pleat", "किक प्लीट / Kick pleat", "लेदर टक / Leather tuck"], ans: 0 },
+                { q: "'Dart' शिवताना शिलाईच्या सुरुवातीला (रुंद बाजूला) काय करणे आवश्यक असते? / What should be done at the wide base end when starting to stitch a dart?", options: ["३-४ टाक्यांचा बॅक-टॅक (Reverse Stitch) मारून दोरा पक्का करावा / Secure stitching with a 3-4 stitch back-tack at wide base", "दोरा मोकळा सोडावा / Leave thread loose", "कापड कापावे / Cut fabric", "पिन तशीच ठेवावी / Leave pin in"], ans: 0 },
+                { q: "'Shirring' आणि 'Gathers' यात मुख्य फरक कोणता आहे? / What is the primary difference between 'Gathers' and 'Shirring'?", options: ["गॅदर्स १-२ रांगांत शिलाई रेषेपुरते असतात, तर शिरिंगमध्ये अनेक समांतर रांगांमध्ये रुंद पट्ट्यावर फुगवटा नियंत्रित केला जातो / Gathers use 1-2 rows along a seam; shirring uses multiple parallel rows over a wider area", "दोन्ही पूर्णपणे एकच आहेत / Both are identical", "शिरिंगमध्ये कापड नसते / Shirring uses no fabric", "गॅदर्स फक्त लेदरवर करतात / Gathers are leather-only"], ans: 0 },
+                { q: "Chapter 6 मधील 'Making Samples - Introducing Fullness' शिकण्याचे मुख्य उद्दिष्ट काय आहे? / Ultimate goal of mastering Chapter 6 (Making Samples - Introducing Fullness)?", options: ["पोशाखाच्या डिझाइन, फिटिंग आणि कापडाच्या गुणधर्मानुसार डार्ट्स, प्लीट्स, टक्स आणि गॅदर्स अचूक व सुबकपणे शिवण्याचे कौशल्य मिळवणे / Gaining practical mastery in constructing accurate, neat darts, pleats, tucks & gathers", "फक्त मशीन साफ करणे / Only cleaning machine", "कापड वाया घालवणे / Wasting fabric", "बटण लावणे / Attaching buttons"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in drmCh6Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh6Sets[setName];
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                 

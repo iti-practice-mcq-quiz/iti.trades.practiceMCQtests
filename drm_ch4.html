@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 4 - Industrial SNLS Sewing Machine</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 4</h1>
+        <p>Industrial Single Needle Lock Stitch Sewing Machine</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh4Sets = {
+            "Set 1: Introduction & Types of Machines (1-10)": [
+                { q: "गारमेंट उद्योगात सर्वाधिक वापरल्या जाणाऱ्या मूलभूत शिलाई मशीनला काय म्हणतात? / Most widely used basic sewing machine in garment industry?", options: ["सिंगल नीडल लॉक स्टिच मशीन (SNLS) / Single Needle Lock Stitch Machine", "बटण अटॅचिंग मशीन / Button Attaching Machine", "बार टॅक मशीन / Bar Tack Machine", "फीड ऑफ द आर्म मशीन / Feed-off-the-arm Machine"], ans: 0 },
+                { q: "लॉक स्टिच (Lock Stitch) शिलाई तयार करण्यासाठी किती दोऱ्यांची आवश्यकता असते? / How many threads are required to form a Lock Stitch?", options: ["दोन दोरे (वरचा सुईचा व खालचा बॉबिनचा) / Two threads (upper & lower)", "फक्त एक दोरा / Only one thread", "तीन दोरे / Three threads", "चार दोरे / Four threads"], ans: 0 },
+                { q: "सिंगल नीडल लॉक स्टिच मशीन कोणत्या स्टिच क्लासमध्ये येते? / To which ISO stitch class does SNLS belong?", options: ["क्लास ३०० (Class 301) / Class 300 (301)", "क्लास १०० / Class 100", "क्लास ४०० / Class 400", "क्लास ५०० / Class 500"], ans: 0 },
+                { q: "घरगुती शिलाई मशीन आणि औद्योगिक SNLS मशीन यात मुख्य फरक कोणता? / Main difference between domestic & industrial SNLS machine?", options: ["औद्योगिक मशीनचा वेग जास्त (४०००–५५०० SPM) व स्वयंचलित ऑइलिंग असते / High speed (4000-5500 SPM) & automatic lubrication", "औद्योगिक मशीन हाताने फिरवावी लागते / Hand-cranked", "घरगुती मशीनला मोटर नसतेच / Domestic has no motor", "दोन्ही पूर्णपणे एकसारख्या असतात / Both are identical"], ans: 0 },
+                { q: "शिलाई मशीनचा वेग कोणत्या एककात मोजला जातो? / In which unit is sewing machine speed measured?", options: ["SPM (Stitches Per Minute / टाके प्रति मिनिट)", "RPM फक्त / RPM only", "किलोमीटर प्रति तास / Km/hr", "किलोग्रॅम / Kilograms"], ans: 0 },
+                { q: "'Lock Stitch' चा सर्वात मोठा फायदा कोणता आहे? / Biggest advantage of a Lock Stitch?", options: ["दोन्ही बाजूंनी सारखीच दिसते व टाका सहजासहजी उसवत नाही / Looks identical on both sides & doesn't unravel easily", "खूप जास्त लवचिक असते / Extremely stretchy", "बॉबिनची गरज नसते / Needs no bobbin", "दोरा लागत नाही / Needs no thread"], ans: 0 },
+                { q: "आधुनिक औद्योगिक शिलाई मशीनमध्ये कोणती मोटर ऊर्जा वाचवते व आवाज कमी करते? / Which motor saves energy & reduces noise in modern machines?", options: ["सर्वो मोटर / डायरेक्ट ड्राईव्ह मोटर / Servo Motor / Direct Drive", "जुनी क्लच मोटर / Old Clutch Motor", "डिझेल इंजिन / Diesel Engine", "पाण्याची मोटर / Water Pump"], ans: 0 },
+                { q: "कोणती पारंपरिक मोटर मशीन बंद असतानाही सतत फिरत राहते? / Which traditional motor keeps running continuously even when idle?", options: ["क्लच मोटर / Clutch Motor", "सर्वो मोटर / Servo Motor", "स्टेपर मोटर / Stepper Motor", "बॅटरी मोटर / Battery Motor"], ans: 0 },
+                { q: "SNLS मशीनमध्ये टाक्याची लांबी कशाने नियंत्रित केली जाते? / How is stitch length controlled on an industrial SNLS machine?", options: ["स्टिच रेग्युलेटर डायलद्वारे / Stitch Length Regulator Dial", "बॉबिन केसद्वारे / By bobbin case", "प्रेशर फूटद्वारे / By presser foot", "सुई बदलून / By changing needle"], ans: 0 },
+                { q: "शिलाईच्या सुरुवातीला व शेवटी टाका पक्का करण्यासाठी कोणते लिव्हर दाबले जाते? / Which lever is pressed for back-tacking (reverse stitching)?", options: ["रिव्हर्स फीड लिव्हर / Reverse Stitch Lever", "नी लिफ्टर / Knee Lifter", "थ्रेड कटर / Thread Cutter", "स्पूल पिन / Spool Pin"], ans: 0 }
+            ],
+              "Set 2: Parts of Sewing Machine - Part 1 (11-20)": [
+                { q: "दोऱ्याची रीळ (Thread Spool/Cone) ठेवण्यासाठी मशीनवर काय असते? / What holds the thread spool or cone on a sewing machine?", options: ["स्पूल पिन / थ्रेड स्टँड (Spool Pin / Thread Stand)", "बॉबिन वाईंडर / Bobbin Winder", "फीड डॉग / Feed Dog", "थ्रोट प्लेट / Throat Plate"], ans: 0 },
+                { q: "वरच्या दोऱ्याचा ताण (Upper Thread Tension) नियंत्रित करणाऱ्या भागाला काय म्हणतात? / Which part controls upper needle thread tension?", options: ["टेन्शन डिस्क / टेन्शन रेग्युलेटर (Tension Discs / Assembly)", "फीड डॉग / Feed Dog", "हँड व्हील / Hand Wheel", "स्लाइड प्लेट / Slide Plate"], ans: 0 },
+                { q: "सुईला दोरा पुरवणे आणि टाका पूर्ण झाल्यावर अतिरिक्त दोरा खेचून घट्ट करणे हे कोणाचे काम आहे? / Which part feeds thread to needle & tightens stitch?", options: ["थ्रेड टेक-अप लिव्हर (Thread Take-up Lever)", "प्रेशर फूट / Presser Foot", "बॉबिन केस / Bobbin Case", "प्रेशर बार / Presser Bar"], ans: 0 },
+                { q: "सुई घट्ट धरून वर-खाली नेणाऱ्या दंडगोलाकार भागाला काय म्हणतात? / Vertical rod holding the needle and moving up & down?", options: ["नीडल बार (Needle Bar)", "प्रेशर बार / Presser Bar", "टेक-अप लिव्हर / Take-up Lever", "फीड डॉग / Feed Dog"], ans: 0 },
+                { q: "प्रेशर फूटचा कापडावरील दाब कमी-जास्त करण्यासाठी मशीनच्या डोक्यावर कोणता स्क्रू असतो? / Screw at top of machine head adjusting presser foot pressure?", options: ["प्रेशर रेग्युलेटिंग स्क्रू (Presser Bar Pressure Regulator)", "स्टिच डायल / Stitch Dial", "बॉबिन स्क्रू / Bobbin Screw", "ऑइल स्क्रू / Oil Screw"], ans: 0 },
+                { q: "औद्योगिक शिलाई मशीनमध्ये दोन्ही हात मोकळे ठेवून प्रेशर फूट वर उचलण्यासाठी कशाचा वापर होतो? / What allows hands-free lifting of presser foot on industrial machine?", options: ["नी लिफ्टर (Knee Lifter - गुडघ्याने दाबण्याचे लिव्हर)", "हँड व्हील / Hand Wheel", "स्पूल पिन / Spool Pin", "थ्रेड गाइड / Thread Guide"], ans: 0 },
+                { q: "सुई ज्या छिद्रातून खाली जाते त्या धातूच्या प्लेटला काय म्हणतात? / Flat metal plate with hole through which needle passes?", options: ["थ्रोट प्लेट / नीडल प्लेट (Throat Plate / Needle Plate)", "स्लाइड प्लेट / Slide Plate", "बेड प्लेट / Bed Plate", "फेस प्लेट / Face Plate"], ans: 0 },
+                { q: "थ्रोट प्लेटवर कोरीव रेषा (१/२\", ५/८\" इ.) कशासाठी दिलेल्या असतात? / Why are measurement lines engraved on the throat plate?", options: ["शिलाई मार्जिन (Seam Allowance) अचूक व सरळ राखण्यासाठी / To maintain accurate & straight seam allowances", "सजावटीसाठी / For decoration", "कंपनीचे नाव लिहिण्यासाठी / For brand name", "सुई घासण्यासाठी / To sharpen needle"], ans: 0 },
+                { q: "बॉबिन केस काढण्यासाठी व बसवण्यासाठी उघडता येणाऱ्या सरकत्या झाकणाला काय म्हणतात? / Movable metal cover giving access to bobbin case?", options: ["स्लाइड प्लेट (Slide Plate)", "फेस प्लेट / Face Plate", "बॅक प्लेट / Back Plate", "टॉप कव्हर / Top Cover"], ans: 0 },
+                { q: "मशीन हाताने हळूवार फिरवण्यासाठी उजव्या बाजूला असलेल्या चाकाला काय म्हणतात? / Wheel on right side turned manually to move needle?", options: ["हँड व्हील / फ्लाय व्हील (Hand Wheel / Balance Wheel)", "ट्रेसिंग व्हील / Tracing Wheel", "बॉबिन वाईंडर / Bobbin Winder", "टेन्शन व्हील / Tension Wheel"], ans: 0 }
+            ],
+                "Set 3: Bobbin, Rotary Hook & Machine Needles (21-30)": [
+                { q: "औद्योगिक SNLS मशीनमध्ये बॉबिन केस ज्या फिरत्या भागात बसवली जाते त्याला काय म्हणतात? / Rotating mechanism catching upper thread loop?", options: ["रोटरी हुक / शटल हुक / Rotary Hook / Shuttle Hook", "फीड डॉग / Feed Dog", "प्रेशर फूट / Presser Foot", "टेक-अप लिव्हर / Take-up Lever"], ans: 0 },
+                { q: "बॉबिनमध्ये दोरा भरताना कोणती काळजी घेणे आवश्यक आहे? / Precaution while winding a bobbin?", options: ["दोरा मध्यम ताणाने व समान पातळीत (Evenly) भरला जावा / Wind evenly with moderate tension; do not overfill", "बोटाने ओढून खूप घट्ट भरावा / Pull very tightly by hand", "बॉबिनच्या कडेबाहेर दोरा येऊ द्यावा / Overfill beyond edges", "तुटक दोऱ्याने गाठी मारून भरावा / Tie knots while winding"], ans: 0 },
+                { q: "बॉबिन केसमध्ये बॉबिन बसवल्यानंतर दोरा ओढल्यास बॉबिन कोणत्या दिशेने फिरली पाहिजे? / Which way should bobbin rotate when thread is pulled?", options: ["घड्याळाच्या काट्याच्या दिशेने (Clockwise)", "अजिबात फिरू नये / Should not rotate", "बाहेर पडून जावी / Should pop out", "कोणत्याही दिशेने काहीही फरक नाही / No rule"], ans: 0 },
+                { q: "खालच्या दोऱ्याचा ताण (Lower Thread Tension) कशाच्या मदतीने समायोजित केला जातो? / How is lower bobbin thread tension adjusted?", options: ["बॉबिन केसवरील लहान टेन्शन स्क्रू थोडा फिरवून / By turning small tension screw on bobbin case", "हँड व्हील फिरवून / By turning hand wheel", "स्टिच डायल फिरवून / By stitch dial", "सुई बदलून / By changing needle"], ans: 0 },
+                { q: "शिलाई मशीनची सुई बसवताना तिची लांब खोबण (Long Groove) कोणत्या दिशेला असावी? / How should round-shank needle be inserted into needle bar?", options: ["लांब खोबण डाव्या बाजूला (दोरा ओवण्याच्या बाजूला) व स्कार्फ हुककडे / Long groove left (thread entry) & scarf facing hook", "उलटी कशीही / Any direction", "मागील बाजूला / Facing back", "समोरच्या बाजूला / Facing front"], ans: 0 },
+                { q: "मशीन सुईच्या टोकाला असलेल्या लहान खाचेला (Scarf) काय उपयोग असतो? / Purpose of 'Scarf' indentation above needle eye?", options: ["रोटरी हुकला सुईचा दोरा सहज पकडता यावा म्हणून / Allows rotary hook tip to catch thread loop easily", "सुई हलकी करण्यासाठी / To make needle lighter", "दोरा कापण्यासाठी / To cut thread", "तेल साठवण्यासाठी / To hold oil"], ans: 0 },
+                { q: "सुईच्या पुढच्या बाजूला असलेल्या उभ्या खोबणीला (Long Groove) काय कार्य असते? / Function of 'Long Groove' along needle blade?", options: ["सुई कापडात जाताना वरच्या दोऱ्याचे घर्षणापासून संरक्षण करणे / Protects upper thread from friction in fabric", "सुई वाकवण्यासाठी / To bend needle", "सजावटीसाठी / For decoration", "वजन कमी करण्यासाठी / To reduce weight"], ans: 0 },
+                { q: "औद्योगिक सिंगल नीडल लॉक स्टिच मशीनसाठी वापरल्या जाणाऱ्या सुईचा मुख्य प्रकार कोणता? / Needle system code commonly used in industrial SNLS?", options: ["DB x 1 (१६ x २३१ / 1738)", "DC x 1 (ओव्हरलॉक सुई)", "UY x 128 GAS", "हाताची सुई / Hand needle"], ans: 0 },
+                { q: "कापडात सुई मारल्यानंतर धागे ओढले जात असतील, तर सुईमध्ये कोणता दोष असू शकतो? / If fabric threads snag while sewing, what is wrong with needle?", options: ["सुईचे टोक वाकलेले किंवा बुर (Hooked tip) आलेले असणे / Bent or burred needle point", "सुई नवीन असणे / Brand new needle", "दोरा मऊ असणे / Soft thread", "मशीन साफ असणे / Clean machine"], ans: 0 },
+                { q: "निटेड किंवा स्ट्रेचेबल कापड शिवण्यासाठी कोणत्या टोकाची सुई वापरावी? / Needle point type for sewing knitted or stretch fabrics?", options: ["बॉल पॉइंट सुई / Ball Point Needle (SES / SUK)", "लेदर कटिंग सुई / Leather wedge point", "जाड पॅकिंग सुई / Packing needle", "गंजलेली सुई / Rusted needle"], ans: 0 }
+            ],
+                "Set 4: Threading, Tension & Stitching Defects (31-40)": [
+                { q: "शिलाई मशीनमध्ये वरचा दोरा (Upper Threading) ओवताना प्रेशर फूट कोणत्या स्थितीत असावा? / Position of presser foot while threading upper thread?", options: ["वर उचललेला (Raised / Up) जेणेकरून टेन्शन डिस्क मोकळ्या राहतील / Raised (Up) so tension discs open", "खाली दाबलेला / Lowered (Down)", "काढून ठेवलेला / Removed", "कोणताही फरक नाही / Doesn't matter"], ans: 0 },
+                { q: "शिलाई सुरू करण्यापूर्वी बॉबिनचा खालचा दोरा थ्रोट प्लेटच्या वर कसा आणावा? / How is bobbin thread brought up through throat plate?", options: ["वरचा दोरा हलका धरून हँड व्हील स्वतःकडे एक पूर्ण फेरा फिरवून / Hold upper thread lightly & turn hand wheel toward yourself", "सुईने खणून / Digging with needle", "कात्रीने ओढून / Pulling with scissors", "मशीन जोरात पळवून / Running machine fast"], ans: 0 },
+                { q: "संतुलित टाका (Balanced Lock Stitch) कसा दिसतो? / How does a perfectly balanced Lock Stitch appear?", options: ["वरचा आणि खालचा दोरा कापडाच्या अगदी मध्यभागी एकमेकांत गुंफला जातो / Upper & lower threads interlock right in center", "खालचा दोरा वरती दिसतो / Bottom thread shows on top", "वरचा दोरा खाली लोंबतो / Top thread loops underneath", "टाके खूप सैल असतात / Stitches are very loose"], ans: 0 },
+                { q: "कापडाच्या खालच्या बाजूला दोऱ्याचे गुच्छ (Bird's Nest) का तयार होतात? / Why do thread loops form on underside of fabric?", options: ["वरच्या दोऱ्याचा ताण खूप सैल असणे किंवा टेन्शन डिस्कमध्ये नीट न बसणे / Upper thread tension too loose or missed discs", "बॉबिन खूप घट्ट असणे / Bobbin too tight", "कापड पांढरे असणे / Fabric is white", "टेबल लहान असणे / Table is small"], ans: 0 },
+                { q: "कापडाच्या वरच्या बाजूला खालचा बॉबिनचा दोरा सरळ रेषेसारखा ओढला गेलेला दिसल्यास काय कारण असते? / Why does lower thread appear straight on top of fabric?", options: ["वरच्या दोऱ्याचा ताण खूप जास्त घट्ट (Too Tight) असणे / Upper thread tension is too tight", "वरचा दोरा तुटलेला असणे / Upper thread broken", "प्रेशर फूट वर असणे / Presser foot up", "तेल जास्त असणे / Too much oil"], ans: 0 },
+                { q: "शिलाई करताना मधूनच टाके सुटणे (Skipped Stitches) याचे प्रमुख कारण कोणते? / Common cause of 'Skipped Stitches' while sewing?", options: ["सुई वाकलेली असणे, चुकीच्या दिशेने बसवणे किंवा सुईचा नंबर चुकीचा असणे / Bent needle, wrong insertion, or wrong needle size", "दोऱ्याचा रंग वेगळा असणे / Different thread color", "कात्री टेबलावर असणे / Scissors on table", "प्रकाश जास्त असणे / Bright light"], ans: 0 },
+                { q: "पातळ कापड शिवताना शिलाईच्या जागी कापड गोळा होणे (Seam Puckering) कशामुळे होते? / What causes 'Seam Puckering' on thin fabrics?", options: ["दोऱ्याचा ताण खूप जास्त असणे, जाड सुई वापरणे किंवा टाका मोठा असणे / Tension too tight, thick needle, or long stitch", "सुई नवीन असणे / New needle", "दोरा मऊ असणे / Soft thread", "बॉबिन भरलेली असणे / Full bobbin"], ans: 0 },
+                { q: "वारंवार वरचा दोरा तुटणे यामागे कोणते कारण असू शकते? / What can cause frequent upper thread breakage?", options: ["चुकीचे थ्रेडिंग, अति घट्ट ताण, निकृष्ट दोरा किंवा खराब सुई / Improper threading, excessive tension, poor thread, or bad needle", "बॉबिन रिकामी असणे / Empty bobbin", "खुर्ची उंच असणे / High chair", "लाइट बंद असणे / Light off"], ans: 0 },
+                { q: "'SPI' चा शिलाई उद्योगात पूर्ण अर्थ काय होतो? / What does 'SPI' stand for in stitching industry?", options: ["Stitches Per Inch (प्रति इंच टाक्यांची संख्या)", "Sewing Pattern Index", "Standard Pin Indicator", "Speed Per Interval"], ans: 0 },
+                { q: "सामान्य सुती कापडासाठी आदर्श SPI किती असते? / Standard SPI for medium-weight woven cotton garments?", options: ["१० ते १२ SPI / 10 to 12 SPI", "२ ते ३ SPI / 2 to 3 SPI", "३० ते ४० SPI / 30 to 40 SPI", "१ SPI / 1 SPI"], ans: 0 }
+            ],
+                 "Set 5: Machine Lubrication, Maintenance & Safety (41-50)": [
+                { q: "औद्योगिक शिलाई मशीनमध्ये तेल पातळी (Oil Level) तपासण्यासाठी बेडवर कोणती खूण असते? / Indicator on industrial machine bed showing oil level?", options: ["ऑइल साईट ग्लास (Oil Sight Glass) आणि 'HIGH' व 'LOW' रेषा / Oil sight glass with 'HIGH' and 'LOW' marks", "थर्मामीटर / Thermometer", "स्पीडोमीटर / Speedometer", "घड्याळ / Clock"], ans: 0 },
+                { q: "औद्योगिक मशीन चालू असताना ऑइल साईट ग्लासमधून तेल उडताना दिसणे काय दर्शवते? / What does oil splashing inside top oil sight window indicate?", options: ["मशीनचा ऑइल पंप व्यवस्थित काम करत असून सर्व भागांना तेल पुरवले जात आहे / Oil pump is working properly & lubricating parts", "मशीन खराब झाली आहे / Machine is broken", "तेल संपले आहे / Out of oil", "शॉर्ट सर्किट झाले आहे / Short circuit"], ans: 0 },
+                { q: "शिलाई मशीनमध्ये कोणत्या प्रकारचे तेल वापरणे योग्य असते? / Which type of oil should be used for lubricating sewing machines?", options: ["पांढरे, पारदर्शक आणि चिकटपणा नसलेले खास शिलाई मशीन ऑइल / Clear, colorless, non-staining sewing machine oil", "स्वयंपाकाचे तेल / Cooking oil", "गाडीचे काळे इंजिन ऑइल / Black motor oil", "खोबरेल तेल / Coconut oil"], ans: 0 },
+                { q: "मशीनला तेल दिल्यानंतर लगेच मुख्य पोशाखावर शिलाई का करू नये? / Why sew on scrap cloth immediately after oiling machine?", options: ["सुई व प्रेशर फूटवरील अतिरिक्त तेलाचे डाग मुख्य कापडावर लागू नयेत म्हणून / To absorb excess oil so it doesn't stain main garment", "सुई गरम करण्यासाठी / To heat the needle", "दोरा रंगवण्यासाठी / To dye thread", "वेळ घालवण्यासाठी / To pass time"], ans: 0 },
+                { q: "औद्योगिक शिलाई मशीन चालवताना कोणती वैयक्तिक सुरक्षा काळजी सर्वात महत्त्वाची आहे? / Most important personal safety precaution when operating industrial machine?", options: ["लांब केस बांधणे, ओढणी मशीनच्या पट्ट्यापासून दूर ठेवणे व बोटे सांभाळणे / Tie back hair, keep loose scarves away from belt & watch fingers", "सैल ओढणी मोकळी सोडून काम करणे / Leave scarf hanging near belt", "सुईकडे न पाहता इकडे-तिकडे बघणे / Look away while stitching fast", "फिंगर गार्ड काढून टाकणे / Remove needle finger guard"], ans: 0 },
+                { q: "मशीनची सुई बदलताना किंवा बॉबिन साफ करताना सर्वात पहिली सुरक्षित कृती कोणती? / First safety step before changing needle or cleaning bobbin area?", options: ["मशीनचा मेन पॉवर स्विच बंद करणे आणि पाय पेडलवरून बाजूला घेणे / Turn OFF power switch & remove foot from pedal", "पेडलवर पाय ठेवून सुई पकडणे / Keep foot on pedal while holding needle", "मशीन चालू ठेवणे / Keep motor running", "हँड व्हील जोरात फिरवणे / Spin hand wheel fast"], ans: 0 },
+                { q: "औद्योगिक शिलाई मशीनवर सुईच्या जवळ लावलेला 'Finger Guard' कशासाठी असतो? / Purpose of 'Finger Guard' attached near needle on industrial machines?", options: ["ऑपरेटरची बोटे चुकून चालत्या सुईखाली येऊन दुखापत होऊ नये म्हणून / Prevents fingers from accidentally slipping under moving needle", "दोरा धरण्यासाठी / To hold thread", "प्रकाश पाडण्यासाठी / For light", "कापड कापण्यासाठी / To cut fabric"], ans: 0 },
+                { q: "फीड डॉग आणि बॉबिन केसमधील कापडाचा भुसा दररोज कशाने साफ करावा? / How should lint and fabric dust be cleaned daily from bobbin area?", options: ["मऊ लिंट ब्रशने (Lint Brush) / Using a soft lint brush", "सुरीने खरवडून / Scraping with a knife", "पाणी ओतून / Pouring water", "तोंडाने जोरात फुंकून / Blowing with mouth"], ans: 0 },
+                { q: "काम संपल्यानंतर शिलाई मशीन कशा प्रकारे सुरक्षित ठेवावी? / How should sewing machine be left at end of workday?", options: ["पॉवर बंद करून, प्रेशर फूटखाली कापडाचा तुकडा ठेवून फूट खाली करणे व मशीन झाकणे / Power OFF, lower presser foot onto scrap cloth & cover machine", "मशीन चालू सोडून जाणे / Leave machine turned ON", "सुई वर उचलून पेडलवर वजन ठेवणे / Put weight on pedal", "ओला कपडा मशीनवर टाकणे / Put wet cloth on machine"], ans: 0 },
+                { q: "सिंगल नीडल लॉक स्टिच मशीनवर सराव करताना नवशिक्यांनी सर्वात आधी कोणता सराव करावा? / What should beginners practice first on industrial SNLS machine?", options: ["दोरा न घालता कागदावर सरळ, कोपरे व वक्र रेषांवर वेग नियंत्रणाचा सराव / Speed control & stitching straight, corner & curved lines on paper", "थेट रेशमी साडी शिवणे / Stitching silk saree directly", "जाड लेदर बॅग शिवणे / Stitching thick leather bag", "बटणहोल कापणे / Cutting buttonholes"], ans: 0 }
+            ],
+                 "Set 6: Stitch Formation & Machine Adjustments (51-60)": [
+                { q: "लॉक स्टिच (Lock Stitch) तयार होताना सुईच्या दोऱ्याचा लूप कोण पकडते? / Which mechanism catches the needle thread loop to form a lock stitch?", options: ["रोटरी हुक / शटल हुक (Rotary Hook / Shuttle Hook)", "फीड डॉग / Feed Dog", "प्रेशर फूट / Presser Foot", "स्पूल पिन / Spool Pin"], ans: 0 },
+                { q: "शिलाई मशीनमध्ये 'Feed Dog' वर-खाली आणि पुढे-मागे कशामुळे सरकते? / What is the four-motion movement of the Feed Dog?", options: ["वर येणे, कापड पुढे नेणे, खाली जाणे आणि परत मूळ जागी येणे / Rises up, moves fabric forward, drops down & returns", "फक्त गोलाकार फिरणे / Only spins in circles", "स्थिर राहणे / Remains completely stationary", "डावीकडून उजवीकडे जाणे / Moves left to right only"], ans: 0 },
+                { q: "खूप पातळ कापड शिवताना 'Feed Dog' ची उंची थ्रोट प्लेटच्या वर कशी ठेवावी? / How should Feed Dog height be set for lightweight fabrics?", options: ["थोडी कमी (सुमारे ०.७ ते ०.८ मिमी थ्रोट प्लेटच्या वर) / Slightly lower (0.7–0.8 mm above throat plate) to avoid puckering", "खूप उंच (३ मिमी वर) / Very high (3 mm above)", "प्लेटच्या खाली लपवून / Completely below plate", "कोणताही फरक नाही / No difference"], ans: 0 },
+                { q: "जाड कापड (उदा. डेनिम/कॅनव्हास) शिवताना प्रेशर फूटचा दाब कसा असावा? / How should presser foot pressure be adjusted for heavy fabrics?", options: ["जास्त दाब (Increased pressure) जेणेकरून जाड थर घसरू नयेत / Increased pressure so thick layers feed smoothly", "शून्य दाब / Zero pressure", "प्रेशर फूट काढून ठेवावा / Remove presser foot", "टेप लावून चिकटवावा / Tape it down"], ans: 0 },
+                { q: "पातळ व नाजूक कापड शिवताना प्रेशर फूटचा दाब कसा असावा? / How should presser foot pressure be adjusted for lightweight fabrics?", options: ["हलका दाब (Light pressure) जेणेकरून कापडावर दातांचे निशाण पडू नयेत / Light pressure to prevent feed dog marks & puckering", "अतिशय जास्त दाब / Maximum heavy pressure", "हातोडीने ठोकून / Hammered down", "उलटा दाब / Reverse pressure"], ans: 0 },
+                { q: "हँड व्हील (Hand Wheel) नेहमी कोणत्या दिशेने फिरवावे? / In which direction should the hand wheel always be turned?", options: ["ऑपरेटरच्या अंगाकडे (Counter-clockwise / Towards operator)", "विरुद्ध दिशेने (अंगापासून दूर) / Away from operator", "दोन्ही दिशांनी आलटून पालटून / Back and forth randomly", "कधीच फिरवू नये / Never turn it"], ans: 0 },
+                { q: "हँड व्हील उलट्या दिशेने फिरवल्यास काय समस्या निर्माण होते? / What happens if the hand wheel is turned backward?", options: ["बॉबिन केसमध्ये दोरा अडकून गुंता (Thread Jamming) होतो / Thread tangles and jams inside rotary hook area", "शिलाई उलटी होते / Stitches reverse neatly", "मशीनला तेल मिळते / Machine gets oiled", "सुई धारदार होते / Needle sharpens"], ans: 0 },
+                { q: "शिलाई पूर्ण झाल्यावर कापड बाहेर काढताना थ्रेड टेक-अप लिव्हर कोणत्या स्थितीत असावा? / Position of take-up lever before removing fabric?", options: ["सर्वात वरच्या (Highest) स्थितीत / At its highest position", "सर्वात खालच्या स्थितीत / At its lowest position", "मध्यभागी / In the middle", "कुठेही चालतो / Any position"], ans: 0 },
+                { q: "कापड मशीनमधून बाहेर काढताना ते कोणत्या दिशेला ओढून दोरे कापावेत? / In which direction should fabric be pulled out to cut threads?", options: ["डाव्या बाजूला किंवा मागील बाजूला (प्रेशर फूट वर उचलून) / To the back or left side with presser foot raised", "पुढे आपल्या अंगाकडे जोरात खेचून / Pulled forcefully toward yourself", "उजव्या बाजूला हँड व्हीलकडे / Toward hand wheel", "प्रेशर फूट दाबून ठेवून खेचावे / Pull while presser foot is down"], ans: 0 },
+                { q: "औद्योगिक मशीनमध्ये 'UBT' (Under Bed Trimmer) चे मुख्य कार्य काय असते? / What is the function of 'UBT' in modern SNLS machines?", options: ["पेडल मागे दाबल्यास वरचा व खालचा दोरा आपोआप कापणे / Automatically trims upper & lower threads when heel-pressed", "कापड इस्त्री करणे / Irons fabric", "बटण लावणे / Attaches buttons", "तेल बदलणे / Changes oil"], ans: 0 }
+            ],
+                        "Set 7: Special Presser Feet & Attachments (61-70)": [
+                { q: "साध्या सरळ शिलाईसाठी SNLS मशीनवर कोणता प्रेशर फूट वापरतात? / Which presser foot is used for standard straight stitching?", options: ["स्टँडर्ड फ्लॅट फूट / रेग्युलर प्रेशर फूट (Standard Hinged Presser Foot)", "बटनहोल फूट / Buttonhole foot", "गॅदरिंग फूट / Gathering foot", "डार्निंग फूट / Darning foot"], ans: 0 },
+                { q: "पोशाखाला चेन (Zipper) लावण्यासाठी कोणता खास प्रेशर फूट वापरतात? / Which presser foot is used for stitching zippers close to teeth?", options: ["झिपर फूट / वन-साईड फूट (Zipper Foot / Half Foot)", "हेमिंग फूट / Hemming foot", "कॉर्डिंग फूट / Cording foot", "रोलर फूट / Roller foot"], ans: 0 },
+                { q: "अदृश्य चेन (Invisible Zipper) सुबकपणे लावण्यासाठी कोणता फूट वापरतात? / Which foot is designed to install invisible zippers neatly?", options: ["इनव्हिजिबल झिपर फूट (Invisible Zipper Foot - दोन खोबणी असलेला)", "टेफ्लॉन फूट / Teflon foot", "पायपिंग फूट / Piping foot", "रफलर फूट / Ruffler foot"], ans: 0 },
+                { q: "लेदर, रेक्झीन किंवा प्लास्टिकसारख्या चिकटणाऱ्या कापडावर शिलाई करण्यासाठी कोणता फूट उत्तम असतो? / Which foot glides smoothly over sticky materials like leather/vinyl?", options: ["टेफ्लॉन फूट किंवा रोलर फूट (Teflon Foot / Roller Foot)", "साधा लोखंडी फूट / Plain metal foot", "गॅदरिंग फूट / Gathering foot", "बटण फूट / Button foot"], ans: 0 },
+                { q: "कपड्याच्या कडेला एकसारखी बारीक दुमड (Narrow Rolled Hem) घालण्यासाठी कोणता फूट वापरतात? / Which presser foot automatically rolls and stitches a narrow hem?", options: ["हेमर फूट / स्क्रोल हेम फूट (Rolled Hemmer Foot)", "झिपर फूट / Zipper foot", "कंपन्सेटिंग फूट / Compensating foot", "क्विल्टिंग फूट / Quilting foot"], ans: 0 },
+                { q: "कॉलर, कफ आणि पॉकेटच्या कडेवर एकसारख्या अंतरावर टॉप स्टिचिंग करण्यासाठी कोणता फूट वापरतात? / Which foot has a guide to sew uniform edge stitches on collars & cuffs?", options: ["कंपन्सेटिंग फूट (Compensating Foot - CR / CL)", "गॅदरिंग फूट / Gathering foot", "रफलर फूट / Ruffler foot", "कॉर्डिंग फूट / Cording foot"], ans: 0 },
+                { q: "शिलाई करताना आपोआप चुण्या (Gathers) पाडण्यासाठी कोणता प्रेशर फूट वापरतात? / Which presser foot automatically creates uniform gathers while sewing?", options: ["गॅदरिंग फूट / शिरिंग फूट (Gathering / Shirring Foot)", "झिपर फूट / Zipper foot", "रोलर फूट / Roller foot", "टेफ्लॉन फूट / Teflon foot"], ans: 0 },
+                { q: "दोरी घालून पायपिंग (Piping) शिवण्यासाठी कोणता प्रेशर फूट वापरतात? / Which presser foot has a groove underneath to stitch corded piping?", options: ["पायपिंग फूट / कॉर्डिंग फूट (Piping / Cording Foot)", "हेमर फूट / Hemmer foot", "गॅदरिंग फूट / Gathering foot", "बटणहोल फूट / Buttonhole foot"], ans: 0 },
+                { q: "शिलाई मार्जिन सरळ व एकसारखे राहण्यासाठी थ्रोट प्लेटवर लावता येणाऱ्या चुंबकीय साधनाला काय म्हणतात? / Magnetic accessory on throat plate for straight seam allowances?", options: ["मॅग्नेटिक सीम गाईड (Magnetic Seam Guide)", "पिन कुशन / Pin cushion", "बॉबिन वाईंडर / Bobbin winder", "थिंबल / Thimble"], ans: 0 },
+                { q: "प्रेशर फूट बदलताना कोणती काळजी घेणे अत्यावश्यक आहे? / Safety rule to follow before changing a presser foot?", options: ["मशीनची वीज बंद करणे आणि सुई सर्वात वरच्या स्थितीत ठेवणे / Switch OFF power & raise needle to highest position", "चालू मशीनवर स्क्रू उघडणे / Unscrew while motor runs", "सुई खाली दाबून ठेवणे / Keep needle down", "प्रेशर फूट वाकवणे / Bend presser foot"], ans: 0 }
+            ],
+                 "Set 8: Paper & Fabric Stitching Exercises (71-80)": [
+                { q: "औद्योगिक मशीनवर सरावाचा पहिला टप्पा म्हणून कागदावर शिलाई का केली जाते? / Why do trainees start with paper stitching exercises?", options: ["पेडलवरील पायाचा दाब, वेग नियंत्रण आणि सरळ रेषेवर हात स्थिर करण्याचा सराव होण्यासाठी / To master pedal speed control & straight-line guidance", "कागदाचे कपडे शिवण्यासाठी / To make paper clothes", "सुई बोथट करण्यासाठी / To blunt the needle", "दोरा वाचवण्यासाठी फक्त / Only to save thread"], ans: 0 },
+                { q: "कागदावर शिलाई सराव पूर्ण झाल्यानंतर सुई का बदलणे आवश्यक असते? / Why must needle be replaced after paper stitching exercises?", options: ["कागद शिवल्याने सुईचे टोक बोथट होते व ते कापडाचे धागे फाडू शकते / Paper dulls needle point, which snags fabric", "सुईला रंग लागतो / Needle gets colored", "सुई लांब होते / Needle grows longer", "सुई वितळते / Needle melts"], ans: 0 },
+                { q: "शिलाई करताना काटकोनात कोपरा (90° Corner Turning) अचूक कसा वळवावा? / How is a sharp 90-degree corner turned accurately while sewing?", options: ["कोपऱ्यावर सुई कापडात खाली ठेवून प्रेशर फूट उचलावा व कापड फिरवावे / Stop with needle down, lift presser foot, pivot fabric 90°", "सुई वर उचलून कापड ओढावे / Lift needle and pull fabric", "चालू मशीनवरच जोरात वळवावे / Twist while sewing at full speed", "दोरा कापून पुन्हा सुरू करावे / Cut thread and restart"], ans: 0 },
+                { q: "गोल वक्र रेषांवर (Curved Lines) शिलाई करताना कसे नियंत्रण ठेवावे? / How should you sew smoothly along curved lines?", options: ["मशीनचा वेग कमी ठेवून दोन्ही हातांनी कापड हळूवार वळवत गाईड करावे / Reduce speed & gently guide fabric smoothly with both hands", "पूर्ण वेगाने मशीन चालवावी / Sew at maximum speed", "कापड जोरात खेचावे / Pull fabric tightly", "सुई वाकवावी / Bend the needle"], ans: 0 },
+                { q: "शिलाई करताना कापड सुईच्या मागे हाताने जोरात का ओढू नये? / Why should you never pull fabric forcefully from behind needle?", options: ["सुई वाकून थ्रोट प्लेटवर आदळून तुटू शकते आणि टाके असमान होतात / Bends or breaks needle & causes uneven stitches", "मशीन वेगाने चालते / Machine runs faster", "दोरा मजबूत होतो / Thread gets stronger", "कापड चमकते / Fabric shines"], ans: 0 },
+                { q: "'Back-tacking' (रिव्हर्स स्टिच) किती टाक्यांपर्यंत करणे योग्य मानले जाते? / How many stitches are ideal for a clean back-tack?", options: ["३ ते ४ टाके (सुमारे १/२ इंच) / 3 to 4 stitches (about 1/2 inch)", "५० टाके / 50 stitches", "१० इंच लांब / 10 inches long", "अजिबात करू नये / Never back-tack"], ans: 0 },
+                { q: "'Chain Piecing' औद्योगिक उत्पादनात का वापरली जाते? / Why is 'Chain Piecing' used in industrial garment production?", options: ["दोरा न कापता एकामागोमाग एक तुकडे शिवल्याने वेळ आणि दोरा वाचतो / Sewing pieces continuously without cutting thread saves time", "लोखंडी साखळी जोडण्यासाठी / To join iron chains", "सुई तोडण्यासाठी / To break needles", "वेळ वाया घालवण्यासाठी / To waste time"], ans: 0 },
+                { q: "दोन कापडाचे तुकडे एकत्र जोडताना वरचा थर पुढे सरकू नये म्हणून कसे धरावे? / How should two fabric layers be held to prevent shifting?", options: ["दोन्ही थरांना समान हलका ताण देऊन फीड डॉगला कापड पुढे नेऊ द्यावे / Hold both layers evenly, letting feed dog feed naturally", "फक्त वरचा थर खेचावा / Pull only top layer", "फक्त खालचा थर खेचावा / Pull only bottom layer", "कापड दाबून धरून ठेवणे / Hold fabric completely still"], ans: 0 },
+                { q: "सराव नमुन्यांमध्ये (Practice Samples) कोणकोणत्या रेषांचा सराव समाविष्ट असतो? / Which shapes are standard in basic SNLS stitching practice?", options: ["समांतर सरळ रेषा, चौकोन (कोपरे), वर्तुळ आणि स्पायरल / Parallel lines, squares (corners), circles & spirals", "फक्त एक बिंदू / Only one dot", "फक्त बटण लावणे / Only attaching buttons", "फक्त इस्त्री करणे / Only ironing"], ans: 0 },
+                { q: "शिलाई मशीनवर बसण्याची योग्य पद्धत (Ergonomic Posture) कोणती आहे? / Correct ergonomic posture while sitting at a sewing machine?", options: ["पाठ सरळ ठेवून, सुईच्या समोर मध्यभागी बसणे व दोन्ही पाय पेडलवर ठेवणे / Sit upright centered in front of needle with feet on pedal", "पूर्णपणे वाकून सुईला डोकं टेकवून / Slouching with head touching needle", "एका बाजूला तिरके बसून / Sitting sideways", "उभे राहून / Standing up"], ans: 0 }
+            ],
+             "Set 9: Troubleshooting Machine Problems (81-90)": [
+                { q: "मशीन चालवताना खूप जोरात खडखड आवाज येत असल्यास काय तपासावे? / What to check first if sewing machine makes loud clanking noise?", options: ["सुई वाकलेली आहे का, बॉबिन केस नीट बसली आहे का व तेल आहे का ते तपासणे / Check if needle is bent, bobbin case seated & oil level okay", "दोऱ्याचा रंग बदलणे / Change thread color", "खुर्ची बदलणे / Change chair", "कात्री बदलणे / Change scissors"], ans: 0 },
+                { q: "मशीनची मोटर फिरत आहे पण सुई वर-खाली होत नाही, याचे कारण काय असू शकते? / Motor runs but needle doesn't move up and down, why?", options: ["बॉबिन वाईंडर एंगेज असणे किंवा स्टॉप मोशन स्क्रू / बेल्ट सैल असणे / Bobbin winder engaged, stop-motion screw loose, or belt slipped", "कापड जाड असणे / Fabric is thick", "लाइट बंद असणे / Light is off", "टेबल मोठे असणे / Table is big"], ans: 0 },
+                { q: "बॉबिनमध्ये दोरा भरताना दोरा एकाच बाजूला जास्त जमा होत असल्यास काय समायोजित करावे? / What needs adjustment if thread piles on one side of bobbin?", options: ["बॉबिन वाईंडर टेन्शन गाईडची उंची समायोजित करावी / Adjust height of bobbin winder tension guide", "सुई बदलावी / Change needle", "प्रेशर फूट काढावा / Remove presser foot", "कापड धुवावे / Wash fabric"], ans: 0 },
+                { q: "खालचा बॉबिनचा दोरा वारंवार तुटत असल्यास कोणते कारण असू शकते? / What causes lower bobbin thread to break frequently?", options: ["बॉबिन केसचा स्क्रू खूप घट्ट असणे, बॉबिन खराब असणे किंवा धूळ अडकणे / Bobbin tension too tight, damaged bobbin, or lint trapped", "वरचा दोरा निळा असणे / Upper thread is blue", "खुर्ची लहान असणे / Chair is small", "फॅन चालू असणे / Fan is on"], ans: 0 },
+                { q: "कापड शिलाई करताना पुढे सरकत नसेल (Not Feeding), तर काय कारण असू शकते? / What could cause fabric not to move forward while stitching?", options: ["स्टिच लेन्थ डायल '0' वर असणे, प्रेशर फूट दाब नसणे किंवा फीड डॉगमध्ये धूळ साचणे / Stitch length at '0', zero foot pressure, or lint in feed dog", "दोरा नवीन असणे / Thread is new", "सुई चमकदार असणे / Needle is shiny", "ऑइल भरलेले असणे / Oil is full"], ans: 0 },
+                { q: "शिलाईच्या नमुन्यावर तेलाचे डाग पडल्यास काय करावे? / What should be done if oil stains appear on stitched sample?", options: ["नीडल बार व हुक एरिया स्वच्छ कोरड्या कापडाने पुसून वाया जाणाऱ्या कापडावर शिलाई करावी / Wipe needle bar & hook area with dry cloth & stitch on scrap", "मशीनमध्ये आणखी तेल ओतावे / Pour more oil", "सुई वाकवावी / Bend needle", "कापड फाडावे / Tear fabric"], ans: 0 },
+                { q: "शिलाईचा दोरा निवडताना कोणता नियम पाळावा? / Which rule to follow when selecting upper & bobbin thread?", options: ["वरचा आणि खालचा दोरा एकाच जाडीचा व चांगल्या दर्जाचा असावा / Upper & bobbin threads should be same weight & good quality", "वर जाड दोरा व खाली अत्यंत पातळ दोरा / Thick on top, ultra-thin in bobbin", "जुना कुजलेला दोरा / Old weak thread", "प्लास्टिक तार / Plastic wire"], ans: 0 },
+                { q: "नवीन सुई बसवल्यानंतर वेगाने मशीन चालवण्यापूर्वी काय करावे? / What to do immediately after installing a new needle?", options: ["हँड व्हील हाताने फिरवून सुई थ्रोट प्लेटच्या छिद्रातून मध्यभागी जाते का ते तपासावे / Turn hand wheel manually to verify needle clears hole cleanly", "पूर्ण वेगाने पेडल दाबावे / Press pedal at full speed", "सुईला हातोडीने मारावे / Tap needle with hammer", "डोळे बंद करावेत / Close eyes"], ans: 0 },
+                { q: "'Needle Heat' (सुई अति गरम होणे) ही समस्या औद्योगिक मशीनवर केव्हा उद्भवते? / When does 'Needle Heating' occur on high-speed machines?", options: ["जास्त वेगाने जाड किंवा सिंथेटिक कापड सलग शिवताना घर्षणामुळे / Friction when sewing heavy/synthetic fabrics at high speeds", "मशीन बंद असताना / When machine is off", "थंड पाण्यात / In cold water", "कागद कापताना / Cutting paper"], ans: 0 },
+                { q: "सुई अति गरम होऊन सिंथेटिक दोरा वितळू नये म्हणून काय उपाय करतात? / How is needle overheating prevented in high-speed stitching?", options: ["टायटॅनियम कोटेड सुया किंवा नीडल कूलर / सिलिकॉन ऑइल वापरणे / Using titanium needles, needle coolers, or silicone lubricant", "सुईवर पाणी टाकणे / Pouring water on needle", "सुई वाकवणे / Bending needle", "मोठी सुई वापरणे / Using extra thick needle"], ans: 0 }
+            ],
+                        "Set 10: Mixed Revision - Ch 4 (91-100)": [
+                { q: "औद्योगिक शिलाई मशीनमध्ये 'V-Belt' (व्ही-बेल्ट) कशासाठी असतो? / Function of 'V-Belt' in clutch-motor industrial sewing machine?", options: ["मोटरची शक्ती मशीनच्या हँड व्हीलपर्यंत पोहोचवण्यासाठी / Transfers mechanical power from motor pulley to hand wheel", "दोरा कापण्यासाठी / To cut thread", "कापड मोजण्यासाठी / To measure fabric", "कंबर बांधण्यासाठी / To tie waist"], ans: 0 },
+                { q: "V-Belt खूप सैल असल्यास कोणती समस्या येते? / What happens if the V-Belt on a sewing machine is too loose?", options: ["बेल्ट घसरतो आणि मशीनला पूर्ण वेग व शक्ती मिळत नाही / Belt slips, causing loss of speed and power", "मशीन खूप जोरात धावते / Machine runs too fast", "दोरा रंग बदलतो / Thread changes color", "सुई लांब होते / Needle lengthens"], ans: 0 },
+                { q: "'Direct Drive' औद्योगिक शिलाई मशीनचे वैशिष्ट्य काय आहे? / Special feature of a 'Direct Drive' industrial sewing machine?", options: ["सर्वो मोटर थेट मुख्य शाफ्टला जोडलेली असते, बेल्टची गरज नसते / Servo motor built directly onto main shaft, eliminating V-belt", "ती हाताने फिरवावी लागते / It is hand-cranked", "तिला वीज लागत नाही / Needs no electricity", "ती फक्त लाकूड शिवते / Only sews wood"], ans: 0 },
+                { q: "औद्योगिक मशीनमधील 'Thread Stand' कुठे बसवलेला असतो? / Where is Thread Stand mounted on an industrial sewing machine unit?", options: ["मशीनच्या टेबलाच्या मागील उजव्या कोपऱ्यावर / On back right corner of sewing machine table", "टेबलाच्या खाली / Under the table", "खुर्चीवर / On the chair", "भिंतीवर / On the wall"], ans: 0 },
+                { q: "मशीनच्या बेडच्या खाली असलेल्या 'Oil Pan' मध्ये चुंबक (Magnet) का ठेवलेला असतो? / Why is a magnet placed inside oil pan under industrial machine?", options: ["तेलातील सूक्ष्म लोखंडी कण आकर्षित करून पंप खराब होण्यापासून वाचवण्यासाठी / Traps tiny metal shavings in oil to protect oil pump", "टाचण्या ठेवण्यासाठी / To store pins", "कात्री अडकवण्यासाठी / To hold scissors", "सजावटीसाठी / For decoration"], ans: 0 },
+                { q: "शिलाई मशीनची कार्यक्षमता व अचूकता टिकवून ठेवण्यासाठी दररोज काय करावे? / Daily routine that keeps sewing machine running smoothly?", options: ["लिंट ब्रशने साफसफाई करणे, ऑइल लेव्हल तपासणे व मशीन झाकणे / Clean lint with brush, check oil level & cover machine", "दर आठवड्याला पाण्याने धुणे / Wash with water weekly", "स्क्रू सैल सोडणे / Leave screws loose", "तेल न टाकता चालवणे / Run without oil"], ans: 0 },
+                { q: "शिलाई करताना दोरा गुंतून सुई अडकली तर काय करावे? / What to do if thread jams and needle gets stuck?", options: ["स्विच बंद करून हँड व्हील हळूवार हलवून कात्रीने गुंतलेला दोरा कापावा / Turn OFF power, gently rock hand wheel & snip tangled threads", "पेडल जोरात दाबत राहावे / Keep pressing pedal hard", "हातोडीने मारावे / Hit with hammer", "कापड जोरात ओढून फाडावे / Rip fabric out forcefully"], ans: 0 },
+                { q: "'Bobbin Winder Stopper / Latch' चे काम काय असते? / Function of 'Bobbin Winder Stopper/Latch'?", options: ["बॉबिन पूर्ण भरल्यावर आपोआप बॉबिन वाईंडर थांबवणे / Automatically stops bobbin winding once bobbin is full", "सुई थांबवणे / Stops needle", "मोटर बंद करणे / Turns off motor", "फीड डॉग खाली करणे / Lowers feed dog"], ans: 0 },
+                { q: "औद्योगिक मशीनचा वापर सुरू करण्यापूर्वी कोणती तपासणी करावी? / Pre-check to perform before starting industrial SNLS machine?", options: ["ऑइल लेव्हल, सुईची स्थिती, योग्य थ्रेडिंग, बॉबिन व फिंगर गार्ड तपासणे / Check oil level, needle, threading, bobbin & finger guard", "काहीही तपासण्याची गरज नसते / No check needed", "फक्त खुर्चीचा रंग पाहणे / Only check chair color", "खिडकी उघडणे / Open window"], ans: 0 },
+                { q: "सिंगल नीडल लॉक स्टिच मशीनवर सराव करण्याचे अंतिम उद्दिष्ट काय आहे? / Ultimate goal of practicing on an industrial SNLS machine?", options: ["अचूक शिलाई मार्जिन, वेग नियंत्रण, सुबक फिनिशिंग व सुरक्षितता यांत नैपुण्य मिळवणे / Mastery in seam accuracy, speed control, neat finishing & safety", "फक्त मशीन चालू-बंद करणे / Only switching machine on/off", "सुया मोडणे / Breaking needles", "दोरा वाया घालवणे / Wasting thread"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in drmCh4Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh4Sets[setName];
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                           

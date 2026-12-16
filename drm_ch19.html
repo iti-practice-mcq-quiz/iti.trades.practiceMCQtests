@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 19 - Patterns, Spreading, Layout & Drafting</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0fdf4; margin: 0; padding: 0; }
+        header { background: #15803d; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #15803d; }
+        .timer-bar { display: flex; justify-content: space-between; background: #dcfce7; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #15803d; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: bold; }
+        .next-btn { background: #15803d; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 19 (Sem II)</h1>
+        <p>Patterns, Spreading, Pattern Layout & Drafting (पॅटर्न, स्प्रेडिंग, लेआऊट व ड्राफ्टिंग)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh19Sets = {
+            "Set 1: Introduction to Patterns & Types of Patterns (1-10)": [
+                { q: "कापड कापण्यासाठी कागदावर किंवा पुठ्ठ्यावर तयार केलेल्या कपड्याच्या विविध भागांच्या साच्याला काय म्हणतात? / What is the paper or cardboard template of garment parts used as a guide for cutting fabric called?", options: ["सीम (Seam)", "पॅटर्न (Pattern)", "डार्ट (Dart)", "बॅस्टिंग (Basting)"], ans: 1 },
+                { q: "ज्या मूळ पॅटर्नमध्ये कोणतेही फॅशन डिझाईन किंवा शिलाई मार्जिन (Seam allowance) नसते आणि ज्याचा उपयोग नवीन डिझाईन्स बनवण्यासाठी पाया म्हणून केला जातो, त्याला काय म्हणतात? / What is the basic foundation pattern without style features or seam allowances used to develop new designs called?", options: ["कमर्शियल पॅटर्न (Commercial pattern)", "ब्लॉक पॅटर्न / स्लोपर (Block pattern / Sloper)", "ग्रेडेड पॅटर्न (Graded pattern)", "प्रोडक्शन पॅटर्न (Production pattern)"], ans: 1 },
+                { q: "बाजारामध्ये तयार मिळणाऱ्या आणि छापील सूचनांसह पॅकेटमध्ये विकल्या जाणाऱ्या पॅटर्नला काय म्हणतात? / What are pre-made patterns sold in packets with printed cutting and sewing instructions called?", options: ["ड्रेपिंग पॅटर्न (Draping pattern)", "कमर्शियल / रेडीमेड पॅटर्न (Commercial / Readymade pattern)", "मॅन्युअल ड्राफ्ट (Manual draft)", "वेस्ट पॅटर्न (Waste pattern)"], ans: 1 },
+                { q: "गारमेंट फॅक्टरीमध्ये मोठ्या प्रमाणावर कापड कापण्यासाठी जाड पुठ्ठ्यापासून (Manila board) बनवलेल्या व शिलाई मार्जिन असलेल्या पॅटर्नला काय म्हणतात? / What is the durable pattern with seam allowances used in garment factories for mass cutting called?", options: ["रफ पेपर पॅटर्न (Rough paper pattern)", "प्रोडक्शन पॅटर्न / वर्किंग पॅटर्न (Production pattern / Working pattern)", "ब्लॉक पॅटर्न (Block pattern)", "टिश्यू पॅटर्न (Tissue pattern)"], ans: 1 },
+                { q: "एखाद्या पॅटर्नचा मूळ आकार (उदा. M साईज) कायम ठेवून त्यापासून S, L, XL, XXL असे लहान किंवा मोठे साईज तयार करण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of proportionally increasing or decreasing a base pattern into different sizes (S, M, L, XL) called?", options: ["स्प्रेडिंग (Spreading)", "पॅटर्न ग्रेडिंग (Pattern grading)", "ड्रेपिंग (Draping)", "फिनिशिंग (Finishing)"], ans: 1 },
+                { q: "पॅटर्न तयार करण्याच्या मुख्य तीन पद्धती कोणत्या आहेत? / What are the three main methods of pattern making?", options: ["कापणे, शिवणे आणि इस्त्री करणे (Cutting, sewing, and ironing)", "ड्राफ्टिंग (Drafting), ड्रेपिंग (Draping) आणि फ्लॅट पॅटर्न मेकिंग (Flat pattern making)", "धुणे, वाळवणे आणि रंगवणे (Washing, drying, and dyeing)", "बॅस्टिंग, हेमिंग आणि डार्निंग (Basting, hemming, and darning)"], ans: 1 },
+                { q: "ड्रेसमेकिंग डमीवर (Dress form / Mannequin) थेट मलमलचे कापड (Muslin) पिना लावून आकार देऊन पॅटर्न तयार करण्याच्या पद्धतीला काय म्हणतात? / What is the 3D pattern-making method of pinning and shaping muslin fabric directly onto a dress form called?", options: ["ड्राफ्टिंग (Drafting)", "ड्रेपिंग (Draping)", "ग्रेडिंग (Grading)", "स्प्रेडिंग (Spreading)"], ans: 1 },
+                { q: "शरीर मापे आणि गणितीय सूत्रांच्या आधारे ब्राउन पेपरवर रेखाटन करून पॅटर्न बनवण्याच्या पद्धतीला काय म्हणतात? / What is the method of drawing patterns on paper using body measurements and mathematical formulas called?", options: ["ड्रेपिंग (Draping)", "ड्राफ्टिंग (Drafting)", "स्प्रेडिंग (Spreading)", "लेआऊट (Layout)"], ans: 1 },
+                { q: "पॅटर्न बनवण्यासाठी ड्रेपिंग पद्धतीमध्ये प्रामुख्याने कोणते कापड वापरले जाते? / Which fabric is traditionally used for draping patterns on a dress form?", options: ["जाड डेनिम (Heavy denim)", "मलमलचे कापड / मस्लिन (Muslin / Calico fabric)", "मखमल / वेल्वेट (Velvet)", "रेशीम / सिल्क (Pure silk)"], ans: 1 },
+                { q: "पॅटर्नवर 'Cut 2' असे लिहिलेले असल्यास त्याचा अर्थ काय होतो? / What does the instruction 'Cut 2' written on a pattern piece mean?", options: ["दोन वेळा कापून टाकावे (Cut twice and discard)", "कापडाचे या आकाराचे दोन समान तुकडे (उदा. उजवी व डावी बाही) कापावेत (Cut two identical fabric pieces of that pattern, such as left and right sleeves)", "फक्त २ इंच कापावे (Cut only 2 inches)", "दोन कात्री वापराव्यात (Use two scissors)"], ans: 1 }
+            ],
+                        "Set 2: Practical Spreading Techniques for Different Fabrics (11-20)": [
+                { q: "कापड कापण्यासाठी कटिंग टेबलावर एकावर एक अनेक थरांमध्ये (Layers) कापड सपाट पसरवण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of laying out multiple plies of fabric smoothly one on top of another on a cutting table called?", options: ["ग्रेडिंग (Grading)", "स्प्रेडिंग / लेइंग (Spreading / Laying)", "ड्रेपिंग (Draping)", "बॅस्टिंग (Basting)"], ans: 1 },
+                { q: "प्रॅक्टिकलमध्ये साधे सुती (Plain Cotton) कापड पसरवताना कोणती पद्धत सर्वात वेगवान आणि सोयीची ठरते? / Which spreading method is fastest and most convenient when spreading plain, non-directional cotton fabric?", options: ["फक्त फेस-अप कट स्प्रेडिंग (Only face-up cut spreading)", "फेस-टू-फेस झिग-झॅग / लॅप स्प्रेडिंग (Face-to-face zig-zag / continuous lap spreading)", "ट्युब्युलर स्प्रेडिंग (Tubular spreading)", "बायस स्प्रेडिंग (Bias spreading)"], ans: 1 },
+                { q: "जॉर्जेट, शिफॉन किंवा सॅटिन यांसारखे अत्यंत गुळगुळीत व निसरडे (Slippery) कापड स्प्रेडिंग करताना थर एकमेकांवरून घसरू नयेत म्हणून काय करावे? / What practical precaution should be taken when spreading slippery fabrics like chiffon, georgette, or satin so layers do not slide?", options: ["कापडावर तेल लावावे (Apply oil on fabric)", "थरांच्या मध्ये टिश्यू पेपर (Interleaving paper) टाकावा आणि कडांना भरपूर क्लॅम्प्स/टाचण्या लावाव्यात (Place tissue paper between layers and secure edges with plenty of clamps/pins)", "खूप उंच थर लावावेत (Make very high stacks)", "कापड खेचून पसरवावे (Stretch the fabric tightly)"], ans: 1 },
+                { q: "होजीअरी किंवा स्ट्रेचेबल निटेड कापड (Knitted fabric) स्प्रेडिंग करण्यापूर्वी २४ तास आधी मोकळे पसरवून ठेवणे (Relaxing) का आवश्यक असते? / Why is it important to unroll and relax stretch or knitted fabrics before spreading and cutting?", options: ["कापड वाळवण्यासाठी (To dry the fabric)", "रोलमध्ये गुंडाळल्यामुळे कापडात आलेला ताण (Tension) निघून जाऊन कापड नैसर्गिक स्थितीत यावे म्हणून (To release winding tension so the fabric returns to its natural state and doesn't shrink after cutting)", "रंग तपासण्यासाठी (To check color)", "कापड मऊ करण्यासाठी (To soften fabric)"], ans: 1 },
+                { q: "मखमल (Velvet) किंवा कॉर्डरॉय (Corduroy) यांसारख्या लव असलेल्या कापडाचे अनेक थर पसरवताना कोणती स्प्रेडिंग पद्धत वापरावी? / Which spreading mode must be used when laying multiple plies of pile fabrics like velvet or corduroy?", options: ["झिग-झॅग पद्धत (Zig-zag method)", "फेस-अप वन-वे स्प्रेडिंग (सर्व थर एकाच दिशेने व सरळ बाजू वर ठेवून प्रत्येक थराच्या शेवटी कापणे) (Face-up one-way spreading, cutting at the end of each ply)", "क्रॉस स्प्रेडिंग (Cross spreading)", "रँडम स्प्रेडिंग (Random spreading)"], ans: 1 },
+                { q: "कापड स्प्रेडिंग करताना 'Splice' (जोड देणे) म्हणजे काय? / What does 'Splicing' mean during fabric spreading on a cutting table?", options: ["कापड धुणे (Washing fabric)", "कापडात दोष (Defect) आल्यास तो भाग कापून काढणे आणि नवीन थर ओव्हरलॅप करून पुढे पसरवणे (Cutting out a fabric flaw and overlapping a fresh section of fabric to continue the spread)", "कापड रंगवणे (Dyeing fabric)", "इस्त्री करणे (Pressing fabric)"], ans: 1 },
+                { q: "गोल विणलेल्या (Tubular) टी-शर्टच्या कापडाचे स्प्रेडिंग करताना दोन्ही बाजूंच्या घड्या (Edges) कशा जुळवल्या जातात? / How are edges aligned when spreading seamless tubular knitted fabric?", options: ["किनारी कापून टाकल्या जातात (Edges are cut off)", "नळीसारख्या कापडाच्या दोन्ही बाजूंच्या दुमडलेल्या कडा एकावर एक तंतोतंत सरळ रेषेत जुळवून ठेवल्या जातात (The folded edges of the tubular fabric are aligned evenly on top of each other)", "कापड तिरके ठेवले जाते (Fabric is placed diagonally)", "फक्त मध्यभागी पिन लावतात (Pinned only in the center)"], ans: 1 },
+                { q: "चौकडीच्या (Checks) किंवा पट्ट्यांच्या (Stripes) कापडाचे अनेक थर पसरवताना पिनिंग (Pinning) का केले जाते? / Why are vertical pins or needles inserted through the plies when spreading striped or checked fabrics?", options: ["कापड फाडण्यासाठी (To tear the fabric)", "सर्व थरांमधील चौकडी व पट्ट्यांच्या रेषा एकमेकांवर तंतोतंत जुळून राहाव्यात आणि कापताना सरकू नयेत म्हणून (To keep stripes and checks aligned vertically across all layers without shifting during cutting)", "डिझाईन करण्यासाठी (For decoration)", "कापड मोजण्यासाठी (To measure fabric)"], ans: 1 },
+                { q: "अस्तर (Lining) आणि मुख्य कापड (Main fabric) यांचे स्प्रेडिंग एकत्र न करता वेगवेगळे का केले जाते? / Why are lining fabrics and outer shell fabrics usually spread and cut separately rather than in the same lay?", options: ["वेळ घालवण्यासाठी (To pass time)", "दोन्ही कापडांची रुंदी (Width), जाडी आणि आकसण्याचा गुणधर्म वेगवेगळा असतो म्हणून (Because they differ in fabric width, thickness, slipperiness, and shrinkage properties)", "अस्तर स्वस्त असते म्हणून (Because lining is cheap)", "रंग वेगळा असतो म्हणून (Because colors differ)"], ans: 1 },
+                { q: "जाड लोकरी (Woolen) किंवा कोटचे कापड स्प्रेडिंग करताना एका वेळी किती थर (Plies) पसरवणे योग्य असते? / How should lay height be managed when spreading thick woolen or coating fabrics?", options: ["खूप जास्त (२०० थर) (Very high, 200 plies)", "कमी उंचीचे थर पसरवावेत जेणेकरून कटिंग मशीनचे पाते वाकणार नाही आणि कापड अचूक कापले जाईल (Keep the lay height low so the cutting blade does not deflect and cut accuracy is maintained)", "फक्त १ थर (Only 1 ply)", "अंदाजे कितीही (Any random height)"], ans: 1 }
+            ],
+                        "Set 3: Types of Pattern Layouts (Open, Fold & Combination) (21-30)": [
+                { q: "प्रॅक्टिकलमध्ये ज्या लेआऊटमध्ये कापड अजिबात न दुमडता (Single ply) पूर्ण रुंदीने सपाट पसरवून त्यावर पॅटर्न मांडले जातात, त्याला काय म्हणतात? / Which layout method involves spreading fabric flat in a single layer without folding?", options: ["डबल फोल्ड लेआऊट (Double fold layout)", "ओपन लेआऊट / सिंगल लेयर लेआऊट (Open layout / Single-layer layout)", "लेंथवाइज फोल्ड लेआऊट (Lengthwise fold layout)", "बायस फोल्ड लेआऊट (Bias fold layout)"], ans: 1 },
+                { q: "कापडाची लांबी कायम ठेवून रुंदीच्या मध्यभागी दोन्ही किनारी (Selvages) एकमेकांवर आणून घातलेल्या घडीच्या लेआऊटला काय म्हणतात? / What is the layout called when fabric is folded in half lengthwise so the two selvages meet?", options: ["क्रॉसवाइज फोल्ड लेआऊट (Crosswise fold layout)", "लेंथवाइज सेंटर फोल्ड लेआऊट (Lengthwise center fold layout)", "डबल फोल्ड लेआऊट (Double fold layout)", "ट्रँगुलर फोल्ड लेआऊट (Triangular fold layout)"], ans: 1 },
+                { q: "कापडाच्या दोन्ही बाजूंच्या किनारी (Selvages) कापडाच्या मध्यभागाकडे आणून दोन घड्या घातल्या जातात (उदा. शर्ट किंवा कुर्त्याचा पुढील व मागील भाग एकाच वेळी अखंड कापण्यासाठी), त्या लेआऊटला काय म्हणतात? / Which layout involves folding both selvages toward the center to create two folded edges for cutting front and back panels simultaneously?", options: ["सिंगल फोल्ड लेआऊट (Single fold layout)", "डबल फोल्ड लेआऊट (Double fold layout)", "ओपन लेआऊट (Open layout)", "ऑफ-सेंटर फोल्ड लेआऊट (Off-center fold layout)"], ans: 1 },
+                { q: "कापड रुंदीने अर्धे न दुमडता, पॅटर्नच्या रुंदीनुसार आवश्यक तेवढेच बाजूला दुमडले जाते आणि उरलेला भाग सिंगल राहतो, त्या लेआऊटला काय म्हणतात? / What is the layout called when fabric is folded lengthwise only wide enough to accommodate the widest pattern piece, leaving the rest single-layered?", options: ["डबल फोल्ड लेआऊट (Double fold layout)", "पार्शियल / ऑफ-सेंटर लेंथवाइज फोल्ड लेआऊट (Partial / Off-center lengthwise fold layout)", "क्रॉस फोल्ड लेआऊट (Cross fold layout)", "कोन फोल्ड लेआऊट (Cone fold layout)"], ans: 1 },
+                { q: "कापडाच्या लांबीच्या दिशेने कापड दुमडून (Cut ends एकत्र आणून) केलेल्या लेआऊटला काय म्हणतात, जो रुंद पॅटर्न किंवा बॉर्डर प्रिंटसाठी वापरतात? / Which layout is formed by folding fabric across its width (bringing cut ends together), often used for wide patterns or border prints?", options: ["लेंथवाइज फोल्ड लेआऊट (Lengthwise fold layout)", "क्रॉसवाइज फोल्ड लेआऊट (Crosswise fold layout)", "बायस लेआऊट (Bias layout)", "ट्युब्युलर लेआऊट (Tubular layout)"], ans: 1 },
+                { q: "जेव्हा एकाच कापडावर काही भाग लांबीच्या घडीवर (Lengthwise fold) आणि उरलेला भाग रुंदीच्या घडीवर (Crosswise fold) किंवा ओपन लेआऊटमध्ये कापला जातो, तेव्हा त्याला काय म्हणतात? / What is the layout called when two different folding methods (e.g., lengthwise and crosswise fold) are combined on the same piece of fabric?", options: ["सिंगल लेआऊट (Single layout)", "कॉम्बिनेशन फोल्ड लेआऊट (Combination fold layout)", "रफ लेआऊट (Rough layout)", "झिग-झॅग लेआऊट (Zig-zag layout)"], ans: 1 },
+                { q: "असममित डिझाईन (Asymmetrical garment - जिथे उजवा आणि डावा भाग वेगळा असतो) कापण्यासाठी कोणता लेआऊट अनिवार्य असतो? / Which layout is mandatory for cutting an asymmetrical garment where left and right sides have different shapes?", options: ["डबल फोल्ड लेआऊट (Double fold layout)", "ओपन लेआऊट (Open single-layer layout)", "लेंथवाइज सेंटर फोल्ड (Lengthwise center fold)", "क्रॉसवाइज फोल्ड (Crosswise fold)"], ans: 1 },
+                { q: "ओपन सिंगल लेयर लेआऊटमध्ये जोड्यांचे भाग (उदा. २ बाह्या) कापण्यासाठी पॅटर्न कसे ठेवावे? / When cutting paired pieces (like two sleeves) in an open single-layer layout, how must the second piece be placed?", options: ["पहिल्या बाहीप्रमाणेच सरळ (Same side up as the first)", "पॅटर्न उलटा (Printed side down) करून कापावे जेणेकरून दोन्ही बाह्या एकाच हाताच्या होणार नाहीत (Flip the pattern piece printed-side down so you cut one left and one right sleeve)", "तिरके ठेवावे (Placed diagonally)", "कापू नये (Do not cut)"], ans: 1 },
+                { q: "फुल अम्ब्रेला स्कर्ट (Full circular umbrella skirt) कापण्यासाठी कापडाचा कोणता लेआऊट वापरला जातो? / Which layout fold is used to cut a full circular umbrella skirt with minimal seams?", options: ["ओपन लेआऊट (Open layout)", "रुमाल घडी / कोन फोल्ड लेआऊट (Handkerchief / Cone fold layout)", "ऑफ-सेंटर फोल्ड (Off-center fold)", "क्रॉस फोल्ड (Cross fold)"], ans: 1 },
+                { q: "कापडावर पॅटर्न लेआऊट करताना 'On Fold' बाजू चुकून कापली गेल्यास कोणती समस्या निर्माण होते? / What happens if the 'Place on Fold' edge of a pattern is accidentally cut open during layout cutting?", options: ["कपडा अधिक सुंदर बनतो (Garment looks better)", "कपड्याचा अखंड भाग दोन तुकड्यांत विभागला जातो आणि मध्यभागी अनावश्यक शिलाई मारावी लागते (The single seamless panel splits into two pieces, requiring an unwanted center seam)", "कापड वाचते (Fabric is saved)", "इस्त्री सोपी होते (Pressing becomes easier)"], ans: 1 }
+            ],
+                        "Set 4: Pattern Layout Rules & Special Fabrics (Checks, Prints, Nap) (31-40)": [
+                { q: "लेआऊटचा सराव करताना पॅटर्नचे सर्व तुकडे कापडावर ठेवण्यापूर्वी कोणता नियम सर्वात आधी तपासला जातो? / Which rule must be checked first before placing any pattern pieces onto the fabric during a layout practical?", options: ["खडूचा रंग (Color of chalk)", "प्रत्येक पॅटर्नची ग्रेन लाइन कापडाच्या किनारीला (Selvage) तंतोतंत समांतर आहे का ते तपासणे (Verifying that every pattern grain line is strictly parallel to the fabric selvage)", "कात्रीचे वजन (Weight of scissors)", "टेबलाचा रंग (Color of the table)"], ans: 1 },
+                { q: "पॅटर्न लेआऊट करताना कापडावर सर्वात आधी कोणते तुकडे मांडले पाहिजेत? / Which pattern pieces should be placed first on the fabric when planning a layout?", options: ["सर्वात लहान तुकडे (कॉलर, कफ, लूप) (Smallest pieces like collar, cuff, loop)", "सर्वात मोठे आणि मुख्य तुकडे (पुढील भाग, मागील भाग, सलवारचे पाट) (Largest main pieces like front bodice, back bodice, trouser panels)", "फक्त खिसे (Only pockets)", "फक्त बटनपट्टी (Only placket)"], ans: 1 },
+                { q: "रुंद बाजू आणि निमुळती बाजू असलेले पॅटर्न तुकडे (उदा. सलवारच्या कळ्या किंवा पँटचे पाय) एकमेकांच्या विरुद्ध दिशेने (Head-to-Toe) मांडण्याच्या पद्धतीला काय म्हणतात? / What is the layout method of placing tapered pieces (like trouser legs or salwar kalis) in opposite head-to-toe directions to save fabric called?", options: ["ओपन लेआऊट (Open layout)", "इंटरलॉकिंग / हेडिंग अँड टेलिंग (Interlocking / Heading and tailing)", "क्रॉस फोल्ड (Cross fold)", "ट्युब्युलर फोल्ड (Tubular fold)"], ans: 1 },
+                { q: "चौकडीच्या (Checks / Plaid) किंवा आडव्या पट्ट्यांच्या (Stripes) कापडावर पॅटर्न लेआऊट करताना कोणती गोष्ट सर्वात महत्त्वाची असते? / What is the most critical requirement when laying out patterns on checked (plaid) or striped fabrics?", options: ["पॅटर्न उलटे ठेवणे (Placing patterns upside down)", "बाजूच्या शिलाईवर (Side seams), बाहीवर आणि पुढच्या-मागच्या भागावर चौकडी व पट्ट्या तंतोतंत जुळतील असे पॅटर्न ठेवणे (Matching stripes and checks accurately across side seams, sleeves, and front/back panels)", "कापड तिरके कापणे (Cutting fabric diagonally)", "कापडाची बचत करणे (Ignoring pattern alignment to save fabric)"], ans: 1 },
+                { q: "मखमल (Velvet) किंवा कॉर्डरॉय (Corduroy) यांसारख्या लव असलेल्या (Nap/Pile) कापडावर लेआऊट करताना सर्व पॅटर्न एकाच दिशेने का ठेवावेत? / Why must all pattern pieces be placed in the exact same direction on pile fabrics like velvet or corduroy?", options: ["कापड स्वस्त पडते म्हणून (To make fabric cheaper)", "लवची दिशा बदलल्यास प्रकाशात एका भागाचा रंग गडद आणि दुसऱ्याचा फिका (Shading) दिसतो म्हणून (Reversing the pile direction causes noticeable color shading differences under light)", "शिलाई तुटते म्हणून (Because stitches break)", "इस्त्री करता येत नाही म्हणून (Because it cannot be ironed)"], ans: 1 },
+                { q: "कापडावर एकाच दिशेने जाणारी चित्रे किंवा फुले (One-way directional print) असल्यास कोणती लेआऊट पद्धत वापरली जाते? / Which layout rule applies when cutting fabric with a one-way directional print (e.g., upright trees or figures)?", options: ["सर्व पॅटर्नचे वरचे टोक (Top edge) एकाच दिशेने ठेवून लेआऊट करणे (Placing all pattern pieces with their top edges facing the same direction)", "निम्मे पॅटर्न उलटे आणि निम्मे सरळ ठेवणे (Placing half upside down and half right side up)", "कापड चार पदरी दुमडणे (Folding fabric four times)", "तिरका लेआऊट करणे (Diagonal layout)"], ans: 0 },
+                { q: "बॉर्डर प्रिंट (Border print) असलेल्या कापडावर पॅटर्न कसे ठेवले जातात? / How are pattern pieces generally placed on a border-print fabric?", options: ["कापडाच्या मध्यभागी (In the center of the fabric)", "पॅटर्नचा खालचा घेर (Hemline) कापडाच्या नक्षीदार बॉर्डरवर येईल असा क्रॉसवाइज लेआऊट करून (Crosswise layout so the garment hemline aligns neatly along the printed border)", "नक्षी कापून टाकून (Cutting off the border)", "बॉर्डर खांद्यावर येईल अशी (Placing border on the shoulder)"], ans: 1 },
+                { q: "कापडाची बचत तपासण्यासाठी गारमेंट इंडस्ट्रीमध्ये कोणते सूत्र वापरले जाते? / Which term measures the percentage of total fabric area actually utilized by the pattern pieces in a layout?", options: ["स्टिच डेन्सिटी (Stitch density)", "मार्कर इफिशियन्सी (Marker efficiency)", "थ्रेड टेन्शन (Thread tension)", "सीम अलाउन्स (Seam allowance)"], ans: 1 },
+                { q: "पॅटर्न लेआऊटच्या प्रॅक्टिकलमध्ये पॅटर्न कागद कापडावर स्थिर ठेवण्यासाठी पिन्स (टाचण्या) कशा लावाव्यात? / How should dressmaking pins be inserted when securing paper patterns to fabric during layout?", options: ["पॅटर्नच्या बाहेर हवेत (Outside the pattern)", "पॅटर्नच्या शिलाई मार्जिनच्या आत, कापण्याच्या रेषेला काटकोनात किंवा समांतर सपाट ठेवून (Inside the seam allowance area, lying flat without lifting or bunching the fabric)", "कापडाच्या मध्यभागी उभ्या उभ्या (Vertically sticking straight up in the center)", "पिन्स वापरू नयेत (Never use pins)"], ans: 1 },
+                { q: "ज्या नाजूक कापडावर (उदा. सिल्क, लेदर, विनिल) टाचण्या (Pins) टोचल्यास कायमची छिद्रे पडतात, तिथे लेआऊट स्थिर ठेवण्यासाठी काय वापरले जाते? / What is used instead of pins to hold patterns flat on delicate fabrics like silk, leather, or vinyl where pins leave permanent holes?", options: ["मोठे खिळे (Large nails)", "पॅटर्न वेट्स (Pattern weights)", "स्टेपलर पिन्स (Stapler pins)", "डिंक (Glue)"], ans: 1 }
+            ],
+                        "Set 5: Pattern Drafting Tools, Symbols & Measurements (41-50)": [
+                { q: "ड्राफ्टिंग करताना अचूक काटकोन (90° Right angles) आणि सरळ रेषा आखण्यासाठी कोणते L-आकाराचे साधन वापरले जाते? / Which L-shaped tool is used in pattern drafting to draw accurate 90-degree right angles and straight lines?", options: ["फ्रेंच कर्व्ह (French curve)", "एल-स्केल / टेलर्स स्क्वेअर (L-scale / Tailor's square)", "ट्रेसिंग व्हील (Tracing wheel)", "पिन कुशन (Pin cushion)"], ans: 1 },
+                { q: "गळा (Neckline), आर्महोल (Armhole) आणि क्रॉच कर्व्हचे गोलाकार आकार सुबकपणे आखण्यासाठी कोणते साधन वापरले जाते? / Which curved drafting tool is used to draw smooth rounded lines for necklines, armholes, and crotch curves?", options: ["स्टीलची सरळ पट्टी (Straight steel ruler)", "फ्रेंच कर्व्ह (French curve)", "ट्रेसिंग व्हील (Tracing wheel)", "मोजपट्टी (Measuring tape)"], ans: 1 },
+                { q: "पँट किंवा स्कर्टच्या बाजूच्या कंबरेपासून हिप लाइनपर्यंतचा सौम्य गोलाकार आकार (Hip curve) आखण्यासाठी कोणती पट्टी वापरली जाते? / Which long, gently curved ruler is used to shape the hip line, side seams, and hem curves?", options: ["फ्रेंच कर्व्ह (French curve)", "हिप कर्व्ह (Hip curve)", "एल-स्केल (L-scale)", "अंगुस्ताना (Thimble)"], ans: 1 },
+                { q: "एका कागदावरून दुसऱ्या कागदावर किंवा कापडावर पॅटर्नच्या रेषा व डार्ट्सच्या खुणा उमटवण्यासाठी टोकदार दात असलेल्या चाकाच्या साधनाला काय म्हणतात? / What is the spiked wheel tool used with carbon paper to transfer pattern markings onto another sheet or fabric called?", options: ["सीम रिपर (Seam ripper)", "ट्रेसिंग व्हील (Tracing wheel)", "अवल / टोचा (Awl / Stiletto)", "बॉबिन (Bobbin)"], ans: 1 },
+                { q: "पॅटर्नच्या तुकड्यावर दोन्ही बाजूंना बाण असलेली सरळ रेषा (Double-ended arrow) काय दर्शवते? / What does a straight line with arrows at both ends printed on a pattern piece indicate?", options: ["कापण्याची रेषा (Cutting line)", "ग्रेन लाइन / धाग्याची दिशा (Grain line direction)", "घडीची रेषा (Fold line)", "शिलाईची रेषा (Stitching line)"], ans: 1 },
+                { q: "पॅटर्नवर तीन लहान बाण किंवा चौकटीचे चिन्ह असलेली रेषा 'Place on Fold' काय दर्शवते? / What does the symbol 'Place on Fold' on a pattern edge instruct you to do?", options: ["ती बाजू कापून टाकावी (Cut along that edge)", "पॅटर्नची ती कड कापडाच्या बंद घडीवर (Folded edge) ठेवावी आणि कापू नये (Place that edge directly on the folded edge of the fabric without cutting)", "तिथे बटण लावावे (Attach a button there)", "तिथे झिपर लावावी (Attach a zipper there)"], ans: 1 },
+                { q: "पॅटर्नच्या कडेवर असलेले लहान त्रिकोणी चिन्ह 'नॉचेस' (Notches) कशासाठी असतात? / What is the purpose of 'Notches' (small triangular marks) along the seam lines of a pattern?", options: ["कापड फाडण्यासाठी (For tearing fabric)", "शिवताना कपड्याचे दोन भाग (उदा. बाही आणि आर्महोल) अचूक जुळवण्यासाठी (For accurately matching corresponding garment pieces during sewing)", "इस्त्री करण्यासाठी (For ironing)", "दोरा अडकवण्यासाठी (For holding thread)"], ans: 1 },
+                { q: "पेपर ड्राफ्टिंग सुरू करताना कागदाच्या डाव्या आणि वरच्या बाजूला एल-स्केलने (L-scale) ज्या दोन परस्पर काटकोनातील (90°) पायाभूत रेषा आखल्या जातात, त्यांना काय म्हणतात? / What are the two perpendicular base lines drawn at the top and left edges of the paper using an L-scale at the start of pattern drafting called?", options: ["हेम लाइन्स (Hem lines)", "बेस लाइन्स / कन्स्ट्रक्शन लाइन्स (Base lines / Construction lines)", "बायस लाइन्स (Bias lines)", "डार्ट लाइन्स (Dart lines)"], ans: 1 },
+                { q: "ड्राफ्टिंगमध्ये 'CF' आणि 'CB' या संक्षिप्त अक्षरांचा अर्थ काय असतो? / What do the pattern drafting abbreviations 'CF' and 'CB' stand for?", options: ["Cut Fabric आणि Cut Back", "Center Front (पुढील मध्यरेषा) आणि Center Back (मागील मध्यरेषा)", "Collar Fold आणि Cuff Band", "Cross Fabric आणि Chain Base"], ans: 1 },
+                { q: "पॅटर्न ड्राफ्टिंग करताना कपडा शरीरावर आरामदायी बसावा म्हणून मूळ शरीर मापात जी जास्तीची जागा सोडली जाते, तिला काय म्हणतात? / What is the extra measurement added to actual body dimensions during drafting for comfort and movement called?", options: ["सीम अलाउन्स (Seam allowance)", "ईझ अलाउन्स / वेअरिंग ईझ (Ease allowance / Wearing ease)", "हेम अलाउन्स (Hem allowance)", "कटिंग वेस्ट (Cutting waste)"], ans: 1 }
+            ],
+                        "Set 6: Practical Pattern Drafting & Dart Manipulation (51-60)": [
+                { q: "बेसिक बॉडीस ब्लॉक (Basic Bodice Block) ड्राफ्टिंग करताना पाठीमागील भाग (Back bodice) आणि पुढील भाग (Front bodice) यांपैकी कशात बस्ट डार्ट (Bust dart) दिला जातो? / When drafting a basic bodice block, which piece includes the bust dart to accommodate chest fullness?", options: ["मागील भाग (Back bodice)", "पुढील भाग (Front bodice)", "कॉलर (Collar)", "कफ (Cuff)"], ans: 1 },
+                { q: "ब्लाऊज किंवा कुर्त्याचे ड्राफ्टिंग करताना पुढील आर्महोल (Front armhole curve) मागील आर्महोलपेक्षा कसा आखला जातो? / How is the front armhole curve drafted compared to the back armhole curve on a bodice pattern?", options: ["सपाट आणि सरळ (Flat and straight)", "सुमारे १/२ ते ३/४ इंच अधिक आत खोलगट (Scooped inward by about 1/2 to 3/4 inch)", "बाहेरील बाजूला फुगीर (Bulging outward)", "खूप उंच (Much higher)"], ans: 1 },
+                { q: "बेसिक स्कर्ट ब्लॉक (Basic Skirt Block) ड्राफ्टिंग करताना कंबरेपासून हिप लाइनपर्यंतचे अंतर (Hip depth) सामान्यतः किती घेतले जाते? / What is the standard hip depth (distance from waist down to hip line) typically used when drafting a basic skirt block for an adult?", options: ["२ ते ३ इंच (2 to 3 inches)", "७ ते ८.५ इंच (१८ ते २१ सेंमी) (7 to 8.5 inches / 18 to 21 cm)", "१५ इंच (15 inches)", "२० इंच (20 inches)"], ans: 1 },
+                { q: "बेसिक स्लीव्ह ब्लॉक (Basic Sleeve Block) ड्राफ्टिंग करताना 'स्लीव्ह कॅप हाइट' (Sleeve cap height) साधारणपणे आर्महोलच्या घेराच्या किती असते? / Approximately what proportion of the armhole circumference is used to determine the 'Sleeve Cap Height' when drafting a set-in sleeve?", options: ["पूर्ण आर्महोलएवढी (Equal to full armhole)", "आर्महोल घेराच्या सुमारे १/३ ते १/४ (About 1/3 to 1/4 of the armhole circumference)", "१ इंच (1 inch)", "दुप्पट (Double the armhole)"], ans: 1 },
+                { q: "ड्राफ्टिंग पूर्ण झाल्यानंतर पुढील भागाची खांद्याची लांबी आणि मागील भागाची खांद्याची लांबी तंतोतंत जुळवून तपासण्याच्या प्रक्रियेला काय म्हणतात? / What is the step of checking and matching corresponding seam lengths (such as front and back shoulder seams) after drafting called?", options: ["ग्रेडिंग (Grading)", "पॅटर्न ट्रूइंग / बॅलन्सिंग (Pattern truing / Balancing)", "स्प्रेडिंग (Spreading)", "टिकेटिंग (Ticketing)"], ans: 1 },
+                { q: "फ्लॅट पॅटर्न मेकिंगमध्ये डार्ट्सची जागा एका ठिकाणाहून दुसऱ्या ठिकाणी (उदा. कंबरेतून काखेत) हलवण्याच्या क्रियेला काय म्हणतात? / What is the flat pattern-making process of moving a dart from one seam location to another without changing the fit called?", options: ["पॅटर्न ग्रेडिंग (Pattern grading)", "डार्ट मॅनिप्युलेशन / डार्ट शिफ्टिंग (Dart manipulation / Dart shifting)", "स्प्रेडिंग (Spreading)", "मार्कर मेकिंग (Marker making)"], ans: 1 },
+                { q: "डार्ट मॅनिप्युलेशन करण्यासाठी वापरल्या जाणाऱ्या दोन मुख्य पद्धती कोणत्या आहेत? / Which are the two primary methods used to manipulate darts in flat pattern making?", options: ["धुणे आणि वाळवणे (Washing and drying)", "स्लॅश अँड स्प्रेड पद्धत (Slash and Spread) आणि पिव्होट पद्धत (Pivot method)", "कापणे आणि शिवणे (Cutting and sewing)", "इस्त्री आणि दुमडणे (Pressing and folding)"], ans: 1 },
+                { q: "पिव्होट पद्धतीमध्ये (Pivot method) पेपर पॅटर्न न कापता कोणत्या बिंदूवर टाचणी (Push pin) टोचून पॅटर्न फिरवला जातो? / Which reference point is pinned as a pivot center when rotating a pattern in the 'Pivot method' of dart manipulation?", options: ["खांद्याचे टोक (Shoulder tip)", "बस्ट पॉइंट / अ‍ॅपेक्स (Bust point / Apex)", "गळ्याचा मध्यबिंदू (Center front neck)", "कंबरेचा कोपरा (Waist corner)"], ans: 1 },
+                { q: "कमीज किंवा ब्लाऊजमध्ये कंबर डार्ट (Waist dart) आणि आर्महोल डार्ट (Armhole dart) एकत्र जोडून जी आकर्षक उभी स्टाईल रेषा तयार केली जाते, तिला काय म्हणतात? / What is the popular fitted vertical seam line created by combining the shoulder or armhole dart with the waist dart called?", options: ["बायस सीम (Bias seam)", "प्रिन्सेस लाइन / प्रिन्सेस सीम (Princess line / Princess seam)", "फ्रेंच सीम (French seam)", "साइड सीम (Side seam)"], ans: 1 },
+                { q: "पॅटर्न बनवल्यानंतर त्याचे योग्य फिटिंग तपासण्यासाठी स्वस्त मलमलच्या कापडावर (Muslin) शिवल्या जाणाऱ्या नमुना कपड्याला (Sample garment) काय म्हणतात? / What is the test garment stitched in inexpensive muslin fabric to check pattern fit and balance before cutting expensive fabric called?", options: ["फायनल ड्रेस (Final dress)", "टॉयल / मस्लिन प्रोटोटाइप (Toile / Muslin prototype)", "लाइनिंग (Lining)", "इंटरफेसिंग (Interfacing)"], ans: 1 }
+            ],
+                        "Set 7: Fabric Grain, Estimation & Preparation Before Layout (61-70)": [
+                { q: "कापडाच्या दोन्ही बाजूंच्या लांब विणलेल्या कडांना समांतर असणाऱ्या उभ्या धाग्यांच्या दिशेला काय म्हणतात? / What is the direction of yarns running parallel to the selvages of a woven fabric called?", options: ["क्रॉसवाइज ग्रेन / वेफ्ट (Crosswise grain / Weft)", "लेंथवाइज ग्रेन / वॉर्प (Lengthwise grain / Warp)", "ट्रू बायस (True bias)", "ऑफ-ग्रेन (Off-grain)"], ans: 1 },
+                { q: "कोणत्या ग्रेन लाइनमध्ये (Grain line) धागे सर्वात जास्त मजबूत असतात आणि कापड कमीत कमी ताणले जाते? / Which fabric grain is the strongest and has the least amount of stretch?", options: ["ट्रू बायस (True bias)", "लेंथवाइज ग्रेन / उभा धागा (Lengthwise grain / Warp)", "क्रॉसवाइज ग्रेन (Crosswise grain)", "निट ग्रेन (Knit grain)"], ans: 1 },
+                { q: "कापडाच्या उभ्या आणि आडव्या धाग्यांच्या ४५ अंशाच्या कोनातून कापलेल्या तिरक्या दिशेला काय म्हणतात? / What is the diagonal direction at a 45-degree angle to the lengthwise and crosswise grains of woven fabric called?", options: ["लेंथवाइज ग्रेन (Lengthwise grain)", "ट्रू बायस (True bias)", "क्रॉसवाइज ग्रेन (Crosswise grain)", "सेल्वाज (Selvage)"], ans: 1 },
+                { q: "कापडाचे उभे (Warp) आणि आडवे (Weft) धागे एकमेकांना ९० अंशाच्या काटकोनात अचूक जुळलेले नसतील, तर त्या कापडाला काय म्हणतात? / What is the fabric condition called when lengthwise and crosswise yarns do not meet at exact right angles (90°)?", options: ["ऑन-ग्रेन (On-grain)", "ऑफ-ग्रेन / तिरके विणलेले कापड (Off-grain / Skewed fabric)", "प्री-श्रंक (Pre-shrunk)", "बायस (Bias)"], ans: 1 },
+                { q: "ऑफ-ग्रेन (Off-grain) कापड सरळ न करता तसेच लेआऊट करून कापले, तर तो दोष कसा दुरुस्त केला जातो? / How must off-grain woven fabric be straightened before laying out patterns?", options: ["कात्रीने तिरके कापून (Cutting diagonally)", "कापडाचे तिरके कोपरे विरुद्ध दिशेने हळुवार ओढून (Pulling on the true bias) व वाफेची इस्त्री देऊन धागे ९० अंशात सरळ करून (Gently pulling the fabric diagonally on the true bias and steam-pressing until warp and weft threads meet at 90°)", "उन्हात वाळवून (Drying in sun)", "डिंक लावून (Applying glue)"], ans: 1 },
+                { q: "लेआऊट आणि कटिंग करण्यापूर्वी सुती (Cotton) किंवा लिनन कापडाचे 'प्री-श्रिंकिंग' (Pre-shrinking) का केले जाते? / Why is pre-shrinking essential for cotton or linen fabrics before laying out and cutting patterns?", options: ["कापड चमकदार होण्यासाठी (To make fabric shiny)", "कापड धुतल्यानंतर आकसून (Shrinkage) शिवलेल्या कपड्याचे माप लहान होऊ नये म्हणून (To prevent the finished garment from shrinking and becoming too small after its first wash)", "रंग काढण्यासाठी (To remove color)", "कापड जाड होण्यासाठी (To thicken the fabric)"], ans: 1 },
+                { q: "एका साध्या लेडीज कमीजसाठी (सुमारे ४० ते ४२ इंच लांबी) जर कापडाची रुंदी (पन्हा / Fabric width) ४४ इंच असेल, तर साधारण किती मीटर कापड लागते? / Approximately how much fabric length is required for a standard knee-length Kameez (40-42 inches long) when using 44-inch wide fabric?", options: ["१ मीटर (1 meter)", "२.२५ ते २.५० मीटर (2.25 to 2.50 meters)", "५ मीटर (5 meters)", "०.५ मीटर (0.5 meter)"], ans: 1 },
+                { q: "ज्या कापडाची रुंदी (पन्हा) ५८ किंवा ६० इंच (Large width / Double panna) असते, तिथे कापड किती लागते? / How does using wide 58- to 60-inch fabric affect the required fabric length for a garment?", options: ["कापड दुप्पट लागते (Requires double the length)", "रुंदी जास्त असल्याने पुढील, मागील भाग आणि बाह्या शेजारी-शेजारी बसतात, त्यामुळे कापडाची लांबी कमी (सुमारे १.५० ते १.७५ मीटर) लागते (Greater width allows front, back, and sleeves to fit side-by-side, requiring significantly less length—about 1.50 to 1.75 meters)", "काहीच फरक पडत नाही (Makes no difference)", "कापड वाया जाते (Wastes more fabric)"], ans: 1 },
+                { q: "संपूर्ण कापडावर पॅटर्न तुकडे मांडल्यानंतर दोन पॅटर्नच्या मध्ये जी छोटी मोकळी जागा शिल्लक राहते, तिला काय म्हणतात? / What are the small unused spaces remaining between arranged pattern pieces in a layout called?", options: ["सीम अलाउन्स (Seam allowance)", "फॉल-आऊट / कटिंग वेस्ट (Fall-out / Cutting waste)", "ग्रेन लाइन (Grain line)", "हेम (Hem)"], ans: 1 },
+                { q: "कापडाच्या दोन्ही बाजूंच्या किनारी (Selvages) जर खूप घट्ट विणलेल्या असतील तर लेआऊट करताना काय करावे? / What should be done during layout if the fabric selvages are tightly woven and pucker the edge?", options: ["किनारीवरच मुख्य शिलाई घ्यावी (Stitch directly over the tight selvage)", "किनारीचा भाग लेआऊटमधून वगळावा किंवा कात्रीने छोटे कट्स मारावेत (Exclude the selvage from pattern pieces or snip it at intervals)", "किनार रंगवावी (Dye the selvage)", "किनार जाळावी (Burn the selvage)"], ans: 1 }
+            ],
+                        "Set 8: Cutting Room Machines, Marking & CAD Technology (71-80)": [
+                { q: "गारमेंट इंडस्ट्रीमध्ये कापडाचे अनेक थर (Multiple plies) एकाच वेळी अचूक कापण्यासाठी सरळ उभे पाते (Vertical blade) असलेल्या मशीनला काय म्हणतात? / Which industrial cutting machine uses a vertical reciprocating blade to cut through high lays of fabric?", options: ["राउंड नाईफ मशीन (Round knife machine)", "स्ट्रेट नाईफ कटिंग मशीन (Straight knife cutting machine)", "बँड नाईफ मशीन (Band knife machine)", "इलेक्ट्रिक कात्री (Electric scissors)"], ans: 1 },
+                { q: "कमी उंचीचे थर आणि सरळ रेषेतील कटिंग वेगाने करण्यासाठी गोल फिरत्या पात्याच्या (Circular blade) कोणत्या मशीनचा वापर होतो? / Which cutting machine features a rotating circular blade and is best suited for lower lays and straight cuts?", options: ["स्ट्रेट नाईफ मशीन (Straight knife machine)", "राउंड नाईफ कटिंग मशीन (Round knife cutting machine)", "लेझर कटर (Laser cutter)", "डाय कटर (Die cutter)"], ans: 1 },
+                { q: "लहान व गुंतागुंतीचे भाग (उदा. कॉलर, कफ, खिसे) अत्यंत अचूकतेने कापण्यासाठी ज्या मशीनमध्ये ब्लेड एका जागी स्थिर फिरते आणि कापडाचा थर हाताने सरकवून कापला जातो, तिला काय म्हणतात? / Which stationary cutting machine has a continuous loop blade where the operator guides the fabric block past the blade for high precision on small parts?", options: ["राउंड नाईफ मशीन (Round knife machine)", "बँड नाईफ कटिंग मशीन (Band knife cutting machine)", "हँड शीअर्स (Hand shears)", "थ्रेड ट्रिमर (Thread trimmer)"], ans: 1 },
+                { q: "पिंकिंग शीअर्स (Pinking shears) चा मुख्य उपयोग काय असतो? / What is the primary use of pinking shears in dressmaking?", options: ["कागद कापण्यासाठी (For cutting paper)", "कापडाच्या कडांवर झिग-झॅग (दंतुर) काप देऊन धागे उसवणे (Fraying) कमी करण्यासाठी (To cut a zig-zag edge on woven seams to minimize fabric fraying)", "बटण कापण्यासाठी (For cutting buttons)", "दोरा कापण्यासाठी (For snipping threads)"], ans: 1 },
+                { q: "बेंट-हँडल शीअर्स (Bent-handle shears) ची रचना तिरक्या हँडलची का असते? / Why are dressmaker's shears designed with a bent (angled) handle?", options: ["डिझाईनसाठी (For decoration)", "कापताना कात्रीचे खालचे पाते टेबलावर सपाट राहते आणि कापड न उचलता अचूक कटिंग करता येते (It allows the lower blade to rest flat on the table while cutting, keeping the fabric undisturbed)", "खिशात ठेवण्यासाठी (For keeping in pocket)", "वजन वाढवण्यासाठी (To add weight)"], ans: 1 },
+                { q: "लोकरीच्या (Woolen) कापडावर खुणा करण्यासाठी वापरल्या जाणाऱ्या मेणाच्या खडूला (Wax chalk) काय काळजी घेऊन वापरावे? / What precaution must be taken when using wax-based tailor's chalk on fabrics?", options: ["ती पाण्याने धुवावी (Wash it with water)", "ती फक्त कापडाच्या उलट बाजूला (Wrong side) वापरावी, कारण गरम इस्त्री लागल्यास मेणाचा डाग पडू शकतो (Use it only on the wrong side of fabric, as heat from an iron can melt the wax and leave oily stains)", "ती कापडाच्या सरळ बाजूला घासावी (Rub it on the right side)", "ती वापरूच नये (Never use it)"], ans: 1 },
+                { q: "गारमेंट इंडस्ट्रीमध्ये संगणकाच्या मदतीने पॅटर्न तयार करणे, ग्रेडिंग करणे आणि मार्कर बनवण्याच्या प्रणालीला काय म्हणतात? / What is the computerized system used in the apparel industry for pattern making, grading, and marker planning called?", options: ["CAM (Computer-Aided Manufacturing)", "CAD (Computer-Aided Design)", "ERP (Enterprise Resource Planning)", "POS (Point of Sale)"], ans: 1 },
+                { q: "हाताने कागदावर बनवलेला पॅटर्न संगणकामध्ये (CAD सॉफ्टवेअरमध्ये) स्कॅन करून किंवा इनपुट करून घेण्यासाठी वापरल्या जाणाऱ्या मोठ्या बोर्डला काय म्हणतात? / What is the large electronic board with a cursor puck used to input manual paper patterns into a CAD system called?", options: ["प्रिंटर (Printer)", "डिजिटायझर / डिजिटायझिंग टेबल (Digitizer / Digitizing table)", "मॉनिटर (Monitor)", "स्कॅनर (Hand scanner)"], ans: 1 },
+                { q: "CAD सॉफ्टवेअरवर तयार केलेला मार्कर लेआऊट (Marker plan) मोठ्या कागदावर पूर्ण आकारात (Full scale) छापण्यासाठी कोणते उपकरण वापरले जाते? / Which output device is used to print full-scale marker layouts from a CAD system onto wide marker paper?", options: ["थर्मल प्रिंटर (Thermal printer)", "प्लॉटर (Plotter)", "फोटोकॉपी मशीन (Photocopier)", "टायपरायटर (Typewriter)"], ans: 1 },
+                { q: "कापडाचे तुकडे कापल्यानंतर शिलाई विभागात (Stitching department) ते एकत्र बांधून पाठवण्यापूर्वी प्रत्येक तुकड्यावर साईज आणि नंबरचे स्टिकर चिकटवण्याच्या क्रियेला काय म्हणतात? / What is the process of attaching numbered size/ply stickers to cut garment pieces before bundling so shades don't get mixed up?", options: ["ग्रेडिंग (Grading)", "टिकेटिंग / नंबरिंग (Ticketing / Numbering)", "ड्रेपिंग (Draping)", "प्रेसिंग (Pressing)"], ans: 1 }
+            ],
+                        "Set 9: Practical Layout & Spreading Troubleshooting (81-90)": [
+                { q: "प्रॅक्टिकलमध्ये कापडाचे अनेक थर पसरवून (Multi-ply spreading) कापल्यानंतर खालच्या थरातील पॅटर्न तुकडा वरच्या थरापेक्षा छोटा निघाला, तर त्यामागे कोणते मुख्य कारण असते? / During a multi-ply spreading practical, if the bottom fabric layer cuts smaller than the top layer, what is the primary cause?", options: ["कात्री लहान होती (Scissors were too small)", "स्प्रेडिंग करताना कापड जास्त ताणून (Over-stretched) पसरवले गेले होते आणि नंतर ते आकसले (The fabric was stretched under tension during spreading and relaxed/snapped back after cutting)", "खडू पातळ होता (Chalk was thin)", "इस्त्री थंड होती (Iron was cold)"], ans: 1 },
+                { q: "कटिंग मशीनने अनेक थर कापताना सर्वात वरच्या थराचा आकार बरोबर येतो, पण सर्वात खालच्या थराचा आकार लहान किंवा मोठा कापला जातो. या दोषाला काय म्हणतात? / What cutting defect occurs when the top plies match the marker accurately, but the bottom plies are distorted or shifted due to blade deflection?", options: ["फ्युजिंग (Fusing)", "प्लॉय शिफ्टिंग / ब्लेड डिफ्लेक्शन (Ply shifting / Blade deflection / Bowing)", "पिलिंग (Pilling)", "शेडिंग (Shading)"], ans: 1 },
+                { q: "चौकडीच्या कापडावर (Checks) लेआऊट करताना उजवा आणि डावा भाग वेगवेगळ्या ठिकाणी कापला गेल्यास शिलाईनंतर काय दिसते? / What defect appears after sewing if left and right front panels of a checked fabric were cut without matching the check lines?", options: ["कपडा अधिक सुंदर दिसतो (Garment looks better)", "समोरच्या बटनपट्टीवर किंवा बाजूच्या शिवणीवर चौकडीच्या रेषा वर-खाली (Mismatched) दिसतात (The check lines appear misaligned and broken across the center front placket or side seams)", "कापड आकसते (Fabric shrinks)", "रंग फिका पडतो (Color fades)"], ans: 1 },
+                { q: "जर मार्कर पेपरवर पॅटर्न ठेवताना चुकून एक पॅटर्न तुकडा उलटा (Upside down) ठेवला गेला तर एकदिशात्मक प्रिंटच्या कापडावर काय परिणाम होतो? / What happens on a directional print fabric if one pattern piece is accidentally placed upside down in the layout?", options: ["काहीच फरक पडत नाही (No difference)", "कपड्याच्या त्या एका भागावरील फुले किंवा चित्रे उलटी (डोक्यावर उभी) दिसतात (The print motifs on that garment panel appear upside down compared to the rest of the garment)", "कापड फाटते (Fabric tears)", "शिलाई उसवते (Seams unravel)"], ans: 1 },
+                { q: "कटिंग करताना कात्री किंवा कटिंग मशीनचे पाते बोथट (Blunt blade) असल्यास कापडाच्या कडांवर काय परिणाम होतो? / What happens to the fabric edges if a dull/blunt blade or shears are used for cutting?", options: ["कडा खूप स्वच्छ कापल्या जातात (Edges are cut very cleanly)", "कापडाचे धागे ओढले जातात, कडा खरबरीत (Frayed/jagged) होतात आणि कोपरे अचूक कापले जात नाहीत (Threads get pulled, edges become jagged/frayed, and corners are poorly cut)", "वेळ वाचतो (Saves time)", "कापडाची बचत होते (Saves fabric)"], ans: 1 },
+                { q: "सिंथेटिक कापडाचे अनेक थर हाय-स्पीड कटिंग मशीनने कापताना ब्लेड खूप गरम झाल्यास कोणता धोका निर्माण होतो? / What defect occurs when the cutting blade overheats while cutting multiple layers of synthetic fabric at high speed?", options: ["कापड थंड होते (Fabric cools down)", "कापडाच्या कडा वितळून एकमेकांना चिकटतात (Fused edges), ज्यामुळे थर वेगळे करताना कापड फाटते (The synthetic fabric edges melt and fuse together, tearing when plies are separated)", "कापड मऊ होते (Fabric becomes softer)", "रंग गडद होतो (Color darkens)"], ans: 1 },
+                { q: "पॅटर्नवर 'Notches' (त्रिकोणी खाचा) खूप खोल कापल्या गेल्यास (शिलाई रेषेच्या आतपर्यंत) कोणती समस्या येते? / What problem arises if notches are cut too deeply—beyond the seam allowance into the main garment area?", options: ["शिलाई सोपी होते (Sewing becomes easier)", "कपडा शिवल्यानंतर शिवणीच्या बाहेर लहान छिद्रे किंवा काप दिसतात आणि कापड तिथून उसवते (Visible holes or snips appear outside the stitched seam, weakening the garment)", "इस्त्री छान बसते (Pressing is better)", "फिटिंग सुधारते (Fit improves)"], ans: 1 },
+                { q: "वेगवेगळ्या ताग्यांमधून (Different fabric rolls) कापलेले तुकडे एकाच कपड्यात एकत्र शिवले गेल्यास कोणता दोष दिसू शकतो? / Which defect can appear if garment panels cut from different fabric dye lots/rolls are stitched into the same garment?", options: ["शिलाई तुटणे (Broken stitches)", "शेड व्हेरिएशन (एकाच कपड्याच्या दोन भागांच्या रंगात किंचित फरक दिसणे) (Shade variation—noticeable color tone difference between panels of the same garment)", "बटण निखळणे (Loose buttons)", "कापड जाड होणे (Fabric thickening)"], ans: 1 },
+                { q: "जर ऑफ-ग्रेन (Off-grain / तिरक्या विणीच्या) कापडावर सरळ पॅटर्न ठेवून शर्ट किंवा पँट कापली तर धुतल्यानंतर काय होते? / What happens after washing if a garment is cut from off-grain (skewed) fabric?", options: ["कपडा अधिक सरळ राहतो (Garment stays straighter)", "कपड्याच्या बाजूच्या शिलाई (Side seams) गोलाकार फिरतात (Twisting) आणि कपड्याचा आकार बिघडतो (The side seams twist around the body and the garment loses its shape)", "कपडा चमकायला लागतो (Fabric shines)", "काहीच होत नाही (Nothing happens)"], ans: 1 },
+                { q: "पॅटर्न लेआऊट पूर्ण झाल्यावर टाचण्या (Pins) काढण्यापूर्वीच पॅटर्न पेपर उचलून बाजूला ठेवल्यास काय चूक होईल? / What mistake happens if paper patterns are removed before transferring notches and dart markings onto the fabric?", options: ["कपडा लवकर शिवून होतो (Garment is sewn faster)", "डार्ट्स कोठे शिवायचे आणि भाग कोठे जुळवायचे याच्या खुणा कापडावर राहत नाहीत, ज्यामुळे शिलाई चुकते (Crucial dart and alignment marks are lost, leading to inaccurate sewing and poor fit)", "कापड वाचते (Fabric is saved)", "इस्त्री सोपी होते (Pressing is easier)"], ans: 1 }
+            ],
+                        "Set 10: Cutting Room Safety, Ergonomics & Pattern Storage (91-100)": [
+                { q: "कटिंग रूममध्ये इलेक्ट्रिक स्ट्रेट नाईफ (Straight knife) किंवा राउंड नाईफ मशीन चालवणाऱ्या ऑपरेटरने हाताच्या सुरक्षेसाठी काय घालणे अनिवार्य असते? / What personal protective equipment (PPE) must a cutting machine operator wear on their non-cutting hand for safety?", options: ["सुती मोजे (Cotton socks)", "स्टील मेश ग्लोव्ह / चेनमेल ग्लोव्ह (Steel mesh safety glove / Chainmail glove)", "रबर बँड (Rubber band)", "प्लॅस्टिक पिशवी (Plastic bag)"], ans: 1 },
+                { q: "कटिंग रूममध्ये काम करणाऱ्या कामगारांना पाठदुखी किंवा थकवा येऊ नये म्हणून कटिंग टेबलाची उंची (Table height) कशी असावी? / How should the height of a cutting table be designed for proper ergonomics and worker comfort?", options: ["खूप खाली (जमिनीजवळ) (Very low near the floor)", "उभे राहून काम करणाऱ्या व्यक्तीच्या कंबरेच्या उंचीपर्यंत (सुमारे ३४ ते ३६ इंच) जेणेकरून जास्त वाकावे लागू नये (At waist height, around 34 to 36 inches, so operators do not have to bend excessively)", "डोक्याच्या उंचीपर्यंत (At head height)", "बसायच्या खुर्चीएवढी (At chair seat height)"], ans: 1 },
+                { q: "कापून उरलेले लहान कापडाचे तुकडे (Fabric scraps) कटिंग टेबलावर किंवा जमिनीवर पडलेले असल्यास काय करावे? / What should be done with leftover fabric scraps around the cutting table?", options: ["तसेच पडू द्यावेत (Leave them scattered)", "ते नियमितपणे गोळा करून कचराकुंडीत किंवा रिसायकलिंग डब्यात टाकावेत जेणेकरून कोणीही घसरून पडू नये (Clear and collect them regularly into bins to prevent slipping hazards and keep the workspace tidy)", "मशीनवर टाकावेत (Throw them on machines)", "टेबलाखाली ढकलावेत (Push them under the table)"], ans: 1 },
+                { q: "तयार केलेले मास्टर पॅटर्न (Master patterns) दीर्घकाळ सुरक्षित आणि न वाकता राहण्यासाठी कसे साठवून ठेवावेत? / How should master cardboard patterns be stored so they stay flat, undamaged, and organized for future use?", options: ["मुरगळून एका पिशवीत कोंबून ठेवावेत (Crumpled inside a bag)", "पॅटर्न हुकवर (Pattern hooks) अडकवून उभे टांगून ठेवावेत किंवा सपाट ड्रॉवरमध्ये साठवावेत (Hung vertically on pattern hooks or stored flat in pattern cabinets)", "उन्हात ठेवावेत (Left in direct sunlight)", "ओल्या जागी ठेवावेत (Stored in a damp place)"], ans: 1 },
+                { q: "प्रत्येक पॅटर्नच्या तुकड्यावर कोणती आवश्यक माहिती स्पष्टपणे लिहिलेली असणे गरजेचे असते? / Which essential details must be clearly labeled on every pattern piece?", options: ["फक्त कारागिराचे नाव (Only worker's name)", "स्टाईल नंबर, तुकड्याचे नाव (उदा. Front, Sleeve), साईज, ग्रेन लाइन आणि किती तुकडे कापायचे (Cut quantity) (Style number, piece name, size, grain line, and cut quantity)", "कापडाची किंमत (Fabric price)", "ग्राहकाचा फोन नंबर (Client's phone number)"], ans: 1 },
+                { q: "कटिंग रूममध्ये कापडाची धूळ (Lint and fabric dust) श्वासावाटे फुफ्फुसात जाऊ नये म्हणून कामगारांनी कोणते सुरक्षा साधन वापरावे? / Which protective gear helps prevent cutting room workers from inhaling fine fabric lint and dust?", options: ["गॉगल (Goggles)", "डस्ट मास्क / फेस मास्क (Dust mask / Face mask)", "हेल्मेट (Helmet)", "इअरप्लग्स (Earplugs)"], ans: 1 },
+                { q: "इलेक्ट्रिक कटिंग मशीनची दुरुस्ती किंवा ब्लेड बदलण्यापूर्वी कोणती प्राथमिक सुरक्षा कृती करणे अनिवार्य आहे? / What mandatory safety step must be taken before cleaning, oiling, or changing the blade on an electric cutting machine?", options: ["मशीन चालू ठेवावी (Keep the machine running)", "मशीनचा मुख्य वीज पुरवठा बंद करून प्लग बाहेर काढावा (Switch off the main power and unplug the machine from the socket)", "फक्त ब्लेडला हात लावावा (Just touch the blade)", "तेल ओतावे (Pour oil while running)"], ans: 1 },
+                { q: "टेलरिंग वर्कशॉपमध्ये कात्री किंवा ट्रेसिंग व्हील दुसऱ्या व्यक्तीला देताना सुरक्षित पद्धत कोणती आहे? / What is the safe etiquette for handing shears or a tracing wheel to another person in the workshop?", options: ["टोकदार पाते समोरच्या व्यक्तीच्या दिशेने धरून द्यावे (Point blades toward the person)", "पाते बंद करून हँडलची बाजू (Handles first) समोरच्या व्यक्तीच्या दिशेने धरून द्यावी (With blades closed, offering the handles first toward the recipient)", "टेबलावरून फेकून द्यावे (Toss them across the table)", "उघड्या पात्याने द्यावे (Hand over with open blades)"], ans: 1 },
+                { q: "प्रॅक्टिकल जर्नलमध्ये (Practical Record Book) लेआऊट आकृती (Layout diagram) काढताना कोणत्या गोष्टी स्पष्टपणे दाखवणे आवश्यक असते? / What must be clearly labeled when drawing a layout diagram in a dressmaking practical record book?", options: ["फक्त विद्यार्थ्याचे नाव (Only student's name)", "कापडाची किनार (Selvage), घडीची बाजू (Fold edge), पॅटर्नचे भाग व ग्रेन लाइनचे बाण (Selvage, fold edge, pattern piece names, and grain line arrows)", "फक्त रंगीत फुले (Only colorful flowers)", "टेबलाची किंमत (Cost of table)"], ans: 1 },
+                { q: "ड्रेसमेकिंग प्रॅक्टिकलमध्ये स्प्रेडिंग, लेआऊट आणि ड्राफ्टिंग या तिन्ही कौशल्यांचा मुख्य हेतू काय आहे? / What is the ultimate goal of mastering drafting, spreading, and layout skills in dressmaking?", options: ["फक्त वही भरणे (Only filling a notebook)", "कमीत कमी कापड वाया घालवून अचूक आकाराचे, आरामदायी आणि व्यावसायिक दर्जाचे कपडे तयार करणे (To produce accurately sized, comfortable, and professional-quality garments with minimal fabric waste)", "फक्त कात्री चालवणे (Only operating shears)", "रंगकाम करणे (Painting)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(drmCh19Sets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh19Sets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 21 - Drawing & Colouring Quiz (1-100)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0fdf4; margin: 0; padding: 0; }
+        header { background: #15803d; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #15803d; }
+        .timer-bar { display: flex; justify-content: space-between; background: #dcfce7; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #15803d; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; outline: none; }
+        .option-btn:focus, .selected { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: bold; outline: none !important; }
+        .next-btn { background: #15803d; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chapter 21: Drawing & Colouring</h1>
+        <p>Lines, Geometrical Shapes, Free Hand & Colour Wheel (1 to 100 Questions)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const ch21DrawingSets = {
+            "Set 1: Elements of Design – Types of Lines (1-10)": [
+                { q: "फॅशन डिझायनिंग आणि ड्रॉइंगमध्ये डिझाइनचा सर्वात मूलभूत आणि पहिला घटक (Element of Design) कोणता मानला जातो? / Which is considered the most fundamental and primary element of design in fashion drawing?", options: ["पोत (Texture)", "रेषा (Line)", "बटण (Button)", "शिलाई (Stitch)"], ans: 1 },
+                { q: "कपड्यांवर उभ्या रेषा (Vertical lines) वापरल्यास परिधान करणाऱ्या व्यक्तीच्या शरीरावर कोणता दृश्य परिणाम (Visual illusion) दिसतो? / What visual illusion do vertical lines create on a wearer's body in garment design?", options: ["व्यक्ती अधिक ठेंगणी आणि जाड दिसते (Makes the wearer look shorter and wider)", "व्यक्ती अधिक उंच आणि सडपातळ दिसते (Creates an illusion of added height and slimness)", "कपडा लहान दिसतो (Makes the garment look tiny)", "काहीच फरक पडत नाही (No visual effect)"], ans: 1 },
+                { q: "कपड्यांवर आडव्या रेषा (Horizontal lines) वापरल्यास कोणता दृश्य परिणाम होतो? / What visual effect do horizontal lines produce when used in clothing?", options: ["उंची जास्त वाटते (Increases perceived height)", "रुंदी वाढल्यासारखी वाटते आणि उंची कमी भासते (Adds visual width and makes the figure appear shorter)", "शरीर तिरके दिसते (Makes body look tilted)", "रंग गडद दिसतो (Darkens the color)"], ans: 1 },
+                { q: "तिरक्या रेषा (Diagonal lines) डिझाइनमध्ये कोणता भाव किंवा ऊर्जा निर्माण करतात? / What feeling or visual energy do diagonal lines create in a fashion design?", options: ["शांतता आणि स्थिरता (Calmness and stillness)", "गती, उत्साह आणि आधुनिकता (Movement, energy, and dynamism)", "सुस्तपणा (Dullness)", "जडपणा (Heaviness)"], ans: 1 },
+                { q: "गोलाकार आणि वक्र रेषा (Curved lines) कपड्यांवर कोणता प्रभाव पाडतात? / What aesthetic effect do curved lines bring to a garment design?", options: ["कडक आणि कोनीय (Rigid and angular)", "मऊपणा, लयबद्धता आणि स्त्रीसुलभ कोमलता (Softness, grace, and femininity)", "पुरुषी कणखरपणा (Masculine harshness)", "विस्कळीतपणा (Clutter)"], ans: 1 },
+                { q: "झिग-झॅग रेषा (Zig-zag lines) डिझाइनमध्ये वापरल्यास कोणता परिणाम दिसतो? / What visual impression do zig-zag lines create in textile and fashion patterns?", options: ["शांत आणि संथ (Quiet and slow)", "वेगवान हालचाल, नाट्यमयता आणि लक्षवेधीपणा (Abrupt movement, excitement, and high visual energy)", "पूर्ण स्थिरता (Complete stillness)", "साधेपणा (Plainness)"], ans: 1 },
+                { q: "जाड आणि गडद रेषा (Thick bold lines) पातळ रेषांच्या तुलनेत कशा दिसतात? / How do thick, bold lines appear compared to thin, delicate lines in a design?", options: ["कमकुवत आणि अस्पष्ट (Weak and faint)", "अधिक ठळक, मजबूत आणि लक्ष वेधून घेणाऱ्या (More dominant, strong, and eye-catching)", "अदृश्य (Invisible)", "फिकट (Pale)"], ans: 1 },
+                { q: "कोणत्याही मोजपट्टीचा किंवा कंपासचा वापर न करता केवळ हाताच्या कौशल्याने काढलेल्या चित्रकलेला काय म्हणतात? / What is the technique of drawing lines and motifs using only hand movement without rulers or compasses called?", options: ["भूमितीय ड्रॉइंग (Geometrical drawing)", "फ्री-हँड ड्रॉइंग (Free-hand drawing)", "तांत्रिक ड्राफ्टिंग (Technical drafting)", "ट्रेसिंग (Tracing)"], ans: 1 },
+                { q: "निसर्गातील पाने, फुले, वेली आणि पक्षी यांच्या आकारावरून प्रेरित होऊन काढलेल्या नक्षीला कोणते डिझाइन म्हणतात? / Which motif category is inspired by natural elements like flowers, leaves, vines, and birds?", options: ["भूमितीय डिझाइन (Geometrical design)", "नैसर्गिक / फ्लोरल डिझाइन (Naturalistic / Floral design)", "अमूर्त डिझाइन (Abstract design)", "तांत्रिक डिझाइन (Technical design)"], ans: 1 },
+                { q: "ड्रॉइंग करताना पेन्सिलचा दाब कमी-जास्त करून एकाच रेषेत जिवंतपणा आणण्याच्या कौशल्याला काय म्हणतात? / What is varying the thickness and darkness of a drawn line by adjusting pencil pressure called?", options: ["शेडिंग (Shading)", "लाइन क्वालिटी / लाइन वेट (Line quality / Line weight)", "कलरिंग (Coloring)", "कटिंग (Cutting)"], ans: 1 }
+            ],
+                        "Set 2: Geometrical Shapes & Motif Development (11-20)": [
+                { q: "त्रिकोण (Triangle), चौकोन (Square), वर्तुळ (Circle) आणि षटकोन (Hexagon) या आकारांचा वापर करून बनवलेल्या डिझाइनला काय म्हणतात? / What is a pattern created using triangles, squares, circles, and hexagons called?", options: ["फ्लोरल डिझाइन (Floral design)", "भूमितीय डिझाइन (Geometrical design)", "पारंपारिक नक्षी (Traditional motif)", "फ्री-हँड स्केच (Free-hand sketch)"], ans: 1 },
+                { q: "तीन बाजू आणि तीन कोन असलेल्या बंदिस्त भूमितीय आकाराला काय म्हणतात? / What is a closed geometrical shape with three straight sides and three angles called?", options: ["चौकोन (Square)", "त्रिकोण (Triangle)", "वर्तुळ (Circle)", "लंबवर्तुळ (Oval)"], ans: 1 },
+                { q: "फॅशन डिझायनिंगमध्ये उलट्या त्रिकोणाचा (Inverted triangle) आकार शरीराच्या कोणत्या प्रकाराचे (Body silhouette) प्रतीक मानला जातो? / Which body silhouette is represented by an inverted triangle shape?", options: ["नाशपातीसारखा आकार (Pear shape)", "रुंद खांदे आणि निमुळती कंबर असलेला आकार (Broad shoulders and narrow waist/hips)", "गोल आकार (Apple shape)", "आयताकृती आकार (Rectangle shape)"], ans: 1 },
+                { q: "'अवरग्लास सिल्हूट' (Hourglass silhouette) दर्शवण्यासाठी कोणते दोन भूमितीय आकार एकमेकांच्या टोकाशी जोडलेले असतात? / Which two geometrical shapes joined at their apexes represent an 'Hourglass silhouette'?", options: ["दोन वर्तुळे (Two circles)", "दोन त्रिकोण (वरचा उलटा आणि खालचा सरळ त्रिकोण) (Two triangles meeting at a narrow waist)", "दोन चौकोन (Two squares)", "दोन षटकोन (Two hexagons)"], ans: 1 },
+                { q: "कापडावर ठराविक अंतराने पुन्हा-पुन्हा येणाऱ्या एका लहान नक्षीच्या भागाला काय म्हणतात? / What is a single repeating unit of design in a textile print called?", options: ["ग्रेन लाइन (Grain line)", "मोटिफ (Motif)", "सीम अलाउन्स (Seam allowance)", "डार्ट (Dart)"], ans: 1 },
+                { q: "नैसर्गिक आकारांना (उदा. फूल किंवा पान) सोप्या आणि कलात्मक रेषांमध्ये रूपांतरित करून बनवलेल्या डिझाइनला काय म्हणतात? / What is a design called when natural objects like flowers or leaves are simplified and stylized into decorative forms?", options: ["तांत्रिक नकाशा (Technical map)", "स्टायलाइज्ड / कन्व्हेन्शनल डिझाइन (Stylized / Conventional design)", "अमूर्त रेषा (Abstract lines)", "कच्चे रेखाटन (Rough draft)"], ans: 1 },
+                { q: "ज्या डिझाइनमध्ये कोणताही ओळखता येणारा नैसर्गिक किंवा भूमितीय आकार नसतो, फक्त रंग आणि रेषांचा कलात्मक खेळ असतो, त्याला काय म्हणतात? / Which design style features non-representational forms, random shapes, and artistic color splashes without recognizable objects?", options: ["भूमितीय डिझाइन (Geometrical design)", "अ‍ॅबस्ट्रॅक्ट / अमूर्त डिझाइन (Abstract design)", "नर्सरी प्रिंट (Nursery print)", "चेक्स पॅटर्न (Checks pattern)"], ans: 1 },
+                { q: "गोलाकार नक्षी आणि वर्तुळे अचूक काढण्यासाठी ड्रॉइंगमध्ये कोणते साधन वापरले जाते? / Which geometrical instrument is used to draw accurate circles and arcs in design development?", options: ["सेट स्क्वेअर (Set square)", "कंपास (Compass)", "कोनमापक (Protractor)", "मोजपट्टी (Measuring tape)"], ans: 1 },
+                { q: "साडीचा काठ (Border) किंवा ड्रेसची लेस डिझाइन करण्यासाठी मोटिफची मांडणी कशी केली जाते? / How are motifs arranged when developing a border design for a saree or dress hem?", options: ["संपूर्ण कागदावर विखुरलेली (Scattered randomly all over)", "एका सरळ किंवा वक्र रेषेत सलग पुनरावृत्ती (Linear repeat along a strip)", "फक्त मध्यभागी एकच (Only one in the center)", "वर्तुळाच्या बाहेर (Outside a circle)"], ans: 1 },
+                { q: "'पोलका डॉट्स' (Polka dots) हे कोणत्या प्रकारच्या डिझाइनचे उदाहरण आहे? / Which category of motif does a classic 'Polka dot' fabric print belong to?", options: ["नैसर्गिक (Naturalistic)", "भूमितीय (Geometrical)", "अमूर्त (Abstract)", "वास्तुकला (Architectural)"], ans: 1 }
+            ],
+                        "Set 3: Colour Wheel Basics – Primary, Secondary & Tertiary Colours (21-30)": [
+                { q: "रंगसिद्धांतानुसार (Colour Theory) १२ रंगांचे मानक रंगचक्र (Colour Wheel) कोणी विकसित केले? / Who developed the classic 12-part Colour Wheel used in art and fashion design?", options: ["आइजॅक न्यूटन आणि जोहान्स इटेन (Sir Isaac Newton / Johannes Itten)", "सर आइजॅक न्यूटन (Sir Isaac Newton)", "लिओनार्डो दा विंची (Leonardo da Vinci)", "पाब्लो पिकासो (Pablo Picasso)"], ans: 1 },
+                { q: "मूळ रंग (Primary Colours) कोणते आहेत, जे इतर कोणत्याही रंगांच्या मिश्रणातून तयार करता येत नाहीत? / Which three colours are 'Primary Colours' that cannot be created by mixing other colours?", options: ["हिरवा, केशरी, जांभळा (Green, Orange, Violet)", "लाल, पिवळा आणि निळा (Red, Yellow, and Blue)", "काळा, पांढरा, राखाडी (Black, White, Grey)", "गुलाबी, आकाशी, पोपटी (Pink, Sky blue, Lime)"], ans: 1 },
+                { q: "दोन मूळ रंग (Primary Colours) समान प्रमाणात मिसळल्यावर कोणते रंग तयार होतात? / Which category of colours is formed by mixing two Primary colours in equal proportions?", options: ["तृतीयक रंग (Tertiary colours)", "दुय्यम रंग (Secondary colours)", "तटस्थ रंग (Neutral colours)", "उष्ण रंग (Warm colours)"], ans: 1 },
+                { q: "खालीलपैकी कोणता गट 'दुय्यम रंगांचा' (Secondary Colours) आहे? / Which group consists strictly of 'Secondary Colours'?", options: ["लाल, पिवळा, निळा (Red, Yellow, Blue)", "केशरी, हिरवा आणि जांभळा (Orange, Green, and Violet/Purple)", "काळा, पांढरा, तपकिरी (Black, White, Brown)", "लाल, केशरी, पिवळा (Red, Orange, Yellow)"], ans: 1 },
+                { q: "लाल (Red) आणि पिवळा (Yellow) हे दोन रंग मिसळल्यास कोणता दुय्यम रंग तयार होतो? / Which secondary colour is created by mixing Red and Yellow?", options: ["हिरवा (Green)", "केशरी (Orange)", "जांभळा (Violet)", "राखाडी (Grey)"], ans: 1 },
+                { q: "निळा (Blue) आणि पिवळा (Yellow) हे दोन रंग एकत्र मिसळल्यास कोणता रंग तयार होतो? / Which secondary colour results from mixing Blue and Yellow?", options: ["जांभळा (Violet)", "हिरवा (Green)", "केशरी (Orange)", "गुलाबी (Pink)"], ans: 1 },
+                { q: "लाल (Red) आणि निळा (Blue) रंग मिसळल्यास कोणता दुय्यम रंग तयार होतो? / Which secondary colour is produced by mixing Red and Blue?", options: ["हिरवा (Green)", "जांभळा (Violet / Purple)", "पिवळा (Yellow)", "केशरी (Orange)"], ans: 1 },
+                { q: "एक मूळ रंग (Primary) आणि त्याच्या शेजारील एक दुय्यम रंग (Secondary) मिसळून तयार होणाऱ्या रंगांना काय म्हणतात? / What are the six colours formed by mixing a Primary colour with an adjacent Secondary colour called?", options: ["मूळ रंग (Primary colours)", "तृतीयक रंग / इंटरमीडिएट रंग (Tertiary / Intermediate colours)", "तटस्थ रंग (Neutral colours)", "गडद रंग (Dark shades)"], ans: 1 },
+                { q: "खालीलपैकी कोणता रंग 'तृतीयक रंगाचे' (Tertiary Colour) उदाहरण आहे? / Which of the following is an example of a 'Tertiary Colour'?", options: ["शुद्ध लाल (Pure Red)", "पिवळसर-हिरवा (Yellow-Green) किंवा लालसर-केशरी (Red-Orange)", "शुद्ध निळा (Pure Blue)", "पांढरा (White)"], ans: 1 },
+                { q: "प्रमाणित रंगचक्रामध्ये (Standard Colour Wheel) एकूण किती रंग असतात? / How many total colours make up a standard artists' Colour Wheel?", options: ["६ रंग (6 colours)", "१२ रंग (३ मूळ + ३ दुय्यम + ६ तृतीयक) (12 colours: 3 Primary + 3 Secondary + 6 Tertiary)", "२४ रंग (24 colours)", "८ रंग (8 colours)"], ans: 1 }
+            ],
+                        "Set 4: Warm, Cool & Neutral Colours + Value & Intensity (31-40)": [
+                { q: "फोटोतील रंगचक्राच्या उजव्या बाजूला दाखवल्याप्रमाणे लाल, केशरी आणि पिवळा या रंगांना कोणते रंग म्हणतात? / As labeled on the right half of the colour wheel image, what are Red, Orange, and Yellow classified as?", options: ["शीत रंग (Cool colours)", "उष्ण रंग (Warm colours)", "तटस्थ रंग (Neutral colours)", "रंगहीन (Achromatic)"], ans: 1 },
+                { q: "फोटोतील रंगचक्राच्या डाव्या बाजूला दाखवल्याप्रमाणे हिरवा, निळा आणि जांभळा या रंगांना कोणते रंग म्हणतात? / As labeled on the left half of the colour wheel image, what are Green, Blue, and Violet classified as?", options: ["उष्ण रंग (Warm colours)", "शीत रंग (Cool colours)", "धातूचे रंग (Metallic colours)", "प्राथमिक रंग (Primary colours)"], ans: 1 },
+                { q: "उष्ण रंग (Warm colours) कपड्यांवर वापरल्यास कोणता दृश्य परिणाम होतो? / What visual effect do Warm colours (like red and yellow) create on a garment?", options: ["वस्तू लहान आणि दूर असल्यासारखी वाटते (Make objects appear smaller and receding)", "उत्साह, उबदारपणा जाणवतो आणि शरीर थोडे मोठे व पुढे आल्यासारखे भासते (Create energy, warmth, and make objects appear larger/advancing)", "थंडावा जाणवतो (Create coolness)", "शांतता वाटते (Create quietness)"], ans: 1 },
+                { q: "उन्हाळ्यातील कपड्यांसाठी कोणते रंग सर्वात आरामदायी आणि डोळ्यांना थंडावा देणारे असतात? / Which colour group provides a calming, refreshing effect and is ideal for summer wear?", options: ["गडद काळा (Jet black)", "शीत रंग (Cool colours - आकाशी निळा, हिरवा, फिकट जांभळा)", "भडक लाल (Bright red)", "गडद केशरी (Dark orange)"], ans: 1 },
+                { q: "रंगाच्या शुद्ध नावाला (उदा. लाल, निळा, पिवळा) तांत्रिक भाषेत काय म्हणतात? / What is the pure name of a colour family (such as Red, Blue, or Yellow) called in colour theory?", options: ["व्हॅल्यू (Value)", "ह्यू (Hue)", "टिंट (Tint)", "शेड (Shade)"], ans: 1 },
+                { q: "कोणत्याही मूळ रंगामध्ये (Hue) शुद्ध पांढरा रंग (White) मिसळल्यास तयार होणाऱ्या फिकट छटेला काय म्हणतात? / What is created when pure White is added to a colour (Hue) to make it lighter?", options: ["शेड (Shade)", "टिंट (Tint — उदा. लाल + पांढरा = गुलाबी)", "टोन (Tone)", "तीव्रता (Intensity)"], ans: 1 },
+                { q: "कोणत्याही मूळ रंगामध्ये (Hue) काळा रंग (Black) मिसळल्यास तयार होणाऱ्या गडद छटेला काय म्हणतात? / What is created when Black is added to a colour (Hue) to make it darker?", options: ["टिंट (Tint)", "शेड (Shade — उदा. लाल + काळा = मरून)", "पेस्टल (Pastel)", "न्यूट्रल (Neutral)"], ans: 1 },
+                { q: "कोणत्याही रंगामध्ये राखाडी रंग (Grey) मिसळल्यास तयार होणाऱ्या सौम्य छटेला काय म्हणतात? / What is created when Grey (Black + White) is added to a pure colour?", options: ["टिंट (Tint)", "टोन (Tone)", "प्राइमरी (Primary)", "स्पेक्ट्रम (Spectrum)"], ans: 1 },
+                { q: "रंगाची चमकदारपणा किंवा फिकटपणा (Brightness or dullness) दर्शवणाऱ्या गुणधर्माला काय म्हणतात? / Which property of colour refers to its brightness, purity, or dullness?", options: ["व्हॅल्यू (Value)", "इन्टेन्सिटी / क्रोमा (Intensity / Chroma)", "ह्यू (Hue)", "पोत (Texture)"], ans: 1 },
+                { q: "काळा (Black), पांढरा (White), राखाडी (Grey) आणि बेज (Beige) या रंगांना काय म्हणतात? / What are Black, White, Grey, and Beige classified as in fashion colour theory?", options: ["प्राथमिक रंग (Primary colours)", "तटस्थ रंग (Neutral colours)", "तृतीयक रंग (Tertiary colours)", "पूरक रंग (Complementary colours)"], ans: 1 }
+            ],
+                        "Set 5: Colour Schemes & Harmonies (41-50)": [
+                { q: "एकाच रंगाच्या (Single Hue) विविध टिंट्स, टोन्स आणि शेड्सचा (उदा. फिकट निळा, आकाशी निळा आणि गडद निळा) वापर करून बनवलेल्या रंगसंगतीला काय म्हणतात? / Which colour scheme uses different tints, tones, and shades of a single hue?", options: ["पूरक रंगसंगती (Complementary scheme)", "एकरंगी रंगसंगती (Monochromatic colour scheme)", "त्रिकोणी रंगसंगती (Triadic scheme)", "स्प्लिट कॉम्प्लिमेंटरी (Split complementary)"], ans: 1 },
+                { q: "रंगचक्रावर एकमेकांच्या अगदी शेजारी-शेजारी असलेल्या ३ ते ४ रंगांच्या संगतीला (उदा. पिवळा, पिवळसर-हिरवा आणि हिरवा) काय म्हणतात? / Which colour scheme uses colours that sit side-by-side (adjacent) on the colour wheel?", options: ["पूरक रंगसंगती (Complementary scheme)", "समीपवर्ती / अ‍ॅनालॉगस रंगसंगती (Analogous colour scheme)", "एकरंगी रंगसंगती (Monochromatic scheme)", "अक्रोमॅटिक (Achromatic)"], ans: 1 },
+                { q: "रंगचक्रावर एकमेकांच्या बरोबर समोरासमोर (Opposite) असलेल्या दोन रंगांच्या जोडीला काय म्हणतात? / Which colour scheme pairs two colours located directly opposite each other on the colour wheel?", options: ["समीपवर्ती रंगसंगती (Analogous scheme)", "पूरक / कॉम्प्लिमेंटरी रंगसंगती (Complementary colour scheme — उदा. लाल आणि हिरवा)", "एकरंगी रंगसंगती (Monochromatic scheme)", "तटस्थ रंगसंगती (Neutral scheme)"], ans: 1 },
+                { q: "रंगचक्रावर समभुज त्रिकोणाच्या (Equilateral triangle) तीन कोनांवर समान अंतरावर असलेल्या तीन रंगांच्या संगतीला काय म्हणतात? / Which colour scheme uses three colours evenly spaced around the colour wheel forming an equilateral triangle?", options: ["पूरक रंगसंगती (Complementary)", "त्रिकोणी / ट्रायॅडिक रंगसंगती (Triadic colour scheme — उदा. लाल, पिवळा आणि निळा)", "एकरंगी (Monochromatic)", "चौकोनी (Tetradic)"], ans: 1 },
+                { q: "एका मुख्य रंगासोबत त्याच्या समोरील पूरक रंगाच्या दोन्ही बाजूचे शेजारील रंग निवडण्याच्या रंगसंगतीला काय म्हणतात? / Which colour scheme uses one base colour plus the two colours adjacent to its direct complement?", options: ["एकरंगी (Monochromatic)", "स्प्लिट कॉम्प्लिमेंटरी रंगसंगती (Split-Complementary colour scheme)", "अ‍ॅनालॉगस (Analogous)", "मोनोक्रोम (Monochrome)"], ans: 1 },
+                { q: "कोणत्याही रंगाशिवाय केवळ काळा, पांढरा आणि राखाडी (Black, White, and Grey) या तटस्थ रंगांच्या वापराने बनवलेल्या डिझाइनला काय म्हणतात? / What is a colour scheme that uses no hues—only black, white, and shades of grey—called?", options: ["पॉलीक्रोमॅटिक (Polychromatic)", "अक्रोमॅटिक रंगसंगती (Achromatic colour scheme)", "ट्रायॅडिक (Triadic)", "अ‍ॅनालॉगस (Analogous)"], ans: 1 },
+                { q: "एका साध्या पांढऱ्या किंवा राखाडी ड्रेसवर उठून दिसण्यासाठी वापरलेल्या एका लहान चमकदार रंगाच्या (उदा. लाल बेल्ट किंवा स्कार्फ) संगतीला काय म्हणतात? / What is a neutral outfit highlighted with a single pop of bright colour (like a red belt or grey dress) called?", options: ["ट्रायॅडिक (Triadic)", "एक्सेंटेड न्यूट्रल रंगसंगती (Accented Neutral colour scheme)", "एकरंगी (Monochromatic)", "स्प्लिट कॉम्प्लिमेंटरी (Split complementary)"], ans: 1 },
+                { q: "रंगचक्रावर आयत (Rectangle) किंवा चौरस (Square) तयार करणाऱ्या चार रंगांच्या (दोन पूरक जोड्या) संगतीला काय म्हणतात? / Which colour scheme combines four colours arranged into two complementary pairs on the colour wheel?", options: ["मोनोक्रोमॅटिक (Monochromatic)", "टेट्रॅडिक / डबल कॉम्प्लिमेंटरी रंगसंगती (Tetradic / Double Complementary colour scheme)", "अक्रोमॅटिक (Achromatic)", "अ‍ॅनालॉगस (Analogous)"], ans: 1 },
+                { q: "एकरंगी रंगसंगती (Monochromatic colour scheme) परिधान केल्यास शरीरावर कोणता दृश्य परिणाम होतो? / What visual effect does wearing a single-colour Monochromatic outfit create on the body?", options: ["शरीर तुकड्यांमध्ये विभागलेले दिसते (Breaks the body into blocks)", "एक अखंड उभी रेषा तयार होते ज्यामुळे व्यक्ती उंच आणि सडपातळ दिसते (Creates an unbroken vertical flow that makes the wearer look taller and slimmer)", "उंची कमी वाटते (Makes wearer look shorter)", "रुंदी दुप्पट होते (Doubles width)"], ans: 1 },
+                { q: "कोणती रंगसंगती सर्वात जास्त विरोधाभास (High Contrast) आणि लक्षवेधीपणा निर्माण करते? / Which colour scheme produces the highest visual contrast and vibrancy?", options: ["एकरंगी (Monochromatic)", "पूरक रंगसंगती (Complementary colour scheme)", "अक्रोमॅटिक (Achromatic)", "अ‍ॅनालॉगस (Analogous)"], ans: 1 }
+            ],
+                        "Set 6: Principles of Design (51-60)": [
+                { q: "डिझाइनच्या मध्यभागापासून दोन्ही बाजूंना समान आकार, रेषा आणि रंगांची मांडणी असल्यास त्याला कोणते संतुलन म्हणतात? / What type of balance occurs when both sides of a garment or design are mirror images of each other?", options: ["अनौपचारिक संतुलन (Asymmetrical balance)", "औपचारिक / सममित संतुलन (Formal / Symmetrical balance)", "किरणोत्सर्गी संतुलन (Radial balance)", "असंतुलन (Imbalance)"], ans: 1 },
+                { q: "एक खांदा उघडा असलेला ड्रेस (One-shoulder dress) किंवा एका बाजूला मोठा बो असलेला फ्रॉक कोणत्या संतुलनाचे उदाहरण आहे? / A one-shoulder dress or a frock with a decorative bow on only one side demonstrates which type of balance?", options: ["सममित संतुलन (Symmetrical balance)", "अनौपचारिक / असममित संतुलन (Informal / Asymmetrical balance)", "समांतर संतुलन (Parallel balance)", "चौकोनी संतुलन (Square balance)"], ans: 1 },
+                { q: "सूर्याची किरणे किंवा फुलपाखराच्या पंखांप्रमाणे एका मध्यबिंदूपासून (Central point) सर्व दिशांना पसरणाऱ्या डिझाइनमध्ये कोणते संतुलन असते? / Which type of balance radiates outward from a central focal point, like sunbeams or a circular mandala?", options: ["उभे संतुलन (Vertical balance)", "रॅडियल / केंद्रोत्सारी संतुलन (Radial balance)", "आडवे संतुलन (Horizontal balance)", "तुटलेले संतुलन (Broken balance)"], ans: 1 },
+                { q: "संपूर्ण कपड्यावर किंवा डिझाइनमध्ये सर्वात आधी ज्या एका खास भागाकडे (उदा. आकर्षक कॉलर, ब्रोच किंवा नेकलाइन) नजर जाते, त्या तत्त्वाला काय म्हणतात? / Which principle of design creates a main 'Focal Point' that immediately attracts the viewer's eye first?", options: ["पुनरावृत्ती (Repetition)", "एम्फसिस / केंद्रबिंदू (Emphasis / Focal point)", "प्रमाण (Proportion)", "पोत (Texture)"], ans: 1 },
+                { q: "कपड्याच्या विविध भागांचे (उदा. टॉप आणि स्कर्टची लांबी) एकमेकांशी आणि संपूर्ण शरीराशी असलेले योग्य आकारमान म्हणजे कोणते तत्त्व? / Which principle of design refers to the pleasing size relationship of garment parts to each other and to the whole body?", options: ["लय (Rhythm)", "प्रमाण (Proportion / Scale)", "विरोधाभास (Contrast)", "छायांकन (Shading)"], ans: 1 },
+                { q: "डिझाइनमध्ये रेषा, आकार किंवा रंगांची ठराविक अंतराने पुनरावृत्ती करून डोळ्यांना एका भागाकडून दुसऱ्या भागाकडे सहज नेण्याच्या तत्त्वाला काय म्हणतात? / Which principle guides the viewer's eye smoothly from one part of a design to another through repetition or gradation?", options: ["विरोधाभास (Contrast)", "लय (Rhythm)", "स्थिरता (Static)", "कटिंग (Cutting)"], ans: 1 },
+                { q: "मोटिफचा आकार लहान ते मोठा किंवा रंग फिकट ते गडद असा टप्प्याटप्प्याने बदलत जाऊन तयार होणाऱ्या लयीला काय म्हणतात? / What type of rhythm is created by a gradual increase or decrease in the size of shapes or intensity of colours?", options: ["पुनरावृत्ती (Repetition)", "ग्रेडेशन / प्रगतीशील लय (Gradation)", "विरुद्ध लय (Opposition)", "विस्कळीत लय (Random)"], ans: 1 },
+                { q: "डिझाइनचे सर्व घटक (रेषा, आकार, रंग आणि पोत) एकमेकांशी सुसंगत असून संपूर्ण पोशाख एकसंध आणि सुंदर दिसण्याच्या तत्त्वाला काय म्हणतात? / Which principle is achieved when all elements of a design work together smoothly to create a sense of unity and completeness?", options: ["गोंधळ (Chaos)", "सुसंवाद / एकता (Harmony / Unity)", "विसंगती (Clash)", "तुकडे (Fragmentation)"], ans: 1 },
+                { q: "पाश्चात्य आणि भारतीय डिझायनिंगमध्ये सर्वात आदर्श प्रमाण मानले जाणारे 'गोल्डन रेशो' (Golden Ratio) किती असते? / What is the classical 'Golden Ratio' used in art and fashion design for ideal visual proportion?", options: ["१ : १ (1 : 1)", "३ : ५ किंवा ५ : ८ (3 : 5 or 5 : 8)", "१ : १० (1 : 10)", "२ : २ (2 : 2)"], ans: 1 },
+                { q: "मोठ्या आकाराच्या प्रिंट्स (Large bold motifs) कोणत्या शरीरयष्टीच्या व्यक्तींवर अधिक खुलून दिसतात? / Which body build wears large, bold printed motifs most harmoniously in terms of scale and proportion?", options: ["खूप लहान व सडपातळ शरीरयष्टी (Very petite, small frame)", "उंच आणि भक्कम शरीरयष्टी (Tall and larger frame)", "नवजात बाळ (Newborn baby)", "फक्त ठेंगणी व्यक्ती (Very short frame)"], ans: 1 }
+            ],
+                        "Set 7: Drawing Materials, Colour Mediums & Shading Techniques (61-70)": [
+                { q: "फॅशन स्केचिंग आणि सुरुवातीच्या हलक्या रेखाटनासाठी (Light construction lines) कोणत्या ग्रेडची पेन्सिल सर्वात उत्तम असते? / Which pencil grade is ideal for drawing light, easily erasable construction lines in fashion sketching?", options: ["6B पेन्सिल (6B pencil)", "2H किंवा HB पेन्सिल (2H or HB pencil)", "चारकोल पेन्सिल (Charcoal pencil)", "जाड मार्कर (Thick marker)"], ans: 1 },
+                { q: "चित्रामध्ये गडद सावली (Deep shading) दाखवण्यासाठी कोणत्या प्रकारच्या पेन्सिल वापरल्या जातात? / Which series of graphite pencils has softer lead used for rich, dark shading?", options: ["H सिरीज (2H, 4H, 6H)", "B सिरीज (2B, 4B, 6B)", "लाल पेन्सिल (Red pencil)", "प्लास्टिक पेन्सिल (Plastic pencil)"], ans: 1 },
+                { q: "पाण्यात विरघळणारे आणि पारदर्शक छटा (Transparent washes) देणारे रंग कोणते आहेत? / Which painting medium uses water-soluble pigments to create soft, transparent colour washes on paper?", options: ["ऑइल पेंट्स (Oil paints)", "वॉटर कलर्स / जलरंग (Watercolours)", "फॅब्रिक पेंट्स (Fabric paints)", "नेल पॉलिश (Nail polish)"], ans: 1 },
+                { q: "अपारदर्शक (Opaque) आणि मॅट फिनिश देणारे रंग, जे पोस्टर आणि कलर व्हील बनवण्यासाठी सर्वाधिक वापरले जातात, त्यांना काय म्हणतात? / Which opaque, water-based colour medium provides flat, solid coverage ideal for painting colour wheels and design sheets?", options: ["पारदर्शक शाई (Transparent ink)", "पोस्टर कलर्स / ग्वाश (Poster colours / Gouache)", "मेणबत्ती (Candle wax)", "खडू (Chalk dust)"], ans: 1 },
+                { q: "फॅशन इलस्ट्रेशनमध्ये जलद आणि चमकदार रंग भरण्यासाठी व्यावसायिक डिझायनर्स कोणत्या पेनचा सर्वाधिक वापर करतात? / Which colouring tool is widely preferred by professional fashion illustrators for quick, vibrant rendering?", options: ["बॉलपॉइंट पेन (Ballpoint pen)", "अल्कोहोल मार्कर्स / ब्रश पेन (Alcohol markers / Brush markers)", "स्केचपेन शाई (Fountain ink)", "पेन्सिल कटर (Sharpener)"], ans: 1 },
+                { q: "चित्रामध्ये जवळजवळ समांतर रेषा (Parallel lines) काढून प्रकाश आणि सावली दाखवण्याच्या शेडिंग तंत्राला काय म्हणतात? / What is the shading technique that uses closely spaced parallel lines to create tonal value?", options: ["स्टिपलिंग (Stippling)", "हॅचिंग (Hatching)", "ब्लेंडिंग (Blending)", "स्क्रिबリング (Scribbling)"], ans: 1 },
+                { q: "एकमेकांना छेदणाऱ्या तिरक्या रेषांचे जाळे (Intersecting lines) काढून गडद सावली दाखवण्याच्या पद्धतीला काय म्हणतात? / Which shading technique layers sets of parallel lines crossing over each other at angles for deeper shadow?", options: ["ब्लेंडिंग (Blending)", "क्रॉस-हॅचिंग (Cross-hatching)", "आउटलाइनिंग (Outlining)", "वॉशिंग (Washing)"], ans: 1 },
+                { q: "केवळ बारीक-बारीक ठिपके (Tiny dots) देऊन चित्रामध्ये सावली व पोत निर्माण करण्याच्या कलेला काय म्हणतात? / What is the technique of creating shading and texture using hundreds of tiny dots called?", options: ["हॅचिंग (Hatching)", "स्टिपलिंग / पॉइंटिलिझम (Stippling / Pointillism)", "स्मजिंग (Smudging)", "ट्रेसिंग (Tracing)"], ans: 1 },
+                { q: "जलरंग (Watercolours) किंवा पोस्टर कलर्स वापरण्यासाठी कोणता कागद (Paper) सर्वात योग्य असतो? / Which type of drawing paper is best suited for watercolours and poster colours so the paper does not buckle or tear?", options: ["पातळ टिश्यू पेपर (Thin tissue paper)", "जाड कार्ट्रिज पेपर किंवा हँडमेड वॉटरकलर पेपर (Heavyweight cartridge paper or textured watercolour paper - 180+ GSM)", "कार्बन पेपर (Carbon paper)", "वर्तमानपत्र (Newspaper)"], ans: 1 },
+                { q: "बोटांच्या किंवा पेपर स्टम्पच्या (Blending stump) मदतीने पेन्सिलची शेडिंग गुळगुळीत पसरवण्याच्या तंत्राला काय म्हणतात? / What is the technique of smoothly rubbing graphite or pastel marks together to create soft tonal transitions called?", options: ["कटिंग (Cutting)", "ब्लेंडिंग / स्मजिंग (Blending / Smudging)", "हॅचिंग (Hatching)", "स्क्रॅचिंग (Scratching)"], ans: 1 }
+            ],
+                        "Set 8: Repeat Patterns & Layout Design (71-80)": [
+                { q: "एकाच मोटिफची चौरस जाळीमध्ये (Grid) उभी आणि आडवी सरळ पुनरावृत्ती केल्यास त्याला कोणता रिपीट पॅटर्न म्हणतात? / Which repeat pattern places motifs in straight horizontal and vertical rows like a standard grid?", options: ["हाफ-ड्रॉप रिपीट (Half-drop repeat)", "ब्लॉक रिपीट / स्ट्रेट रिपीट (Block repeat / Straight repeat)", "मिरर रिपीट (Mirror repeat)", "ओगी रिपीट (Ogee repeat)"], ans: 1 },
+                { q: "कापड डिझायनिंगमध्ये पुढच्या उभ्या ओळीतील मोटिफ मागील ओळीच्या निम्म्या उंचीवर खाली सरकवून ठेवलेल्या पॅटर्नला काय म्हणतात? / Which popular textile repeat shifts every alternate vertical column of motifs halfway down?", options: ["स्ट्रेट रिपीट (Straight repeat)", "हाफ-ड्रॉप रिपीट (Half-drop repeat)", "रँडम रिपीट (Random repeat)", "टॉस रिपीट (Toss repeat)"], ans: 1 },
+                { q: "विटांच्या भिंतीप्रमाणे प्रत्येक आडव्या ओळीतील मोटिफ निम्म्या अंतरावर सरकवून ठेवलेल्या मांडणीला काय म्हणतात? / Which repeat pattern shifts every alternate horizontal row halfway across, resembling a brick wall?", options: ["ब्लॉक रिपीट (Block repeat)", "ब्रिक रिपीट (Brick repeat)", "स्ट्राइप रिपीट (Stripe repeat)", "बॉर्डर रिपीट (Border repeat)"], ans: 1 },
+                { q: "ज्या डिझाइनमध्ये मोटिफ्स कोणत्याही एका दिशेने न राहता संपूर्ण कापडावर सर्व दिशांना विखुरलेले (Multidirectional) असतात, त्याला काय म्हणतात? / What is a print called when motifs are scattered randomly in different directions with no distinct top or bottom?", options: ["वन-वे डिझाइन (One-way design)", "ऑल-ओव्हर / टॉस पॅटर्न (All-over / Toss pattern)", "बॉर्डर डिझाइन (Border design)", "मिरर पॅटर्न (Mirror pattern)"], ans: 1 },
+                { q: "एका मोटिफची डावी आणि उजवी बाजू आरशातील प्रतिमेप्रमाणे एकमेकांसमोर उलटवून ठेवल्यास कोणता रिपीट तयार होतो? / Which repeat pattern flips a motif horizontally or vertically like a reflection in a mirror?", options: ["ब्रिक रिपीट (Brick repeat)", "मिरर रिपीट (Mirror repeat)", "हाफ-ड्रॉप रिपीट (Half-drop repeat)", "डॉट रिपीट (Dot repeat)"], ans: 1 },
+                { q: "उभ्या आणि आडव्या रंगीत पट्ट्या एकमेकांना छेदून तयार होणाऱ्या पारंपारिक भूमितीय डिझाइनला काय म्हणतात? / What is the classic geometric pattern formed by intersecting horizontal and vertical stripes of varying widths and colours called?", options: ["फ्लोरल प्रिंट (Floral print)", "चेक्स / प्लेड पॅटर्न (Checks / Plaid pattern)", "पैठणी मोटिफ (Paithani motif)", "अ‍ॅबस्ट्रॅक्ट प्रिंट (Abstract print)"], ans: 1 },
+                { q: "कांद्याच्या आकारासारख्या (S-shaped curved) जाळीमध्ये फुले व पाने गुंफून तयार होणाऱ्या पारंपारिक रिपीट पॅटर्नला काय म्हणतात? / Which classic textile repeat arranges motifs inside diamond-like shapes with S-curved sides?", options: ["स्ट्रेट रिपीट (Straight repeat)", "ओगी रिपीट (Ogee repeat)", "पोलका डॉट (Polka dot)", "शेवरॉन (Chevron)"], ans: 1 },
+                { q: "इंग्रजी 'V' अक्षराच्या आकाराच्या सलग झिग-झॅग पट्ट्यांच्या भूमितीय डिझाइनला काय म्हणतात? / What is the inverted V-shaped continuous zig-zag stripe pattern called?", options: ["पोल्का डॉट (Polka dot)", "शेवरॉन पॅटर्न (Chevron pattern)", "पेस्ली (Paisley)", "जिंघम (Gingham)"], ans: 1 },
+                { q: "कापडावर मोटिफ ट्रेस करण्यासाठी (Tracing) ड्रॉइंग शीटच्या खाली किंवा खिडकीच्या काचेवर कोणता कागद वापरला जातो? / Which semi-transparent paper is used by designers to copy and repeat motifs accurately?", options: ["पुठ्ठा (Cardboard)", "ट्रेसिंग पेपर / बटर पेपर (Tracing paper / Butter paper)", "कार्बन पेपर (Carbon paper)", "सँडपेपर (Sandpaper)"], ans: 1 },
+                { q: "कोपऱ्यातील डिझाइन (Corner design — उदा. रुमाल किंवा दुपट्ट्याचे कोपरे) बनवताना मोटिफची दिशा कशी ठेवली जाते? / How should a motif be oriented when designing a decorative corner for a dupatta or handkerchief?", options: ["कोपऱ्यापासून बाहेर पळणारी (Pointing away outside)", "कोपऱ्याच्या ४५ अंशाच्या कोनातून मध्यभागाकडे झुकलेली (Aligned diagonally along the 45-degree corner angle pointing inward)", "आडवी (Horizontal only)", "उलटी (Upside down)"], ans: 1 }
+            ],
+                        "Set 9: Colour Psychology & Texture in Fashion (81-90)": [
+                { q: "फॅशन डिझायनिंगमध्ये लाल रंग (Red) कोणत्या भावनांचे प्रतीक मानला जातो? / Which emotions or qualities does the colour Red symbolize in fashion psychology?", options: ["थंडावा आणि आळस (Coldness and laziness)", "प्रेम, ऊर्जा, आत्मविश्वास आणि उत्साह (Passion, energy, confidence, and excitement)", "दुःख (Sadness)", "भिती (Fear)"], ans: 1 },
+                { q: "निळा रंग (Blue) परिधान केल्यास कोणता मानसिक आणि व्यावसायिक प्रभाव पडतो? / What psychological impression does wearing Navy or Royal Blue convey, especially in formal wear?", options: ["राग आणि चिडचिड (Anger and irritation)", "विश्वासार्हता, शांतता, प्रामाणिकपणा आणि व्यावसायिकता (Trustworthiness, calmness, sincerity, and professionalism)", "अस्थिरता (Instability)", "उष्णता (Extreme heat)"], ans: 1 },
+                { q: "पिवळा रंग (Yellow) कोणत्या गोष्टीचे प्रतीक आहे? / What does the colour Yellow represent in colour psychology?", options: ["अंधार (Darkness)", "आनंद, आशावाद, सूर्यप्रकाश आणि प्रसन्नता (Happiness, optimism, sunshine, and cheerfulness)", "थंडी (Winter cold)", "शांत झोप (Deep sleep)"], ans: 1 },
+                { q: "हिरवा रंग (Green) निसर्गाशी जोडलेला असल्याने तो कोणता भाव दर्शवतो? / Being closely associated with nature, what qualities does Green symbolize?", options: ["आग (Fire)", "ताजेपणा, वाढ, समृद्धी आणि मानसिक शांती (Freshness, growth, harmony, and peace)", "राग (Anger)", "कोरडेपणा (Dryness)"], ans: 1 },
+                { q: "काळा रंग (Black) फॅशन जगतात कशाचे प्रतीक मानला जातो? / In the fashion industry, what is the colour Black traditionally associated with?", options: ["बालिशपणा (Childishness)", "अभिजातपणा, अधिकार, औपचारिकता आणि रहस्यमयता (Elegance, power, formality, and sophistication)", "उन्हाळी थंडावा (Summer coolness)", "फिकटपणा (Paleness)"], ans: 1 },
+                { q: "पांढरा रंग (White) कोणत्या गुणांचे प्रतीक आहे? / What qualities are universally symbolized by the colour White?", options: ["गोंधळ (Confusion)", "शुद्धता, स्वच्छता, शांतता आणि साधेपणा (Purity, cleanliness, peace, and simplicity)", "गडदपणा (Darkness)", "जडपणा (Heaviness)"], ans: 1 },
+                { q: "कापडाचा पृष्ठभाग कसा दिसतो आणि स्पर्शाला कसा जाणवतो (मऊ, खरबरीत, चमकदार किंवा मॅट), या डिझाइन घटकाला काय म्हणतात? / Which element of design describes the surface quality of a fabric—how it feels to touch and how it reflects light?", options: ["रेषा (Line)", "पोत (Texture)", "आकार (Shape)", "रंगचक्र (Colour wheel)"], ans: 1 },
+                { q: "सॅटिन (Satin) किंवा सिल्कसारखे चमकदार पोत (Shiny texture) असलेले कापड परिधान केल्यास शरीरावर कोणता परिणाम होतो? / How do shiny, light-reflecting textures like satin affect the visual appearance of a figure?", options: ["शरीर लहान आणि बारीक दिसते (Makes figure look smaller)", "प्रकाश परावर्तित झाल्यामुळे शरीर थोडे मोठे व ठळक दिसते (Reflects light and makes the figure appear slightly larger and fuller)", "रंग फिका होतो (Fades color)", "काहीच परिणाम होत नाही (No visual effect)"], ans: 1 },
+                { q: "मॅट आणि चमक नसलेले पोत (Matte/Dull textures — उदा. कॉटन, लिनन, क्रेप) शरीरावर कोणता परिणाम देतात? / What visual effect do matte, light-absorbing textures (like cotton, linen, and crepe) create on the body?", options: ["जाडपणा वाढवतात (Add bulk)", "प्रकाश शोषून घेतल्याने शरीर सडपातळ आणि सुबक दिसते (Absorb light and create a slimming, understated effect)", "चमक निर्माण करतात (Create shine)", "उंची कमी करतात (Shorten height)"], ans: 1 },
+                { q: "ग्राहकाच्या त्वचेच्या रंगछटेनुसार (Skin undertone — उष्ण किंवा शीत) कपड्यांचे रंग निवडण्याच्या कलेला काय म्हणतात? / What is the process of selecting flattering garment colours based on a person's natural skin undertone, hair, and eye colour called?", options: ["पॅटर्न ग्रेडिंग (Pattern grading)", "पर्सनल कलर अ‍ॅनालिसिस (Personal colour analysis)", "फॅब्रिक कटिंग (Fabric cutting)", "हेमिंग (Hemming)"], ans: 1 }
+            ],
+                        "Set 10: Practical Portfolio, Colour Wheel Accuracy & Revision (91-100)": [
+                { q: "प्रॅक्टिकल शीटवर १२ रंगांचे रंगचक्र (Colour Wheel) काढताना प्रत्येक रंगाच्या भागाचा कोन किती अंशांचा असतो? / When dividing a 360-degree circle into a 12-part Colour Wheel, what is the angle of each colour wedge?", options: ["४५ अंश (45 degrees)", "३० अंश (360° ÷ 12 = 30 degrees)", "६० अंश (60 degrees)", "९० अंश (90 degrees)"], ans: 1 },
+                { q: "रंगचक्र रंगवताना रंगांची शुद्धता टिकवून ठेवण्यासाठी कोणती काळजी घेणे आवश्यक असते? / What essential practice keeps colours clean and pure when painting a colour wheel with poster or watercolours?", options: ["एकच घाणेरडे पाणी वापरणे (Using dirty water)", "प्रत्येक नवीन रंग घेण्यापूर्वी ब्रश स्वच्छ पाण्यात धुवून सुती कपड्याने पुसून घेणे (Rinsing the brush thoroughly in clean water and wiping it on a cloth before dipping into a new colour)", "सर्व रंग एकाच वाटीत मिसळणे (Mixing all colours in one bowl)", "बोटाने रंगवणे (Painting with fingers)"], ans: 1 },
+                { q: "'फॅशन क्रोकी' (Fashion Croquis) म्हणजे काय? / What is a 'Fashion Croquis' in garment drawing?", options: ["शिलाई मशीनचा भाग (Sewing machine part)", "कपड्यांचे डिझाइन दाखवण्यासाठी काढलेली मानवी शरीराची प्रमाणबद्ध रूपरेषा / स्केच (A stylized, elongated outline sketch of a human figure used as a template to draw garment designs)", "कापडाचा तुकडा (Fabric swatch)", "बटणाचा प्रकार (Type of button)"], ans: 1 },
+                { q: "मानक फॅशन इलस्ट्रेशनमध्ये शरीराची उंची डोक्याच्या उंचीच्या (Head length) किती पट काढली जाते? / In stylized fashion illustration, how many 'heads' tall is a standard fashion croquis drawn compared to an average human body (7.5 heads)?", options: ["४ डोकी (4 heads)", "९ ते १० डोकी (9 to 10 heads tall)", "१५ डोकी (15 heads)", "५ डोकी (5 heads)"], ans: 1 },
+                { q: "डिझाइन शीटवर काढलेल्या कपड्याला जिवंतपणा आणण्यासाठी प्रकाश (Light source) कोणत्या दिशेने येतोय हे ठरवणे का महत्त्वाचे असते? / Why is establishing a consistent light source direction important when shading a garment illustration?", options: ["कागद सुकवण्यासाठी (To dry paper)", "कपड्याच्या घड्या (Folds), चुण्या आणि सावल्या नैसर्गिक व त्रिमितीय (3D) दिसाव्यात म्हणून (To place highlights and shadows accurately so fabric folds look realistic and three-dimensional)", "रेषा पुसण्यासाठी (To erase lines)", "रंग बदलण्यासाठी (To change hues)"], ans: 1 },
+                { q: "'मूड बोर्ड / इन्स्पिरेशन बोर्ड' (Mood Board / Inspiration Board) म्हणजे काय? / What is a 'Mood Board' created by fashion designers before developing a collection?", options: ["इस्त्री करण्याचा बोर्ड (Ironing board)", "डिझाइनची कल्पना स्पष्ट करण्यासाठी रंगसंगती, कापडाचे नमुने (Swatches), चित्रे आणि प्रेरणादायी घटकांचा कोलाज (A visual collage of colours, fabric swatches, textures, and inspiring images that defines the theme of a design collection)", "कटिंग टेबल (Cutting table)", "हिशोबाची वही (Account book)"], ans: 1 },
+                { q: "कापडाचे छोटे नमुने (Fabric Swatches) डिझाइन शीटवर लावताना कोणती काळजी घ्यावी? / How should fabric swatches be neatly presented on a fashion design sheet?", options: ["कापड फाडून चिकटवावे (Tear roughly and glue)", "पिंकिंग शीअर्सने (Pinking shears) स्वच्छ चौकोनी आकारात कापून फक्त वरच्या कडेने चिकटवावे जेणेकरून कापड हाताने स्पर्श करून तपासता येईल (Cut neatly with pinking shears and attach only along the top edge so viewers can feel the texture)", "संपूर्ण कापडाला डिंक लावून दाबावे (Glue the entire back flat)", "स्टेपलरच्या १० पिना माराव्यात (Staple heavily)"], ans: 1 },
+                { q: "डिझाइन डेव्हलपमेंट प्रक्रियेत 'थंबनेल स्केचेस' (Thumbnail Sketches) का काढले जातात? / Why do designers draw small, quick 'Thumbnail Sketches' before making a final presentation sheet?", options: ["वेळ घालवण्यासाठी (To waste time)", "अनेक वेगवेगळ्या कल्पना व स्टाईल्स झटपट कागदावर उतरवून त्यातील सर्वोत्तम डिझाइन निवडण्यासाठी (To brainstorm multiple design ideas quickly and select the strongest layout before final rendering)", "रंग संपवण्यासाठी (To finish paints)", "कात्री तपासण्यासाठी (To test shears)"], ans: 1 },
+                { q: "रेषा, भूमितीय आकार आणि फ्री-हँड मोटिफ्स एकत्र करून तयार केलेल्या डिझाइनला कोणते नाव दिले जाते? / What is a design called when geometric shapes and free-hand organic motifs are harmoniously combined in one pattern?", options: ["फक्त रेषा (Pure lines)", "मिश्र / कॉम्बिनेशन डिझाइन (Combination / Mixed motif design)", "साधे कापड (Plain fabric)", "कटिंग लेआऊट (Cutting layout)"], ans: 1 },
+                { q: "'Drawing & Colouring' या प्रात्यक्षिकाचा ड्रेसमेकिंगमधील मुख्य उद्देश काय आहे? / What is the ultimate objective of mastering 'Drawing & Colouring' in the Dressmaking trade?", options: ["फक्त चित्रकार बनणे (Only becoming a fine artist)", "कापड कापण्यापूर्वीच ग्राहकाच्या शरीरयष्टीला शोभणारे डिझाइन, रेषा आणि रंगसंगती कागदावर अचूक साकारणे (To visualize, plan, and present flattering garment designs, lines, and colour harmonies accurately on paper before cutting fabric)", "फक्त पेन्सिल तासणे (Only sharpening pencils)", "शिलाई मशीन दुरुस्त करणे (Repairing sewing machines)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(ch21DrawingSets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch21DrawingSets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>

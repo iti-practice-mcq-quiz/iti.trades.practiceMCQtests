@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 8 - Practice of Hand Stitches</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 8</h1>
+        <p>Practice of Hand Stitches & Needles – Size & Types (हाताचे टाके व सुया)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh8Sets = {
+            "Set 1: Hand Needles – Types & Parts (1-10)": [
+                { q: "हाताने शिवणकाम करण्यासाठी सामान्यतः सर्वात जास्त वापरल्या जाणाऱ्या मध्यम लांबीच्या, गोल डोळ्याच्या सुयांना काय म्हणतात? / What are standard medium-length hand sewing needles with a small round eye called?", options: ["शार्प्स (Sharps)", "टॅपेस्ट्री सुया / Tapestry needles", "डार्निंग सुया / Darning needles", "लेदर सुया / Glovers needles"], ans: 0 },
+                { q: "बारीक व घट्ट टाके (उदा. क्विल्टिंग किंवा बारीक टेलरिंग) घालण्यासाठी वापरल्या जाणाऱ्या लहान व टोकेरी सुयांना काय म्हणतात? / What are short, fine hand needles with a small round eye used for fine stitches like quilting called?", options: ["बिटवीन्स / क्विल्टिंग सुया (Betweens / Quilting Needles)", "मिलिनर्स सुया / Milliners needles", "कॅनव्हास सुया / Canvas needles", "पॅकिंग सुया / Packing needles"], ans: 0 },
+                { q: "'Embroidery' किंवा 'Crewel' सुयांचे मुख्य वैशिष्ट्य काय असते? / What is the distinguishing feature of 'Embroidery' (Crewel) needles?", options: ["भरतकामाचे जाड किंवा अनेक पदरी दोरे सहज ओवता यावेत म्हणून त्यांचे डोळे (Eye) लांबट असतात / Long oval eye to easily thread multiple strands of embroidery floss", "त्यांचे टोक बोथट असते / Blunt tip", "त्यांना डोळाच नसतो / No eye", "त्या त्रिकोणी असतात / Triangular"], ans: 0 },
+                { q: "'Tapestry' (टॅपेस्ट्री) सुईचे टोक कसे असते आणि ती कशासाठी वापरतात? / What type of point does a 'Tapestry' needle have, and what is it used for?", options: ["हिचे टोक बोथट (Blunt) आणि डोळा मोठा असतो; क्रॉस-स्टिच व निटेड कापडाचे धागे न फाटता टाके घालण्यासाठी वापरतात / Blunt tip and large eye; used for cross-stitch & weaving ends in knits without splitting yarns", "अत्यंत धारदार टोक / Razor-sharp tip", "वाकडे टोक / Curved tip", "चामडे कापण्यासाठी / Cutting leather"], ans: 0 },
+                { q: "फाटलेले मोजे किंवा लोकरीचे कपडे रफू करण्यासाठी वापरल्या जाणाऱ्या लांब व मोठ्या डोळ्याच्या सुयांना काय म्हणतात? / What are long needles with a large eye used for mending holes in socks and knitwear called?", options: ["डार्निंग सुया (Darning Needles)", "शार्प्स / Sharps", "बिडिंग सुया / Beading needles", "सेल्फ-थ्रेडिंग सुया / Self-threading needles"], ans: 0 },
+                { q: "'Milliners' किंवा 'Straw' सुया कशासाठी प्रसिद्ध आहेत? / For which sewing tasks are extra-long 'Milliners' (Straw) needles specially suited?", options: ["कच्चा टाका (Basting), टोप्या बनवणे (Millinery) आणि प्लेटेड/स्मॉकिंग काम करण्यासाठी / Basting, hat making (millinery), pleating, and smocking", "चामड्याचे शूज शिवण्यासाठी / Sewing leather shoes", "जाड दोरखंड शिवण्यासाठी / Sewing thick ropes", "बटनहोल कापण्यासाठी / Cutting buttonholes"], ans: 0 },
+                { q: "लेदर, रेक्झीन किंवा प्लास्टिक शिवण्यासाठी वापरल्या जाणाऱ्या सुईच्या टोकाचा आकार कसा असतो? / What shape is the point of a 'Leather' (Glover's) hand needle?", options: ["त्रिकोणी धारदार (Triangular / Wedge-shaped point) जेणेकरून कातडे न फाटता स्वच्छ छिद्र पडते / Triangular wedge-shaped cutting point that pierces leather cleanly", "गोल बोथट टोक / Round blunt tip", "चौकोनी टोक / Square tip", "वाकडे टोक / Bent tip"], ans: 0 },
+                { q: "ज्या लोकांना सुईत दोरा ओवताना त्रास होतो त्यांच्यासाठी टोकावर खाच असलेल्या सुयांना काय म्हणतात? / What are hand needles with a small slit at the top of the eye for easy threading called?", options: ["सेल्फ-थ्रेडिंग / कॅलिक्स सुया (Self-Threading / Calyx-Eyed Needles)", "टॅपेस्ट्री सुया / Tapestry needles", "बिडिंग सुया / Beading needles", "वक्र सुया / Curved needles"], ans: 0 },
+                { q: "मोती आणि मणी (Beads & Sequins) शिवण्यासाठी वापरल्या जाणाऱ्या अतिशय पातळ व लांब सुयांना काय म्हणतात? / What are ultra-fine, long needles with a narrow eye used for stringing beads and sequins called?", options: ["बिडिंग सुया (Beading Needles)", "डार्निंग सुया / Darning needles", "लेदर सुया / Leather needles", "कॅनव्हास सुया / Canvas needles"], ans: 0 },
+                { q: "हाताच्या सुईचे चार मुख्य भाग कोणते आहेत? / What are the four main parts of a hand sewing needle?", options: ["डोळा (Eye), दांडा (Shaft / Stem), खाच (Groove) आणि टोक (Point / Tip)", "हँडल, ब्लेड, स्क्रू आणि पिन / Handle, blade, screw, and pin", "बॉबिन, शटल, प्लेट आणि फूट / Bobbin, shuttle, plate, and foot", "फक्त टोक आणि दोरा / Only point and thread"], ans: 0 }
+            ],
+                        "Set 2: Hand Needle Sizes & Selection Rules (11-20)": [
+                { q: "हाताच्या सुयांच्या नंबरिंग पद्धतीत (Needle Sizing System) नंबर वाढल्यास सुईच्या जाडीवर काय परिणाम होतो? / In standard hand needle sizing (e.g., Size 1 to Size 12), what happens as the size number increases?", options: ["नंबर जेवढा मोठा तेवढी सुई अधिक बारीक व लहान होते (उदा. क्र. १ सर्वात जाड, क्र. १२ सर्वात बारीक) / The higher the number, the finer and shorter the needle (Size 1 is thickest; Size 12 is finest)", "नंबर वाढल्यास सुई जाड होते / Higher number means thicker needle", "सर्व सुया सारख्याच असतात / All sizes are identical", "सुई वाकडी होते / Needle becomes curved"], ans: 0 },
+                { q: "मध्यम वजनाच्या सुती कापडावर (उदा. कॉटन पॉपलिन) सामान्य हाताच्या शिवणकामासाठी कोणता सुई नंबर योग्य असतो? / Which size of 'Sharps' needle is standard for general hand sewing on medium-weight cotton fabric?", options: ["नंबर ७ किंवा ८ (Size 7 or 8)", "नंबर १ / Size 1", "नंबर २४ / Size 24", "नंबर १८ / Size 18"], ans: 0 },
+                { q: "अतिशय पातळ व नाजूक कापडावर (उदा. शिफॉन, जॉर्जेट, मलमल) कोणता सुई नंबर वापरावा? / Which hand needle size should be used for sheer, lightweight fabrics like chiffon or voile?", options: ["नंबर ९, १० किंवा १२ (बारीक सुया) / Size 9, 10, or 12 (fine needles)", "नंबर १ किंवा २ / Size 1 or 2", "नंबर १६ / Size 16", "डार्निंग सुई / Darning needle"], ans: 0 },
+                { q: "जाड कापडावर (उदा. डेनिम, लोकरी कोट, कॅनव्हास) हाताने शिवण्यासाठी कोणता सुई नंबर निवडावा? / Which hand needle size is appropriate for heavy fabrics like denim, wool coating, or canvas?", options: ["नंबर १ ते ५ (जाड व मजबूत सुया) / Size 1 to 5 (thick, sturdy needles)", "नंबर १२ / Size 12", "बिडिंग सुई / Beading needle", "नंबर १० / Size 10"], ans: 0 },
+                { q: "गादी, सोफा किंवा जाड उशांचे कोपरे शिवण्यासाठी कोणती खास सुई वापरली जाते? / Which specialized hand needle is used for upholstery, mattresses, and hard-to-reach corners?", options: ["वक्र सुई (Curved Upholstery Needle)", "बिडिंग सुई / Beading needle", "टॅपेस्ट्री सुई / Tapestry needle", "पिन / Straight pin"], ans: 0 },
+                { q: "हाताने शिवताना सुई बोटावर जोरात दाबली जाऊ नये म्हणून मधल्या बोटात कोणते संरक्षक साधन घालतात? / Which protective cap is worn on the middle finger to push the needle safely through heavy fabric?", options: ["थिंबल / अंगुस्तान (Thimble)", "बॉबिन केस / Bobbin case", "सीम रिपर / Seam ripper", "ट्रेसिंग व्हील / Tracing wheel"], ans: 0 },
+                { q: "हाताने शिवताना दोऱ्याची लांबी सामान्यतः किती ठेवावी जेणेकरून दोरा गुंतणार नाही? / How long should a strand of hand-sewing thread be cut to prevent tangling and knotting?", options: ["१८ ते २४ इंच (कोपरापासून बोटांच्या टोकापर्यंतचे अंतर) / 18 to 24 inches (roughly elbow-to-fingertip length)", "६० इंच / 60 inches", "५ इंच / 5 inches", "१०० इंच / 100 inches"], ans: 0 },
+                { q: "सुईत दोरा ओवताना दोऱ्याचे कोणते टोक सुईच्या डोळ्यात ओवणे उत्तम असते? / Which end of the cut thread should be threaded into the needle eye to reduce twisting?", options: ["रीळातून कापलेले ताजे टोक (Cut end coming directly off the spool)", "रीळापासून दूर असलेले शेवटचे टोक / Tail end away from spool", "दोऱ्याचा मध्यभाग / Middle of thread", "गाठ मारलेले टोक / Knotted end"], ans: 0 },
+                { q: "हाताच्या शिवणकामाचा दोरा अधिक मजबूत करण्यासाठी आणि गुंता होऊ नये म्हणून त्यावर काय घासतात? / What is drawn across hand-sewing thread to strengthen it and prevent tangling?", options: ["बीझवॅक्स (Beeswax - मेण) किंवा थ्रेड कंडिशनर / Beeswax or thread conditioner", "मशीनचे तेल / Machine oil", "पाणी / Water", "साबण / Soap"], ans: 0 },
+                { q: "सुई गंजण्यापासून वाचवण्यासाठी ती कोठे ठेवणे सुरक्षित असते? / Where should hand needles be stored to prevent rust and keep points sharp?", options: ["एमरी स्ट्रॉबेरी पिनकुशनमध्ये किंवा बंद सुईच्या पाकिटात / Inside a wool/emery pincushion or closed needle case", "ओल्या कपड्यात / In wet cloth", "पाण्याच्या भांड्यात / In water bowl", "फरशीवर उघड्यावर / Loose on floor"], ans: 0 }
+            ],
+                        "Set 3: Temporary Hand Stitches – Basting / Tacking (21-30)": [
+                { q: "मशीनने पक्की शिलाई मारण्यापूर्वी कापडाचे दोन थर तात्पुरते एकत्र धरून ठेवण्यासाठी घातलेल्या हाताच्या टाक्यांना काय म्हणतात? / What are temporary hand stitches used to hold fabric layers together before permanent machine stitching called?", options: ["बास्टिंग / टॅकिंग (Basting / Tacking)", "हेमिंग / Hemming", "बटनहोल स्टिच / Buttonhole stitch", "बॅक स्टिच / Back stitch"], ans: 0 },
+                { q: "तात्पुरते बास्टिंग टाके घालण्यासाठी कोणत्या रंगाचा दोरा वापरणे योग्य असते? / What color thread is recommended for temporary basting stitches?", options: ["कापडापेक्षा वेगळ्या (Contrasting) हलक्या रंगाचा सुती दोरा जेणेकरून नंतर सहज दिसून काढता येईल / Light contrasting cotton thread so it is easy to see and remove later", "गडद काळा रंग पांढऱ्या कापडावर / Dark black on white cloth", "नायलॉनचा न तुटणारा दोरा / Tough nylon thread", "जरदोजी तार / Metallic wire"], ans: 0 },
+                { q: "'Even Basting' (सम बास्टिंग) मध्ये टाक्यांची लांबी व टाक्यांमधील अंतर कसे असते? / How are stitches spaced in 'Even Basting'?", options: ["वरच्या आणि खालच्या बाजूला समान लांबीचे (सुमारे १/४ ते १/२ इंच) टाके व समान मोकळे अंतर असते / Equal stitch lengths and equal spaces (about 1/4 to 1/2 inch) on both sides", "एक टाका मोठा व एक बारीक / One long, one short", "तिरके टाके / Diagonal stitches", "गाठ मारलेले टाके / Knotted stitches"], ans: 0 },
+                { q: "'Uneven Basting' (असम बास्टिंग) कोठे वापरले जाते? / Where is 'Uneven Basting' (long stitch on top, short stitch underneath) commonly used?", options: ["सरळ शिलाई रेषा आखण्यासाठी, हेम धरून ठेवण्यासाठी किंवा जिथे कापडावर जास्त ताण नसतो तिथे / For marking stitching lines, holding hems, or seams with little strain", "जाड कोटच्या फिटिंगसाठी / Heavy coat fitting", "लेदर बॅग शिवण्यासाठी / Leather bag sewing", "बटन लावण्यासाठी / Attaching buttons"], ans: 0 },
+                { q: "'Diagonal Basting' (तिरके बास्टिंग) कशासाठी वापरतात? / What is the primary purpose of 'Diagonal Basting'?", options: ["अस्तर (Lining), इंटरफेसिंग किंवा जॅकेटचे कॉलर-लॅपेल शिवताना कापडाचे थर एकमेकांवरून सरकू नयेत म्हणून / Holding lining, interfacing, or thick layers flat so they do not shift during stitching", "चुण्या पाडण्यासाठी / Gathering fabric", "काज करण्यासाठी / Making buttonholes", "मणी लावण्यासाठी / Attaching beads"], ans: 0 },
+                { q: "'Slip Basting' (स्लिप बास्टिंग) चा सर्वात महत्त्वाचा उपयोग कोणता आहे? / When is 'Slip Basting' specifically used?", options: ["चौकटीचे (Plaids) किंवा पट्टेरी (Stripes) कापड जोडताना सरळ बाजूवरून डिझाइनच्या रेषा अचूक जुळवण्यासाठी / Matching plaids, stripes, or curved seams accurately from the right side of fabric", "फक्त हेम दुमडण्यासाठी / Only folding hems", "बटण लावण्यासाठी / Attaching buttons", "रफू करण्यासाठी / Darning holes"], ans: 0 },
+                { q: "'Tailor's Tacks' (टेलर्स टॅक्स) हे बास्टिंग कशासाठी केले जाते? / What is the purpose of 'Tailor's Tacks'?", options: ["पॅटर्नवरील डार्ट्स, प्लीट्स किंवा खिशांचे चिन्ह कापडाच्या दोन्ही थरांवर दोऱ्याच्या लूपद्वारे अचूक उतरवण्यासाठी / Transferring pattern markings (darts, pleats, pockets) onto double fabric layers using thread loops", "कापड कापण्यासाठी / Cutting cloth", "पक्की शिलाई मारण्यासाठी / Permanent seam", "इस्त्री करण्यासाठी / Ironing"], ans: 0 },
+                { q: "मशीनने पक्की शिलाई मारताना बास्टिंगच्या दोऱ्यावरूनच मशीन चालवली तर काय अडचण येते? / Why should permanent machine stitching be sewn just beside—not directly over—basting threads?", options: ["बास्टिंगच्या दोऱ्यावरून शिलाई मारल्यास नंतर बास्टिंगचा दोरा उसवून काढणे खूप कठीण होते / Stitching directly over basting traps the basting thread, making removal very difficult", "मशीन तुटते / Machine breaks", "दोरा रंग बदलतो / Thread changes color", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "बास्टिंगच्या सुरुवातीला पक्की गाठ मारण्याऐवजी काय केले जाते जेणेकरून दोरा काढताना कापड फाटणार नाही? / How is a temporary basting thread secured at the start so it can be removed easily without damaging fabric?", options: ["एकाच जागी २ छोटे बॅकस्टिच मारले जातात किंवा मोठी सैल गाठ मारतात / Secured with two tiny backstitches or a loose knot that can be snipped off easily", "गोंद लावला जातो / Glued down", "खूप घट्ट दुहेरी गाठ / Tight double knot", "काहीच करत नाहीत / Nothing at all"], ans: 0 },
+                { q: "कपड्याची ट्रायल (Fitting) घेताना जास्त ताण येणाऱ्या शिलाईवर कोणते बास्टिंग वापरणे उत्तम असते? / Which basting stitch is strong enough to hold seams together during a garment fitting?", options: ["सम बास्टिंग (Even Basting - १/४ इंच अंतराचे टाके) / Even basting (1/4 inch stitches)", "२ इंच लांबीचे असम बास्टिंग / 2-inch uneven basting", "फक्त पिन / Only pins", "गोंद / Glue"], ans: 0 }
+            ],
+                        "Set 4: Running Stitch & Back Stitch (31-40)": [
+                { q: "हाताच्या शिवणकामातील सर्वात सोपा व मूलभूत टाका कोणता आहे? / Which is the simplest and most basic of all hand stitches?", options: ["रनिंग स्टिच / धावदोरा (Running Stitch)", "बटनहोल स्टिच / Buttonhole stitch", "हेरिंगबोन स्टिच / Herringbone stitch", "चेन स्टिच / Chain stitch"], ans: 0 },
+                { q: "'Running Stitch' कसा घातला जातो? / How is a 'Running Stitch' worked?", options: ["सुई कापडाच्या वर आणि खाली समान व बारीक अंतरावर (१/१६ ते १/८ इंच) पुढे नेत सलग टाके घालणे / Passing needle in and out of fabric at regular, tiny intervals (1/16 to 1/8 inch)", "मागे वळून टाका घालणे / Stepping backward each stitch", "तिरके टाके घालणे / Crossing diagonally", "गोलाकार टाके घालणे / Circular loops"], ans: 0 },
+                { q: "रनिंग स्टिचचे प्रमुख उपयोग कोणते आहेत? / What are the main uses of 'Running Stitch'?", options: ["हाताने चुण्या (Gathering) पाडणे, बारीक दुरुस्ती (Mending), टक्स शिवणे आणि क्विल्टिंग करणे / Hand gathering, light seam mending, tucking, and quilting", "जाड कोटचे वजन पेलणे / Supporting heavy coats", "काज करणे / Making buttonholes", "बटण लावणे / Sewing buttons"], ans: 0 },
+                { q: "हाताच्या टाक्यांपैकी सर्वात मजबूत व शिलाई मशीनच्या टाक्यासारखा दिसणारा टाका कोणता? / Which hand stitch is the strongest and looks identical to machine lockstitch on the right side?", options: ["बॅक स्टिच (Back Stitch)", "रनिंग स्टिच / Running stitch", "बास्टिंग स्टिच / Basting stitch", "स्लिप स्टिच / Slip stitch"], ans: 0 },
+                { q: "'Back Stitch' (बॅक स्टिच) कसा घातला जातो? / How is a 'Back Stitch' constructed?", options: ["सुई पुढे काढून पुन्हा मागील टाक्याच्या शेवटच्या छिद्रात मागे घालून पुढे काढली जाते, ज्यामुळे सलग अखंड रेषा तयार होते / Needle is inserted backward into end of previous stitch and brought out ahead, forming a continuous solid line", "पुढे-पुढे अंतर सोडून / Skipping spaces forward", "फक्त कडेवरून गुंडाळून / Whipping over edge", "गाठ मारून / Tying knots"], ans: 0 },
+                { q: "बॅक स्टिचच्या उलट बाजूला (Wrong Side) टाके कसे दिसतात? / How does a 'Back Stitch' appear on the wrong side of the fabric?", options: ["टाके एकमेकांवर थोडे चढलेले (Overlapping) आणि साखळीसारखे लांब दिसतात / Stitches overlap each other and appear twice as long as those on right side", "पूर्णपणे मोकळे / Completely blank", "सरळ रेषेसारखे / Single thin line", "ठिपक्यांसारखे / Tiny dots"], ans: 0 },
+                { q: "'Half Back Stitch' किंवा 'Prick Stitch' कोठे वापरला जातो? / Where is 'Prick Stitch' (Half Back Stitch) commonly used?", options: ["हाताने झिपर (Hand-picked Zipper) बसवण्यासाठी आणि टेलर्ड जॅकेटच्या कडांवर सजावटीचे सूक्ष्म टाके घालण्यासाठी / Inserting hand-picked zippers and subtle topstitching on tailored lapels", "गोणपाट शिवण्यासाठी / Sewing burlap sacks", "चुण्या पाडण्यासाठी / Gathering curtains", "रफू करण्यासाठी / Darning socks"], ans: 0 },
+                { q: "जर शिलाई मशीन खराब झाली असेल आणि आपल्याला मजबूत शिलाई मारायची असेल, तर कोणता हाताचा टाका वापरावा? / Which hand stitch should replace machine stitching when sewing a seam that undergoes heavy strain?", options: ["बॅक स्टिच (Back Stitch)", "असम बास्टिंग / Uneven basting", "हेमिंग / Hemming", "स्लिप स्टिच / Slip stitch"], ans: 0 },
+                { q: "बॅक स्टिच घालताना सुई कोणत्या दिशेने चालवली जाते? / In which direction is a standard Back Stitch worked by a right-handed person?", options: ["उजवीकडून डावीकडे (Right to Left)", "डावीकडून उजवीकडे / Left to right", "खालून वर / Bottom to top", "गोल फिरवून / In circles"], ans: 0 },
+                { q: "'Combination Stitch' म्हणजे काय? / What is a 'Combination Stitch'?", options: ["दोन-तीन रनिंग स्टिच आणि त्यानंतर एक बॅक स्टिच असे आलटून-पालटून घालणे / Alternating two or three running stitches with one back stitch for moderate strength and speed", "बटनहोल आणि हेमिंग एकत्र / Buttonhole + hemming", "झिगझॅग आणि ओव्हरलॉक / Zigzag + overlock", "दोन सुयांनी शिवणे / Sewing with two needles"], ans: 0 }
+            ],
+                        "Set 5: Blanket Stitch, Buttonhole Stitch & Overcasting (41-50)": [
+                { q: "फोटोमध्ये दाखवलेला 'Blanket Stitch' (ब्लँकेट स्टिच) मुख्यतः कशासाठी वापरला जातो? / What is the primary purpose of the 'Blanket Stitch' shown in the chapter image?", options: ["जाड कापडाच्या, लोकरीच्या किंवा फेल्टच्या कच्च्या कडा (Raw Edges) मजबूत व सुबकपणे बंद करण्यासाठी / Finishing and reinforcing raw edges of thick fabrics, blankets, felt, and applique", "चुण्या पाडण्यासाठी / Gathering ruffles", "शिलाई उसवण्यासाठी / Ripping seams", "बटण लपवण्यासाठी / Hiding buttons"], ans: 0 },
+                { q: "'Blanket Stitch' आणि 'Buttonhole Stitch' यात मुख्य फरक कोणता आहे? / What is the key structural difference between 'Blanket Stitch' and 'Buttonhole Stitch'?", options: ["ब्लँकेट स्टिचमध्ये टाके थोडे अंतरावर साध्या लूपने घालतात, तर बटनहोल स्टिचमध्ये प्रत्येक टाक्याच्या कडेला घट्ट गाठ (Purl Knot) बांधून टाके अगदी जवळजवळ घालतात / Blanket stitch has spaced simple loops; buttonhole stitch forms a tight purl knot along the edge with closely packed stitches", "दोन्ही पूर्णपणे एकच आहेत / Both are identical", "ब्लँकेट स्टिचमध्ये दोरा नसतो / Blanket stitch uses no thread", "बटनहोल स्टिच फक्त मशीनवरच होतो / Buttonhole stitch is machine-only"], ans: 0 },
+                { q: "ब्लँकेट स्टिच घालताना टाक्यांची उंची (Depth) आणि अंतर कसे असावे? / How should stitch depth and spacing be maintained when working a Blanket Stitch?", options: ["सर्व उभे टाके समान उंचीचे व समान अंतरावर (उदा. १/४ इंच उंच व १/४ इंच अंतरावर) असावेत / All vertical stitches must be uniform in depth and evenly spaced along the edge", "कमी-जास्त उंचीचे / Random heights", "तिरके आणि वाकडे / Crooked and uneven", "फूटभर लांब / Foot-long stitches"], ans: 0 },
+                { q: "'Overcasting Stitch' (ओव्हरकास्टिंग टाका) कशासाठी वापरतात? / What is the purpose of 'Overcasting Stitch'?", options: ["शिलाई मार्जिनच्या कच्च्या कडांमधून (Raw Seam Edges) धागे निघून विरघळू नयेत (Fraying) म्हणून तिरके टाके घालणे / Slanted stitches worked over raw seam edges to prevent fabric from fraying or raveling", "काज करण्यासाठी / Making buttonholes", "चुण्या पाडण्यासाठी / Gathering fabric", "पिन टक्स बनवण्यासाठी / Making pintucks"], ans: 0 },
+                { q: "ओव्हरकास्टिंग टाके घालताना दोरा खूप घट्ट का ओढू नये? / Why should thread not be pulled tightly when making Overcasting Stitches?", options: ["दोरा घट्ट ओढल्यास कापडाची कड आकसून सुरकुतते आणि शिलाई बाहेरून ओढल्यासारखी दिसते / Pulling thread too tight curls or puckers the raw edge, causing the seam to show through on the right side", "सुई तुटते / Needle breaks", "रंग बदलतो / Color changes", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "'Overhand Stitch' किंवा 'Whip Stitch' कोठे वापरला जातो? / Where is 'Overhand Stitch' (Whip Stitch) commonly used?", options: ["कापडाच्या दोन दुमडलेल्या कडा किंवा लेस एकमेकांना जवळजवळ जोडून जवळजवळ अदृश्य शिलाई देण्यासाठी / Joining two folded edges or attaching lace neatly with tiny, nearly invisible stitches", "गोणपाट शिवण्यासाठी / Sewing heavy sacks", "बटनहोल कापण्यासाठी / Cutting buttonholes", "बास्टिंग करण्यासाठी / Temporary basting"], ans: 0 },
+                { q: "हाताने काज (Hand-worked Buttonhole) बनवताना काज कापल्यानंतर प्रथम कोणता टाका घालतात? / When making a hand-worked buttonhole, what step is done immediately after cutting the slit?", options: ["कापडाचे धागे निघू नयेत म्हणून कडेभोवती बारीक ओव्हरकास्टिंग (Stranding / Overcasting) केले जाते / Overcast the raw cut edges lightly to prevent fraying before working buttonhole stitches", "थेट बटण शिवले जाते / Button is sewn immediately", "काज चिकटवले जाते / Slit is glued", "इस्त्री केली जाते / Ironed flat"], ans: 0 },
+                { q: "बटनहोल स्टिचमधील 'Purl' (पर्ल) म्हणजे काय? / What is the 'Purl' in a hand-worked Buttonhole Stitch?", options: ["काजाच्या कापलेल्या कडेवर दोऱ्याच्या गाठीमुळे तयार होणारी मजबूत, टिकाऊ कड जी बटणाचा घर्षणापासून बचाव करते / The firm, knotted ridge formed along the cut edge that resists wear from buttoning", "एक प्रकारचा मोती / Type of pearl bead", "सुईचा नंबर / Needle size", "कात्रीचा भाग / Scissor part"], ans: 0 },
+                { q: "बटनहोलच्या दोन्ही टोकांना ताण सहन करण्यासाठी कोणती रचना केली जाते? / How are the two ends of a hand-worked buttonhole reinforced against strain?", options: ["फॅन (Fan - बटणाच्या बाजूला) आणि बार टॅक (Bar Tack - दुसऱ्या टोकावर) करून / With a Fan at the button-shank end and a Bar Tack at the opposite end", "फक्त कापून सोडून / Left uncut", "पिन लावून / Pinned together", "गोंद लावून / Glued shut"], ans: 0 },
+                { q: "कोणत्या कापडावर ब्लँकेट स्टिच कापडाची कड न दुमडता (Raw Edge वर) थेट घालता येतो? / On which non-fraying material is Blanket Stitch commonly worked directly on a raw unfolded edge?", options: ["फेल्ट (Felt) किंवा जाड लोकरीचे कापड (Woolen Blanket) / Felt or thick non-fraying woolen fabric", "सुती मलमल / Thin cotton muslin", "निसरडे शिफॉन / Slippery chiffon", "जाळीदार नेट / Loose net"], ans: 0 }
+            ],
+                        "Set 6: Hemming Stitches – Plain, Slip & Blind Hemming (51-60)": [
+                { q: "'Hemming' (हेमिंग / तुरपाई) म्हणजे काय? / What is 'Hemming' in garment construction?", options: ["स्कर्ट, ड्रेस, पॅन्ट किंवा बाहीची खालची कड दुमडून ती पोशाखाच्या मुख्य कापडावर हाताच्या बारीक टाक्यांनी पक्की करण्याची पद्धत / Securing the folded lower edge (hem allowance) of a garment to the main fabric using neat hand stitches", "कॉलर शिवणे / Sewing collar", "बटन लावणे / Sewing buttons", "खिसा कापणे / Cutting pocket"], ans: 0 },
+                { q: "'Plain Hemming' किंवा 'Slant Hemming' मध्ये सुई मुख्य कापडाचे किती धागे उचलते? / How much of the main garment fabric should the needle pick up when working a 'Slant Hemming Stitch'?", options: ["फक्त १ ते २ बारीक धागे (Yarns) जेणेकरून पोशाखाच्या सरळ बाजूवर शिलाई जवळजवळ दिसणार नाही / Only 1 or 2 tiny yarns of the main fabric so stitches are barely visible on the right side", "पूर्ण जाड घडी / Thick full layer", "१ इंच कापड / 1 inch of fabric", "शून्य धागे / Zero yarns"], ans: 0 },
+                { q: "सरळ बाजूवरून पूर्णपणे अदृश्य (Invisible) राहणाऱ्या हेमिंग टाक्याला काय म्हणतात? / Which hand hemming stitch is completely invisible from both the right side and the inside of the hem?", options: ["स्लिप स्टिच हेमिंग (Slip Stitch Hemming)", "साधा धावदोरा / Plain running stitch", "ब्लँकेट स्टिच / Blanket stitch", "ओव्हरकास्टिंग / Overcasting"], ans: 0 },
+                { q: "'Slip Stitch' घालताना सुई मुख्य कापडाचा एक धागा उचलल्यानंतर कुठून पुढे सरकवली जाते? / How does the needle travel between stitches in a 'Slip Stitch'?", options: ["हेमच्या दुमडलेल्या घडीच्या आतल्या बोगद्यातून (Inside the fold) पुढे सरकवली जाते, ज्यामुळे दोरा बाहेर दिसत नाही / Slid inside the folded edge of the hem between tiny picks of the main fabric so thread stays hidden", "कापडाच्या बाहेरून वरच्या बाजूने / Over the outside surface", "तिरकी वरच्या दिशेने / Diagonally upward", "गाठ मारून / Tied in knots"], ans: 0 },
+                { q: "'Blind Hemming' (ब्लाईंड हेमिंग) कसे घातले जाते? / How is a 'Blind Hemming' stitch worked?", options: ["हेमची कड किंचित मागे वळवून (Rolled back) आतल्या बाजूला मुख्य कापडाचा १ धागा आणि हेम अलाउन्सचा १ धागा आलटून-पालटून उचलला जातो / Hem edge is rolled back slightly and tiny stitches alternate between main fabric and underside of hem allowance", "सरळ बाजूवर मोठे टाके मारून / Big stitches on right side", "मशीनने जोरात शिवून / Fast machine stitch", "फक्त पिन लावून / Only pins"], ans: 0 },
+                { q: "हेमिंग करताना दोऱ्याचा ताण कसा असावा? / How should thread tension be maintained when sewing any hand hem?", options: ["दोरा किंचित सैल (Relaxed / Slightly loose) ठेवावा; घट्ट ओढल्यास सरळ बाजूवर खड्डे (Dimples/Puckers) दिसतात / Keep thread relaxed and slightly loose; pulling tight causes visible dimples on the right side", "खूप घट्ट ओढावा / Pull very tight", "दोरा कापून टाकावा / Cut thread every inch", "दुहेरी जाड दोरा ओढावा / Pull double thick thread"], ans: 0 },
+                { q: "निटेड (Stretch) किंवा लोकरीच्या जाड कापडावर हेमिंग करण्यासाठी कोणता टाका सर्वोत्तम ठरतो? / Which hand stitch is ideal for hemming stretchy knit or heavy non-fraying fabrics?", options: ["हेरिंगबोन / कॅच स्टिच (Herringbone / Catch Stitch)", "साधा धावदोरा / Plain running stitch", "ओव्हरहँड स्टिच / Overhand stitch", "प्रिक स्टिच / Prick stitch"], ans: 0 },
+                { q: "'Catch Stitch' (Herringbone Stitch) मध्ये सुई कोणत्या दिशेने चालवली जाते? / In which overall direction is a 'Catch Stitch' (Herringbone Stitch) worked?", options: ["डावीकडून उजवीकडे (Left to Right), पण प्रत्येक लहान टाका मागे (उजवीकडून डावीकडे) घेतला जातो ज्यामुळे क्रॉस 'X' आकार तयार होतो / Worked overall from left to right, while taking tiny backward stitches that cross each other in a zigzag 'X' pattern", "फक्त खालून वर / Bottom to top", "गोल आकारात / In circles", "पुढे अंतर सोडून / Skipping spaces"], ans: 0 },
+                { q: "हेमिंगसाठी कोणत्या रंगाचा दोरा निवडावा? / What color thread should be selected for permanent hand hemming?", options: ["मुख्य कापडाच्या रंगाशी तंतोतंत जुळणारा किंवा किंचित गडद छटेचा दोरा / Thread matching the garment fabric color exactly (or one shade darker)", "पांढऱ्या कापडावर लाल रंग / Red on white cloth", "पिवळा रंग नेहमी / Always yellow", "इंद्रधनुषी दोरा / Rainbow thread"], ans: 0 },
+                { q: "अस्तर (Lining) आणि मुख्य पोशाखाचा खालचा घेर (Hem) एकत्र जोडून ठेवण्यासाठी कोणता टाका वापरतात? / Which stitch attaches a loose hanging lining hem to a coat or skirt hem so it stays aligned without pulling?", options: ["फ्रेंच टॅक / स्विंग टॅक (French Tack / Swing Tack)", "बॅक स्टिच / Back stitch", "ओव्हरकास्टिंग / Overcasting", "पिन टक / Pin tuck"], ans: 0 }
+            ],
+                        "Set 7: Decorative Hand Stitches & Fastener Attachment (61-70)": [
+                { q: "शर्ट किंवा ड्रेसला सपाट बटण (Flat 2-hole or 4-hole Button) लावताना बटण आणि कापड यामध्ये काय तयार करणे आवश्यक असते? / What must be formed between a flat button and the fabric so the buttonhole layer fits smoothly underneath?", options: ["थ्रेड शँक (Thread Shank - दोऱ्याची लहान मान/गाठ) / A thread shank (stem of wound thread)", "मोठी गाठ वरच्या बाजूला / Big knot on top", "गोंद / Glue", "बकरमचा तुकडा / Buckram piece"], ans: 0 },
+                { q: "बटण लावताना थ्रेड शँक तयार करण्यासाठी बटणावर काय ठेवून टाके मारतात? / What simple spacer is placed across the top of a flat button while sewing to create an even thread shank?", options: ["काडेपेटीची काडी, टूथपिक किंवा जाड सुई / A matchstick, toothpick, or thick needle", "कात्री / Scissors", "इस्त्री / Iron", "खडू / Tailor's chalk"], ans: 0 },
+                { q: "जाड कोट किंवा जॅकेटच्या बटणाच्या मागे (उलट बाजूला) कापड फाटू नये म्हणून काय लावले जाते? / What is sewn on the wrong side directly behind a heavy coat button to reinforce the fabric?", options: ["स्टे बटण (Stay Button - लहान सपाट बटण) / A small flat Stay Button", "मोठे लोखंडी कडे / Heavy iron ring", "पिन / Safety pin", "कागद / Paper"], ans: 0 },
+                { q: "'Hooks and Eyes' आणि 'Snap Fasteners' (टिक-टॅक बटणे) शिवण्यासाठी कोणते दोन टाके वापरतात? / Which hand stitches are commonly used to sew on Hooks, Eyes, and Snap Fasteners?", options: ["बटनहोल स्टिच किंवा ओव्हरहँड स्टिच (Buttonhole Stitch or Overhand Stitch)", "रनिंग स्टिच / Running stitch", "बास्टिंग / Basting", "डार्निंग / Darning"], ans: 0 },
+                { q: "'Chain Stitch' (साखळी टाका) हा कशासाठी वापरला जातो? / What is 'Chain Stitch' primarily used for in hand sewing?", options: ["सजावटीचे भरतकाम (Embroidery), बॉर्डर डिझाइन आणि बेल्ट लूप्स (Thread Loops) बनवण्यासाठी / Decorative embroidery, outline borders, and making hand-worked thread belt/button loops", "तात्पुरते बास्टिंग / Temporary basting", "हेमिंग / Hemming", "ओव्हरकास्टिंग / Overcasting"], ans: 0 },
+                { q: "'Feather Stitch' आणि 'Lazy Daisy Stitch' कोणत्या प्रकारच्या हाताच्या टाक्यांमध्ये येतात? / Under which category of hand stitches do 'Feather Stitch' and 'Lazy Daisy Stitch' fall?", options: ["सजावटीचे भरतकाम टाके (Decorative Embroidery Stitches)", "तात्पुरते बास्टिंग टाके / Temporary basting stitches", "औद्योगिक ओव्हरलॉक टाके / Industrial overlock stitches", "लेदर कटिंग / Leather cutting"], ans: 0 },
+                { q: "'Faggoting' (फॅगोटिंग) म्हणजे काय? / What is 'Faggoting' in decorative hand sewing?", options: ["कापडाच्या दोन दुमडलेल्या पट्ट्यांमध्ये थोडे मोकळे अंतर ठेवून त्यांना सजावटीच्या हाताच्या टाक्यांनी (Criss-cross किंवा Ladder stitches) जाळीसारखे जोडणे / Joining two folded fabric edges with an open decorative gap spanned by criss-cross or ladder hand stitches", "कापड जाळणे / Burning fabric", "पिन लावणे / Pinning edges", "बटण काढणे / Removing buttons"], ans: 0 },
+                { q: "'Saddle Stitch' (सॅडल स्टिच) मुख्यतः कोणत्या साहित्यावर वापरला जातो? / On which material is the two-needle 'Saddle Stitch' traditionally used for extreme durability?", options: ["जाड लेदर (चामडे), बेल्ट आणि चामड्याच्या बॅग्जवर / Thick leather, belts, and leather bags", "पातळ मलमलवर / Sheer muslin", "शिफॉन साडीवर / Chiffon saree", "जाळीवर / Netting"], ans: 0 },
+                { q: "'Pad Stitching' (पॅड स्टिचिंग) टेलरिंगमध्ये कोठे केले जाते? / Where is 'Pad Stitching' used in bespoke tailoring?", options: ["कोट किंवा जॅकेटचे कॉलर व लॅपेल यांना कायमस्वरूपी गोलाकार वळण (Roll) देण्यासाठी हेअर कॅनव्हास जोडताना / Securing hair canvas inside tailored collars and lapels to build a permanent natural roll", "शर्टच्या खिशावर / Shirt pocket", "पॅन्टच्या मोहरीवर / Pant cuff", "रुमालावर / Handkerchief"], ans: 0 },
+                { q: "'Bar Tack' (बार टॅक) हाताने कोठे घातला जातो? / Where is a hand-worked 'Bar Tack' used for extra reinforcement?", options: ["खिशाचे कोपरे, झिपरचे खालचे टोक, बेल्ट लूप्स आणि बटनहोलच्या टोकांवर / Pocket corners, zipper ends, belt loops, and buttonhole ends", "दुपट्ट्याच्या मध्यभागी / Middle of dupatta", "कॉलरच्या आत / Inside collar", "कुठेही नाही / Nowhere"], ans: 0 }
+            ],
+                        "Set 8: Hand Sewing Procedure, Posture & Ergonomics (71-80)": [
+                { q: "हाताने शिवणकाम करताना बसण्याची योग्य पद्धत (Posture) कशी असावी? / What is the proper posture when doing hand sewing work?", options: ["पाठ ताठ ठेवून खुर्चीवर आरामात बसावे, काम मांडीवर ओणवे न होता डोळ्यांच्या सोयीच्या उंचीवर धरावे आणि पुरेसा उजेड असावा / Sit upright with back supported, hold work up comfortably without hunching, under bright lighting", "पूर्णपणे वाकून जमिनीवर झोपून / Hunching forward over floor", "अंधारात बसून / Sitting in dim light", "धावता धावता / While running"], ans: 0 },
+                { q: "हाताच्या शिवणकामात सुरुवातीची गाठ (Starting Knot) घालण्याची योग्य पद्धत कोणती? / How is a neat 'Tailor's Knot' tied at the end of hand-sewing thread?", options: ["दोऱ्याचे टोक तर्जनीभोवती गुंडाळून अंगठ्याने मळून खाली ओढल्याने लहान, घट्ट गाठ तयार होते; जास्तीचे शेपूट कापून टाकावे / Wrap thread end around index finger, roll off with thumb, pull tight into a small knot, and trim excess tail", "दहा वेळा मोठी गाठ मारणे / Tying ten bulky knots", "गाठ न मारता दोरा लोंबत ठेवणे / Leaving long tail unknotted", "गोंद लावणे / Applying glue"], ans: 0 },
+                { q: "अतिशय नाजूक किंवा पारदर्शक कापडावर गाठ न मारता दोरा कसा पक्का केला जातो? / How do you begin stitching on sheer or delicate fabric without using a bulky knot?", options: ["एकाच जागी २–३ अतिशय बारीक बॅकस्टिच मारून दोरा सुरक्षित केला जातो / Secure thread with 2 or 3 tiny overlapping backstitches hidden in the seam allowance", "मोठी गाठ मारून / Tying a huge knot", "पिन टोचून / Leaving a pin in", "दोरा चिकटवून / Gluing thread"], ans: 0 },
+                { q: "हाताने शिवणकाम पूर्ण झाल्यावर दोरा शेवटी कसा बंद (Fasten Off) करावा? / How should hand stitching be finished off at the end of a seam?", options: ["उलट बाजूला २–३ लहान बॅकस्टिच मारून शेवटच्या लूपमधून सुई काढून गाठ मारावी आणि थोडे शेपूट ठेवून दोरा कापावा / Make 2–3 tiny backstitches on wrong side, pass needle through loop to knot, and trim leaving a short tail", "कापडाच्या अगदी मुळाशी दोरा कापावा / Cut flush at fabric surface", "दोरा तसाच मोकळा सोडावा / Leave thread loose", "जळत्या मेणबत्तीवर जाळावा / Burn with candle"], ans: 0 },
+                { q: "हाताने शिवताना सुई वाकली किंवा गंजली तर काय करावे? / What should be done immediately if a hand needle becomes bent, rusty, or burred at the tip?", options: ["ती सुई त्वरित बदलून नवीन गुळगुळीत सुई वापरावी, अन्यथा कापडाचे धागे ओढले जाऊन कापड खराब होते / Discard and replace it immediately so it does not snag or tear fabric yarns", "हातोड्याने सरळ करून वापरावी / Hammer it straight", "गंजलेल्या सुईनेच शिवावे / Keep sewing with rusty needle", "तेल लावून ठेवावे / Oil and reuse"], ans: 0 },
+                { q: "एमरी पिनकुशनमध्ये (Emery Strawberry) सुया टोचून ठेवण्याचा काय फायदा होतो? / What is the purpose of the small 'Emery Strawberry' attached to traditional pincushions?", options: ["त्यातील एमरी पावडरमुळे सुयांवरील गंज व चिकटपणा निघून सुया पुन्हा धारदार व गुळगुळीत होतात / Emery powder cleans rust/residue and polishes needle points smooth and sharp", "सुया रंगवण्यासाठी / Coloring needles", "दोरा कापण्यासाठी / Cutting thread", "वजन वाढवण्यासाठी / Adding weight"], ans: 0 },
+                { q: "हाताचा दोरा सारखा पिळून (Twisting) गाठी पडत असतील तर काय करावे? / What should you do if your hand-sewing thread twists and knots up while stitching?", options: ["सुई खाली लोंबत सोडून दोऱ्याला नैसर्गिकरीत्या उलगडू द्यावे किंवा बोटांनी हळुवार फिरवावे / Let the needle hang down freely so the thread untwists naturally", "जोरात खेचून तोडावे / Yank thread hard", "कापड कापावे / Cut fabric", "कात्रीने दोरा खरडवावा / Scrape with scissors"], ans: 0 },
+                { q: "हाताने शिवण्यासाठी कोणता दोरा सर्वसाधारण सुती कपड्यांवर उत्तम चालतो? / Which thread type is best for general hand sewing on cotton and linen fabrics?", options: ["मर्सराइज्ड कॉटन किंवा पॉलिस्टर-कॉटन रॅप्ड दोरा (Mercerized Cotton or All-Purpose Polyester-Cotton)", "जाड ज्यूट दोरी / Thick jute twine", "लोखंडी तार / Metal wire", "स्ट्रेच इलास्टिक दोरा / Stretch elastic thread"], ans: 0 },
+                { q: "थिंबल (Thimble) निवडताना त्याचे माप कसे असावे? / How should a 'Thimble' fit on the middle finger?", options: ["बोटाच्या टोकावर आरामात पण घट्ट बसावे जेणेकरून काम करताना निसटून पडणार नाही आणि बोटाला दाबही येणार नाही / Snug enough not to slip off while sewing, yet comfortable without pinching the finger", "खूप सैल असावे / Very loose", "बोटात अडकून रक्त थांबेल इतके घट्ट / Tight enough to cut circulation", "अंगठ्यावर घालावे / Worn on thumb"], ans: 0 },
+                { q: "हाताने शिवणकाम करताना कात्री कोणती वापरावी? / Which small scissors are ideal for snipping threads cleanly during hand sewing?", options: ["एम्ब्रॉयडरी सिझर्स किंवा थ्रेड स्निपर्स (Sharp-pointed Embroidery Scissors / Thread Snips)", "मोठी टेलरिंग कात्री / Heavy 12-inch shears", "पिंकिंग कात्री / Pinking shears", "पेपर कटर / Paper cutter"], ans: 0 }
+            ],
+                        "Set 9: Sample Making Procedure & Evaluation (81-90)": [
+                { q: "Chapter 8 मधील 'Making Samples of Hand Stitches' साठी कापडाचा नमुना (Swatch) किती आकाराचा घेतला जातो? / What is the standard fabric swatch size used for practicing Hand Stitch Samples in Chapter 8?", options: ["६ इंच × ६ इंच किंवा ८ इंच × ६ इंच सुती कापडाचा तुकडा / 6\" × 6\" or 8\" × 6\" cotton swatch", "१ इंच × १ इंच / 1\" × 1\"", "४० इंच × ४० इंच / 40\" × 40\"", "१०० सेमी / 100 cm"], ans: 0 },
+                { q: "हाताच्या टाक्यांचा सॅम्पल बनवताना विरुद्ध रंगाचा दोरा (Contrasting Thread) का वापरला जातो? / Why is contrasting thread used when making hand-stitch training samples?", options: ["टाक्यांची लांबी, समांतरता, अंतर आणि स्वच्छता स्पष्ट दिसून मूल्यमापन सोपे व्हावे म्हणून / Makes stitch length, uniformity, spacing, and neatness clearly visible for inspection", "दोरा स्वस्त असतो म्हणून / Thread is cheaper", "रंगीत दिसण्यासाठी / Just to look colorful", "सुई खराब होऊ नये म्हणून / To protect needle"], ans: 0 },
+                { q: "'Running Stitch' चा सॅम्पल बनवताना सर्व टाके अगदी सरळ रेषेत यावेत म्हणून काय करावे? / How do beginners ensure a perfectly straight line when making a Running Stitch sample?", options: ["कापडावर पट्टी व टेलर्स चॉकने हलकी मार्गदर्शक रेषा (Guideline) आखावी किंवा धाग्याची वीण फॉलो करावी / Mark a light straight guideline with ruler and tailor's chalk or follow a fabric yarn", "डोळे बंद करून शिवावे / Sew with eyes closed", "कापड दुमडू नये / Never align fabric", "तिरकी रेष काढावी / Draw zigzag line"], ans: 0 },
+                { q: "'Blanket Stitch' च्या सॅम्पलमध्ये कोणत्या गोष्टी तपासल्या जातात? / Which quality points are inspected in a 'Blanket Stitch' sample?", options: ["सर्व टाक्यांची समान उंची, टाक्यांमधील समान अंतर, कडेवरची लूप सपाट बसणे आणि गाठी न दिसणे / Uniform stitch height, even spacing, smooth edge loops without puckering, and hidden knots", "फक्त कापडाचा रंग / Only fabric color", "दोऱ्याची किंमत / Thread cost", "कात्रीचा आकार / Scissor size"], ans: 0 },
+                { q: "'Back Stitch' सॅम्पलची गुणवत्ता कशावरून ठरवली जाते? / How is the quality of a 'Back Stitch' sample evaluated?", options: ["सरळ बाजूवर टाके मशीनच्या शिलाईसारखे अखंड, एकसारख्या लांबीचे व सरळ रेषेत असणे आणि कापड न आकसणे / Stitches on right side form a continuous, uniform, straight machine-like line with zero puckering", "टाक्यांमध्ये मोठे अंतर असणे / Wide gaps between stitches", "कापड सुरकुतलेले असणे / Puckered cloth", "दोरा लोंबत असणे / Hanging threads"], ans: 0 },
+                { q: "'Hemming Sample' तयार करताना कापडाची खालची कड किती वेळा दुमडली जाते (Double Fold Hem)? / How is a standard 'Double-Fold Hem' prepared for a hemming sample?", options: ["प्रथम कच्ची कड १/४ इंच आत दुमडून नंतर आवश्यक रुंदीचा (उदा. १ इंच) दुसरा दुमडा घालून बास्टिंग करावे / Fold raw edge under 1/4 inch first, then fold up desired hem width (e.g., 1 inch) and baste", "एकदाही दुमडू नये / Never fold", "फक्त पिंकिंग करावी / Only pink edge", "गोंद लावावा / Glue edge"], ans: 0 },
+                { q: "प्रॅक्टिकल रेकॉर्ड बुकमध्ये सॅम्पल्स चिकटवताना प्रत्येक सॅम्पलखाली कोणती माहिती लिहावी? / What information should be written below each hand-stitch sample in the practical file?", options: ["टाक्याचे नाव (मराठी व इंग्लिश), सुईचा प्रकार व नंबर, दोऱ्याचा प्रकार आणि टाक्याचे उपयोग / Stitch name, needle type & size, thread type, and garment applications", "फक्त तारीख / Only date", "काहीही नाही / Nothing", "दुकानाचा पत्ता / Shop address"], ans: 0 },
+                { q: "जर सॅम्पल बनवताना दोऱ्याची गाठ सरळ बाजूला (Right Side) दिसली तर ती चूक कशी मानली जाते? / Why is a visible starting knot on the right side considered a defect in hand-stitch samples?", options: ["व्यावसायिक शिवणकामात सुरुवातीची व शेवटची गाठ नेहमी उलट बाजूला किंवा घडीच्या आत लपवलेली असावी / In professional sewing, knots must always be hidden on the wrong side or inside fabric folds", "ती चांगली फॅशन आहे / It is good fashion", "काहीही फरक पडत नाही / Makes no difference", "सुई तुटते / Breaks needle"], ans: 0 },
+                { q: "एकाच सॅम्पल स्वाचवर अनेक हाताचे टाके दाखवायचे असल्यास (Sampler Cloth) त्यांची मांडणी कशी करावी? / How should multiple hand stitches be arranged on a single practice sampler swatch?", options: ["एकमेकांना समांतर ओळींमध्ये समान १ इंच अंतर सोडून नीट लेबलिंगसह शिवावेत / Stitched in neat, parallel horizontal rows spaced about 1 inch apart with clear labels", "एकमेकांवर आडवे-तिडवे शिवावेत / Criss-crossed randomly over each other", "कोपऱ्यात एकत्र गाठ मारून / Bundled in one corner", "उलट बाजूवर / On wrong side only"], ans: 0 },
+                { q: "हाताच्या टाक्यांचा सराव पूर्ण झाल्यावर सॅम्पलला इस्त्री कशी करावी? / How should completed hand-stitch samples be pressed before mounting in a record book?", options: ["उलट बाजूने मऊ कापडावर ठेवून हलक्या उष्णतेने स्वच्छ इस्त्री करावी जेणेकरून टाके दबणार नाहीत / Press gently from the wrong side over a soft pad so stitches stay neat without flattening", "खूप गरम इस्त्रीने जोरात घासावे / Scrub hard with scorching iron", "इस्त्री करूच नये / Never press", "ओले करून चुर्गळावे / Wet and crumple"], ans: 0 }
+            ],
+                        "Set 10: Mixed Revision - Chapter 8 Hand Stitches & Needles (91-100)": [
+                { q: "सामान्य हाताच्या शिवणकामासाठी सर्वात जास्त वापरल्या जाणाऱ्या सुया कोणत्या? / Which type of hand needle is most widely used for general dressmaking?", options: ["शार्प्स (Sharps)", "टॅपेस्ट्री / Tapestry", "लेदर / Leather", "कॅनव्हास / Canvas"], ans: 0 },
+                { q: "सुईचा नंबर वाढल्यास (उदा. क्र. ५ ते क्र. १०) सुईच्या जाडीवर काय परिणाम होतो? / What happens to needle thickness as the needle size number increases from 5 to 10?", options: ["सुई अधिक बारीक व पातळ होते / Needle becomes finer and thinner", "सुई जाड होते / Needle becomes thicker", "लांबी दुप्पट होते / Length doubles", "काहीही बदल होत नाही / No change"], ans: 0 },
+                { q: "मशीनच्या टाक्यासारखा मजबूत दिसणारा हाताचा टाका कोणता? / Which hand stitch provides maximum seam strength and resembles machine lockstitch?", options: ["बॅक स्टिच (Back Stitch)", "बास्टिंग / Basting", "स्लिप स्टिच / Slip stitch", "रनिंग स्टिच / Running stitch"], ans: 0 },
+                { q: "कपड्याच्या कच्च्या कडा (Raw Edges) बंद करण्यासाठी फोटोमध्ये दाखवलेला कोणता टाका वापरतात? / Which edge-finishing stitch shown in the chapter image secures raw edges of blankets and felt?", options: ["ब्लँकेट स्टिच (Blanket Stitch)", "रनिंग स्टिच / Running stitch", "बास्टिंग / Basting", "डार्निंग / Darning"], ans: 0 },
+                { q: "मशीन शिलाईपूर्वी कापडाचे थर तात्पुरते धरून ठेवण्यासाठी कोणते टाके घालतात? / What are temporary hand stitches used to hold fabric layers before machine sewing called?", options: ["बास्टिंग / टॅकिंग (Basting / Tacking)", "बटनहोल स्टिच / Buttonhole stitch", "पिन टक्स / Pin tucks", "शेल टक्स / Shell tucks"], ans: 0 },
+                { q: "स्कर्ट किंवा पॅन्टची खालची कड दुमडून अदृश्यपणे पक्की करण्यासाठी कोणता टाका उत्तम असतो? / Which hemming stitch is virtually invisible from the outside of a garment?", options: ["स्लिप स्टिच (Slip Stitch)", "असम बास्टिंग / Uneven basting", "ब्लँकेट स्टिच / Blanket stitch", "चेन स्टिच / Chain stitch"], ans: 0 },
+                { q: "भरतकामाचे अनेक पदरी दोरे ओवण्यासाठी लांब डोळ्याची कोणती सुई वापरतात? / Which needle has a long oval eye designed for embroidery floss?", options: ["क्रूएल / एम्ब्रॉयडरी सुई (Crewel / Embroidery Needle)", "शार्प्स / Sharps", "बिटवीन्स / Betweens", "बिडिंग / Beading"], ans: 0 },
+                { q: "हाताने शिवताना मधल्या बोटाचे सुईपासून संरक्षण करण्यासाठी कोणते साधन वापरतात? / Which protective tool is worn on the middle finger during hand sewing?", options: ["थिंबल (Thimble)", "बॉबिन / Bobbin", "सीम गेज / Seam gauge", "पिंकिंग कात्री / Pinking shears"], ans: 0 },
+                { q: "निटेड कापडाचे धागे न फाटता टाके घालण्यासाठी बोथट टोकाची कोणती सुई वापरतात? / Which blunt-tipped needle prevents splitting yarns in knits and needlepoint?", options: ["टॅपेस्ट्री सुई (Tapestry Needle)", "शार्प्स / Sharps", "लेदर सुई / Leather needle", "मिलिनर्स सुई / Milliners needle"], ans: 0 },
+                { q: "Chapter 8 मधील 'Practice of Hand Stitches & Hand Needles' शिकण्याचे मुख्य उद्दिष्ट काय आहे? / What is the ultimate goal of Chapter 8 (Practice of Hand Stitches & Hand Needles)?", options: ["कापडाच्या प्रकारानुसार योग्य सुई व नंबर निवडणे आणि बास्टिंग, रनिंग, बॅक, ब्लँकेट व हेमिंग टाक्यांचे सुबक नमुने तयार करणे / Selecting proper hand needles and mastering neat, durable samples of temporary, permanent, edge-finishing, and hemming hand stitches", "फक्त मशीन चालवणे / Only running machine", "कापड फाडणे / Tearing cloth", "इस्त्री बंद करणे / Turning off iron"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval;
+
+        const setListDiv = document.getElementById("set-list");
+        for (let setName in drmCh8Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        }
+
+        function showScreen(id) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(id).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = drmCh8Sets[setName].map(item => {
+                let correctText = item.options[item.ans];
+                let shuffled = [...item.options].sort(() => Math.random() - 0.5);
+                return { q: item.q, options: shuffled, ans: shuffled.indexOf(correctText) };
+            });
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                let s = (timeLeft % 60).toString().padStart(2, '0');
+                document.getElementById("timer").innerText = `Time: ${m}:${s}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); finishQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            let qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            let optDiv = document.getElementById("options-container");
+            optDiv.innerHTML = "";
+            qObj.options.forEach((opt, i) => {
+                let b = document.createElement("button");
+                b.className = "option-btn" + (userAnswers[currentIndex] === i ? " selected" : "");
+                b.innerText = opt;
+                b.onclick = () => { userAnswers[currentIndex] = i; loadQuestion(); };
+                optDiv.appendChild(b);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) { currentIndex++; loadQuestion(); }
+            else { clearInterval(timerInterval); finishQuiz(); }
+        }
+
+        function finishQuiz() {
+            showScreen("result-screen");
+            let score = 0;
+            let reviewHTML = "";
+            currentSet.forEach((qObj, idx) => {
+                let uAns = userAnswers[idx];
+                let isCorrect = uAns === qObj.ans;
+                if (isCorrect) score++;
+                reviewHTML += `<div style="padding:10px; border-bottom:1px solid #e2e8f0; background:${isCorrect ? '#f0fdf4' : '#fef2f2'}; margin-bottom:8px; border-radius:6px;">
+                    <strong>Q${idx + 1}: ${qObj.q}</strong><br>
+                    Your Answer: <span style="color:${isCorrect ? 'green' : 'red'}; font-weight:bold;">${uAns !== null ? qObj.options[uAns] : 'Not Answered'}</span><br>
+                    Correct Answer: <span style="color:green; font-weight:bold;">${qObj.options[qObj.ans]}</span>
+                </div>`;
+            });
+            document.getElementById("score-text").innerText = `You Scored: ${score} / ${currentSet.length}`;
+            document.getElementById("review-container").innerHTML = reviewHTML;
+        }
+    </script>
+</body>
+</html>

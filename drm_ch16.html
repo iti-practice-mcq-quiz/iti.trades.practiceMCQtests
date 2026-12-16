@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 16 - Practice of Fixing Fasteners & Trimmings</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 16</h1>
+        <p>Practice of Fixing Fasteners & Trimmings (फास्टनर्स आणि ट्रिमिंग्ज बसवणे)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh16Sets = {
+            "Set 1: Fasteners Introduction – Definition & Basic Types (1-10)": [
+                { q: "कपड्यांचे दोन भाग एकत्र जोडण्यासाठी किंवा बंद करण्यासाठी वापरल्या जाणाऱ्या साधनांना काय म्हणतात? / What are the devices used to close or hold two parts of a garment together called?", options: ["सीम्स (Seams)", "फास्टनर्स (Fasteners)", "डार्ट्स (Darts)", "प्लीट्स (Pleats)"], ans: 1 },
+                { q: "खालीलपैकी कोणता फास्टनरचा प्रकार नाही? / Which of the following is NOT a type of fastener?", options: ["बटण (Button)", "हुक आणि आय (Hook and Eye)", "प्रेस स्टड / टिच बटण (Press Stud)", "हेमिंग (Hemming)"], ans: 3 },
+                { q: "ज्या बटणांना शिवण्यासाठी मधोमध २ किंवा ४ छिद्रे असतात, त्यांना काय म्हणतात? / What are buttons with 2 or 4 holes in the center for sewing called?", options: ["शँक बटण (Shank button)", "फ्लॅट / सेव-थ्रू बटण (Flat / Sew-through button)", "स्नॅप बटण (Snap button)", "टोगल बटण (Toggle button)"], ans: 1 },
+                { q: "ज्या बटणाच्या मागील बाजूस दोरा ओवण्यासाठी एक छोटा लूप किंवा दांडा असतो, त्या बटणाला काय म्हणतात? / What is a button with a small loop or stem on the back for sewing called?", options: ["फ्लॅट बटण (Flat button)", "शँक बटण (Shank button)", "प्रेस स्टड (Press stud)", "हुक (Hook)"], ans: 1 },
+                { q: "प्रेस स्टड (Press stud / Snap fastener) चे मुख्य दोन भाग कोणते असतात? / What are the two main parts of a press stud (snap fastener)?", options: ["हुक आणि आय (Hook and Eye)", "बॉल (Ball / Stud) आणि सॉकेट (Socket)", "पिन आणि लूप (Pin and Loop)", "वरचा आणि खालचा भाग (Top and Bottom)"], ans: 1 },
+                { q: "जाड कापडावर (उदा. कोट किंवा जॅकेट) बटण लावताना बटण आणि कापड यामध्ये दोऱ्याचा 'थ्रेड शँक' (Thread shank) का तयार करतात? / Why is a 'thread shank' created between the button and fabric when sewing on thick fabrics?", options: ["डिझाईनसाठी (For design)", "काज (Buttonhole) बसण्यासाठी पुरेशी जागा मिळावी म्हणून (To provide space for the buttonhole thickness)", "दोरा वाचवण्यासाठी (To save thread)", "बटण हलके होण्यासाठी (To make the button lighter)"], ans: 1 },
+                { q: "पुरुषांच्या पँटच्या कंबरपट्ट्यावर (Waistband) मजबूत पकड मिळवण्यासाठी कोणता फास्टनर वापरला जातो? / Which fastener is commonly used on men's trouser waistbands for a strong hold?", options: ["लहान प्रेस स्टड (Small press stud)", "ट्राउझर हुक आणि बार (Trouser hook and bar)", "प्लॅस्टिक बटण (Plastic button)", "दोरी (Drawstring)"], ans: 1 },
+                { q: "जिथे कपड्याच्या कडा एकमेकांवर न येता फक्त समोरासमोर जुळतात (उदा. ब्लाऊजचा गळा किंवा स्कर्टची कंबर), तिथे हुकसोबत कशाचा वापर करतात? / Where garment edges meet without overlapping, what is used with a hook?", options: ["मेटल बार (Metal bar)", "राऊंड / थ्रेड आय (Round / Thread eye)", "स्नॅप बटण (Snap button)", "टोगल (Toggle)"], ans: 1 },
+                { q: "जिथे कपड्याची एक बाजू दुसऱ्या बाजूवर येते (Overlap होते), तिथे हुकसोबत कोणती 'आय' (Eye) वापरली जाते? / Where one garment edge overlaps the other, which 'eye' is used with a hook?", options: ["गोल आय (Round eye)", "सरळ मेटल बार किंवा थ्रेड बार (Straight metal bar or thread bar)", "शँक बटण (Shank button)", "वेलक्रो (Velcro)"], ans: 1 },
+                { q: "कपडे सुंदर आणि आकर्षक दिसण्यासाठी त्यावर लावल्या जाणाऱ्या सजावटीच्या साहित्याला (उदा. लेस, रिबन, बटणे, मणी) काय म्हणतात? / What are decorative items added to garments to enhance their appearance called?", options: ["इंटरलायनिंग (Interlining)", "ट्रिमिंग्ज (Trimmings)", "अस्तर (Lining)", "पॅडिंग (Padding)"], ans: 1 }
+            ],
+                        "Set 2: Rules & Methods of Fixing Buttons, Hooks & Studs (11-20)": [
+                { q: "सामान्यतः महिलांच्या कपड्यांवर (उदा. ब्लाऊज, ड्रेस) बटणे किंवा हुक कोणत्या बाजूला लावले जातात? / On women's garments, which side are buttons or hooks generally placed?", options: ["उजव्या बाजूला (Right side)", "डाव्या बाजूला (Left side)", "मध्यभागी (In the center)", "मागच्या बाजूला (On the back)"], ans: 1 },
+                { q: "सामान्यतः पुरुषांच्या शर्टवर बटणे कोणत्या बाजूला लावली जातात? / On men's shirts, which side are buttons generally placed?", options: ["डाव्या बाजूला (Left side)", "उजव्या बाजूला (Right side)", "खांद्यावर (On the shoulder)", "कॉलरवर (On the collar)"], ans: 1 },
+                { q: "प्रेस स्टड (Press stud) लावताना त्याचा 'बॉल' (Ball / Stud) भाग कपड्याच्या कोणत्या बाजूला लावला जातो? / When attaching a press stud, on which part of the garment is the 'ball' (stud) section sewn?", options: ["खालच्या बाजूवर (Underlap)", "वरच्या ओव्हरलॅप होणाऱ्या बाजूच्या आतील बाजूला (Underside of the overlap)", "कपड्याच्या बाहेरच्या बाजूला (Outside of the garment)", "कॉलरवर (On the collar)"], ans: 1 },
+                { q: "हुक (Hook) कपड्याला मजबूत बसवण्यासाठी हुकच्या रिंग्ज आणि मान (Neck) यावर कोणता टाका (Stitch) घातला जातो? / Which stitch is used around the rings and neck of a hook to secure it firmly?", options: ["कच्चा टाका (Basting stitch)", "ब्लँकेट स्टिच किंवा ओव्हरकास्ट स्टिच (Blanket stitch or Overcast stitch)", "चेन स्टिच (Chain stitch)", "रनिंग स्टिच (Running stitch)"], ans: 1 },
+                { q: "चार छिद्रे असलेले बटण लावताना दोरा कोणत्या आकारात शिवला जातो? / In what shapes can thread be sewn when attaching a 4-hole button?", options: ["फक्त गोल (Only circle)", "समांतर रेषा (Parallel) किंवा फुलीचा आकार (Cross / X)", "त्रिकोणी (Triangle)", "नागमोडी (Zig-zag)"], ans: 1 },
+                { q: "फास्टनर्स लावताना कपड्याला ताण येऊन कापड फाटू नये म्हणून फास्टनरच्या खाली काय लावणे आवश्यक असते? / What should be placed beneath fasteners to prevent fabric from tearing under strain?", options: ["मऊ कापूस (Soft cotton)", "इंटरफेसिंग किंवा दुहेरी कापड (Interfacing or double layer of fabric)", "कागद (Paper)", "प्लॅस्टिक (Plastic)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवर कोणत्या प्रकारचे फास्टनर्स अधिक सुरक्षित आणि सोयीचे मानले जातात? / Which fasteners are considered safest and most convenient for children's wear?", options: ["तीक्ष्ण धातूचे हुक (Sharp metal hooks)", "प्रेस स्टड्स किंवा प्लॅस्टिक बटणे (Press studs or plastic buttons)", "काचेची बटणे (Glass buttons)", "सेफ्टी पिन (Safety pins)"], ans: 1 },
+                { q: "दोऱ्याचा वापर करून हाताने बनवलेल्या 'आय' (Eye) ला काय म्हणतात? / What is an 'eye' made by hand using thread loops called?", options: ["मेटल आय (Metal eye)", "थ्रेड आय / वर्क्ड लूप (Thread eye / Worked loop)", "की-होल (Keyhole)", "शँक (Shank)"], ans: 1 },
+                { q: "जास्त ताण पडणाऱ्या ठिकाणी (उदा. ब्लाऊजची हुक पट्टी) बटणे किंवा हुक शिवण्यासाठी कोणता दोरा वापरणे उत्तम असते? / Which thread is best for sewing buttons or hooks in high-stress areas?", options: ["अतिशय पातळ रेशमी दोरा (Very thin silk thread)", "मजबूत कॉटन किंवा पॉलिस्टर दोरा दुहेरी करून (Double strand of strong cotton or polyester thread)", "लोकरीचा दोरा (Woolen yarn)", "जरीचा दोरा (Zari thread)"], ans: 1 },
+                { q: "बटण शिवून झाल्यावर दोऱ्याची गाठ (Knot) कोठे बांधली जाते? / Where should the thread knot be tied after sewing a button?", options: ["बटणाच्या वरच्या बाजूला (On top of the button)", "बटणाच्या खाली (शँकभोवती) किंवा कपड्याच्या उलट बाजूला (Under the button around the shank or on the wrong side of fabric)", "काजाच्या बाजूला (Next to the buttonhole)", "कपड्याच्या कडेला (On the edge of the fabric)"], ans: 1 }
+            ],
+                        "Set 3: Press Studs, Hooks, Eyes & Velcro Techniques (21-30)": [
+                { q: "प्रेस स्टड (Press stud) चा 'सॉकेट' (Socket) भाग कपड्याच्या कोणत्या बाजूला शिवला जातो? / On which part of the garment is the 'socket' section of a press stud sewn?", options: ["वरच्या बाजूच्या बाहेर (Outside of overlap)", "खालच्या बाजूच्या (Underlap) वरच्या भागावर (Upper side of the underlap)", "कॉलरच्या आत (Inside the collar)", "बाहीच्या टोकावर (At the sleeve cuff)"], ans: 1 },
+                { q: "प्रेस स्टड शिवताना कपड्याच्या बाहेरच्या बाजूने टाके का दिसू नयेत? / Why should stitches not be visible on the right side of the fabric when sewing press studs?", options: ["दोरा तुटतो म्हणून (Because thread breaks)", "कपड्याची फिनिशिंग स्वच्छ आणि नीटनेटकी दिसावी म्हणून (To maintain a neat and clean garment finish)", "प्रेस स्टड गंजतो म्हणून (Because press stud rusts)", "इस्त्री करताना जळते म्हणून (Because it burns during ironing)"], ans: 1 },
+                { q: "मेटल हुक (Metal hook) कपड्याच्या कडेपासून साधारण किती आत लावावा जेणेकरून तो बाहेरून दिसू नये? / How far inside the garment edge should a metal hook be placed so it remains hidden?", options: ["कडेच्या अगदी बाहेर (Outside the edge)", "कडेपासून सुमारे १/८ इंच (३ मिमी) आत (About 1/8 inch or 3 mm inside the edge)", "२ इंच आत (2 inches inside)", "५ इंच आत (5 inches inside)"], ans: 1 },
+                { q: "हाताने 'थ्रेड आय' (Thread eye) किंवा लूप बनवताना दोऱ्याच्या धाग्यांवर कोणता टाका भरला जातो? / Which stitch is worked over the thread strands when making a hand-worked thread eye/loop?", options: ["रनिंग स्टिच (Running stitch)", "ब्लँकेट स्टिच / बटनहोल स्टिच (Blanket stitch / Buttonhole stitch)", "बॅक स्टिच (Back stitch)", "हेमिंग स्टिच (Hemming stitch)"], ans: 1 },
+                { q: "जड किंवा जाड कपड्यांवर (उदा. डेनिम जीन्स) वापरल्या जाणाऱ्या धातूच्या बटणांना किंवा रिव्हेट्सना (Rivets) कसे बसवले जाते? / How are metal buttons or rivets attached to heavy fabrics like denim jeans?", options: ["साध्या सुई-दोऱ्याने (With normal needle and thread)", "विशेष पंचिंग मशीन किंवा हॅमर टूलच्या साहाय्याने दाब देऊन (By pressing with a special punching machine or hammer tool)", "डिंकाने चिकटवून (By gluing)", "पिन लावून (With safety pins)"], ans: 1 },
+                { q: "बटण शिवताना 'थ्रेड शँक' (Thread shank) तयार करण्यासाठी बटण आणि कापड यामध्ये काय ठेवले जाते? / What is placed between the button and fabric while sewing to form a thread shank?", options: ["कात्री (Scissors)", "टाचणी (Pin) किंवा काडेपेटीची काडी (Matchstick)", "खडू (Tailor's chalk)", "टेप (Measuring tape)"], ans: 1 },
+                { q: "हुकच्या पुढच्या वळलेल्या टोकाला (Bill / Tip of hook) कपड्याशी का स्थिर (Secure) केले जाते? / Why is the curved tip (bill) of a hook tacked down to the fabric?", options: ["हुक वाकू नये म्हणून (So the hook doesn't bend)", "हुक वर उचलू नये आणि आयमध्ये (Eye) नीट अडकून राहावा म्हणून (So the hook doesn't lift up and stays securely in the eye)", "सुई मोडू नये म्हणून (So the needle doesn't break)", "दोरा दिसू नये म्हणून (So thread isn't visible)"], ans: 1 },
+                { q: "शँक बटण (Shank button) लावताना टाके कोणत्या दिशेने घातले जातात? / In which direction should stitches be placed when sewing a shank button?", options: ["काजाच्या दिशेला समांतर (Parallel to the buttonhole direction)", "काजाला आडवे (Perpendicular to the buttonhole)", "तिरके (Diagonally)", "गोलाकार (Circularly)"], ans: 0 },
+                { q: "अतिशय नाजूक किंवा पातळ कापडावर बटण लावताना कापड फाटू नये म्हणून मागील बाजूस एक छोटे बटण लावले जाते, त्याला काय म्हणतात? / What is the small button sewn on the wrong side of delicate fabric to prevent tearing called?", options: ["शो बटण (Show button)", "स्टे बटण / बॅकिंग बटण (Stay button / Backing button)", "स्नॅप बटण (Snap button)", "कफ बटण (Cuff button)"], ans: 1 },
+                { q: "वेलक्रो (Velcro) फास्टनरचे दोन भाग कोणते असतात? / What are the two parts of a Velcro fastener?", options: ["हुक आणि लूप (Hook tape and Loop tape)", "बॉल आणि सॉकेट (Ball and Socket)", "पिन आणि बार (Pin and Bar)", "वरचा आणि खालचा (Top and Bottom)"], ans: 0 }
+            ],
+                        "Set 4: Trimmings – Functional & Decorative Types (31-40)": [
+                { q: "ट्रिमिंग्ज (Trimmings) चे मुख्य दोन प्रकार कोणते आहेत? / What are the two main categories of trimmings?", options: ["स्वस्त आणि महाग (Cheap and Expensive)", "कार्यात्मक (Functional) आणि सजावटी (Decorative)", "पांढरे आणि रंगीत (White and Colored)", "मोठे आणि लहान (Big and Small)"], ans: 1 },
+                { q: "खालीलपैकी कोणते ट्रिमिंग 'कार्यात्मक' (Functional) आणि 'सजावटी' (Decorative) या दोन्ही प्रकारात मोडते? / Which of the following trimmings serves as both functional and decorative?", options: ["बटणे आणि झिपर्स (Buttons and Zippers)", "मणी (Beads)", "टिकल्या (Sequins)", "एम्ब्रॉयडरी (Embroidery)"], ans: 0 },
+                { q: "कपड्याच्या कडांना किंवा शिवणीला (Seam) उठाव देण्यासाठी वापरल्या जाणाऱ्या तिरक्या कापडाच्या पट्टीला किंवा दोरीयुक्त पट्टीला काय म्हणतात? / What is the narrow fabric strip (often with a cord inside) inserted into seams or edges for trim called?", options: ["लेस (Lace)", "पायपिंग (Piping)", "वेलक्रो (Velcro)", "इलास्टिक (Elastic)"], ans: 1 },
+                { q: "नाजूक जाळीदार नक्षीकाम असलेल्या सजावटीच्या पट्टीला काय म्हणतात? / What is a delicate openwork decorative fabric strip made of threads called?", options: ["रिक-रॅक (Ric-rac)", "लेस (Lace)", "ट्विल टेप (Twill tape)", "बायस बाइंडिंग (Bias binding)"], ans: 1 },
+                { q: "नागमोडी (Zig-zag) आकाराच्या विणलेल्या सजावटीच्या पट्टीला काय म्हणतात? / What is a flat, woven zig-zag shaped decorative trim called?", options: ["सॅटिन रिबन (Satin ribbon)", "रिक-रॅक (Ric-rac)", "फ्रिंज (Fringe)", "पॉम-पॉम (Pom-pom)"], ans: 1 },
+                { q: "मऊ, गोलाकार लोकरीच्या किंवा धाग्याच्या गोंड्यांच्या पट्टीला काय म्हणतात? / What is a trim consisting of small fluffy balls of yarn or thread called?", options: ["पॉम-पॉम ट्रिम (Pom-pom trim)", "सिक्विन्स (Sequins)", "लेस (Lace)", "बकल (Buckle)"], ans: 0 },
+                { q: "चमकदार लहान चकत्यांच्या (टिकल्यांच्या) सजावटीच्या साहित्याला इंग्रजीत काय म्हणतात? / What are small, shiny, disk-shaped decorative ornaments sewn onto garments called?", options: ["बीड्स (Beads)", "सिक्विन्स (Sequins)", "स्टड्स (Studs)", "रिबन (Ribbon)"], ans: 1 },
+                { q: "स्पोर्ट्सवेअर किंवा लहान मुलांच्या कपड्यांवर कोणत्या प्रकारचे ट्रिमिंग्ज वापरणे टाळावे? / Which type of trimmings should be avoided on sportswear or toddlers' clothing?", options: ["मऊ कापडी पट्ट्या (Soft fabric strips)", "टोचणारे, तीक्ष्ण किंवा निखळून गिळले जाऊ शकणारे लहान मणी/खडे (Sharp, poky, or small detachable beads/stones)", "पायपिंग (Piping)", "प्लेन रिबन (Plain ribbon)"], ans: 1 },
+                { q: "कपड्याची निवड करताना ट्रिमिंग्जची गुणवत्ता कशी असावी? / How should the quality of trimmings be selected for a garment?", options: ["कपड्यापेक्षा कमी दर्जाची (Lower quality than the garment)", "मुख्य कापडाच्या धुण्याच्या आणि इस्त्री करण्याच्या क्षमतेशी जुळणारी (Compatible with the care, washing, and ironing needs of the main fabric)", "रंग सोडणारी (Color-bleeding)", "सहज तुटणारी (Easily breakable)"], ans: 1 },
+                { q: "गळ्यात किंवा कंबरेत बांधण्यासाठी वापरल्या जाणाऱ्या कापडी किंवा विणलेल्या दोरीला काय म्हणतात? / What is a cord or ribbon threaded through a casing to tighten a waist or neckline called?", options: ["ड्रॉस्ट्रिंग (Drawstring)", "रिक-रॅक (Ric-rac)", "लेस (Lace)", "बकल (Buckle)"], ans: 0 }
+            ],
+                        "Set 5: Buttonholes, Zippers, Ligne Sizing & Buckles (41-50)": [
+                { q: "बटण लावण्याची जागा अचूक ठरवण्यासाठी प्रथम काय तयार केले जाते? / What is usually made first to mark the exact placement of buttons?", options: ["हेमिंग (Hemming)", "बटनहोल / काज (Buttonholes)", "कॉलर (Collar)", "बाही (Sleeve)"], ans: 1 },
+                { q: "बटनहोलची (काजाची) लांबी बटणाच्या व्यासापेक्षा (Diameter) साधारण किती जास्त असावी? / How much longer than the button's diameter should a buttonhole generally be?", options: ["बटणापेक्षा लहान (Smaller than the button)", "बटणाचा व्यास + बटणाची जाडी (सुमारे १/८ इंच जास्त) (Button diameter + button thickness, about 1/8 inch extra)", "बटणाच्या दुप्पट (Double the button size)", "२ इंच जास्त (2 inches extra)"], ans: 1 },
+                { q: "कोट किंवा जॅकेटसारख्या जाड कपड्यांवर कोणत्या आकाराचे बटनहोल (काज) केले जाते? / Which type of buttonhole is made on thick coats or jackets?", options: ["साधे आडवे काज (Simple horizontal buttonhole)", "की-होल बटनहोल (Keyhole buttonhole)", "गोल छिद्र (Round eyelet)", "फॅब्रिक लूप (Fabric loop)"], ans: 1 },
+                { q: "बटणांचा आकार मोजण्यासाठी कोणते एकक (Unit) वापरले जाते? / Which unit of measurement is traditionally used to measure button sizes?", options: ["लिग्ने / लाइन (Ligne / Line)", "किलोग्रॅम (Kilogram)", "लिटर (Liter)", "वॅट (Watt)"], ans: 0 },
+                { q: "१ इंच म्हणजे साधारण किती 'लिग्ने' (Ligne) बटण साईज असते? / Approximately how many 'Lignes' equal 1 inch in button sizing?", options: ["१० लिग्ने (10 Ligne)", "४० लिग्ने (40 Ligne)", "१०० लिग्ने (100 Ligne)", "५ लिग्ने (5 Ligne)"], ans: 1 },
+                { q: "ड्रेस किंवा स्कर्टच्या मागच्या बाजूला न दिसणारी झिप लावण्यासाठी कोणती झिपर वापरली जाते? / Which type of zipper is used on dresses or skirts so that the zipper teeth remain hidden?", options: ["मेटल झिपर (Metal zipper)", "इनव्हिजिबल / कन्सील्ड झिपर (Invisible / Concealed zipper)", "ओपन-एंड झिपर (Open-end zipper)", "टू-वे झिपर (Two-way zipper)"], ans: 1 },
+                { q: "पुढून पूर्ण उघडणाऱ्या जॅकेटसाठी कोणती झिपर वापरली जाते? / Which type of zipper is used for front-opening jackets?", options: ["क्लोज्ड-एंड झिपर (Closed-end zipper)", "ओपन-एंड / सेपरेटिंग झिपर (Open-end / Separating zipper)", "इनव्हिजिबल झिपर (Invisible zipper)", "लहान झिपर (Short zipper)"], ans: 1 },
+                { q: "कपड्याच्या कडेला बायस पट्टी (Bias strip) दुमडून बनवलेल्या लूपमध्ये कोणते बटण अडकवले जाते? / Which type of button is commonly paired with fabric rouleau loops?", options: ["फ्लॅट बटण (Flat button)", "बॉल बटण किंवा शँक बटण (Ball button or Shank button)", "प्रेस स्टड (Press stud)", "हुक (Hook)"], ans: 1 },
+                { q: "बेल्ट किंवा पट्ट्याची लांबी कमी-जास्त करण्यासाठी आणि बंद करण्यासाठी कोणता फास्टनर वापरला जातो? / Which fastener is used to adjust and secure belts or straps?", options: ["प्रेस स्टड (Press stud)", "बकल (Buckle)", "हुक आणि आय (Hook and Eye)", "सिक्विन्स (Sequins)"], ans: 1 },
+                { q: "सुती (Cotton) कपड्यांवर लावलेले धातूचे हुक आणि प्रेस स्टड गंजरोधक (Rust-proof) का असावेत? / Why must metal hooks and press studs used on cotton garments be rust-proof?", options: ["ते जड असतात म्हणून (Because they are heavy)", "धुतल्यानंतर गंज लागून कपड्यावर डाग पडू नयेत म्हणून (To prevent rust stains on the fabric after washing)", "ते चमकतात म्हणून (Because they shine)", "ते तुटतात म्हणून (Because they break)"], ans: 1 }
+            ],
+                        "Set 6: Button Materials, Stitching Patterns & Buttonhole Direction (51-60)": [
+                { q: "कपड्याच्या मुख्य कापडाने मढवलेल्या (गुंडाळलेल्या) बटणांना काय म्हणतात? / What are buttons wrapped or covered in the garment's main fabric called?", options: ["शँक बटण (Shank button)", "फॅब्रिक कव्हर्ड बटण (Fabric-covered button)", "टोगल बटण (Toggle button)", "स्नॅप बटण (Snap button)"], ans: 1 },
+                { q: "लांबट, दंडगोलाकार (Cylindrical) आकाराच्या आणि मध्यभागी छिद्रे असलेल्या बटणाला काय म्हणतात, जे सहसा डफल कोटवर वापरतात? / What is an elongated, cylindrical button with holes in the center, often used on duffle coats, called?", options: ["फ्लॅट बटण (Flat button)", "टोगल बटण (Toggle button)", "प्रेस स्टड (Press stud)", "रिव्हेट (Rivet)"], ans: 1 },
+                { q: "पुरुषांच्या शर्टच्या कफवर (Cuffs) सजावटीसाठी आणि कफ बंद करण्यासाठी वापरल्या जाणाऱ्या वेगळ्या बटणांना काय म्हणतात? / What are detachable decorative fasteners used to close men's shirt cuffs called?", options: ["प्रेस स्टड्स (Press studs)", "कफलिंक्स (Cufflinks)", "हुक आणि बार (Hook and bar)", "आयलेट्स (Eyelets)"], ans: 1 },
+                { q: "खालीलपैकी कोणते बटण नैसर्गिक साहित्यापासून (Natural material) बनवले जाते? / Which of the following buttons is made from a natural material?", options: ["नायलॉन बटण (Nylon button)", "मदर ऑफ पर्ल / शिंपल्याचे बटण (Mother-of-pearl / Shell button)", "पॉलिस्टर बटण (Polyester button)", "अ‍ॅक्रेलिक बटण (Acrylic button)"], ans: 1 },
+                { q: "आधुनिक कपड्यांमध्ये सर्वाधिक प्रमाणात कोणती बटणे वापरली जातात, कारण ती स्वस्त, हलकी आणि विविध रंगांत उपलब्ध असतात? / Which buttons are most widely used in modern garments due to being inexpensive, lightweight, and available in many colors?", options: ["सोन्याची बटणे (Gold buttons)", "प्लॅस्टिक / पॉलिस्टर बटणे (Plastic / Polyester buttons)", "लाकडी बटणे (Wooden buttons)", "हस्तिदंती बटणे (Ivory buttons)"], ans: 1 },
+                { q: "चार छिद्रांचे बटण शिवताना अधिक मजबुती मिळण्यासाठी कोणती पद्धत सर्वात चांगली मानली जाते? / Which stitching pattern provides the strongest hold when sewing a 4-hole button?", options: ["फक्त दोन छिद्रांतून शिवणे (Sewing through only two holes)", "फुलीच्या आकारात (Cross / X) किंवा समांतर पद्धतीने शिवून खाली शँक बांधणे (Cross or parallel stitching with a wrapped thread shank underneath)", "एकच टाका घालणे (Making a single stitch)", "डिंकाने चिकटवणे (Gluing)"], ans: 1 },
+                { q: "शर्टच्या पुढच्या पट्टीवर (Placket) कोणत्या दिशेने काज (Buttonhole) केले जातात? / In which direction are buttonholes generally made on a shirt's front placket?", options: ["आडवे (Horizontal)", "उभे (Vertical)", "तिरके (Diagonal)", "गोलाकार (Circular)"], ans: 1 },
+                { q: "पुरुषांच्या शर्टच्या कॉलर स्टँडवर (Collar stand) आणि कंबरेच्या पट्ट्यावर (Waistband) कोणत्या दिशेने काज केले जाते? / In which direction is a buttonhole made on a shirt's collar stand and trouser waistband?", options: ["उभे (Vertical)", "आडवे (Horizontal)", "तिरके (Diagonal)", "गोल (Round)"], ans: 1 },
+                { q: "जिथे कपड्यावर जास्त आडवा ताण (Horizontal pull) येतो, तिथे कोणत्या प्रकारचे काज करणे अधिक सुरक्षित असते? / Which direction of buttonhole is stronger where there is heavy horizontal pull on the garment?", options: ["उभे काज (Vertical buttonhole)", "आडवे काज (Horizontal buttonhole)", "तिरके काज (Diagonal buttonhole)", "लूप (Loop)"], ans: 1 },
+                { q: "बटनहोल (काज) कापण्यासाठी कोणत्या साधनाचा वापर केल्यास काजाचे धागे चुकून कापले जात नाहीत? / Which tool is best for cutting open a buttonhole safely without cutting the stitches?", options: ["मोठी टेलरिंग कात्री (Large tailoring shears)", "सीम रिपर (Seam ripper) किंवा बटनहोल कटर (Buttonhole cutter)", "ब्लेड (Razor blade)", "सुई (Needle)"], ans: 1 }
+            ],
+
+            "Set 7: Special Fasteners, Eyelets, Snap Tape & Alignment (61-70)": [
+                { q: "लहान मुलांचे कपडे किंवा झोपण्याचे कपडे (Nightwear) यावर वापरल्या जाणाऱ्या प्लॅस्टिक किंवा धातूच्या प्रेस स्टड्सना काय म्हणतात? / What are plastic or metal snap fasteners used on baby clothes and nightwear called?", options: ["ग्रोमेट्स (Grommets)", "स्नॅप फास्टनर्स / प्रोंग स्नॅप्स (Snap fasteners / Prong snaps)", "आयलेट्स (Eyelets)", "रिव्हेट्स (Rivets)"], ans: 1 },
+                { q: "पँट किंवा स्कर्टच्या हुक आणि बारच्या (Hook and Bar) मागील बाजूस धातूची एक पातळ पट्टी बसवली जाते, तिला काय म्हणतात? / What is the flat metal backing plate used behind trouser hooks and bars called?", options: ["कॉलर बोन (Collar bone)", "बॅकिंग प्लेट / क्लिंच प्लेट (Backing plate / Clinch plate)", "शँक (Shank)", "लूप (Loop)"], ans: 1 },
+                { q: "स्कर्टच्या बाजूच्या ओपनिंगवर (Placket) हुक आणि आय लावताना हुक कोणत्या भागावर लावावा? / When attaching hook and eye on a side placket of a skirt, where should the hook be placed?", options: ["खालच्या भागावर (Underlap)", "वरच्या ओव्हरलॅप होणाऱ्या भागाच्या आतील बाजूला (Underside of the upper overlap)", "बाहेरच्या बाजूला (Outside of the garment)", "खिशाच्या आत (Inside the pocket)"], ans: 1 },
+                { q: "कॉर्सेट (Corset), बॅग किंवा शूजमध्ये लेस (दोरी) ओवण्यासाठी कापडात बनवलेल्या धातूच्या गोल छिद्रांना काय म्हणतात? / What are small metal rings set into fabric holes for lacing corsets, bags, or shoes called?", options: ["स्नॅप्स (Snaps)", "आयलेट्स / ग्रोमेट्स (Eyelets / Grommets)", "स्टड्स (Studs)", "बकल्स (Buckles)"], ans: 1 },
+                { q: "फ्रॉक किंवा ब्लाऊजच्या मागच्या बाजूला जिथे अजिबात ओव्हरलॅप (Overlap) नको असतो (Edge-to-edge), तिथे कोणता फास्टनर सर्वात योग्य ठरतो? / Which fastener is most suitable for an edge-to-edge closing at the back of a frock or blouse?", options: ["शर्ट बटण (Shirt button)", "हुक आणि राऊंड आय (Hook and round eye) किंवा फॅब्रिक लूप आणि बटण (Fabric loop and button)", "ट्राउझर बार (Trouser bar)", "ओपन-एंड झिपर (Open-end zipper)"], ans: 1 },
+                { q: "वेलक्रो (Velcro) पट्टी कपड्यावर कशी बसवली जाते? / How is Velcro tape attached to a garment?", options: ["फक्त मध्यभागी एक टाका घालून (With one stitch in the center)", "पट्टीच्या चारही कडांवरून शिलाई मशीनने शिलाई मारून (By machine stitching all around the four edges of the tape)", "टाचणी लावून (With pins)", "इस्त्रीने दाब देऊन (By ironing only)"], ans: 1 },
+                { q: "'स्नॅप टेप' (Snap tape) म्हणजे काय? / What is 'Snap tape'?", options: ["मोजपट्टी (Measuring tape)", "कापडी पट्टीवर ठराविक अंतरावर आधीच बसवलेले प्रेस स्टड्स (Pre-attached press studs spaced evenly on a fabric tape)", "चिकटपट्टी (Adhesive tape)", "लेसची पट्टी (Lace strip)"], ans: 1 },
+                { q: "प्रेस स्टडचे दोन्ही भाग (बॉल आणि सॉकेट) अचूक एकाच रेषेत येण्यासाठी काय करावे? / How do you ensure both parts of a press stud (ball and socket) align accurately?", options: ["अंदाजे शिवणे (Sew by guessing)", "प्रथम बॉल भाग शिवून त्याला खडू लावून खालच्या भागावर दाब द्यावा जेणेकरून अचूक खूण उमटेल (Sew the ball part first, rub chalk on it, and press onto the underlap to mark the exact spot)", "दोन्ही भाग एकत्रच शिवावेत (Sew both together)", "मोजपट्टी वापरू नये (Do not measure)"], ans: 1 },
+                { q: "ब्लाऊजचे हुक लावताना हुकच्या दोन्ही रिंग्जमधून सुई किती वेळा फिरवावी जेणेकरून तो घट्ट बसेल? / How many stitches should be worked in each ring of a hook to attach it securely?", options: ["फक्त १ टाका (Only 1 stitch)", "प्रत्येक रिंगमध्ये किमान ४ ते ५ टाके (At least 4 to 5 stitches in each ring)", "१०० टाके (100 stitches)", "२ कच्चे टाके (2 basting stitches)"], ans: 1 },
+                { q: "फास्टनर्स लावताना दोरा गुंतू नये म्हणून दोऱ्याला काय लावण्याचा सल्ला दिला जातो? / What is often applied to hand-sewing thread to prevent tangling when attaching fasteners?", options: ["तेल (Oil)", "बीझवॅक्स / मेण (Beeswax)", "पाणी (Water)", "खडू (Chalk)"], ans: 1 }
+            ],
+                        "Set 8: Attaching Lace, Piping, Ribbon & Care of Trimmings (71-80)": [
+                { q: "कापडाच्या कडेला नाजूक 'लेस' (Lace) जोडताना कोणता टाका किंवा शिलाई वापरली जाते? / Which stitch is commonly used when attaching delicate lace to a fabric edge?", options: ["मोठा कच्चा टाका (Long basting stitch)", "बारीक सरळ शिलाई किंवा झिग-झॅग शिलाई (Fine straight stitch or narrow zig-zag stitch)", "डार्ट शिलाई (Dart stitch)", "प्लीट शिलाई (Pleat stitch)"], ans: 1 },
+                { q: "दोरीयुक्त पायपिंग (Corded piping) कपड्याला जोडताना शिलाई मशीनचा कोणता फूट (Foot) वापरणे सोयीचे असते? / Which sewing machine foot is most convenient for attaching corded piping?", options: ["साधा फूट (Regular foot)", "झिपर फूट किंवा पायपिंग फूट (Zipper foot or Piping foot)", "बटनहोल फूट (Buttonhole foot)", "डार्निंग फूट (Darning foot)"], ans: 1 },
+                { q: "ब्रेड (Braid) किंवा सॅटिन रिबन कपड्यावर लावताना रिबनला सुरकुत्या पडू नयेत म्हणून शिलाई कशी मारावी? / How should satin ribbon or braid be stitched onto a garment to prevent puckering?", options: ["एका बाजूने वर आणि दुसऱ्या बाजूने खाली (Up on one side and down on the other)", "दोन्ही कडांना एकाच दिशेने (वरपासून खालपर्यंत) शिलाई मारून (Stitching both edges in the same direction, from top to bottom)", "फक्त मध्यभागी शिलाई मारून (Stitching only in the center)", "रिबन ओढून शिलाई मारून (Stretching the ribbon while sewing)"], ans: 1 },
+                { q: "कपड्याच्या कडेला दोऱ्यांचे लोंबणारे झुमके किंवा धागे असलेल्या सजावटीला काय म्हणतात? / What is a decorative trim consisting of hanging threads, cords, or strips called?", options: ["पायपिंग (Piping)", "फ्रिंज / टॅसल्स (Fringe / Tassels)", "रिक-रॅक (Ric-rac)", "बकल (Buckle)"], ans: 1 },
+                { q: "पॅचवर्क किंवा सजावटीसाठी एका कापडावर दुसऱ्या रंगाच्या कापडाचा तुकडा कापून शिवण्याच्या कलेला काय म्हणतात? / What is the decorative technique of sewing smaller pieces of fabric onto a larger background fabric called?", options: ["स्मॉकिंग (Smocking)", "अ‍ॅप्लिक वर्क (Appliqué work)", "क्विल्टिंग (Quilting)", "डार्निंग (Darning)"], ans: 1 },
+                { q: "गारमेंटवर मणी (Beads) किंवा टिकल्या (Sequins) लावताना कोणत्या प्रकारचा दोरा वापरणे योग्य असते? / Which type of thread is best for sewing beads or sequins onto a garment?", options: ["जाड लोकर (Thick wool)", "कापडाच्या रंगाचा मजबूत नायलॉन किंवा पॉलिस्टर दोरा (Strong nylon or polyester thread matching the fabric color)", "कच्चा सूत (Unspun cotton)", "ज्यूटचा दोरा (Jute thread)"], ans: 1 },
+                { q: "प्लॅस्टिक बटणे किंवा सिक्विन्स असलेल्या कपड्याला इस्त्री करताना कोणती काळजी घ्यावी? / What precaution should be taken when ironing garments with plastic buttons or sequins?", options: ["सर्वात जास्त तापमानावर इस्त्री करावी (Iron at the highest heat setting)", "थेट गरम इस्त्री त्यावर ठेवू नये, उलट बाजूने किंवा पातळ कापड ठेवून कमी तापमानात इस्त्री करावी (Do not place hot iron directly on them; iron from the wrong side or use a pressing cloth at low heat)", "वाफेची इस्त्री जोरात दाबावी (Press hard with a steam iron)", "इस्त्री करूच नये (Never iron the garment)"], ans: 1 },
+                { q: "कापड धुतल्यानंतर आकसते (Shrink होते), तशीच ट्रिमिंग्ज (उदा. कॉटन लेस किंवा रिबन) आकसू नयेत म्हणून काय करावे? / What should be done before sewing cotton lace or trimmings so they don't shrink later?", options: ["त्यांना रंग लावावा (Dye them)", "शिवण्यापूर्वी प्री-श्रिंक (पाण्यात भिजवून वाळवून आणि इस्त्री करून) करून घ्यावे (Pre-shrink them by soaking, drying, and pressing before sewing)", "त्यांना कापावे (Cut them into pieces)", "त्यांना डिंक लावावा (Apply glue)"], ans: 1 },
+                { q: "रिक-रॅक (Ric-rac) लेस कापडाच्या कडेला सँडविच पद्धतीने लावताना लेसचा कोणता भाग बाहेर दिसतो? / When inserting ric-rac trim inside a seam (sandwich method), which part remains visible on the outside?", options: ["संपूर्ण लेस (The entire trim)", "लेसचे निम्मे त्रिकोणी कोपरे (Half of the zig-zag points)", "काहीच दिसत नाही (Nothing is visible)", "फक्त शिलाई (Only the stitches)"], ans: 1 },
+                { q: "कपड्याच्या सौंदर्यात भर घालण्यासाठी वापरल्या जाणाऱ्या एम्ब्रॉयडरी किंवा लेसची निवड कशावर अवलंबून असते? / What does the selection of embroidery or lace for a garment primarily depend on?", options: ["शिवणकामाच्या मशीनच्या रंगावर (Color of the sewing machine)", "कपड्याचा प्रकार, पोत (Texture), रंग आणि वापरण्याचा प्रसंग (Fabric type, texture, color, and occasion of wear)", "फक्त किमतीवर (Only the price)", "दुकानदाराच्या आवडीवर (Shopkeeper's preference)"], ans: 1 }
+            ],
+                        "Set 9: Troubleshooting Fastener & Trimming Defects (81-90)": [
+                { q: "बटण लावल्यानंतर काज (Buttonhole) लावताना बटण कडक बसते किंवा ओढले जाते, याचे मुख्य कारण काय असू शकते? / What is the main reason a button feels tight or pulls the fabric when buttoned?", options: ["काज खूप मोठे झाले आहे (Buttonhole is too large)", "बटण शिवताना 'थ्रेड शँक' (Thread shank) सोडलेला नाही किंवा काज लहान आहे (No thread shank was left when sewing the button, or the buttonhole is too small)", "दोरा खूप लांब आहे (Thread is too long)", "बटण प्लॅस्टिकचे आहे (Button is made of plastic)"], ans: 1 },
+                { q: "दोन-तीन वेळा कपडे वापरल्यानंतर हुक किंवा बटण सैल होऊन निखळून पडण्याचे प्रमुख कारण कोणते? / What is the primary cause of hooks or buttons coming loose after just a few wears?", options: ["महागडा दोरा वापरणे (Using expensive thread)", "शेवटी दोऱ्याची गाठ नीट न बांधणे (बॅक-टॅक न करणे) किंवा एकाच धाग्याने शिवणे (Failure to secure the thread end properly/back-tack or sewing with a weak single strand)", "बटण मोठे असणे (Button being large)", "कपडा सुती असणे (Fabric being cotton)"], ans: 1 },
+                { q: "कपड्यावर हुक आणि आय लावल्यानंतरही कपड्याची कड बाहेरच्या बाजूला उचलली जात (Gaping होत) असेल, तर काय चूक झाली आहे? / What went wrong if the garment edge gapes or lifts up even after fastening the hook and eye?", options: ["हुक आणि आय खूप जवळ लावले आहेत (Hook and eye are placed too close)", "हुक आणि आय कडेपासून खूप आत लावले आहेत किंवा हुकचे पुढचे टोक (Bill) कपड्याशी शिवून स्थिर केलेले नाही (They are placed too far from the edge, or the tip of the hook is not tacked down)", "आय खूप मोठी आहे (Eye is too big)", "दोरा रंगीत आहे (Thread is colored)"], ans: 1 },
+                { q: "प्रेस स्टड (Press stud) बंद केल्यानंतर कपड्यावर सुरकुत्या (Puckering) येत असतील, तर त्याचे कारण काय आहे? / What causes fabric puckering around a fastened press stud?", options: ["प्रेस स्टडचा रंग वेगळा आहे (Press stud color is different)", "बॉल आणि सॉकेट या दोन भागांची जागा एकमेकांशी अचूक जुळलेली नाही (The ball and socket parts are misaligned)", "कापड जाड आहे (Fabric is thick)", "प्रेस स्टड धातूचा आहे (Press stud is metallic)"], ans: 1 },
+                { q: "पातळ कापडावर लावलेले बटण ओढले जाऊन कापड फाटू नये म्हणून कोणती सुधारणा करावी? / How can you prevent thin fabric from tearing around a sewn button?", options: ["बटण काढून टाकावे (Remove the button)", "कपड्याच्या उलट बाजूला इंटरफेसिंगचा छोटा तुकडा किंवा 'स्टे बटण' (Stay button) लावावा (Add a small piece of interfacing or a stay button on the wrong side)", "मोठी सुई वापरावी (Use a thick needle)", "शिलाई मशीनने बटण शिवावे (Sew with a machine)"], ans: 1 },
+                { q: "इनव्हिजिबल झिपर (Invisible zipper) लावल्यानंतरही बाहेरून झिपरचे दात दिसत असतील, तर काय चुकले आहे? / Why would zipper teeth still be visible from the outside after sewing an invisible zipper?", options: ["झिपर लांब आहे (Zipper is too long)", "झिपरचे दात (Coils) उघडून त्यांच्या अगदी कडेला शिलाई न मारता थोडे लांब शिलाई मारली आहे (Stitches were sewn too far from the unrolled zipper coils)", "दोरा पांढरा आहे (Thread is white)", "कापड सुती आहे (Fabric is cotton)"], ans: 1 },
+                { q: "कपड्यावर लेस किंवा रिबन लावल्यानंतर धुतल्यावर जर लेस ओढली गेली आणि कपड्याला चुण्या पडल्या, तर कोणती काळजी घेतली गेली नव्हती? / What step was missed if lace shrinks after washing and causes the garment fabric to pucker?", options: ["लेसला स्टार्च लावले नव्हते (Lace was not starched)", "शिवण्यापूर्वी लेस 'प्री-श्रिंक' (पाण्यात भिजवून वाळवणे) केली नव्हती (Lace was not pre-shrunk before sewing)", "लेस कात्रीने कापली नव्हती (Lace was not cut with scissors)", "लेसला पिन लावली नव्हती (Lace was not pinned)"], ans: 1 },
+                { q: "गोलाकार गळ्यावर (Curved neckline) सरळ विणलेली (Straight-grain) जाड रिबन किंवा पट्टी लावल्यास काय समस्या येते? / What problem occurs when sewing a stiff, straight-grain ribbon onto a curved neckline?", options: ["रंग बदलतो (Color changes)", "ती गळ्याच्या आकाराप्रमाणे वळत नाही आणि तिला चुन्या/सुरकुत्या पडतात (It does not curve smoothly and forms pleats or puckers)", "ती लगेच तुटते (It breaks immediately)", "तिची लांबी वाढते (It stretches longer)"], ans: 1 },
+                { q: "वक्राकार कडांवर (Curved edges) फिनिशिंग किंवा सजावट करण्यासाठी कोणती पट्टी वापरणे सर्वोत्तम असते? / Which type of trim or strip is best suited for finishing or decorating curved edges?", options: ["तिरकी कापलेली बायस पट्टी (Bias-cut strip/binding) किंवा लवचिक लेस (Stretch lace)", "जाड कापडी पट्टी (Stiff canvas strip)", "लाकडी पट्टी (Wooden strip)", "प्लॅस्टिक पट्टी (Plastic strip)"], ans: 0 },
+                { q: "शिलाई मशीनने बटण लावताना (Machine button sewing) कोणती काळजी घेणे अत्यंत आवश्यक असते? / What essential precaution must be taken when sewing a button using a sewing machine?", options: ["मशीनचा वेग सर्वात जास्त ठेवावा (Run the machine at maximum speed)", "झिग-झॅग रुंदी (Zig-zag width) बटणाच्या दोन छिद्रांमधील अंतराएवढी तपासून हाताने चाक फिरवून खात्री करावी, अन्यथा सुई बटणावर आदळून मोडू शकते (Check zig-zag width between buttonholes by turning the handwheel manually so the needle doesn't hit the button and break)", "फीड डॉग (Feed dog) वर ठेवावा (Keep feed dogs raised)", "दोरा काढून टाकावा (Remove the thread)"], ans: 1 }
+            ],
+                        "Set 10: Quality Inspection, Workshop Safety & Testing (91-100)": [
+                { q: "तयार कपड्यांच्या (Garment) अंतिम तपासणीत (Quality Inspection) फास्टनर्सची कोणती गोष्ट तपासली जाते? / What is checked regarding fasteners during the final quality inspection of a garment?", options: ["फक्त बटणाचा आकार (Only button shape)", "सर्व बटणे, हुक, स्टड्स एका रेषेत, घट्ट शिवलेले आहेत का आणि सहज उघड-बंद होतात का (Alignment, secure attachment, and smooth opening/closing of all fasteners)", "बटणाची किंमत (Price of buttons)", "कारागिराचे नाव (Worker's name)"], ans: 1 },
+                { q: "लहान मुलांच्या (Infants & Toddlers) कपड्यांवर लावलेल्या बटणांची किंवा स्नॅप्सची मजबुती तपासण्यासाठी कोणती चाचणी केली जाते? / Which safety test is performed on fasteners for infants' and toddlers' garments?", options: ["वॉटर टेस्ट (Water test)", "पुल टेस्ट / टेन्साइल टेस्ट (Pull test / Tensile strength test)", "कलर टेस्ट (Color test)", "फायर टेस्ट (Fire test)"], ans: 1 },
+                { q: "हाताने फास्टनर्स शिवताना बोटाला सुई टोचू नये म्हणून मधल्या बोटात कोणते सुरक्षा साधन घातले जाते? / Which protective tool is worn on the middle finger to prevent needle pricks while hand-sewing fasteners?", options: ["पिन कुशन (Pin cushion)", "थिंबल / अंगुस्ताना (Thimble)", "सीम रिपर (Seam ripper)", "बॉबिन (Bobbin)"], ans: 1 },
+                { q: "सुई-दोऱ्याने काम करताना सुई इकडे-तिकडे पडून हरवू नये किंवा पायात टोचू नये म्हणून ती कोठे ठेवावी? / Where should hand-sewing needles be kept when not in use to avoid losing them or causing injury?", options: ["कपड्यावर अडकवून (Stuck in the garment)", "पिन कुशन (Pin cushion) किंवा मॅग्नेटिक पिन होल्डरमध्ये (In a pin cushion or magnetic pin holder)", "जमिनीवर (On the floor)", "तोंडात धरून (Held in the mouth)"], ans: 1 },
+                { q: "बटणे, हुक, प्रेस स्टड्स आणि मणी यांसारखे छोटे सुटे भाग शिवणकामाच्या कार्यशाळेत कसे साठवून ठेवावेत? / How should small loose fasteners like buttons, hooks, press studs, and beads be stored in a tailoring workshop?", options: ["एकाच मोठ्या पिशवीत एकत्र करून (Mixed together in one large bag)", "प्रकार आणि आकारानुसार वेगवेगळ्या पारदर्शक डब्यांत (कप्पे असलेल्या बॉक्समध्ये) लेबल लावून (Sorted by type and size in labeled compartmentalized boxes)", "टेबलावर पसरवून (Scattered on the table)", "कापडात गुंडाळून (Wrapped in scrap fabric)"], ans: 1 },
+                { q: "गारमेंट इंडस्ट्रीमध्ये शिलाई पूर्ण झाल्यानंतर कपड्यांमध्ये तुटलेली सुई किंवा धातूचा तुकडा राहिला नाही ना, हे तपासण्यासाठी कोणते मशीन वापरतात? / Which machine is used in the garment industry after sewing to ensure no broken needles or metal pieces remain in the clothes?", options: ["ओव्हरलॉक मशीन (Overlock machine)", "नीडल डिटेक्टर मशीन (Needle detector machine)", "बटनहोल मशीन (Buttonhole machine)", "कटिंग मशीन (Cutting machine)"], ans: 1 },
+                { q: "कपड्यांवर ट्रिमिंग्ज (उदा. लेस किंवा रिबन) लावताना टाक्यांची लांबी (Stitch length) कशी ठेवावी? / How should the stitch length be set when sewing decorative trimmings like lace or ribbon?", options: ["खूप मोठी (Very long, e.g., 5 mm)", "मध्यम ते बारीक (सुमारे २ ते २.५ मिमी), जेणेकरून टाके स्वच्छ आणि मजबूत राहतील (Medium to fine, around 2 to 2.5 mm, for clean and strong stitching)", "शून्य (Zero)", "अनियमित (Irregular)"], ans: 1 },
+                { q: "हुक आणि आय शिवण्यासाठी सुईचा कोणता क्रमांक (Needle size) सामान्यतः योग्य असतो? / Which hand-sewing needle size is generally suitable for sewing hooks and eyes on medium-weight fabric?", options: ["खूप जाड गोणपाटाची सुई (Very thick sack needle)", "मध्यम आकाराची शार्प्स सुई (क्रमांक ७ ते ९) (Medium-sized Sharps needle, size 7 to 9)", "लोकरीची सुई (Tapestry/wool needle)", "मशीनची सुई (Machine needle)"], ans: 1 },
+                { q: "डार्क किंवा चमकदार रंगाच्या (उदा. लाल, काळा) ट्रिमिंग्ज पांढऱ्या कपड्यावर लावण्यापूर्वी कोणती चाचणी घेणे आवश्यक असते? / Which test should be done before sewing dark or bright-colored trimmings onto a white garment?", options: ["वजन तपासणे (Weight check)", "कलर फास्टनेस टेस्ट (रंग जातो का ते तपासणे) (Colorfastness test to check for color bleeding)", "लांबी मोजणे (Length measurement)", "वास घेणे (Smell test)"], ans: 1 },
+                { q: "फास्टनर्स आणि ट्रिमिंग्जचा योग्य वापर केल्याने तयार कपड्यावर काय परिणाम होतो? / What is the overall result of properly applying fasteners and trimmings to a garment?", options: ["कपडा जड होतो (The garment becomes heavy)", "कपड्याची कार्यक्षमता (Fit & closure), टिकाऊपणा आणि बाह्य सौंदर्य (Aesthetic appeal) वाढते (It enhances the garment's functionality, durability, and aesthetic appeal)", "कपडा लहान होतो (The garment becomes smaller)", "शिलाई उसवते (Seams unravel)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(drmCh16Sets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh16Sets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>

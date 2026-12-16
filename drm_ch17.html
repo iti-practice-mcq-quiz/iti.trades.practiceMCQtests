@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 17 - Stitching of Ladies Suit</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 17</h1>
+        <p>Stitching of Ladies Suit (लेडीज सूटचे ड्राफ्टिंग, पॅटर्न आणि शिलाई)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh17Sets = {
+            "Set 1: Ladies Suit Introduction & Body Measurements (1-10)": [
+                { q: "पारंपरिक 'लेडीज सूट' (Ladies Suit) मध्ये प्रामुख्याने कोणत्या तीन मुख्य भागांचा समावेश होतो? / Which three main pieces typically make up a traditional Ladies Suit?", options: ["शर्ट, टाय आणि पँट (Shirt, tie, and pant)", "कमीज/कुर्ता, सलवार/चूडीदार/पँट आणि दुपट्टा (Kameez/Kurta, Salwar/Churidar/Pant, and Dupatta)", "स्कर्ट, ब्लाऊज आणि जॅकेट (Skirt, blouse, and jacket)", "गाऊन, बेल्ट आणि स्कार्फ (Gown, belt, and scarf)"], ans: 1 },
+                { q: "लेडीज सूटचे ड्राफ्टिंग सुरू करण्यापूर्वी कोणती सर्वात पहिली आणि महत्त्वाची पायरी असते? / What is the very first and most important step before starting the drafting of a ladies suit?", options: ["कापड कापणे (Cutting the fabric)", "अचूक शरीर मापे (Body Measurements) घेणे (Taking accurate body measurements)", "इस्त्री करणे (Ironing)", "बटणे लावणे (Attaching buttons)"], ans: 1 },
+                { q: "कमीजची (कुर्त्याची) पूर्ण लांबी मोजताना माप कोठून कोठपर्यंत घेतले जाते? / From where to where is the full length of a Kameez (Kurta) measured?", options: ["कंबरेपासून गुडघ्यापर्यंत (Waist to knee)", "खांद्याच्या सर्वात उंच बिंदूपासून (HPS - गळ्याजवळून) इच्छित लांबीपर्यंत (From the Highest Point of Shoulder near the neck down to the desired hem length)", "काखेपासून कंबरेपर्यंत (Underarm to waist)", "मानेपासून कोपऱ्यापर्यंत (Nape of neck to elbow)"], ans: 1 },
+                { q: "छातीचा घेर (Bust / Chest round) मोजताना मोजपट्टी (Measuring tape) कशी ठेवावी? / How should the measuring tape be held when measuring the bust/chest round?", options: ["खूप घट्ट ओढून (Pulled very tight)", "छातीच्या सर्वात फुगीर भागावरून जमिनीला समांतर आणि सहज (न ओढता व न सैल सोडता) ठेवावी (Level around the fullest part of the bust, neither too tight nor too loose)", "गळ्याभोवती तिरकी (Diagonally around the neck)", "पोटावरून (Over the stomach)"], ans: 1 },
+                { q: "कमीजच्या कंबरेचा घेर (Waist round) मोजताना शरीराचा कोणता भाग मोजला जातो? / Which part of the torso is measured for the waist round of a Kameez?", options: ["छातीचा भाग (Chest area)", "कंबरेचा सर्वात निमुळता/खोलगट भाग (Natural waistline - the narrowest part of the torso)", "सीटचा भाग (Hip area)", "खांद्याचा भाग (Shoulder area)"], ans: 1 },
+                { q: "कमीजचे चाक (Side slits) कोठून उघडतात हे ठरवण्यासाठी कोणते माप अत्यंत महत्त्वाचे असते? / Which measurement is essential to determine where the side slits (chaak) of a Kameez begin?", options: ["बाहीची लांबी (Sleeve length)", "हिप लाइन / सीटची उंची आणि घेर (Hip level / Seat height and hip round)", "गळ्याची खोली (Neck depth)", "दंडघेर (Armhole round)"], ans: 1 },
+                { q: "सलवार किंवा लेडीज ट्राउझर पँटची लांबी मोजताना माप कोठून घेतले जाते? / From where is the full length of a Salwar or ladies trouser pant measured?", options: ["गुडघ्यापासून घोट्यापर्यंत (Knee to ankle)", "कंबरेला जिथे नाडी/इलास्टिक बांधली जाते तिथून घोट्यापर्यंत किंवा टाचेपर्यंत (From the waist where the belt/elastic sits down to the ankle or heel)", "छातीपासून पायापर्यंत (Chest to foot)", "मांड्यांपासून गुडघ्यापर्यंत (Thigh to knee)"], ans: 1 },
+                { q: "फॅशन आणि फॉर्मल ऑफिसवेअरमधील 'वेस्टर्न लेडीज सूट' (Western Ladies Suit) मध्ये कोणते दोन मुख्य भाग असतात? / Which two main pieces make up a Western formal Ladies Suit?", options: ["साडी आणि ब्लाऊज (Saree and blouse)", "टेलर्ड ब्लेझर/जॅकेट आणि ट्राउझर पँट किंवा स्कर्ट (Tailored blazer/jacket and trouser pants or skirt)", "लहेंगा आणि चोली (Lehenga and choli)", "नाईट सूट आणि गाऊन (Night suit and gown)"], ans: 1 },
+                { q: "लेडीज सूटसाठी अचूक फिटिंग मिळवण्यासाठी शरीर मापामध्ये जी अतिरिक्त सैल जागा (Extra allowance) सोडली जाते, तिला काय म्हणतात? / What is the extra room added to actual body measurements for comfort and movement called?", options: ["सीम अलाउन्स (Seam allowance)", "ईझ अलाउन्स (Ease allowance)", "हेम अलाउन्स (Hem allowance)", "डार्ट अलाउन्स (Dart allowance)"], ans: 1 },
+                { q: "कोणत्या प्रकारच्या कापडाचा लेडीज सूट बनवताना ईझ अलाउन्स (Ease) थोडा जास्त ठेवणे गरजेचे असते? / For which type of fabric is it necessary to keep slightly more ease allowance when making a ladies suit?", options: ["स्ट्रेचेबल लायक्रा कापड (Stretchable Lycra fabric)", "न ताणले जाणारे विणलेले सुती किंवा सिल्क कापड (Non-stretch woven cotton or silk fabric)", "निटेड जर्सी कापड (Knitted jersey fabric)", "इलास्टिक कापड (Elasticated fabric)"], ans: 1 }
+            ],
+                        "Set 2: Drafting the Kameez / Kurta Bodice Block (11-20)": [
+                { q: "कमीजचे ड्राफ्टिंग करताना एकूण छातीच्या घेराचा (Full Bust) कितवा भाग मुख्य घडीसाठी (Folded width) घेतला जातो? / Which fraction of the full bust measurement is used for drafting one quarter panel of a Kameez?", options: ["१/२ भाग (1/2 of bust)", "१/४ भाग + ईझ अलाउन्स + सीम अलाउन्स (1/4 of bust + ease allowance + seam allowance)", "१/८ भाग (1/8 of bust)", "पूर्ण छातीचा घेर (Full bust)"], ans: 1 },
+                { q: "कमीजच्या आर्महोलची खोली (Armhole depth / Scye depth) ठरवताना सामान्यतः कोणते सूत्र वापरले जाते? / Which formula is commonly used to calculate the armhole depth (scye depth) of a Kameez?", options: ["पूर्ण छातीचा घेर (Full chest)", "छातीच्या घेराचा १/६ भाग + १.५ ते २ इंच (1/6 of chest + 1.5 to 2 inches)", "छातीचा १/२ भाग (1/2 of chest)", "कंबरेचा १/४ भाग (1/4 of waist)"], ans: 1 },
+                { q: "खांद्याचा उतार (Shoulder slope) देण्यासाठी खांद्याच्या टोकावर साधारण किती इंच खाली उतार दिला जातो? / How much drop is generally given at the shoulder tip for the shoulder slope?", options: ["३ इंच (3 inches)", "१/२ ते ३/४ इंच (1/2 to 3/4 inch)", "२.५ इंच (2.5 inches)", "अजिबात उतार देत नाहीत (No slope is given)"], ans: 1 },
+                { q: "कमीजच्या पुढील भागाच्या मुंड्याचा आकार (Front armhole curve) मागील भागापेक्षा कसा असतो? / How does the front armhole curve compare to the back armhole curve of a Kameez?", options: ["पूर्णपणे सारखा असतो (Exactly the same)", "सुमारे १/२ ते ३/४ इंच अधिक आत खोलगट (Scooped) असतो (Scooped about 1/2 to 3/4 inch deeper inside)", "बाहेरच्या बाजूला फुगीर असतो (Bulging outward)", "सरळ रेषेत असतो (In a straight line)"], ans: 1 },
+                { q: "गळ्याची रुंदी (Neck width) ठरवण्यासाठी सामान्यतः छातीच्या घेराचा कितवा भाग घेतला जातो? / Which fraction of the bust measurement is generally used to determine the basic neck width?", options: ["१/२ भाग (1/2 of bust)", "१/१२ भाग (सुमारे २.५ ते ३ इंच) (1/12 of bust, around 2.5 to 3 inches)", "१/४ भाग (1/4 of bust)", "१/३ भाग (1/3 of bust)"], ans: 1 },
+                { q: "कमीजला योग्य फिटिंग येण्यासाठी कंबरेची लाइन (Waistline) खांद्यापासून साधारण किती इंच खाली आखली जाते? / Approximately how far below the shoulder is the natural waistline marked on a Kameez draft?", options: ["६ ते ७ इंच (6 to 7 inches)", "१३.५ ते १५ इंच (शरीराच्या उंचीनुसार) (13.5 to 15 inches depending on height)", "२२ ते २४ इंच (22 to 24 inches)", "३० इंच (30 inches)"], ans: 1 },
+                { q: "कमीजची हिप लाइन / सीटची उंची (Hip level) खांद्यापासून साधारण किती इंच खाली असते? / Approximately how far below the shoulder is the hip line marked on a Kameez draft?", options: ["१० ते १२ इंच (10 to 12 inches)", "१९ ते २२ इंच (19 to 22 inches)", "३० ते ३२ इंच (30 to 32 inches)", "५ ते ६ इंच (5 to 6 inches)"], ans: 1 },
+                { q: "चांगल्या फिटिंगच्या कमीजमध्ये पुढील आणि मागील भागात कंबरेचे डार्ट्स (Waist darts / Fish darts) का घेतले जातात? / Why are vertical waist darts (fish darts) added to the front and back of a fitted Kameez?", options: ["कापड कमी करण्यासाठी (To reduce fabric)", "कंबरेला सुबक आकार देण्यासाठी आणि छाती व सीटच्या उंचवट्याशी कापड नीट बसण्यासाठी (To contour the waist and fit smoothly over bust and hip curves)", "खिसे लावण्यासाठी (To attach pockets)", "डिझाईन लपवण्यासाठी (To hide design)"], ans: 1 },
+                { q: "कमीजच्या बाजूच्या शिलाईसाठी (Side seam) सामान्यतः किती इंच शिलाई मार्जिन (Seam allowance) सोडले जाते? / How much seam allowance is typically kept along the side seams of a Kameez for future alterations?", options: ["१/८ इंच (1/8 inch)", "१ ते १.५ इंच (1 to 1.5 inches)", "४ इंच (4 inches)", "शून्य इंच (0 inches)"], ans: 1 },
+                { q: "कमीजच्या चाकाच्या (Side slits / Chaak) दुमडपट्टीसाठी हिप लाइनच्या खाली किती इंच मार्जिन सोडले जाते? / How much margin is kept below the hip line for folding the side slits (chaak) of a Kameez?", options: ["३ इंच (3 inches)", "३/४ ते १ इंच (3/4 to 1 inch)", "१/८ इंच (1/8 inch)", "५ इंच (5 inches)"], ans: 1 }
+            ],
+                        "Set 3: Pattern Development – Dart Manipulation & Style Variations (21-30)": [
+                { q: "मूळ ब्लॉक पॅटर्नमध्ये (Basic sloper) बदल करून नवीन डिझाईन तयार करण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of modifying a basic block pattern to create new garment designs called?", options: ["डार्निंग (Darning)", "पॅटर्न डेव्हलपमेंट / पॅटर्न मॅनिपुलेशन (Pattern development / Pattern manipulation)", "फिनिशिंग (Finishing)", "प्रेसिंग (Pressing)"], ans: 1 },
+                { q: "लेडीज सूटच्या कमीज किंवा जॅकेटमध्ये कंबरेचा डार्ट (Waist dart) सरळ न ठेवता खांद्यापासून किंवा आर्महोलपासून कंबरेपर्यंत गोलाकार जोडून तयार केलेल्या पॅटर्नला काय म्हणतात? / What is the style line created by connecting the armhole or shoulder dart to the waist dart to form a vertical seam called?", options: ["रॅगलन सीम (Raglan seam)", "प्रिन्सेस लाइन (Princess line)", "कफ लाइन (Cuff line)", "हेम लाइन (Hem line)"], ans: 1 },
+                { q: "प्रिन्सेस लाइन (Princess line) पॅटर्न कट केल्यानंतर पुढील भाग (Front bodice) किती तुकड्यांमध्ये विभागला जातो? / Into how many panels is the front bodice divided after cutting a Princess line pattern?", options: ["१ अखंड तुकडा (1 single piece)", "३ तुकडे (१ मध्यभागी सेंटर फ्रंट आणि २ बाजूचे साईड फ्रंट पॅनेल) (3 pieces: 1 center front and 2 side front panels)", "६ तुकडे (6 pieces)", "२ तुकडे (2 pieces)"], ans: 1 },
+                { q: "अनारकली कुर्ता (Anarkali kurta) पॅटर्न विकसित करताना कंबरेच्या खालील भागाला जास्तीत जास्त घेर (Flare) देण्यासाठी कोणती पद्धत वापरतात? / Which pattern development technique is used to create wide flare below the waist in an Anarkali kurta?", options: ["गॅदरिंग (Gathering)", "कलीदार पॅटर्न (कळ्या / गोअर्स - Gores कापून जोडणे) किंवा स्लॅश अँड स्प्रेड पद्धत (Cutting multiple vertical panels/gores or slash-and-spread method)", "प्लीट्स (Pleats)", "टक्स (Tucks)"], ans: 1 },
+                { q: "कमीज किंवा जॅकेटचा खालचा घेर थोडा रुंद (A-line) करण्यासाठी पॅटर्नमध्ये कोणता बदल केला जातो? / How is a basic straight Kameez pattern developed into an A-line silhouette?", options: ["छातीचा भाग लहान करून (By reducing chest width)", "बस्ट डार्ट बंद करून त्याचा घेर खालच्या हेमलाइनकडे (Hemline) वळवला जातो (By closing the bust dart and transferring the fullness to the hemline)", "बाही काढून टाकून (By removing sleeves)", "गळा लहान करून (By making the neck smaller)"], ans: 1 },
+                { q: "लेडीज ब्लेझर किंवा सूट जॅकेटच्या पुढील भागात कॉलर दुमडण्यासाठी पॅटर्नमध्ये कोणता भाग वाढवला जातो? / Which feature is drafted on the front pattern of a tailored ladies suit jacket for folding the collar?", options: ["कफ (Cuff)", "लॅपेल आणि रोल लाइन (Lapel and Roll line)", "पॉकेट फ्लॅप (Pocket flap)", "बेल्ट लूप (Belt loop)"], ans: 1 },
+                { q: "कमीजच्या पुढील भागात कंबरेचे डार्ट्स (Waist darts) आणि बस्ट डार्ट (Side bust dart) का दिले जातात? / Why are both waist darts and side bust darts used in a well-fitted ladies suit top?", options: ["कापड जड होण्यासाठी (To make fabric heavy)", "महिलांच्या शरीराच्या त्रिमितीय (3D) उंचवट्यांना (Bust आणि Waist) सुरकुत्या न पडता अचूक आकार देण्यासाठी (To shape flat fabric smoothly around 3D bust and waist contours without wrinkles)", "खिसे लपवण्यासाठी (To hide pockets)", "शिलाई मशीन तपासण्यासाठी (To test the sewing machine)"], ans: 1 },
+                { q: "पॅटर्न डेव्हलपमेंट करताना 'स्लॅश अँड स्प्रेड' (Slash and Spread) पद्धतीचा उपयोग कशासाठी केला जातो? / What is the 'Slash and Spread' method used for in pattern development?", options: ["कापड धुण्यासाठी (For washing fabric)", "पॅटर्न कापून पसरवून त्यामध्ये चुण्या (Gathers), प्लेट्स किंवा घेर (Flare) वाढवण्यासाठी (Cutting and spreading pattern pieces to add gathers, pleats, or flare)", "पॅटर्न जाळण्यासाठी (For burning patterns)", "इस्त्री करण्यासाठी (For ironing)"], ans: 1 },
+                { q: "अंगरखा (Angrakha) स्टाईल लेडीज कुर्त्याचे पॅटर्न बनवताना पुढील भाग कसा तयार केला जातो? / How is the front pattern developed for an Angrakha-style ladies kurta?", options: ["मागच्या बाजूला उघडा ठेवून (Open at the back)", "पुढील उजवा आणि डावा भाग एकमेकांवर तिरका ओव्हरलॅप (Asymmetric overlap) होईल असा पूर्ण रुंदीचा पॅटर्न बनवून (Drafting a full front pattern where right and left panels overlap diagonally across the chest)", "फक्त एकाच बाहीचा पॅटर्न बनवून (With only one sleeve)", "गळा बंद ठेवून (With a closed neckline)"], ans: 1 },
+                { q: "टेलर्ड लेडीज जॅकेटमध्ये खांद्याला सुबक आणि चौकोनी आकार देण्यासाठी पॅटर्नमध्ये कशासाठी अतिरिक्त जागा (Allowance) ठेवली जाते? / What is added inside the shoulder of a tailored ladies suit jacket requiring extra ease in the shoulder pattern?", options: ["इलास्टिक (Elastic)", "शोल्डर पॅड्स (Shoulder pads)", "मेटल वायर (Metal wire)", "प्लास्टिक शीट (Plastic sheet)"], ans: 1 }
+            ],
+                        "Set 4: Necklines & Collars for Ladies Suit (31-40)": [
+                { q: "लेडीज कमीज किंवा कुर्त्याच्या विविध आकाराच्या गळ्यांना (उदा. पान गळा, मटका गळा, चौकोनी गळा) कडकपणा आणि नीटनेटका आकार देण्यासाठी कोणते साहित्य वापरतात? / Which material is commonly used to give crispness and neat shape to designer necklines of a ladies suit?", options: ["जाड कागद (Thick cardboard)", "फ्युजिबल बुकरम / कॅनव्हास (Fusible buckram / Interfacing canvas)", "प्लॅस्टिक शीट (Plastic sheet)", "लोकर (Wool)"], ans: 1 },
+                { q: "गळ्यासाठी बुकरम (Buckram) पट्टी कापताना गळ्याच्या मूळ आकारापेक्षा बाहेरच्या बाजूने किती इंच रुंद कापली जाते? / How wide is the outer margin cut around a neckline shape when cutting buckram interfacing?", options: ["१/८ इंच (1/8 inch)", "३/४ ते १ इंच (3/4 to 1 inch)", "४ इंच (4 inches)", "अजिबात जागा सोडत नाहीत (No margin is left)"], ans: 1 },
+                { q: "गळ्याची पट्टी (Neck facing) उलट बाजूला वळवल्यानंतर कोपऱ्यांवर किंवा गोलाकार भागावर सुरकुत्या (Puckering) पडू नयेत म्हणून कोणती कृती केली जाते? / What step is performed before turning a sewn neck facing to the inside to prevent puckering on curves and corners?", options: ["कापड खेचले जाते (Fabric is stretched)", "शिलाई रेषेपर्यंत छोटे कट्स (Notches / Snips) मारले जातात (Small clips/notches are cut into the seam allowance up to the stitch line)", "इस्त्री केली जात नाही (Ironing is skipped)", "दुहेरी शिलाई मारली जाते (Double stitching is done)"], ans: 1 },
+                { q: "कमीज किंवा जॅकेटच्या गळ्याभोवती उभी राहणारी पट्टी असलेल्या कॉलरला काय म्हणतात? / What is a narrow standing band collar around the neckline of a ladies kurta or jacket called?", options: ["पीटर पॅन कॉलर (Peter Pan collar)", "चायनीज / मँडरीन / बँड कॉलर (Chinese / Mandarin / Band collar)", "सेलर कॉलर (Sailor collar)", "रफल कॉलर (Ruffle collar)"], ans: 1 },
+                { q: "गळ्याच्या खोल भागाचे माप (Front neck depth) घेताना मोजपट्टी कशी ठेवली जाते? / How is the measuring tape placed when measuring the front neck depth?", options: ["काखेपासून कंबरेपर्यंत (Underarm to waist)", "खांद्याच्या गळ्याजवळील बिंदूपासून (HPS) छातीच्या मध्यभागापर्यंत तिरकी (Diagonally from the neck-shoulder point down to the center front point)", "खांद्यापासून कोपऱ्यापर्यंत (Shoulder to elbow)", "कंबरेभोवती (Around the waist)"], ans: 1 },
+                { q: "गोलाकार गळ्याची कड फिनिशिंग करण्यासाठी तिरक्या कापलेल्या कापडाच्या पट्टीला काय म्हणतात? / What is the diagonally cut fabric strip used for neat finishing of curved necklines called?", options: ["स्ट्रेट पट्टी (Straight strip)", "बायस पट्टी / उरेब पट्टी (Bias strip / Bias binding)", "सेल्व्हेज पट्टी (Selvage strip)", "कॅनव्हास पट्टी (Canvas strip)"], ans: 1 },
+                { q: "टेलर्ड लेडीज कोट किंवा ब्लेझरमध्ये सर्वात जास्त वापरल्या जाणाऱ्या पारंपरिक कॉलरला काय म्हणतात? / Which traditional collar with a notch between the collar and lapel is most commonly used on tailored ladies blazers?", options: ["बोट नेक (Boat neck)", "नॉच्ड कॉलर / टेलर्ड कॉलर (Notched collar / Tailored collar)", "हॉल्टर नेक (Halter neck)", "कॉलरलेस नेक (Collarless neck)"], ans: 1 },
+                { q: "की-होल (Keyhole) किंवा स्वीटहार्ट (Sweetheart) नेकलाइन तयार करताना गळ्याचा आकार अचूक येण्यासाठी प्रथम कशावर ड्राफ्टिंग करावे? / On what should intricate necklines like Keyhole or Sweetheart be drafted first for symmetry?", options: ["थेट मुख्य कापडावर (Directly on main fabric)", "दुमडलेल्या कागदावर किंवा बुकरमवर (On folded paper or buckram)", "टेबलावर (On the table)", "जमिनीवर (On the floor)"], ans: 1 },
+                { q: "कमीजचा गळा शिवल्यानंतर उलट बाजूला दुमडलेली पट्टी पुन्हा बाहेर उचलू नये म्हणून मारल्या जाणाऱ्या दाब शिलाईला काय म्हणतात? / What is the securing stitch sewn on the facing close to the seam line so the neck facing rolls neatly inside?", options: ["रनिंग स्टिच (Running stitch)", "अंडरस्टिचिंग (Understitching)", "बॅस्टिंग स्टिच (Basting stitch)", "ओव्हरलॉक (Overlock)"], ans: 1 },
+                { q: "बोट नेक (Boat neck) गळ्याची रचना कशी असते? / How is a Boat neck (Bateau neckline) shaped?", options: ["खूप खोल 'V' आकाराची (Very deep V-shape)", "रुंद पण कमी खोलीची, जी एका खांद्यापासून दुसऱ्या खांद्यापर्यंत पसरलेली असते (Wide and shallow, running horizontally from shoulder to shoulder)", "गळ्याशी पूर्ण बंद (High closed collar)", "चौकोनी आकाराची (Square shaped)"], ans: 1 }
+            ],
+                        "Set 5: Drafting Salwar, Churidar & Ladies Trouser Pant (41-50)": [
+                { q: "पारंपरिक सलवारचे (Salwar) मुख्य तीन भाग कोणते असतात? / What are the three main parts of a traditional Salwar?", options: ["कॉलर, कफ आणि खिसा (Collar, cuff, and pocket)", "नेफा/बेल्ट (Belt), मधली कळी/पाट (Center panel/Paat) आणि बाजूच्या कळ्या (Side kalis)", "बाही, खांदा आणि गळा (Sleeve, shoulder, and neck)", "अस्तर, बुकरम आणि लेस (Lining, buckram, and lace)"], ans: 1 },
+                { q: "सलवारच्या पायाच्या तळाशी कडकपणा आणि सुबक आकार येण्यासाठी जी पट्टी शिवली जाते, तिला काय म्हणतात? / What is the stiffened band at the bottom ankle opening of a Salwar called?", options: ["नेफा (Nefa)", "पोंचा / मोहरी (Poncha / Mohri)", "मियानी (Miyani / Gusset)", "चाक (Chaak)"], ans: 1 },
+                { q: "सलवारच्या सीटच्या भागात (Crotch area) हालचाल सोयीची व्हावी आणि शिलाई उसवू नये म्हणून जो त्रिकोणी किंवा चौकोनी कापडाचा तुकडा जोडला जातो, त्याला काय म्हणतात? / What is the diamond or triangular fabric piece inserted in the crotch seam of a Salwar for ease of movement called?", options: ["पोंचा (Poncha)", "मियानी / गसेट (Miyani / Gusset)", "बेल्ट (Belt)", "लूप (Loop)"], ans: 1 },
+                { q: "चूडीदार (Churidar) पायजम्याला घोट्याजवळ छान चुण्या (Churis) पडाव्यात म्हणून कापड कोणत्या दिशेने (Grain) कापले जाते? / On which fabric grain is a Churidar cut so that it stretches smoothly and forms gathers (churis) at the ankles?", options: ["सरळ उभ्या धाग्यावर (Lengthwise straight grain)", "तिरक्या धाग्यावर / उरेब (True bias grain - 45° angle)", "आडव्या धाग्यावर (Crosswise grain)", "किनारीवर (On the selvage)"], ans: 1 },
+                { q: "चूडीदारचे ड्राफ्टिंग करताना पायजम्याची लांबी शरीर मापापेक्षा साधारण किती इंच जास्त ठेवली जाते? / How much extra length is added to the actual leg length when drafting a Churidar to form ankle gathers?", options: ["१ ते २ इंच (1 to 2 inches)", "८ ते १५ इंच (8 to 15 inches)", "अजिबात जास्त ठेवत नाहीत (No extra length)", "३० इंच (30 inches)"], ans: 1 },
+                { q: "लेडीज ट्राउझर पँट (Ladies Trouser) किंवा सिगारेट पँटचे ड्राफ्टिंग करताना मागील भाग (Back panel) पुढील भागापेक्षा (Front panel) कसा कापला जातो? / How does the back panel compare to the front panel when drafting tailored ladies trousers?", options: ["पूर्णपणे सारखा असतो (Exactly identical)", "सीटच्या उंचवट्यामुळे मागील भाग रुंदीला आणि क्रॉच (Crotch) उंचीला थोडा जास्त (मोठा) कापला जातो (Cut wider and higher at the back crotch rise to accommodate seat fullness)", "पुढील भागापेक्षा लहान असतो (Smaller than the front panel)", "फक्त गुडघ्यापर्यंत असतो (Only up to the knee)"], ans: 1 },
+                { q: "सलवारच्या कंबरपट्ट्यासाठी (Belt) सीटच्या घेराच्या (Hip round) तुलनेत किती ईझ अलाउन्स (Ease) ठेवून पट्टी कापली जाते? / How much ease is typically added to the hip measurement when cutting the waist belt for a Salwar?", options: ["० इंच (0 inches)", "४ ते ६ इंच (4 to 6 inches)", "२० इंच (20 inches)", "१ इंच (1 inch)"], ans: 1 },
+                { q: "पलाझो पँट (Palazzo pant) चे मुख्य वैशिष्ट्य काय आहे? / What is the defining style feature of Palazzo pants in a ladies suit?", options: ["घोट्याजवळ खूप घट्ट असणे (Very tight at the ankle)", "कंबरेपासून खालपर्यंत खूप रुंद आणि सैल घेर असणे (Very wide, loose, and flared legs from the waist down to the hem)", "गुडघ्यापर्यंत लांबी असणे (Knee-length cut)", "चुण्या नसणे (No drape)"], ans: 1 },
+                { q: "लेडीज पँटच्या पुढील भागात पोटाशी व्यवस्थित फिटिंग बसावी म्हणून कोणता घटक वापरला जातो? / Which construction feature is used on the front waist of tailored ladies trousers for a smooth fit over the abdomen?", options: ["पोंचा (Poncha)", "वेस्ट डार्ट्स किंवा प्लीट्स (Waist darts or front pleats)", "मियानी (Miyani)", "बटनहोल (Buttonhole)"], ans: 1 },
+                { q: "पटीयाला सलवार (Patiala Salwar) मध्ये भरपूर चुण्या (Pleats) येण्यासाठी कशाची रुंदी वाढवली जाते? / What is increased in the draft of a Patiala Salwar to create heavy, rich pleats?", options: ["पोंच्याची रुंदी (Width of ankle opening)", "बाजूच्या कळ्यांची (Side kalis) रुंदी आणि कापडाचा घेर (Width of the side kalis and fabric fullness)", "बेल्टची उंची (Height of the belt)", "मियानीचा आकार (Size of gusset)"], ans: 1 }
+            ],
+
+            "Set 6: Sleeves & Armhole Drafting for Ladies Suit (51-60)": [
+                { q: "लेडीज कमीज किंवा ब्लेझरसाठी साधी बाही (Plain / Set-in sleeve) ड्राफ्टिंग करताना बाहीच्या कॅपची उंची (Cap height) साधारण किती ठेवली जाते? / How is the sleeve cap height generally calculated when drafting a basic set-in sleeve for a ladies suit?", options: ["पूर्ण बाहीच्या लांबीएवढी (Equal to full sleeve length)", "छातीच्या घेराचा १/१२ भाग + १ ते १.५ इंच (सुमारे ३.५ ते ४ इंच) (1/12 of bust + 1 to 1.5 inches, around 3.5 to 4 inches)", "१० इंच (10 inches)", "१ इंच (1 inch)"], ans: 1 },
+                { q: "टेलर्ड लेडीज जॅकेट किंवा ब्लेझरच्या बाहीला हाताच्या नैसर्गिक वळणाप्रमाणे (Elbow bend) अचूक आकार येण्यासाठी कोणती बाही वापरली जाते? / Which sleeve style is drafted in two parts (upper sleeve and under sleeve) to follow the natural bend of the arm in a ladies blazer?", options: ["पफ स्लीव्ह (Puff sleeve)", "टू-पीस टेलर्ड स्लीव्ह (Two-piece tailored sleeve)", "कॅप स्लीव्ह (Cap sleeve)", "बेल स्लीव्ह (Bell sleeve)"], ans: 1 },
+                { q: "कमीज किंवा ब्लाऊजला बाही जोडण्यापूर्वी बाहीचा पुढील भाग (Front armhole curve) कसा ओळखला जातो? / How is the front curve of a sleeve identified before attaching it to the Kameez armhole?", options: ["तो सरळ असतो (It is straight)", "बाहीच्या पुढील भागाचा आकार मागील भागापेक्षा सुमारे १/२ इंच अधिक आत खोलगट (Scooped) कापलेला असतो (The front sleeve cap curve is scooped about 1/2 inch deeper than the back)", "तो खूप लांब असतो (It is much longer)", "त्यावर बटण असते (It has a button)"], ans: 1 },
+                { q: "बाहीचा मधला बिंदू (Sleeve cap center notch) कमीजच्या कोणत्या भागाशी जुळवून शिवला जातो? / With which point on the Kameez bodice is the center notch of the sleeve cap aligned when sewing?", options: ["कंबरेच्या शिलाईशी (Waist seam)", "खांद्याच्या शिलाईशी (Shoulder seam)", "बाजूच्या शिलाईशी (Side seam)", "गळ्याच्या कडेशी (Neck edge)"], ans: 1 },
+                { q: "बाहीची गोलाई (Sleeve cap) कमीजच्या आर्महोलपेक्षा थोडी मोठी (सुमारे १/२ ते ३/४ इंच) का ठेवली जाते? / Why is the sleeve cap circumference drafted slightly larger (about 1/2 to 3/4 inch) than the bodice armhole?", options: ["चुकीमुळे (By mistake)", "खांद्याच्या उंचवट्यावर बाही छान फुगीर आणि सुरकुत्या न पडता बसावी म्हणून ईझ (Ease) देण्यासाठी (To ease the sleeve cap smoothly over the shoulder curve without puckering)", "कापड वाया घालवण्यासाठी (To waste fabric)", "चुण्या पाडण्यासाठी (To create heavy gathers)"], ans: 1 },
+                { q: "चूडीदार सूटवर कोपऱ्यापासून मनगटापर्यंत घट्ट बसणारी आणि मनगटाजवळ चुण्या पडणारी बाही कोणती असते? / Which long, tight-fitting sleeve forms gathers at the wrist and is commonly worn with a Churidar suit?", options: ["मेगा स्लीव्ह (Mega sleeve)", "चूडीदार स्लीव्ह (Churidar sleeve)", "बटरफ्लाय स्लीव्ह (Butterfly sleeve)", "रॅगलन स्लीव्ह (Raglan sleeve)"], ans: 1 },
+                { q: "खांद्याच्या टोकाला फक्त छोटा गोल आकार देऊन काखेखाली अजिबात कापड नसलेल्या लहान बाहीला काय म्हणतात? / What is a very short sleeve that covers only the shoulder cap and tapers to nothing under the arm called?", options: ["थ्री-फोर्थ स्लीव्ह (Three-quarter sleeve)", "कॅप स्लीव्ह (Cap sleeve)", "फुल स्लीव्ह (Full sleeve)", "बिशप स्लीव्ह (Bishop sleeve)"], ans: 1 },
+                { q: "कोपऱ्याच्या खालीपर्यंत (३/४ लांबीची) असलेल्या आणि बाजूला छोटे कट (Slit) किंवा पट्टी असलेल्या बाहीची लांबी साधारण किती इंच असते? / What is the approximate length of a standard three-quarter (3/4) sleeve on a ladies Kameez?", options: ["५ ते ६ इंच (5 to 6 inches)", "१५ ते १७ इंच (15 to 17 inches)", "२४ ते २५ इंच (24 to 25 inches)", "२ इंच (2 inches)"], ans: 1 },
+                { q: "स्लीव्हलेस (Sleeveless / बिनबाहीचा) कमीज शिवताना आर्महोलच्या कडेला फिनिशिंग करण्यासाठी कोणती पट्टी वापरली जाते? / Which strip is used to neatly finish the raw armhole edge of a sleeveless Kameez?", options: ["जाड कॅनव्हास पट्टी (Thick canvas strip)", "तिरकी कापलेली बायस पट्टी (Bias binding / Bias facing)", "सरळ सेल्व्हेज पट्टी (Straight selvage strip)", "रबर पट्टी (Rubber strip)"], ans: 1 },
+                { q: "बाही जोडल्यानंतर काखेखाली (Underarm) शिलाई ओढली जाऊ नये म्हणून आर्महोलच्या शिलाई मार्जिनवर काय करणे आवश्यक असते? / What should be done to the curved underarm seam allowance after attaching a sleeve so it doesn't pull or pucker?", options: ["कापड खेचावे (Stretch the fabric)", "शिलाई रेषेजवळ छोटे नॉचेस / कट्स मारावेत आणि ओव्हरलॉक करावे (Clip small notches into the curved seam allowance and overlock)", "डिंक लावावा (Apply glue)", "कापड जाळावे (Burn the edge)"], ans: 1 }
+            ],
+                        "Set 7: Fabric Estimation, Layout & Cutting Rules (61-70)": [
+                { q: "साधारण उंचीच्या आणि मध्यम मापाच्या महिलांसाठी सलवार-कमीज (लेडीज सूट) शिवण्यासाठी ४४ इंच रुंदीचे (Panna) किती कापड लागते? / How much fabric of 44-inch width is generally required to stitch a standard Kameez and Salwar suit?", options: ["१.५ मीटर (1.5 meters)", "४ ते ४.५ मीटर (कमीजसाठी २ ते २.२५ मी + सलवारसाठी २ ते २.२५ मी) (4 to 4.5 meters: ~2-2.25m for Kameez + ~2-2.25m for Salwar)", "८ मीटर (8 meters)", "१ मीटर (1 meter)"], ans: 1 },
+                { q: "नवीन सुती (Cotton) कापड कापण्यापूर्वी ते पाण्यात भिजवून वाळवणे (Pre-shrinking) का आवश्यक असते? / Why is it important to pre-shrink new cotton fabric before cutting a ladies suit?", options: ["रंग चमकण्यासाठी (To make color brighter)", "कपडा शिवल्यानंतर धुतल्यावर आकसून (Shrink होऊन) फिटिंग लहान होऊ नये म्हणून (So the stitched suit does not shrink and become tight after the first wash)", "कापड मऊ होण्यासाठी (To soften the fabric)", "कात्री धारदार राहण्यासाठी (To keep scissors sharp)"], ans: 1 },
+                { q: "कापडावर पॅटर्न टाकताना (Pattern Layout) सर्वप्रथम कोणती काळजी घेणे आवश्यक असते? / What is the most critical check when laying paper patterns onto the fabric before cutting?", options: ["कापडाची किंमत तपासणे (Checking fabric price)", "पॅटर्नची ग्रेन लाइन (Grain line) कापडाच्या किनारीला (Selvage) तंतोतंत समांतर ठेवणे (Aligning the pattern grain line strictly parallel to the fabric selvage)", "मोठ्या तुकड्यांपूर्वी छोटे तुकडे कापणे (Cutting small pieces before large pieces)", "खडूने संपूर्ण कापड रंगवणे (Coloring the whole fabric with chalk)"], ans: 1 },
+                { q: "जर कापडावर एकाच दिशेने जाणारी फुलांची डिझाईन (One-way print) किंवा मखमली लव (Nap) असेल, तर पॅटर्न लेआऊट कसा करावा? / How should pattern pieces be placed when cutting fabric with a one-way print or directional nap (like velvet)?", options: ["काही पॅटर्न उलटे आणि काही सरळ ठेवावेत (Place some upside down and some upright)", "सर्व पॅटर्न तुकडे एकाच दिशेने (सरळ वरच्या बाजूने) ठेवून कापावेत (Place all pattern pieces facing in the exact same direction)", "तिरक्या दिशेने कापावेत (Cut diagonally)", "कसेही कापावेत (Cut randomly)"], ans: 1 },
+                { q: "पॅटर्न लेआऊट करताना कापडाची जास्तीत जास्त बचत (Fabric economy) करण्यासाठी कोणते पॅटर्न तुकडे सर्वात आधी कापडावर ठेवावेत? / Which pattern pieces should be placed first on the fabric for maximum fabric economy?", options: ["सर्वात लहान तुकडे (पट्टी, लूप, खिसा) (Smallest pieces like facings, loops, pocket)", "सर्वात मोठे आणि मुख्य तुकडे (कमीजचा पुढील व मागील भाग, सलवारचे पाट) (Largest main pieces like Kameez front/back and Salwar panels)", "फक्त बाही (Only sleeves)", "फक्त कॉलर (Only collar)"], ans: 1 },
+                { q: "कापडावर पॅटर्नच्या कडा आखण्यासाठी (Marking) कोणत्या साधनाचा वापर करावा जेणेकरून डाग सहज निघून जातील? / Which tool should be used to mark pattern outlines on fabric so the marks disappear easily?", options: ["बॉल पेन (Ballpoint pen)", "टेलरिंग चॉक (Tailor's chalk) किंवा वॉशेबल मार्कर पेन (Washable fabric marker)", "स्केच पेन (Sketch pen)", "काळा मार्कर (Permanent black marker)"], ans: 1 },
+                { q: "कापडावर पॅटर्न हलून आकार बिघडू नये म्हणून कापण्यापूर्वी पॅटर्न कशाने स्थिर करावेत? / How should paper patterns be secured onto the fabric before cutting so they don't shift?", options: ["डिंकाने चिकटवून (With glue)", "ड्रेसमेकिंग पिन्स (टाचण्या) किंवा पॅटर्न वेट्स (Pattern weights) ठेवून (With dressmaking pins or pattern weights)", "टेपने चिकटवून (With cello tape)", "हाताने दाबून (By pressing with hand only)"], ans: 1 },
+                { q: "लेडीज सूटच्या पातळ किंवा पारदर्शक कापडाला (उदा. जॉर्जेट, शिफॉन, सिल्क) अस्तर (Lining) जोडताना अस्तरचे कापड कसे कापावे? / How should lining fabric be cut for a sheer or lightweight ladies suit (e.g., Georgette, Chiffon)?", options: ["मुख्य कापडापेक्षा २ इंच मोठे (2 inches larger than main fabric)", "मुख्य कापडाच्या आकाराप्रमाणेच (फक्त खालची लांबी १ ते १.५ इंच कमी ठेवून) आणि प्री-श्रिंक करून कापावे (Cut identical to the main bodice shape, 1 to 1.5 inches shorter at the hem, after pre-shrinking)", "खूप घट्ट कापावे (Cut much tighter)", "तिरके कापावे (Cut on bias)"], ans: 1 },
+                { q: "कापड कापताना कात्री (Tailoring shears) कशी चालवावी? / How should tailoring shears be used while cutting fabric?", options: ["कापड हवेत उचलून कापावे (Lift the fabric up in the air while cutting)", "कापड टेबलावर सपाट ठेवून कात्रीचे खालचे पाते टेबलावर टेकवून लांब, स्वच्छ काप घ्यावेत (Keep fabric flat on the table with the lower blade resting on the surface, making long even strokes)", "कात्रीच्या टोकाने छोटे-छोटे काप घ्यावेत (Make tiny snips with the tip only)", "कापड ओढून कापावे (Pull the fabric while cutting)"], ans: 1 },
+                { q: "कापलेल्या पॅटर्नच्या कडांवर मध्यबिंदू, डार्ट्स किंवा शिलाई रेषा ओळखण्यासाठी जे छोटे त्रिकोणी काप मारले जातात, त्यांना काय म्हणतात? / What are the small triangular or slit marks cut into seam allowances to match pattern pieces during sewing called?", options: ["डार्ट्स (Darts)", "नॉचेस (Notches)", "प्लीट्स (Pleats)", "गॅदर्स (Gathers)"], ans: 1 }
+            ],
+                        "Set 8: Step-by-Step Stitching Sequence of Ladies Suit (71-80)": [
+                { q: "कमीजची शिलाई (Stitching sequence) सुरू करताना सर्वात पहिली पायरी कोणती असते? / What is the very first step when starting to stitch a Kameez?", options: ["बाजूची शिलाई (Side seams) मारणे", "जर अस्तर (Lining) असेल तर अस्तर मुख्य कापडाशी कच्च्या शिलाईने (Basting) जोडणे आणि पुढील व मागील डार्ट्स शिवणे (Basting lining to main fabric if applicable, and stitching front/back darts)", "खालचा घेर दुमडणे (Hemming the bottom)", "बाही जोडणे (Attaching sleeves)"], ans: 1 },
+                { q: "कमीजचा गळा (Neckline) केव्हा तयार केला जातो? / When is the neckline of a Kameez generally finished during assembly?", options: ["कमीज पूर्ण शिवून झाल्यावर सर्वात शेवटी (At the very end after full assembly)", "डार्ट्स शिवल्यानंतर आणि खांद्याची शिलाई (Shoulder seams) जोडण्यापूर्वी किंवा जोडल्यानंतर (After stitching darts and before or right after joining shoulder seams)", "चाक दुमडल्यानंतर (After folding side slits)", "इस्त्री केल्यानंतर (After final pressing)"], ans: 1 },
+                { q: "कमीजचे पुढील आणि मागील खांदे (Shoulders) जोडताना शिलाईचा शेवट मजबूत करण्यासाठी काय करावे? / What should be done at the start and end of shoulder seams to prevent them from unraveling?", options: ["दोरा लांब सोडावा (Leave long loose threads)", "शिलाई मशीनने रिव्हर्स स्टिच / बॅक-टॅक (Back-tack) मारून लॉक करावे (Lock the ends using reverse stitch / back-tack)", "कापड कापावे (Cut the fabric)", "कच्चा टाका घालावा (Use basting stitch)"], ans: 1 },
+                { q: "कमीजच्या बाजूची शिलाई (Side seams) कोठून कोठपर्यंत मारली जाते? / From where to where are the side seams of a Kameez stitched?", options: ["खांद्यापासून गळ्यापर्यंत (Shoulder to neck)", "आर्महोलच्या खालच्या टोकापासून (काखेपासून) हिप लाइनच्या (चाक सुरू होण्याच्या) खुणेपर्यंत (From the underarm point down to the hip level/side slit mark)", "हिप लाइनपासून खालच्या कडेपर्यंत (From hip mark to bottom hem)", "फक्त कंबरेवर (Only at the waist)"], ans: 1 },
+                { q: "कमीजचे चाक (Side slits / Chaak) कोपऱ्यावर फाटू नयेत आणि मजबूत राहावेत म्हणून हिप लाइनच्या खुणेजवळ कोणती शिलाई मारली जाते? / How is the top corner of a Kameez side slit (chaak) reinforced so it doesn't tear easily?", options: ["शिलाई मोकळी सोडली जाते (Left unstitched)", "हिप खुणेजवळ दुहेरी शिलाई (Double stitching) किंवा छोटे कापडी पॅच / त्रिकोणी लॉक स्टिच (Reinforcement triangle/patch) मारला जातो (Reinforced with double stitching or a small fabric stay/triangle stitch at the slit corner)", "फक्त कच्चा टाका घालतात (Only basting stitch)", "डिंक लावतात (Glue is applied)"], ans: 1 },
+                { q: "सलवार शिवताना सर्वप्रथम कोणते भाग एकमेकांना जोडले जातात? / Which parts are joined together first when stitching a traditional Salwar?", options: ["बेल्ट आणि पोंचा (Belt and poncha)", "मधली कळी (पाट) आणि बाजूच्या कळ्या (Side kalis) तसेच मियानी (Gusset) जोडणे (Joining center panels with side kalis and attaching the crotch gusset/miyani)", "नेफा दुमडणे (Folding the nefa)", "इलास्टिक घालणे (Inserting elastic)"], ans: 1 },
+                { q: "सलवारच्या पोंच्यामध्ये (मोहरी) कडकपणा येण्यासाठी कशाचा वापर केला जातो? / What material is inserted inside the ankle band (Poncha) of a Salwar to make it stiff?", options: ["जाड कार्डबोर्ड (Thick cardboard)", "बुकरम पट्टी किंवा पेस्टिंग कॅनव्हास (Buckram strip or fusible canvas)", "लोकर (Wool)", "प्लॅस्टिक पिशवी (Plastic bag)"], ans: 1 },
+                { q: "सलवारचा घेर कंबरपट्ट्याला (Belt) जोडताना चुण्या (Pleats) मुख्यतः कोणत्या भागात घातल्या जातात? / Where are the pleats primarily arranged when attaching the Salwar body to the waist belt?", options: ["फक्त डाव्या बाजूला (Only on the left side)", "पुढील मध्यभागाच्या (Center front) दोन्ही बाजूंना आणि थोड्या मागच्या मध्यभागी (On both sides of the center front and a couple at the center back)", "फक्त एका कोपऱ्यात (Only in one corner)", "पायाच्या तळाशी (At the bottom ankle)"], ans: 1 },
+                { q: "सलवारच्या कंबरपट्ट्यात नाडी (Drawstring) किंवा इलास्टिक घालण्यासाठी वरच्या कडेला जी दुमडपट्टी शिवली जाते, तिला काय म्हणतात? / What is the top folded casing of a Salwar belt through which a drawstring or elastic is passed called?", options: ["पोंचा (Poncha)", "नेफा (Nefa)", "चाक (Chaak)", "मियानी (Miyani)"], ans: 1 },
+                { q: "टेलर्ड लेडीज जॅकेट किंवा ब्लेझर शिवताना कॉलर, लॅपेल आणि पुढील भागाला सुबक आकार आणि कडकपणा देण्यासाठी आतील बाजूस काय लावले जाते? / What is applied inside the front panels, collar, and lapels of a tailored ladies suit jacket for structure and shape?", options: ["रबर शीट (Rubber sheet)", "फ्युजिबल इंटरफेसिंग / हेअर कॅनव्हास (Fusible interfacing / Hair canvas)", "जाड लोकर (Thick wool)", "कागद (Paper)"], ans: 1 }
+            ],
+                        "Set 9: Troubleshooting Fitting & Stitching Defects in Ladies Suit (81-90)": [
+                { q: "कमीज परिधान केल्यानंतर खांद्याची शिलाई (Shoulder seam) गळ्यापासून खाली घसरत असेल तर कोणता दोष झाला आहे? / Which fitting defect occurs when the shoulder seam of a Kameez slips off the shoulders?", options: ["खांद्याची रुंदी (Across shoulder) खूप जास्त कापली गेली आहे किंवा गळा खूप रुंद झाला आहे (Shoulder width is cut too wide or neckline is too wide)", "बाही खूप लांब आहे (Sleeve is too long)", "कंबरेचे डार्ट्स घट्ट आहेत (Waist darts are too tight)", "खालचा घेर मोठा आहे (Bottom hem is wide)"], ans: 0 },
+                { q: "कमीजच्या पुढील भागात छातीजवळ (Armhole जवळ) आडव्या किंवा तिरक्या सुरकुत्या (Diagonal drag lines) पडत असतील तर याचे कारण काय? / What causes tight diagonal wrinkles pulling across the bust near the armhole of a Kameez?", options: ["छातीचा घेर (Bust allowance) खूप सैल आहे (Bust allowance is too loose)", "छातीचा भाग (Bust round) घट्ट झाला आहे किंवा बस्ट डार्टची उंची चुकली आहे (Bust area is too tight or bust dart placement is incorrect)", "खांदे खूप रुंद आहेत (Shoulders are too wide)", "चाक खूप उंच आहेत (Side slits are too high)"], ans: 1 },
+                { q: "कमीजच्या पाठीच्या मध्यभागी (Center back) कंबरेवर कापड गोळा होऊन आडव्या घड्या (Horizontal folds) पडत असतील तर ते कशामुळे होते? / What causes horizontal fabric folds pooling at the center back waist of a Kameez?", options: ["मागील भागाची कंबर उंची (Back waist length) शरीराच्या उंचीपेक्षा जास्त झाली आहे (Back waist length is too long for the wearer's posture)", "गळा खूप लहान आहे (Neck is too small)", "बाही घट्ट आहे (Sleeve is tight)", "खालचा घेर लहान आहे (Bottom hem is narrow)"], ans: 0 },
+                { q: "कमीजचे चाक (Side slits) परिधान केल्यानंतर बाहेरच्या बाजूला उचलले जात असतील (Flaring out) तर काय चूक झाली आहे? / What causes the side slits (chaak) of a Kameez to flare outward instead of hanging straight?", options: ["हिप लाइनचा (सीटचा) घेर घट्ट झाला आहे किंवा चाक दुमडताना कापड ओढले गेले आहे (Hip circumference is too tight or fabric was stretched while hemming the slits)", "बाही लांब आहे (Sleeve is long)", "कॉलर जाड आहे (Collar is thick)", "अस्तर मऊ आहे (Lining is soft)"], ans: 0 },
+                { q: "बाही जोडल्यानंतर खांद्याच्या वरच्या भागावर (Sleeve cap) लहान चुन्या किंवा चिमटे (Puckers) पडले असतील तर ते कशामुळे होते? / What causes small puckers along the top of the sleeve cap after setting in a sleeve?", options: ["बाहीचा कॅप आर्महोलपेक्षा लहान आहे (Sleeve cap is smaller than armhole)", "जास्तीचा ईझ (Ease) एकाच ठिकाणी गोळा झाला आहे आणि न दाबता शिलाई मारली गेली आहे (Excess sleeve cap ease was bunched in one spot instead of being evenly distributed)", "दोरा पातळ आहे (Thread is thin)", "इस्त्री थंड आहे (Iron is cold)"], ans: 1 },
+                { q: "सलवार किंवा लेडीज ट्राउझर पँट परिधान केल्यानंतर सीटच्या भागात (Crotch seam) शिलाई ओढली जात असेल किंवा बसताना त्रास होत असेल तर कोणती सुधारणा करावी? / What alteration is needed if ladies trousers or salwar pull tightly at the crotch seam when sitting?", options: ["पोंचा रुंद करावा (Widen the ankle opening)", "क्रॉचची खोली आणि लांबी (Crotch depth and crotch extension) थोडी वाढवावी (Increase the crotch depth and back crotch extension)", "बेल्ट लहान करावा (Shorten the belt)", "खिसा काढावा (Remove the pocket)"], ans: 1 },
+                { q: "कमीजचा गळा शिवल्यानंतर गळ्याची पट्टी (Neck facing) बाहेरच्या बाजूला डोकावत (Rolling out) असेल तर काय करावे? / How can you fix a neck facing that keeps rolling outward to the right side of the Kameez?", options: ["गळा कापून टाकावा (Cut off the neckline)", "फेसिंगवर 'अंडरस्टिचिंग' (Understitching) मारून व्यवस्थित वाफेची इस्त्री करावी (Sew understitching on the facing seam allowance and press cleanly)", "जाड दोरा वापरावा (Use thick thread)", "पिन लावून ठेवावी (Leave pins in)"], ans: 1 },
+                { q: "पातळ रेशमी किंवा जॉर्जेट कापडाचा सूट शिवताना शिलाईच्या रेषेत कापड गोळा होऊन सुरकुत्या (Seam puckering) पडत असतील तर कोणती उपाययोजना करावी? / How do you prevent seam puckering when stitching fine silk or georgette fabric for a ladies suit?", options: ["जाड सुई (क्रमांक १८) वापरावी (Use a thick size 18 needle)", "बारीक सुई (क्रमांक ९ किंवा ११), बारीक पॉलिस्टर दोरा आणि कमी धागा ताण (Thread tension) ठेवून शिलाई मारावी (Use a fine needle size 9 or 11, fine polyester thread, and slightly loosen thread tension)", "मशीन जोरात चालवावी (Run machine at full speed)", "टाक्याची लांबी खूप मोठी ठेवावी (Use maximum stitch length)"], ans: 1 },
+                { q: "अस्तर (Lining) जोडलेल्या कमीजमध्ये अस्तर मुख्य कापडापेक्षा खाली लोंबत असेल तर याचे कारण काय? / What causes the lining of a Kameez to hang below the outer main fabric hem?", options: ["अस्तर कापताना ते मुख्य कापडापेक्षा १ ते १.५ इंच लहान कापले नव्हते किंवा प्री-श्रिंक केले नव्हते (Lining was not cut 1 to 1.5 inches shorter than the main hem or was not pre-shrunk)", "अस्तर खूप जाड आहे (Lining is too thick)", "बाही लांब आहे (Sleeve is long)", "बटणे जड आहेत (Buttons are heavy)"], ans: 0 },
+                { q: "टेलर्ड लेडीज जॅकेटच्या पुढील कॉलर आणि लॅपेलवर बुडबुडे (Bubbling / Blistering) दिसत असतील तर ते कशामुळे होते? / What causes bubbling or blistering on the lapel and front of a fused tailored ladies jacket?", options: ["दोरा तुटल्यामुळे (Broken thread)", "फ्युजिबल इंटरफेसिंग (कॅनव्हास) चिकटवताना इस्त्रीचे तापमान, दाब किंवा वेळ अयोग्य राहिल्यामुळे (Incorrect iron temperature, pressure, or fusing time when applying fusible interfacing)", "कापड सुती असल्यामुळे (Fabric being cotton)", "बटनहोल मोठे असल्यामुळे (Large buttonhole)"], ans: 1 }
+            ],
+                        "Set 10: Pressing, Finishing, Quality Inspection & Workshop Safety (91-100)": [
+                { q: "लेडीज सूट शिवताना प्रत्येक शिलाई मारल्यानंतर लगेच इस्त्री करणे (Under-pressing) का महत्त्वाचे असते? / Why is pressing each seam as it is sewn (under-pressing) important during ladies suit construction?", options: ["कापडाचा रंग बदलण्यासाठी (To change fabric color)", "शिलाई सपाट बसण्यासाठी, पुढील शिलाई अचूक येण्यासाठी आणि व्यावसायिक (Professional) फिनिशिंग मिळण्यासाठी (To flatten seams, ensure accuracy for subsequent seams, and achieve a professional finish)", "दोरा वाचवण्यासाठी (To save thread)", "मशीन थंड होण्यासाठी (To cool the sewing machine)"], ans: 1 },
+                { q: "टेलर्ड लेडीज जॅकेटच्या खांद्याच्या आणि बाहीच्या गोलाकार भागावर नीट इस्त्री करण्यासाठी कोणते साधन वापरले जाते? / Which pressing tool is used to press curved areas like shoulder seams and sleeve caps of a ladies suit jacket?", options: ["सपाट लाकडी फळी (Flat wooden board)", "टेलरिंग हॅम (Tailor's ham)", "कात्री (Scissors)", "मेजरिंग टेप (Measuring tape)"], ans: 1 },
+                { q: "रेशमी (Silk) किंवा सिंथेटिक कापडाच्या लेडीज सूटवर इस्त्री करताना कापड जळू नये किंवा त्यावर चमकदार डाग (Shine marks) पडू नयेत म्हणून काय वापरावे? / What should be placed between the iron and delicate silk or synthetic suit fabric to prevent scorching or shine marks?", options: ["प्लॅस्टिक शीट (Plastic sheet)", "ओलसर किंवा कोरडे सुती प्रेसिंग कापड (Damp or dry cotton pressing cloth)", "वृत्तपत्र (Newspaper)", "जाड कार्डबोर्ड (Thick cardboard)"], ans: 1 },
+                { q: "कमीजचा खालचा घेर (Bottom hem) आणि चाक (Side slits) दुमडल्यानंतर बाहेरून शिलाईचे टाके दिसू नयेत म्हणून हाताने कोणता टाका घातला जातो? / Which hand stitch is used on the bottom hem and side slits of a fine Kameez so stitches are nearly invisible from the outside?", options: ["रनिंग स्टिच (Running stitch)", "स्लिप हेमिंग / इनव्हिजिबल हेमिंग स्टिच (Slip hemming / Blind hemming stitch)", "चेन स्टिच (Chain stitch)", "बॅस्टिंग स्टिच (Basting stitch)"], ans: 1 },
+                { q: "तयार लेडीज सूटची अंतिम गुणवत्ता तपासणी (Final Quality Inspection) करताना कोणता घटक तपासला जातो? / Which factor is checked during the final quality inspection of a finished ladies suit?", options: ["फक्त दुकानदाराचे नाव (Only shopkeeper's name)", "दोन्ही बाजूंची लांबी व चाक समान आहेत का, शिलाई सरळ आहे का आणि सुटे दोरे कापले आहेत का (Symmetry of side slits and lengths, straightness of seams, and trimming of all loose threads)", "कपड्याची जाहिरात (Garment advertisement)", "पॅकिंग बॉक्सचा रंग (Color of packing box)"], ans: 1 },
+                { q: "लेडीज सूटच्या खांद्यावर सलवारचा दुपट्टा निसटू नये म्हणून आतल्या बाजूला जी छोटी कापडी पट्टी आणि प्रेस स्टड लावले जाते, तिला काय म्हणतात? / What is the small fabric strap with a snap fastener sewn inside the shoulder seam of a Kameez to hold the dupatta in place called?", options: ["कॉलर बँड (Collar band)", "दुपट्टा लूप / शोल्डर स्ट्रॅप गार्ड (Dupatta loop / Bra-strap holder)", "कफ लूप (Cuff loop)", "बेल्ट लूप (Belt loop)"], ans: 1 },
+                { q: "शिवणकाम करताना तुटलेली सुई किंवा पिन कापडात राहून ग्राहकाला इजा होऊ नये म्हणून काय काळजी घ्यावी? / What safety precaution should be taken if a sewing machine needle breaks while stitching a ladies suit?", options: ["तुटलेले तुकडे तसेच सोडून द्यावेत (Leave broken pieces as they are)", "सुईचे सर्व तुटलेले तुकडे शोधून गोळा करावेत आणि सुरक्षित डब्यात टाकावेत (Find and collect all broken needle pieces and dispose of them in a safe container)", "नवीन सुई न लावता मशीन चालवावी (Run machine without a needle)", "कापड फेकून द्यावे (Throw away the fabric)"], ans: 1 },
+                { q: "गरम इस्त्रीने (Steam iron) काम करताना कार्यशाळेत कोणती सुरक्षा पाळणे आवश्यक असते? / Which workshop safety rule must be followed when using a steam iron for pressing ladies suits?", options: ["इस्त्री कापडावर उभी ठेवून निघून जावे (Leave hot iron resting flat on the fabric)", "इस्त्री वापरून झाल्यावर नेहमी हिल रेस्टवर (उभी) ठेवावी आणि काम संपल्यावर मुख्य स्विच बंद करावा (Always rest the iron upright on its heel rest and switch off the main power when finished)", "ओल्या हाताने वायरला स्पर्श करावा (Touch wires with wet hands)", "इस्त्रीची वायर गरम तळाखाली ठेवावी (Keep cord under the hot soleplate)"], ans: 1 },
+                { q: "लेडीज पँट किंवा कमीजमध्ये लपलेला खिसा (In-seam side pocket) लावताना खिशाचे तोंड (Pocket opening) कंबरेपासून साधारण किती इंच खाली ठेवले जाते? / Approximately how far below the waistline is the top opening of an in-seam side pocket placed on a Kameez or ladies pant?", options: ["०.५ इंच (0.5 inch)", "२ ते ३ इंच (2 to 3 inches)", "१२ इंच (12 inches)", "१५ इंच (15 inches)"], ans: 1 },
+                { q: "लेडीज सूटच्या पॅटर्नवर आवश्यक सर्व माहिती (उदा. तुकड्याचे नाव, किती तुकडे कापायचे, ग्रेन लाइन, साईज) लिहून ठेवण्याचा मुख्य फायदा काय होतो? / What is the main benefit of labeling all pattern pieces (piece name, cut quantity, grain line, size) for a ladies suit?", options: ["पॅटर्न रंगीत दिसतो (Pattern looks colorful)", "कापड कापताना कोणताही भाग चुकून सुटत नाही किंवा उलटा कापला जात नाही आणि पुढील वेळी तोच पॅटर्न पुन्हा वापरता येतो (Prevents missing or miscutting pieces and allows the pattern to be reused accurately later)", "कापड स्वस्त मिळते (Fabric becomes cheaper)", "शिलाई मशीन वेगाने चालते (Machine runs faster)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(drmCh17Sets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh17Sets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>

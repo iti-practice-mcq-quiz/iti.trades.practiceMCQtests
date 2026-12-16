@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 3 - Fabric & Measurements</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 3</h1>
+        <p>Fabric Fundamentals & Measurements</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh3Sets = {
+            "Set 1: Fabric Fundamentals & Fibers (1-10)": [
+                { q: "कापड बनवण्याच्या सर्वात लहान आणि मूलभूत घटकास काय म्हणतात? / Smallest basic unit used to make fabric?", options: ["तंतू / फायबर (Fiber)", "बटण / Button", "सुई / Needle", "पॅटर्न / Pattern"], ans: 0 },
+                { q: "नैसर्गिक वनस्पतीजन्य तंतूंचे मुख्य उदाहरण कोणते? / Primary example of natural vegetable fiber?", options: ["कापूस आणि ताग / Cotton and Linen", "नायलॉन आणि पॉलिस्टर / Nylon and Polyester", "लोकर आणि रेशीम / Wool and Silk", "अ‍ॅक्रेलिक / Acrylic"], ans: 0 },
+                { q: "प्राणिजन्य प्रथिन तंतू कोणते आहेत? / Which of the following are animal protein fibers?", options: ["रेशीम आणि लोकर / Silk and Wool", "कापूस आणि ज्यूट / Cotton and Jute", "रेयॉन आणि नायलॉन / Rayon and Nylon", "पॉलिस्टर आणि स्पॅन्डेक्स / Polyester and Spandex"], ans: 0 },
+                { q: "जगातील पहिला मानवनिर्मित कृत्रिम तंतू कोणता? / First completely synthetic man-made fiber?", options: ["नायलॉन / Nylon", "कापूस / Cotton", "लोकर / Wool", "ताग / Linen"], ans: 0 },
+                { q: "रेयॉन तंतूला कशाचे कृत्रिम रूप मानले जाते? / Rayon is often referred to as artificial what?", options: ["कृत्रिम रेशीम / Artificial Silk", "कृत्रिम लोकर / Artificial Wool", "कृत्रिम धातू / Artificial Metal", "कृत्रिम लाकूड / Artificial Wood"], ans: 0 },
+                { q: "उन्हाळ्यातील कपड्यांसाठी कोणते कापड सर्वात आरामदायी मानले जाते? / Most comfortable fabric for summer wear?", options: ["सुती कापड / Cotton", "जाड लोकर / Heavy Wool", "पीव्हीसी लेदर / PVC Leather", "नायलॉन नेट / Nylon Net"], ans: 0 },
+                { q: "जाळल्यावर कागद जळाल्यासारखा वास व राखाडी राख कोणत्या तंतूची उरते? / Which fiber smells like burning paper in burn test?", options: ["सुती व ताग / Cotton and Linen", "पॉलिस्टर / Polyester", "लोकर / Wool", "नायलॉन / Nylon"], ans: 0 },
+                { q: "जाळल्यावर केस जळाल्यासारखा वास कोणत्या तंतूंना येतो? / Which fibers smell like burning hair when burned?", options: ["लोकर आणि रेशीम / Wool and Silk", "कापूस / Cotton", "रेयॉन / Rayon", "ताग / Linen"], ans: 0 },
+                { q: "पॉलिस्टर किंवा नायलॉन जाळल्यावर कोणता परिणाम दिसतो? / What happens when polyester or nylon are burned?", options: ["तंतू वितळतात आणि काळा कडक मणी तयार होतो / Fibers melt & form hard black bead", "मऊ पांढरी राख होते / Soft white ash", "कागदासारखा वास येतो / Smells like paper", "अजिबात जळत नाहीत / Does not burn"], ans: 0 },
+                { q: "तागाचे (Linen) कापड कोणत्या वनस्पतीच्या खोडापासून तयार होते? / Linen fabric is made from stem of which plant?", options: ["फ्लॅक्स / Flax plant", "कापूस / Cotton plant", "बांबू / Bamboo", "रेशीम किडा / Silkworm"], ans: 0 }
+            ],
+                        "Set 2: Identification of Fabrics & Texture (11-20)": [
+                { q: "कापडाचा 'पोत' (Fabric Texture) म्हणजे काय? / What is meant by 'Fabric Texture'?", options: ["कापडाच्या पृष्ठभागाचा स्पर्श आणि दृश्य स्वरूप / Surface feel & visual appearance of fabric", "कापडाची किंमत / Price of fabric", "कापडाची लांबी / Length of fabric", "दुकानाचे नाव / Shop name"], ans: 0 },
+                { q: "डेनिम (Denim) कापडाची मुख्य ओळख कोणती आहे? / Primary characteristic of Denim fabric?", options: ["ट्विल विणीचे मजबूत, जाड सुती कापड / Heavy durable cotton with twill weave", "पातळ पारदर्शक जाळी / Thin transparent net", "मऊ मखमली कापड / Soft pile velvet", "रबर कापड / Elastic rubber cloth"], ans: 0 },
+                { q: "मखमल (Velvet) कापडाचा पृष्ठभाग कसा असतो? / How is the surface texture of Velvet fabric?", options: ["दाट, लहान मऊ केसाळ (Pile) आणि चमकदार / Dense short soft cut pile with luster", "खडबडीत व काटेरी / Rough and thorny", "जाळीदार / Mesh-like", "कागदासारखा कडक / Stiff like paper"], ans: 0 },
+                { q: "शिफॉन आणि जॉर्जेट ही कापडे कोणत्या प्रकारात मोडतात? / Chiffon and Georgette belong to which fabric type?", options: ["हलकी, पातळ आणि वाहती कापडे / Lightweight, sheer & fluid-draping fabrics", "जाड ताडपत्री कापडे / Heavy canvas fabrics", "लोकरीचे ब्लँकेट / Woolen blankets", "चामड्याचे कापड / Leather fabrics"], ans: 0 },
+                { q: "कॉर्डरॉय (Corduroy) कापडाची खास ओळख काय असते? / Distinctive feature of Corduroy fabric?", options: ["पृष्ठभागावर उभ्या मखमली पट्ट्या किंवा रेषा / Raised parallel vertical velvety ribs", "गुळगुळीत चमक / Completely smooth shine", "छिद्रे असलेली जाळी / Perforated net", "प्लास्टिक कोटिंग / Plastic coating"], ans: 0 },
+                { q: "साटिन (Satin) कापडाची सरळ बाजू कशी दिसते? / How does the right side of Satin fabric appear?", options: ["अत्यंत गुळगुळीत आणि चमकदार / Very smooth, glossy & lustrous", "निस्तेज आणि खडबडीत / Dull and rough", "केसाळ / Hairy", "जाडसर पट्ट्यांची / Thick striped"], ans: 0 },
+                { q: "कापडाचा 'ड्रेप' (Drape) म्हणजे काय? / What does 'Fabric Drape' mean?", options: ["शरीरावर कापड ज्या नैसर्गिक रीतीने लोंबते किंवा आकार घेते / Way fabric hangs & falls in folds", "कापडाचा रंग जाणे / Color fading", "कापड फाटणे / Tearing of fabric", "कापडाचे वजन मोजणे / Weighing fabric"], ans: 0 },
+                { q: "लाईक्रा किंवा स्पॅन्डेक्स तंतू कापडात का मिसळतात? / Why is Lycra or Spandex blended into fabrics?", options: ["कापडाला उत्तम लवचिकता मिळण्यासाठी / To provide high elasticity & stretch", "कापड जड करण्यासाठी / To make fabric heavy", "कापड कडक करण्यासाठी / To make fabric stiff", "कापड जाळण्यासाठी / To burn fabric"], ans: 0 },
+                { q: "'ब्रोकेड' (Brocade) कापड प्रामुख्याने कशासाठी वापरले जाते? / Where is 'Brocade' fabric primarily used?", options: ["लग्नसमारंभ आणि पारंपरिक भरजरी पोशाखांसाठी / Wedding wear & traditional heavy garments", "दररोजच्या व्यायामासाठी / Daily gym wear", "रेनकोटसाठी / Raincoats", "अंतर्वस्त्रांसाठी / Undergarments"], ans: 0 },
+                { q: "कॅनव्हास आणि बकरम यांचा पोत कसा असतो? / What is the texture of Canvas and Buckram?", options: ["जाड, मजबूत आणि कडक / Heavy, sturdy, and stiff", "रेशमासारखा मऊ / Soft like silk", "पारदर्शक / Transparent", "लवचिक / Stretchy"], ans: 0 }
+            ],
+                        "Set 3: Weaves & Weave Samples (21-30)": [
+                { q: "विणकाम (Weaving) म्हणजे काय? / What is Weaving?", options: ["उभ्या आणि आडव्या धाग्यांची काटकोनात गुंफण करून कापड बनवणे / Interlacing warp & weft yarns at right angles", "सुईने टाके घालणे / Hand stitching", "कापड रंगवणे / Dyeing cloth", "कापूस पिंजणे / Ginning cotton"], ans: 0 },
+                { q: "कापडातील उभ्या धाग्यांना तांत्रिक भाषेत काय म्हणतात? / What are lengthwise yarns technically called?", options: ["वॉर्प / ताणा (Warp / Ends)", "वेफ्ट / बाणा (Weft / Picks)", "बायस / Bias", "पाईल / Pile"], ans: 0 },
+                { q: "कापडातील आडव्या धाग्यांना काय म्हणतात? / What are crosswise yarns in woven fabric called?", options: ["वेफ्ट / फिलिंग (Weft / Filling)", "वॉर्प / Warp", "सेल्वेज / Selvedge", "रिब / Rib"], ans: 0 },
+                { q: "सर्वात साधी आणि मजबूत मूलभूत विण कोणती आहे (१ वर, १ खाली)? / Simplest & most basic weave (1 over, 1 under)?", options: ["प्लेन वीव्ह / साधी विण (Plain Weave)", "साटिन वीव्ह / Satin Weave", "पाईल वीव्ह / Pile Weave", "जॅकार्ड वीव्ह / Jacquard Weave"], ans: 0 },
+                { q: "प्लेन वीव्हची (Plain Weave) प्रमुख उदाहरणे कोणती? / Which fabrics are examples of Plain Weave?", options: ["पॉपलिन, मलमल, कॅम्ब्रिक आणि खादी / Poplin, Muslin, Cambric & Khadi", "डेनिम आणि गॅबर्डिन / Denim & Gabardine", "वेल्वेट आणि टेरी टॉवेल / Velvet & Terry Towel", "निटेड टी-शर्ट / Knitted T-shirt"], ans: 0 },
+                { q: "कापडावर तिरप्या रेषा कोणत्या विणीमध्ये दिसतात? / In which weave are distinct diagonal lines seen?", options: ["ट्विल वीव्ह / तिरपी विण (Twill Weave)", "प्लेन वीव्ह / Plain Weave", "बास्केट वीव्ह / Basket Weave", "प्लेन निट / Plain Knit"], ans: 0 },
+                { q: "ट्विल वीव्हचे प्रसिद्ध उदाहरण कोणते आहे? / Most famous example of Twill Weave?", options: ["डेनिम आणि खाकी ड्रिल / Denim and Khaki Drill", "शिफॉन / Chiffon", "ऑर्गॅन्झा / Organza", "साटिन / Satin"], ans: 0 },
+                { q: "साटिन वीव्हमध्ये कापडाला चमक कशामुळे येते? / What gives Satin Weave its smooth shine?", options: ["लांब तरंगणारे धागे पृष्ठभागावर असल्यामुळे / Long floating yarns on surface", "कापडाला तेल लावल्यामुळे / Applying oil", "प्लास्टिकमुळे / Plastic coating", "जाड गाठींमुळे / Thick knots"], ans: 0 },
+                { q: "कागदाच्या पट्ट्या वापरून वीव्ह सॅम्पल का तयार केले जातात? / Why are weave samples made using paper strips?", options: ["विविध विणींची रचना प्रत्यक्ष समजून घेण्यासाठी / To visually understand interlacing patterns", "पतंग बनवण्यासाठी / To make kites", "कचरा करण्यासाठी / To waste paper", "रद्दी विकण्यासाठी / To sell scrap"], ans: 0 },
+                { q: "टॉवेल आणि मखमली कापडात कोणती विण वापरली जाते? / Which weave is used for terry towels and velvet?", options: ["पाईल वीव्ह (Pile Weave)", "प्लेन वीव्ह / Plain Weave", "बास्केट वीव्ह / Basket Weave", "रिब वीव्ह / Rib Weave"], ans: 0 }
+            ],
+                        "Set 4: Handling & Preparation for Cutting (31-40)": [
+                { q: "कटिंग करण्यापूर्वी सुती कापड पाण्यात भिजवून वाळवण्याच्या प्रक्रियेला काय म्हणतात? / Soaking and drying cotton fabric before cutting?", options: ["प्री-श्रिंकिंग / प्री-वॉशिंग (Pre-shrinking)", "ब्लीचिंग / Bleaching", "प्रिंटिंग / Printing", "एम्ब्रॉयडरी / Embroidery"], ans: 0 },
+                { q: "कटिंगपूर्वी कापडाचे 'Pre-shrinking' करणे का आवश्यक असते? / Why is pre-shrinking fabric essential before cutting?", options: ["पोशाख शिवल्यानंतर पहिल्या धुण्यात तो आकसून लहान होऊ नये म्हणून / So garment doesn't shrink after first wash", "कापडाचा रंग घालवण्यासाठी / To remove fabric color", "कापड फाडण्यासाठी / To tear cloth", "वजन वाढवण्यासाठी / To add weight"], ans: 0 },
+                { q: "'Off-grain' कापड सरळ कसे केले जाते? / How is an off-grain fabric straightened before cutting?", options: ["विरुद्ध कोपऱ्यांना तिरके खेचून आणि इस्त्री करून / Pulling diagonally on opposite corners & pressing", "कापड कात्रीने तुकडे करून / Cutting into pieces", "कापड गुंडाळून ठेवून / Rolling it up", "पाण्यात उकळून / Boiling in water"], ans: 0 },
+                { q: "कापडाची कटिंग करण्याची योग्य घडी कोणती असते? / Which way is fabric usually folded when preparing to cut?", options: ["सरळ बाजू आत आणि उलट बाजू बाहेर / Right sides facing inside, wrong side outside", "उलट बाजू आत / Wrong sides inside", "कशीही घडी घालून / Any random fold", "घडी न घालता चोळामोळा करून / Crumpled without folding"], ans: 0 },
+                { q: "निसरड्या व पातळ कापडाची कटिंग कशी करावी? / How should slippery/sheer fabrics be handled during cutting?", options: ["खाली टिश्यू पेपर ठेवून व बारीक पिन्स वापरून / Place tissue paper underneath & use fine pins", "जोरात ओढून / Pulling tightly", "जाड खिळे मारून / Using thick nails", "हवेत धरून कापावे / Cut in mid-air"], ans: 0 },
+                { q: "मखमल किंवा कॉर्डरॉयसारख्या 'Nap' असलेल्या कापडावर पॅटर्न कसे ठेवावेत? / How must patterns be laid out on napped fabrics?", options: ["सर्व पॅटर्नचे तुकडे एकाच दिशेने ठेवावेत / All pattern pieces placed in same direction", "उलटसुलट कसेही ठेवावेत / Placed upside down randomly", "तिरके ठेवावेत / Placed diagonally", "अर्धे वर आणि अर्धे खाली / Half up and half down"], ans: 0 },
+                { q: "चेक्स किंवा पट्टे असलेल्या कापडावर कटिंग करताना कोणती काळजी घ्यावी? / Precaution when cutting plaid or striped fabrics?", options: ["शिलाईच्या ठिकाणी पट्टे व चौकोन अचूक जुळतील असे पॅटर्न ठेवावेत / Align patterns so stripes/checks match at seams", "पट्ट्यांकडे दुर्लक्ष करावे / Ignore stripes", "आडवे-तिडवे कापावे / Cut randomly", "फक्त एका रंगाचे कापड घ्यावे / Only use plain cloth"], ans: 0 },
+                { q: "कापडाची घडी किती प्रकारे घातली जाते? / Common ways of folding fabric for layout?", options: ["लेंथवाईज, क्रॉसवाईज आणि डबल फोल्ड / Lengthwise, Crosswise & Double fold", "त्रिकोणी घडी फक्त / Only triangle fold", "गोलाकार गुंडाळी / Circular roll", "घडी घालत नाहीत / No folds used"], ans: 0 },
+                { q: "पॅटर्न लेआउट करताना सर्वात आधी कोणते तुकडे कापडावर ठेवावेत? / Which pattern pieces should be placed first on fabric?", options: ["सर्वात मोठे पॅटर्नचे तुकडे / Largest pattern pieces first", "सर्वात लहान तुकडे / Smallest pieces first", "फक्त बटणे / Only buttons", "कॉलर पट्टी / Collar band"], ans: 0 },
+                { q: "कापडाची कड सरळ करण्यासाठी कोणती पद्धत वापरतात? / Method used to get true straight crosswise cut edge?", options: ["एक आडवा धागा ओढून त्या रेषेवर कापणे / Pulling a crosswise thread & cutting along line", "अंदाजे रेष ओढून / Drawing by guesswork", "कापड जाळून / Burning edge", "हात ओला करून / Wetting hand"], ans: 0 }
+            ],
+                        "Set 5: Body Measurements & Standards (41-50)": [
+                { q: "पोशाखाचे फिटिंग अचूक येण्यासाठी सर्वात पहिली आणि महत्त्वाची पायरी कोणती? / First & most crucial step for accurate garment fitting?", options: ["शरीराची अचूक मोजमापे घेणे / Taking accurate body measurements", "महागडे कापड घेणे / Buying expensive fabric", "बटन लावणे / Fixing buttons", "पॅकिंग करणे / Packing"], ans: 0 },
+                { q: "शरीराची मोजमापे घेताना संबंधित व्यक्ती कशी उभी असावी? / How should a person stand while body measurements are taken?", options: ["नैसर्गिक व सरळ स्थितीत, सामान्य कपड्यांवर / Standing naturally upright over normal fitted clothes", "पुढे वाकून / Bending forward", "जाड स्वेटर घालून / Wearing heavy sweater", "बसलेल्या स्थितीत / Sitting down"], ans: 0 },
+                { q: "घेर मोजमापे घेताना मोजपट्टी कशी धरावी? / How should measuring tape be held for circumference measurements?", options: ["जमिनीला समांतर, न सैल न घट्ट (दोन बोटे आत राहतील अशी) / Parallel to floor, snug with two fingers ease", "खूप घट्ट आवळून / Pulled extremely tight", "तिरकी धरून / Held diagonally", "खूप सैल सोडून / Hanging very loose"], ans: 0 },
+                { q: "कंबर (Waistline) अचूक शोधण्यासाठी माप घेण्यापूर्वी काय बांधावे? / What is tied around natural waist before taking vertical measurements?", options: ["एक पातळ दोरी किंवा रिबीन / A narrow string or elastic tape", "जाड दोरखंड / Thick rope", "लोखंडी साखळी / Iron chain", "ओला टॉवेल / Wet towel"], ans: 0 },
+                { q: "'Bust / Chest' (छातीचा घेर) मोजमाप कुठून घेतले जाते? / Where is Bust / Chest circumference measured?", options: ["छातीच्या सर्वात उंच/पूर्ण भागावरून / Around the fullest part of bust/chest", "गळ्याजवळून / Near the neck", "पोटातून / Around stomach", "गुडघ्यावरून / Around knees"], ans: 0 },
+                { q: "'Shoulder Width' (खांद्याची रुंदी) कशी मोजली जाते? / How is Shoulder Width measured?", options: ["पाठीमागच्या बाजूने एका खांद्याच्या हाडापासून दुसऱ्या खांद्याच्या हाडापर्यंत / Across back from one shoulder tip to other", "गळ्यापासून कंबरेपर्यंत / Neck to waist", "कोपरापासून मनगटापर्यंत / Elbow to wrist", "छातीवरून / Across chest"], ans: 0 },
+                { q: "लांब बाहीची मोजमाप घेताना हात कसा ठेवावा? / How should arm be positioned when measuring Full Sleeve Length?", options: ["कोपरात किंचित वाकवून खांद्यापासून मनगटापर्यंत / Slightly bent at elbow, shoulder to wrist", "पूर्ण ताठ वर उचलून / Stretched straight up", "पाठीमागे बांधून / Tied behind back", "खिशात घालून / Hand in pocket"], ans: 0 },
+                { q: "'Inseam' (आतील पायाची लांबी) मोजमाप कोणत्या पोशाखासाठी आवश्यक असते? / For which garments is 'Inseam' measurement essential?", options: ["पॅन्ट, ट्राउझर आणि सलवार / Pants, trousers, and salwar", "ब्लाउज / Blouse", "शर्ट कॉलर / Shirt collar", "स्कार्फ / Scarf"], ans: 0 },
+                { q: "मोजमापांचे मुख्य दोन प्रकार कोणते आहेत? / Two main directions/types of body measurements?", options: ["उभी मोजमापे आणि आडवी/घेर मोजमापे / Vertical (Length) & Horizontal (Girth) measurements", "वजन आणि तापमान / Weight and temperature", "रंग आणि किंमत / Color and price", "वेळ आणि वेग / Time and speed"], ans: 0 },
+                { q: "मानक माप तक्ता (Standard Measurement Chart) कशासाठी वापरला जातो? / Why is Standard Measurement Chart used in industry?", options: ["रेडीमेड कपड्यांचे (S, M, L, XL) उत्पादन करण्यासाठी / For mass production of readymade garments", "फक्त एका व्यक्तीसाठी / Only for one person", "कापड धुण्यासाठी / For washing cloth", "मशीन दुरुस्तीसाठी / For machine repair"], ans: 0 }
+            ],
+                        "Set 6: Advanced Body Measurements & Ease (51-60)": [
+                { q: "'Crotch Depth' (आसन उंची) कशी मोजली जाते? / How is 'Crotch Depth' accurately measured?", options: ["व्यक्तीला सपाट खुर्चीवर बसवून कंबरेपासून खुर्चीपर्यंत / Person seated on flat chair, waist to chair seat", "खांद्यापासून पायापर्यंत / Shoulder to foot", "गळ्यापासून कोपरापर्यंत / Neck to elbow", "गुडघ्यापासून घोट्यापर्यंत / Knee to ankle"], ans: 0 },
+                { q: "'Apex / Bust Point' माप ब्लाउज ड्राफ्टिंगमध्ये का महत्त्वाचे असते? / Why is 'Apex / Bust Point' vital in blouse drafting?", options: ["डार्ट्सची अचूक जागा आणि लांबी ठरवण्यासाठी / To determine exact placement & length of darts", "बाहीची लांबी मोजण्यासाठी / To measure sleeve length", "कॉलर कापण्यासाठी / To cut collar", "बटणांची संख्या ठरवण्यासाठी / To count buttons"], ans: 0 },
+                { q: "'Armscye / Armhole Depth' म्हणजे काय? / What is 'Armscye / Armhole Depth'?", options: ["बाही जोडण्यासाठी खांद्यापासून काखेपर्यंतचा गोलाकार आकार / Armhole opening from shoulder to underarm", "मनगटाचा घेर / Wrist girth", "कंबरेचा घेर / Waist girth", "मानेचा घेर / Neck girth"], ans: 0 },
+                { q: "'Wearing Ease' म्हणजे काय? / What is 'Wearing Ease'?", options: ["हालचाल आरामदायी व्हावी म्हणून मूळ मापात जोडलेली जास्तीची जागा / Extra room added for breathing & comfortable movement", "फक्त डिझाईनसाठी जागा / Space only for design", "कापलेली कड / Cut edge of cloth", "शिलाईची चूक / Stitching mistake"], ans: 0 },
+                { q: "'Design Ease' कशावर अवलंबून असते? / What does 'Design Ease' depend on?", options: ["पोशाखाच्या शैलीवर (उदा. सैल कुर्ता किंवा घट्ट ब्लाउज) / Garment style/silhouette (loose vs fitted)", "दोऱ्याच्या रंगावर / Color of thread", "सुईच्या आकारावर / Size of needle", "इस्त्रीच्या वजनावर / Weight of iron"], ans: 0 },
+                { q: "पॅन्ट किंवा स्कर्टसाठी 'Hip' मोजमाप कुठून घेतले जाते? / Where is 'Hip' circumference measured for pants/skirts?", options: ["कंबरेपासून ७ ते ९ इंच खाली हिपच्या सर्वात रुंद भागावरून / Around fullest part of hips (7–9 inches below waist)", "गुडघ्यावरून / Around knees", "पोटाच्या वरून / Above stomach", "छातीवरून / Across chest"], ans: 0 },
+                { q: "'Neck Circumference' शर्ट कॉलरसाठी कसा मोजतात? / How is 'Neck Circumference' measured for shirt collar?", options: ["गळ्याच्या तळाशी एक बोट आत राहील इतकी जागा ठेवून / Around base of neck with one finger ease", "खूप घट्ट गळा दाबून / Tightly choking the neck", "डोक्यावरून / Over the head", "खांद्यावरून / Over shoulders"], ans: 0 },
+                { q: "मोजमाप नोंदवताना कोणती पद्धत सर्वात योग्य आहे? / Best practice while recording customer measurements?", options: ["माप घेतल्याबरोबर त्वरित मेजरमेंट बुकवर स्पष्ट लिहिणे / Immediately writing clearly in measurement book", "फक्त लक्षात ठेवणे / Trying to memorize them", "हातावर लिहिणे / Writing on hand", "दुसऱ्या दिवशी लिहिणे / Writing next day"], ans: 0 },
+                { q: "'Across Back' आणि 'Across Chest' मापे कशासाठी घेतली जातात? / Why are 'Across Back' and 'Across Chest' taken?", options: ["आर्महोलमध्ये ओढ किंवा सुरकुत्या पडू नयेत म्हणून / To prevent tightness or pulling around armhole", "पॅन्टची लांबी ठरवण्यासाठी / To set pant length", "हेम दुमडण्यासाठी / To fold hem", "खिसा लावण्यासाठी / To attach pocket"], ans: 0 },
+                { q: "मापे घेताना इंच आणि सेंटीमीटरमध्ये कोणता संबंध बरोबर आहे? / Which conversion between inches and centimeters is correct?", options: ["१ इंच = २.५४ सेंटीमीटर / 1 inch = 2.54 centimeters", "१ इंच = ५ सेंटीमीटर / 1 inch = 5 centimeters", "१ इंच = १० सेंटीमीटर / 1 inch = 10 centimeters", "१ इंच = १ सेंटीमीटर / 1 inch = 1 centimeter"], ans: 0 }
+            ],
+                        "Set 7: Fabric Weaves, Knits & Non-Wovens (61-70)": [
+                { q: "विणलेले कापड (Woven) आणि विणकाम केलेले (Knitted) कापड यात मुख्य फरक काय आहे? / Main difference between Woven and Knitted fabrics?", options: ["वोव्हन दोन धाग्यांच्या गुंफणीने बनते; निटेड एकाच धाग्याच्या लूप्सनी बनते / Woven interlaces warp & weft; knitted forms interlocking loops", "दोन्ही पूर्णपणे एकसारखे असतात / Both are identical", "निटेड कापड अजिबात ताणले जात नाही / Knitted never stretches", "वोव्हन कापड रबरचे असते / Woven is made of rubber"], ans: 0 },
+                { q: "टी-शर्ट, लेगिंग्ज आणि स्वेटर तयार करण्यासाठी कोणते कापड सर्वाधिक वापरले जाते? / Which fabric construction is used for T-shirts, leggings & sweaters?", options: ["निटेड कापड / Knitted Fabric", "बकरम / Buckram", "कॅनव्हास / Canvas", "ज्यूट पोते / Jute sack"], ans: 0 },
+                { q: "फेल्ट (Felt) आणि नॉन-वोव्हन इंटरफेसिंग हे कोणत्या प्रकारात मोडतात? / Felt and non-woven interfacing belong to which category?", options: ["नॉन-वोव्हन कापड (उष्णता, दाब किंवा गोंदाने तंतू दाबून बनवलेले) / Non-woven fabrics (bonded by heat, pressure or adhesive)", "साटिन विण / Satin weave", "हस्तकला विण / Handloom weave", "भरतकाम / Embroidery"], ans: 0 },
+                { q: "'Basket Weave' (बास्केट वीव्ह) म्हणजे काय? / What is 'Basket Weave'?", options: ["प्लेन वीव्हचा प्रकार ज्यात दोन किंवा अधिक धागे एकत्र करून विणले जातात / Plain weave variation where two or more yarns are grouped", "बांबूची टोपली / Bamboo basket", "जाळीदार लेस / Net lace", "लोकर विणकाम / Wool knitting"], ans: 0 },
+                { q: "'Thread Count' (धाग्यांची संख्या) म्हणजे काय? / What does 'Thread Count' mean in woven fabrics?", options: ["एका चौरस इंचातील उभ्या आणि आडव्या धाग्यांची एकूण संख्या / Total number of warp & weft yarns per square inch", "रीळवरील दोऱ्याची किंमत / Price of spool", "सुयांची संख्या / Number of needles", "बटणांची संख्या / Number of buttons"], ans: 0 },
+                { q: "जास्त 'Thread Count' असलेल्या कापडाचा गुणधर्म कसा असतो? / Quality of fabric with a higher Thread Count?", options: ["कापड जास्त मऊ, दाट आणि टिकाऊ असते / Fabric is smoother, denser, and more durable", "कापड खूप छिद्रयुक्त व कमकुवत असते / Very porous and weak", "कापड लगेच फाटते / Tears instantly", "कापड खडबडीत असते / Very rough"], ans: 0 },
+                { q: "'Selvedge' (सेल्वेज) कापडावर कशा प्रकारे ओळखता येते? / How is 'Selvedge' identified on a roll of fabric?", options: ["कापडाच्या दोन्ही बाजूंच्या घट्ट विणलेल्या गुळगुळीत किनारींवरून / Tightly woven smooth finished borders along both edges", "कापडाच्या मध्यभागी / In center of fabric", "फाटलेल्या टोकावरून / From torn end", "ठिपक्यांवरून / From dots"], ans: 0 },
+                { q: "कापडाची 'Right Side' (सरळ बाजू) कशी ओळखावी? / How can the 'Right Side' of a fabric be identified?", options: ["रंग व प्रिंट जास्त स्पष्ट व चमकदार असतात आणि विण गुळगुळीत असते / Print/color is brighter & clearer, weave is smoother", "धागे सैल व निस्तेज असतात / Loose threads and dull color", "कापडावर गाठी असतात / Has knots", "ओळखता येत नाही / Cannot be identified"], ans: 0 },
+                { q: "'Mercerization' प्रक्रिया कोणत्या कापडावर केली जाते? / On which fabric is 'Mercerization' finish applied?", options: ["सुती कापड (ताकद, चमक आणि रंग शोषण्याची क्षमता वाढवण्यासाठी) / Cotton fabric (to increase strength, luster & dye affinity)", "प्लॅस्टिक / Plastic", "लोखंड / Iron", "काच / Glass"], ans: 0 },
+                { q: "'Sanforized' लेबल असलेल्या कापडाचा अर्थ काय होतो? / What does a 'Sanforized' label on fabric indicate?", options: ["कापड आधीच प्री-श्रिंक केलेले आहे व १% पेक्षा जास्त आकसणार नाही / Fabric is pre-shrunk and won't shrink more than 1%", "कापड पाण्यात विरघळेल / Will dissolve in water", "कापड रंग सोडेल / Will bleed color", "इस्त्री करू नये / Do not iron"], ans: 0 }
+            ],
+                        "Set 8: Fabric Handling, Defects & Storage (71-80)": [
+                { q: "'Bowing' आणि 'Skewing' हे कापडातील कोणते दोष आहेत? / What type of fabric defects are 'Bowing' and 'Skewing'?", options: ["कापडातील आडवे धागे सरळ न राहता वाकडे किंवा धनुष्यासारखे झुकणे / Distortion where crosswise yarns slant or curve", "कापडावरील शाईचे डाग / Ink stains", "बटण तुटणे / Broken button", "दोरा संपणे / Running out of thread"], ans: 0 },
+                { q: "रेशमी किंवा मखमली कापडाचे तागे कसे साठवून ठेवावेत? / How should rolls of silk or velvet be stored?", options: ["पुठ्ठ्याच्या नळीवर गुंडाळून ठेवावेत जेणेकरून सुरकुत्या पडू नयेत / Rolled smoothly around cardboard tubes", "घट्ट घड्या घालून जड वजनाखाली / Folded tightly under heavy weight", "ओल्या जागेत / In damp place", "उन्हात टांगून / Hanging in direct sun"], ans: 0 },
+                { q: "गडद रंगाचे कापड वापरण्यापूर्वी त्याचा 'Color Fastness' कसा तपासावा? / How to test 'Color Fastness' of dark fabric?", options: ["कापडाच्या कोपऱ्यावर ओला पांढरा फडका दाबून रंग लागतो का पाहणे / Press damp white cloth on corner to check bleeding", "संपूर्ण कापड ब्लीचमध्ये टाकून / Dip whole fabric in bleach", "कापड जाळून / Burn fabric", "तपासण्याची गरज नसते / No need to test"], ans: 0 },
+                { q: "एखाद्या कापडाचा रंग सुटत असल्यास तो घरी कसा स्थिर करता येतो? / How can mild color bleeding in cotton be reduced?", options: ["थंड पाण्यात मीठ किंवा व्हिनेगर टाकून काही वेळ भिजवून वाळवणे / Soak in cold water with salt or vinegar & dry in shade", "उकळत्या पाण्यात साबणाने घासणे / Scrub in boiling water", "कडक उन्हात वाळवणे / Dry in harsh sun", "गरम इस्त्रीने जाळणे / Burn with hot iron"], ans: 0 },
+                { q: "निटेड कापडाची हाताळणी व कटिंग करताना कोणती काळजी घ्यावी? / Precaution when handling and cutting knitted fabrics?", options: ["कापड कटिंग टेबलावरून खाली लोंबू देऊ नये, सपाट ठेवावे / Do not let fabric hang off table edge; keep flat", "कापड जोरात खेचून ठेवावे / Pull fabric tightly", "सरळ सुईने शिवावे / Use sharp cutting needle", "जड वजन लटकवावे / Hang heavy weights"], ans: 0 },
+                { q: "कापडावरील 'Hole' किंवा 'Slub' दोष आढळल्यास कटिंग मास्टरने काय करावे? / What should a cutter do if a fabric defect is found?", options: ["त्या दोषावर चॉकने खूण करावी व पॅटर्न दोष टाळून ठेवावेत / Mark defect with chalk & lay pattern avoiding it", "दोषावरच छातीचा भाग कापावा / Cut front chest over hole", "कापड फेकून द्यावे / Throw away entire roll", "दुर्लक्ष करावे / Ignore it"], ans: 0 },
+                { q: "'Pilling' (कापडावर छोटे गोळे येणे) कोणत्या कापडावर जास्त होते? / On which fabrics does 'Pilling' occur most?", options: ["पॉलिस्टर, अ‍ॅक्रेलिक आणि सिंथेटिक ब्लेंडेड कापडांवर / Polyester, acrylic & synthetic blended fabrics", "शुद्ध रेशीम / Pure silk", "लेदर / Leather", "बकरम / Buckram"], ans: 0 },
+                { q: "पांढऱ्या किंवा फिकट रंगाच्या कापडाची हाताळणी करताना काय काळजी घ्यावी? / Precaution when handling white or pastel fabrics?", options: ["हात, टेबल आणि मशीन स्वच्छ व तेलविरहित असल्याची खात्री करावी / Ensure hands, table & machine are clean & oil-free", "तेलाच्या हाताने कापड धरावे / Touch with oily hands", "जमिनीवर कापड पसरवावे / Spread on dirty floor", "लाल खडूने सरळ बाजूवर रेघा ओढाव्यात / Mark front with red chalk"], ans: 0 },
+                { q: "'Layout' करताना कापडाची बचत कशी साध्य होते? / How is fabric economy achieved during pattern layout?", options: ["पॅटर्नचे तुकडे एकमेकांच्या जवळ इंटरलॉक करून अचूक बसवून / Placing pattern pieces closely interlocked", "तुकड्यांमध्ये खूप मोकळी जागा सोडून / Leaving huge gaps", "कापडाच्या मधोमध एक तुकडा कापून / Cutting one piece in middle", "अंदाजे कापून / Cutting randomly"], ans: 0 },
+                { q: "कापड खरेदी करताना त्याची रुंदी (Fabric Width / Panna) तपासणे का महत्त्वाचे आहे? / Why is checking fabric width (Panna) important?", options: ["कापडाच्या रुंदीनुसार पोशाखासाठी लागणारी लांबी ठरते / Required fabric length depends on its width", "रंग ओळखण्यासाठी / To know color", "वजन मोजण्यासाठी / To weigh cloth", "गप्पा मारण्यासाठी / To chat with shopkeeper"], ans: 0 }
+            ],
+                        "Set 9: Seam Allowances & Pattern Symbols (81-90)": [
+                { q: "पॅटर्नवर 'Fold Line' (घडीची रेषा) चिन्ह कसे दर्शवले जाते? / How is a 'Place on Fold' symbol shown on a pattern?", options: ["दोन्ही टोकांना वाकलेला बाण / Bracketed arrow with both ends pointing to edge", "कात्रीचे चित्र / Picture of scissors", "वर्तुळ / Circle", "अधिकचे चिन्ह / Plus sign"], ans: 0 },
+                { q: "ड्रेस मेकिंगमध्ये 'Seam Allowance' सामान्यतः किती ठेवला जातो? / Standard seam allowance commonly kept in dressmaking?", options: ["१/२ इंच ते ५/८ इंच / 1/2 inch to 5/8 inch", "५ इंच / 5 inches", "० इंच / 0 inches", "१० इंच / 10 inches"], ans: 0 },
+                { q: "गळ्याच्या आणि आर्महोलच्या गोलाकार भागात शिलाई मार्जिन किती ठेवावे? / Seam allowance on curved edges like neckline & armhole?", options: ["१/४ इंच ते ३/८ इंच / 1/4 inch to 3/8 inch", "२ इंच / 2 inches", "३ इंच / 3 inches", "४ इंच / 4 inches"], ans: 0 },
+                { q: "'Notches' (खाचा) कापडावर का कापल्या जातात? / Why are 'Notches' cut along pattern edges?", options: ["शिलाई करताना दोन भाग अचूक जुळवून घेण्यासाठी / To match corresponding garment pieces accurately", "कापड फाडण्यासाठी / To tear cloth", "सजावटीसाठी / For decoration", "दोरा बांधण्यासाठी / To tie thread"], ans: 0 },
+                { q: "पॅटर्नवरील 'Single Notch' आणि 'Double Notch' काय दर्शवतात? / What do Single and Double Notches indicate on sleeves?", options: ["एक खाच पुढील भाग आणि दोन खाचा मागील भाग दर्शवतात / Single indicates Front; double indicates Back", "दोन्ही एकच आहेत / Both mean same", "खिशाची जागा / Pocket place", "कॉलरची साईज / Collar size"], ans: 0 },
+                { q: "'Darts' पॅटर्नवर कशा प्रकारे दाखवले जातात? / How are 'Darts' represented on a pattern?", options: ["तुटक रेषांचा त्रिकोण आणि टोकावर बिंदू / Broken lines forming a triangle with dots", "पूर्ण काळा चौकोन / Solid black square", "नागमोडी रेषा / Wavy line", "अधिक चिन्ह / Plus sign"], ans: 0 },
+                { q: "पॅटर्नवर बटणाची आणि बटनहोलची जागा कशी दाखवली जाते? / How are button and buttonhole placements marked?", options: ["बटणासाठी 'X' किंवा वर्तुळ आणि बटनहोलसाठी आडवी रेषा / 'X' or circle for button; straight line with bars for buttonhole", "त्रिकोण / Triangle", "चांदणी / Star", "प्रश्नचिन्ह / Question mark"], ans: 0 },
+                { q: "'Lengthen or Shorten Here' रेषा पॅटर्नवर का असते? / Purpose of 'Lengthen or Shorten Here' line on pattern?", options: ["मूळ आकार न बिघडवता लांबी वाढवण्यासाठी किंवा कमी करण्यासाठी / Adjust pattern length without distorting neck/armhole", "कापड फाडण्यासाठी / To tear fabric", "इस्त्री करण्यासाठी / For ironing", "नाव लिहिण्यासाठी / To write name"], ans: 0 },
+                { q: "कटिंग केल्यानंतर पॅटर्नचे कागद कापडावरून कधी काढावेत? / When should paper pattern pieces be removed from fabric?", options: ["सर्व आवश्यक खुणा कापडावर उमटवल्यानंतरच / Only after transferring all pattern markings onto fabric", "कटिंग करण्यापूर्वीच / Before cutting", "शिलाई पूर्ण झाल्यावर / After stitching is finished", "कधीच काढू नयेत / Never remove"], ans: 0 },
+                { q: "'Trueing' (ट्रूइंग) म्हणजे पॅटर्न मेकिंगमध्ये काय असते? / What is 'Trueing' in pattern making?", options: ["जोडल्या जाणाऱ्या शिलाईच्या रेषांची लांबी व कोन जुळवून तपासणे / Checking & blending seam lines and angles so they align", "कापड धुणे / Washing fabric", "मशीन साफ करणे / Cleaning machine", "बटणे मोजणे / Counting buttons"], ans: 0 }
+            ],
+                        "Set 10: Mixed Revision - Ch 3 (91-100)": [
+                { q: "कापडाची लांबी आणि रुंदी मोजण्यासाठी कोणते एकक वापरले जाते? / Standard unit for measuring fabric length?", options: ["मीटर आणि सेंटीमीटर / Meters and Centimeters", "किलोग्रॅम / Kilograms", "लिटर / Liters", "वॅट / Watts"], ans: 0 },
+                { q: "कॅम्ब्रिक आणि पॉपलिन ही कोणत्या तंतूची कापडे आहेत? / Cambric and Poplin are made from which fiber?", options: ["कापूस / Cotton", "लोकर / Wool", "नायलॉन / Nylon", "लेदर / Leather"], ans: 0 },
+                { q: "मलबरी, टसर आणि मुगा हे कशाचे प्रकार आहेत? / Mulberry, Tussar, and Muga are varieties of which fiber?", options: ["रेशीम / Silk", "कापूस / Cotton", "ताग / Linen", "ज्यूट / Jute"], ans: 0 },
+                { q: "'Blended Fabric' (मिश्र कापड) म्हणजे काय? (उदा. टेरीकॉट) / What is a 'Blended Fabric'?", options: ["दोन किंवा अधिक वेगवेगळ्या तंतूंपासून बनवलेले कापड / Fabric made by combining two or more different fibers", "दोन रंगांचे कापड / Two-colored cloth", "फाटलेले कापड / Torn cloth", "ओले कापड / Wet cloth"], ans: 0 },
+                { q: "टेरीकॉट कापडाचा मुख्य फायदा काय आहे? / Main advantage of Terrycot (Polyester-Cotton) fabric?", options: ["कापूस असल्याने आरामदायी व पॉलिस्टर असल्याने कमी सुरकुत्या पडतात / Comfort of cotton + wrinkle-resistance of polyester", "लगेच जळते / Burns instantly", "खूप महाग असते / Very expensive", "धुता येत नाही / Cannot be washed"], ans: 0 },
+                { q: "शरीराची मोजमापे घेताना कोणता शिष्टाचार पाळावा? / Etiquette when taking body measurements of a client?", options: ["परवानगीने व सौम्यपणे मोजमापे घ्यावीत / Maintain professional etiquette, ask permission & measure politely", "जोरात ओढाताण करावी / Pull roughly", "ग्राहकावर ओरडावे / Shout at client", "मोजपट्टी फेकून द्यावी / Throw tape"], ans: 0 },
+                { q: "'Center Front' (CF) आणि 'Center Back' (CB) रेषा का महत्त्वाच्या असतात? / Why are CF and CB lines important on a pattern?", options: ["पोशाखाचा समतोल राखण्यासाठी व धाग्यांशी अचूक जुळवण्यासाठी / Maintain balance & align with lengthwise grain", "किंमत लिहिण्यासाठी / To write price", "कापड कापून टाकण्यासाठी / To cut off fabric", "खिशासाठी / For pocket"], ans: 0 },
+                { q: "'GSM' चा कापड उद्योगात पूर्ण अर्थ काय होतो? / What does 'GSM' stand for in textile industry?", options: ["Grams per Square Meter", "Garment Stitching Machine", "Good Sewing Material", "General Size Measurement"], ans: 0 },
+                { q: "जास्त 'GSM' असलेले कापड कसे असते? / How is a fabric with a higher GSM value?", options: ["जास्त जाड आणि जड (उदा. हुडी, डेनिम) / Thicker and heavier (e.g., hoodie, denim)", "अत्यंत पातळ जाळीसारखे / Extremely thin net", "कागदासारखे / Like paper", "पारदर्शक / Transparent"], ans: 0 },
+                { q: "कापडाची निवड करताना कोणते घटक विचारात घ्यावेत? / Factors considered during Fabric Selection?", options: ["पोशाखाचे डिझाईन, ऋतू, वापरणारी व्यक्ती आणि कापडाचा पोत / Garment design, season, wearer & fabric texture", "फक्त दुकानाचे नाव / Only shop name", "फक्त पॅकिंग पिशवी / Only packing bag", "काहीही नाही / Nothing"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in drmCh3Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh3Sets[setName];
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>

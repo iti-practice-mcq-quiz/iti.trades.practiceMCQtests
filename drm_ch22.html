@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 22 - Garment Sketching & Boutique Management Quiz (1-100)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0fdf4; margin: 0; padding: 0; }
+        header { background: #15803d; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #15803d; }
+        .timer-bar { display: flex; justify-content: space-between; background: #dcfce7; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #15803d; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; outline: none; }
+        .option-btn:focus, .selected { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: bold; outline: none !important; }
+        .next-btn { background: #15803d; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chapter 22: Garment Sketching & Boutique Management</h1>
+        <p>Indian & Western Dresses, Design Development, Market Survey & Boutique Management (1 to 100 Questions)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const ch22SketchingSets = {
+            "Set 1: Brief Idea of Garment Sketching & Fashion Illustration (1-10)": [
+                { q: "फॅशन डिझायनिंगमध्ये कपड्यांचे डिझाइन कागदावर दाखवण्यासाठी काढलेल्या मानवी शरीराच्या प्रमाणबद्ध रूपरेषेला काय म्हणतात? / What is the stylized outline sketch of a human figure used as a base template for drawing garments called?", options: ["ड्राफ्टिंग पेपर (Drafting paper)", "फॅशन क्रोकी (Fashion Croquis)", "पॅटर्न ब्लॉक (Pattern block)", "लेआऊट शीट (Layout sheet)"], ans: 1 },
+                { q: "मानक फॅशन स्केचिंगमध्ये (Fashion Illustration) मानवी शरीराची उंची डोक्याच्या उंचीच्या (Head length) किती पट काढली जाते? / How many 'heads' tall is a standard stylized fashion figure drawn compared to a real human figure (7.5 heads)?", options: ["५ ते ६ डोकी (5 to 6 heads)", "९ ते १० डोकी (9 to 10 heads)", "१५ डोकी (15 heads)", "३ डोकी (3 heads)"], ans: 1 },
+                { q: "कोणत्याही फॅशन फिगरचा समतोल (Balance) तपासण्यासाठी डोक्याच्या मध्यभागापासून पायापर्यंत काढल्या जाणाऱ्या सरळ उभ्या रेषेला काय म्हणतात? / What is the straight vertical line drawn from the center of the head down to the feet to maintain balance in a fashion pose called?", options: ["हेम लाइन (Hem line)", "प्लंब लाइन / बॅलन्स लाइन (Plumb line / Balance line)", "नेक लाइन (Neck line)", "बस्ट लाइन (Bust line)"], ans: 1 },
+                { q: "फॅशन स्केचमध्ये 'कंट्रापोस्टो पोझ' (Contrapposto pose) म्हणजे काय? / What does a 'Contrapposto pose' mean in garment sketching?", options: ["दोन्ही पाय सरळ आणि हात बाजूला असणे (Standing stiffly straight)", "शरीराचे संपूर्ण वजन एका पायावर टाकून खांदे आणि कंबर विरुद्ध दिशेला किंचित झुकलेली नैसर्गिक व आकर्षक पोझ (A natural pose where body weight rests on one leg, causing the shoulders and hips to tilt in opposite directions)", "खाली बसलेली पोझ (Sitting pose)", "फक्त चेहऱ्याचे चित्र (Portrait only)"], ans: 1 },
+                { q: "शिलाई कामगारांना कपड्याची नेमकी शिलाई, डार्ट्स, खिसे आणि बटणांची जागा समजण्यासाठी काढलेल्या सपाट व तांत्रिक रेखाटनाला काय म्हणतात? / What is a 2D technical drawing of a garment laid flat showing exact seams, darts, stitches, and construction details called?", options: ["फ्री-हँड पेंटिंग (Free-hand painting)", "फ्लॅट स्केच / टेक्निकल फ्लॅट (Flat sketch / Technical flat)", "3D मॉडेलिंग (3D modeling)", "मूड बोर्ड (Mood board)"], ans: 1 },
+                { q: "स्केचिंग करताना कापडाच्या घड्या (Folds and Drapes) नैसर्गिक दिसण्यासाठी कोणत्या गोष्टीची दिशा ठरवणे सर्वात महत्त्वाचे असते? / Which factor must be established first to draw realistic highlights, shadows, and folds on a sketched garment?", options: ["कागदाची किंमत (Price of paper)", "प्रकाशाची दिशा (Direction of the light source)", "शिलाई मशीनचा वेग (Machine speed)", "बटणांचा रंग (Button color)"], ans: 1 },
+                { q: "कापडाचा मऊपणा आणि शरीरावर पडणारा नैसर्गिक ओघ (Fall of fabric) स्केचमध्ये दाखवण्याच्या गुणधर्माला काय म्हणतात? / What term describes the way a fabric hangs, folds, and flows over a body in a fashion sketch?", options: ["कटिंग (Cutting)", "ड्रेप (Drape)", "प्रेसिंग (Pressing)", "हेमिंग (Hemming)"], ans: 1 },
+                { q: "पोशाखाच्या मागील बाजूची नेकलाइन, झिप किंवा गळ्याची रचना स्पष्ट करण्यासाठी मुख्य स्केचसोबत कोणते छोटे चित्र काढले जाते? / What small supplementary drawing is placed beside the main front illustration to show zipper placement and back neckline details?", options: ["बाहीचे चित्र (Sleeve only)", "बॅक व्ह्यू स्केच (Back view sketch)", "बूट आणि पर्स (Shoes and bag)", "कात्रीचे चित्र (Shears sketch)"], ans: 1 },
+                { q: "फॅशन स्केचिंग सुरू करताना सुरुवातीच्या हलक्या मार्गदर्शक रेषांसाठी कोणत्या पेन्सिलचा वापर केला जातो? / Which pencil grade is best for drawing light, erasable guidelines when starting a garment sketch?", options: ["8B पेन्सिल (8B pencil)", "2H किंवा HB पेन्सिल (2H or HB pencil)", "जाड काळा स्केचपेन (Thick black marker)", "चारकोल (Charcoal)"], ans: 1 },
+                { q: "रंग भरण्यापूर्वी पेन्सिलचे रेखाटन पक्के करण्यासाठी काळ्या वॉटरप्रूफ पेनने रेषा गिरवण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of tracing over pencil sketch lines with a fine waterproof black pen before colouring called?", options: ["ड्राफ्टिंग (Drafting)", "इंकिंग / आउटलाइनिंग (Inking / Outlining)", "ग्रेडिंग (Grading)", "ब्लीचिंग (Bleaching)"], ans: 1 }
+            ],
+                        "Set 2: Sketching of Indian Dresses (11-20)": [
+                { q: "साडीचे स्केचिंग करताना खांद्यावरून डाव्या बाजूला सोडलेल्या सजावटीच्या भागाला काय म्हणतात? / What is the decorative end of a saree draped over the shoulder called in fashion sketching?", options: ["निऱ्या (Pleats)", "पदर / पल्लू (Pallu)", "परकर (Petticoat)", "नाडी (Drawstring)"], ans: 1 },
+                { q: "साडीच्या कमरेभोवती मध्यभागी खोचलेल्या उभ्या घड्यांना (Pleats) स्केचमध्ये कसे दाखवले जाते? / How are the front center pleats of a traditional saree illustrated in a sketch?", options: ["आडव्या रेषांनी (Horizontal lines)", "कमरेपासून पायापर्यंत जाणाऱ्या सरळ उभ्या आणि समांतर रेषांनी (Vertical parallel fold lines running from waist to hem)", "गोल ठिपक्यांनी (Polka dots)", "झिग-झॅग रेषांनी (Zig-zag lines)"], ans: 1 },
+                { q: "कमरेपासून घोट्यापर्यंत खूप घेरदार आणि अनेक कळ्या (Panels) जोडून तयार केलेल्या पारंपारिक भारतीय पोशाखाला काय म्हणतात? / Which traditional Indian flared skirt constructed by joining multiple triangular panels (kalis) is often sketched for bridal wear?", options: ["पटियाला सलवार (Patiala salwar)", "कळीदार लेहेंगा (Kalidar Lehenga)", "चुडीदार (Churidar)", "पेन्सिल स्कर्ट (Pencil skirt)"], ans: 1 },
+                { q: "अनारकली कुर्ती (Anarkali Kurti) स्केच करताना तिचा मुख्य आकार (Silhouette) कसा काढला जातो? / Which silhouette best describes an Anarkali dress when sketching Indian ethnic wear?", options: ["वरून खालपर्यंत एकदम घट्ट (Tight from top to bottom)", "छाती व कमरेपर्यंत फिटिंग आणि कमरेखालून खूप घेरदार (Fitted bodice up to the waist with a wide, flowing flared skirt below)", "चौकोनी आणि सैल (Boxy and loose)", "गुडघ्यापर्यंत घट्ट (Tight up to knees)"], ans: 1 },
+                { q: "चुडीदार पायजम्याचे (Churidar) स्केच करताना पायाच्या घोट्याजवळ कोणते खास वैशिष्ट्य दाखवले जाते? / What distinctive detail is drawn near the ankles when sketching a Churidar?", options: ["रुंद मोहरी (Wide bell-bottom)", "घोट्याजवळ कापडाच्या बारीक आडव्या चुण्या / बांगड्यांसारख्या घड्या (Gathered horizontal folds resembling bangles near the ankles)", "झिप (Zipper)", "खिसे (Pockets)"], ans: 1 },
+                { q: "पटियाला सलवार (Patiala Salwar) स्केचमध्ये कशी ओळखली जाते? / How is a Patiala Salwar visually distinguished in a fashion illustration?", options: ["एकदम सरळ रेषांनी (Straight tight legs)", "कमरेपासून खालीपर्यंत भरपूर सैलसर निऱ्या आणि दुमडलेल्या घड्यांनी (Abundant soft, draped pleats and fullness throughout the legs)", "गुडघ्याच्या वरच्या लांबीने (Above-knee length)", "बेल्टशिवाय (Without belt)"], ans: 1 },
+                { q: "अंगरखा (Angrakha) स्टाईल कुर्ती किंवा चोळीचे मुख्य डिझाइन वैशिष्ट्य कोणते असते? / What is the signature design feature of an 'Angrakha' style top or kurta?", options: ["बोट नेक (Boat neck)", "डावी आणि उजवी बाजू एकमेकांवर तिरकी ओव्हरलॅप होऊन बाजूला दोरीने (Dori/Ties) बांधलेली रचना (Asymmetrical overlapping front panels tied at the side with fabric strings/tassels)", "मागे बटन असलेली रचना (Back button placket)", "कॉलर नसलेला गोल गळा (Plain round neck)"], ans: 1 },
+                { q: "नऊवारी पैठणी किंवा काष्टा साडी स्केच करताना कापडाचा ओघ कसा दाखवला जातो? / How does the drape of a traditional Maharashtrian Nauvari (Kashta) saree differ from a regular Nivi saree in sketching?", options: ["पूर्णपणे स्कर्टसारखा गोल (Completely circular like a gown)", "दोन्ही पायांमधून नेसलेल्या धोतरासारखा विभागलेला आणि काठांची नक्षी उठून दिसणारा (Draped trouser-style between the legs with prominent decorative borders)", "फक्त गुडघ्यापर्यंत (Only knee length)", "पदर नसलेला (Without pallu)"], ans: 1 },
+                { q: "भारतीय पोशाखात दुपट्टा (Dupatta) स्केच करताना कापडाचा पारदर्शकपणा (Sheerness — उदा. शिफॉन किंवा ऑर्गेन्झा) कसा दाखवला जातो? / How is the sheer transparency of a chiffon or organza dupatta rendered in an illustration?", options: ["गडद काळ्या रंगाने (Solid black paint)", "दुपट्ट्याखालून दिसणाऱ्या ड्रेसच्या रेषा आणि त्वचा हलक्या व फिकट रंगात दाखवून (Allowing underlying garment lines and skin tones to show faintly through a light wash)", "जाड पांढऱ्या रंगाने (Thick white paint)", "रेषा न काढता (Without any lines)"], ans: 1 },
+                { q: "पारंपारिक भारतीय ब्लाउज किंवा कुर्तीच्या गळ्यावर व बाह्यांवर काढल्या जाणाऱ्या नक्षीकामाच्या (Embroidery — उदा. जरी, मिरर वर्क) स्केचिंगला काय म्हणतात? / What is the detailing of surface ornamentation like zari, mirror work, and zardosi on an Indian garment sketch called?", options: ["पॅटर्न कटिंग (Pattern cutting)", "सरफेस ऑर्नामेंटेशन / एम्बेलिशमेंट रेंडरिंग (Surface ornamentation / Embellishment rendering)", "ड्राफ्टिंग (Drafting)", "हेमिंग (Hemming)"], ans: 1 }
+            ],
+                        "Set 3: Sketching of Western Dresses (21-30)": [
+                { q: "कमरेपासून खालपर्यंत इंग्रजी 'A' अक्षराप्रमाणे हळूहळू रुंद होत जाणाऱ्या वेस्टर्न ड्रेसला काय म्हणतात? / Which Western dress silhouette fits smoothly at the shoulders and gradually widens toward the hem like the letter 'A'?", options: ["पेन्सिल ड्रेस (Pencil dress)", "ए-लाइन ड्रेस (A-Line dress)", "मरमेड ड्रेस (Mermaid dress)", "ट्यूब ड्रेस (Tube dress)"], ans: 1 },
+                { q: "कमरेपासून गुडघ्यापर्यंत शरीराला घट्ट बसणाऱ्या आणि गुडघ्याखालून माशाच्या शेपटीप्रमाणे एकदम घेरदार होणाऱ्या गाऊनला काय म्हणतात? / Which glamorous Western evening gown fits closely through the bodice and hips and flares out dramatically below the knees?", options: ["एम्पायर ड्रेस (Empire dress)", "मरमेड / फिशटेल गाऊन (Mermaid / Fishtail gown)", "शिफ्ट ड्रेस (Shift dress)", "शर्ट ड्रेस (Shirt dress)"], ans: 1 },
+                { q: "ज्या वेस्टर्न ड्रेसमध्ये कमरेची शिलाई (Waistline) नेहमीच्या कमरेपेक्षा खूप वर, म्हणजे अगदी छातीच्या खाली (Just below the bust) असते, त्याला काय म्हणतात? / Which dress style features a high waistline positioned right beneath the bust, with a long flowing skirt below?", options: ["ड्रॉप वेस्ट ड्रेस (Drop-waist dress)", "एम्पायर लाइन ड्रेस (Empire line dress)", "पेप्लम ड्रेस (Peplum dress)", "ट्यूनिक (Tunic)"], ans: 1 },
+                { q: "कमरेच्या भागावर जोडलेल्या लहान घेरदार फ्रिल किंवा झालरला (Flared ruffle at the waist) वेस्टर्न फॅशनमध्ये काय म्हणतात? / What is the short, flared overskirt or ruffle attached at the waistline of a top, jacket, or dress called?", options: ["कॉलर (Collar)", "पेप्लम (Peplum)", "कफ (Cuff)", "योक (Yoke)"], ans: 1 },
+                { q: "गळ्याच्या मागून पट्टी जाऊन खांदे पूर्णपणे उघडे असणाऱ्या वेस्टर्न ड्रेस किंवा टॉपच्या नेकलाइनला काय म्हणतात? / Which neckline style features straps or fabric wrapping behind the back of the neck, leaving the shoulders and upper back bare?", options: ["टर्टल नेक (Turtle neck)", "हॉल्टर नेक (Halter neck)", "क्रू नेक (Crew neck)", "कॉलर नेक (Collar neck)"], ans: 1 },
+                { q: "कोणतेही खांद्याचे पट्टे (Straps) नसलेल्या वेस्टर्न ड्रेसला काय म्हणतात? / What is a Western dress or bodice that stays up without any shoulder straps called?", options: ["शर्ट ड्रेस (Shirt dress)", "स्ट्रॅपलेस / ट्यूब ड्रेस (Strapless / Tube dress)", "स्लीव्हलेस जॅकेट (Sleeveless jacket)", "हुडी (Hoodie)"], ans: 1 },
+                { q: "खांद्यापासून कमरेपर्यंत समोर आणि मागे सरळ लोंबणाऱ्या 'V' आकाराच्या घड्यांना (Draped folds) स्केचमध्ये काय म्हणतात? / What is the soft, fluid neckline that drapes in gentle U- or V-shaped folds across the front chest called?", options: ["बोट नेक (Boat neck)", "काऊल नेक (Cowl neck)", "स्वीटहार्ट नेक (Sweetheart neck)", "स्केअर नेक (Square neck)"], ans: 1 },
+                { q: "पुढच्या बाजूला बटणांची पट्टी (Button placket) आणि शर्टसारखी कॉलर असलेल्या वेस्टर्न ड्रेसला काय म्हणतात? / Which tailored Western dress borrows details from a classic men's shirt, including a collar and front button placket?", options: ["बॉल गाऊन (Ball gown)", "शर्ट ड्रेस (Shirt dress)", "कॉकटेल ड्रेस (Cocktail dress)", "मॅक्सी ड्रेस (Maxi dress)"], ans: 1 },
+                { q: "खांद्याजवळ फुगवटा (Puff) असून कोपरापर्यंत किंवा मनगटापर्यंत घट्ट असणाऱ्या राजेशाही वेस्टर्न बाहीला काय म्हणतात? / Which dramatic sleeve style is very full and puffed at the shoulder/upper arm and fitted tightly from the elbow to the wrist?", options: ["कॅप स्लीव्ह (Cap sleeve)", "लेग-ऑफ-मटन स्लीव्ह (Leg-of-mutton sleeve)", "बेल स्लीव्ह (Bell sleeve)", "रॅग्लन स्लीव्ह (Raglan sleeve)"], ans: 1 },
+                { q: "वरचा टॉप आणि खालची पँट किंवा शॉर्ट्स एकाच पोशाखात जोडलेल्या वेस्टर्न वन-पीस ड्रेसला काय म्हणतात? / What is a one-piece Western garment that combines a bodice and full-length trousers into a single outfit called?", options: ["स्कर्ट सेट (Skirt set)", "जंपसूट (Jumpsuit)", "ब्लेझर (Blazer)", "कार्डिगन (Cardigan)"], ans: 1 }
+            ],
+                        "Set 4: Elements & Principles of Design in Garment Sketching (31-40)": [
+                { q: "सडपातळ आणि उंच दिसण्यासाठी ड्रेसच्या स्केचमध्ये कोणत्या रेषांचा वापर करणे सर्वात फायदेशीर ठरते? / Which type of lines should be used in a garment sketch to create an illusion of height and slimness?", options: ["आडव्या रेषा (Horizontal lines)", "उभ्या रेषा / प्रिन्सेस सीम्स (Vertical lines / Princess seams)", "जाड चौकोनी पट्टे (Thick horizontal bands)", "मोठे गोल ठिपके (Large polka dots)"], ans: 1 },
+                { q: "कपड्याच्या मध्यभागापासून दोन्ही बाजूंना अगदी सारखीच रचना (उदा. दोन्ही बाजूंना समान खिसे व कॉलर) असल्यास कोणते संतुलन (Balance) असते? / Which principle of design is shown when the left and right sides of a sketched garment are identical mirror images?", options: ["असममित संतुलन (Asymmetrical balance)", "सममित / औपचारिक संतुलन (Symmetrical / Formal balance)", "रॅडियल संतुलन (Radial balance)", "असंतुलन (Imbalance)"], ans: 1 },
+                { q: "वन-शोल्डर गाऊन (One-shoulder gown) किंवा एका बाजूला तिरका स्लिट (Side slit) असलेला ड्रेस कोणत्या संतुलनाचे उदाहरण आहे? / A one-shoulder evening gown or an asymmetrical hemline dress illustrates which design principle?", options: ["सममित संतुलन (Symmetrical balance)", "अनौपचारिक / असममित संतुलन (Informal / Asymmetrical balance)", "स्थिरता (Static symmetry)", "प्रमाणबद्धता (Proportion)"], ans: 1 },
+                { q: "संपूर्ण पोशाखात सर्वात आधी ज्या एका आकर्षक भागाकडे (उदा. फुलांचा ब्रोच, नक्षीदार कॉलर किंवा चमकदार बेल्ट) नजर जाते, त्याला काय म्हणतात? / What is the center of interest on a garment that immediately draws the viewer's eye first called?", options: ["लय (Rhythm)", "एम्फसिस / फोकल पॉइंट (Emphasis / Focal point)", "पोत (Texture)", "ग्रेन लाइन (Grain line)"], ans: 1 },
+                { q: "स्कर्टची लांबी आणि टॉपची लांबी यांचे एकमेकांशी असलेले प्रमाण (उदा. ३:५ किंवा ५:८) डिझाइनच्या कोणत्या तत्त्वात येते? / Determining the pleasing length ratio between a blouse/top and a skirt/trouser relates to which principle of design?", options: ["विरोधाभास (Contrast)", "प्रमाण (Proportion)", "पुनरावृत्ती (Repetition)", "छायांकन (Shading)"], ans: 1 },
+                { q: "ड्रेसच्या घेराला एकाच आकाराच्या लहान-मोठ्या फ्रिल्स (Tiers/Ruffles) एकाखाली एक लावल्यास कोणते डिझाइन तत्त्व तयार होते? / Placing rows of graduated ruffles or pleats on a skirt creates a smooth visual flow known as which principle?", options: ["अस्थिरता (Instability)", "लय (Rhythm)", "काटकोन (Right angle)", "तुटलेपणा (Disunity)"], ans: 1 },
+                { q: "कापडाचा पोत (Texture — जसे की मखमल, लेदर, सॅटिन किंवा कॉटन) स्केचमध्ये कशाच्या मदतीने दाखवला जातो? / How does a fashion illustrator visually communicate different fabric textures (like velvet, denim, or satin) on paper?", options: ["फक्त किंमत लिहून (By writing the price)", "शेडिंग, प्रकाश परावर्तन (Highlights) आणि ब्रश स्ट्रोकच्या तंत्राद्वारे (Through specific shading, highlight placement, and brushstroke techniques)", "कागद फाडून (By tearing the paper)", "फक्त मोजपट्टी वापरून (By using a ruler only)"], ans: 1 },
+                { q: "डेनिम जीन्सचा (Denim) पोत आणि शिलाई स्केचमध्ये अचूक दाखवण्यासाठी कोणते वैशिष्ट्य काढले जाते? / Which visual details are drawn to make a garment look unmistakably like Denim jeans in a sketch?", options: ["चमकदार मोती (Shiny pearls)", "कॉन्ट्रास्ट टॉप-स्टिचिंग (पिवळ्या/केशरी तुटक रेषा) आणि मेटल रिव्हेट्स (Contrast top-stitching dashes and metal rivets)", "पारदर्शक लेस (Sheer lace)", "सिल्कची चमक (High satin gloss)"], ans: 1 },
+                { q: "गडद रंगाच्या ड्रेसवर (उदा. नेव्ही ब्लू) हलक्या रंगाचे (उदा. आकाशी निळे) बटण किंवा लेस लावल्यास कोणती रंगसंगती तयार होते? / Pairing a light sky-blue trim with a dark navy-blue dress demonstrates which colour harmony?", options: ["पूरक रंगसंगती (Complementary scheme)", "एकरंगी रंगसंगती (Monochromatic colour scheme)", "त्रिकोणी रंगसंगती (Triadic scheme)", "अक्रोमॅटिक (Achromatic)"], ans: 1 },
+                { q: "एकाच पोशाखातील सर्व घटक (रंग, रेषा, आकार आणि अ‍ॅक्सेसरीज) एकमेकांशी सुसंगत असून संपूर्ण लूक परिपूर्ण वाटण्याला काय म्हणतात? / What is achieved when the garment silhouette, fabric texture, colour scheme, and accessories all look unified and well-coordinated?", options: ["विसंगती (Clash)", "सुसंवाद / हार्मोनी (Harmony / Unity)", "गोंधळ (Clutter)", "अपूर्णता (Incompleteness)"], ans: 1 }
+            ],
+                       "Set 5: Design Development Process (41-50)": [
+                { q: "नवीन फॅशन कलेक्शन तयार करताना डिझायनरची पहिली पायरी कोणती असते? / What is the very first step in the fashion design development process?", options: ["कापड कापणे (Cutting fabric)", "प्रेरणा शोधणे आणि संशोधन करणे (Inspiration & Theme Research)", "कपड्यांचे पॅकिंग करणे (Packaging garments)", "बिल बनवणे (Making invoices)"], ans: 1 },
+                { q: "कलेक्शनची थीम, रंगसंगती, कापडाचे नमुने (Swatches) आणि प्रेरणादायी चित्रे एका बोर्डवर एकत्र मांडण्याच्या साधनाला काय म्हणतात? / What is the visual board containing inspiring photos, colour palettes, and fabric swatches that sets the tone for a collection called?", options: ["कटिंग बोर्ड (Cutting board)", "मूड बोर्ड / इन्स्पिरेशन बोर्ड (Mood Board / Inspiration Board)", "इस्त्री बोर्ड (Ironing board)", "नोटिस बोर्ड (Notice board)"], ans: 1 },
+                { q: "मूड बोर्डवरून सुचलेल्या अनेक प्राथमिक कल्पना झटपट कागदावर उतरवण्यासाठी काढलेल्या छोट्या व कच्च्या स्केचेसना काय म्हणतात? / What are the small, quick, rough sketches drawn during brainstorming to explore multiple design variations called?", options: ["फायनल पोर्टफोलिओ (Final portfolio)", "थंबनेल स्केचेस (Thumbnail sketches)", "ग्रेडिंग चार्ट (Grading chart)", "मास्टर पॅटर्न (Master pattern)"], ans: 1 },
+                { q: "कोणत्याही कलेक्शनमध्ये एकाच थीमवर आधारित कपड्यांचे सर्व नमुने (उदा. ६ ते १० ड्रेसेस) एका सलग मालिकेत कसे मांडले जातात? / What is the coordinated group of outfits designed around a single theme, colour palette, and season called?", options: ["फॅशन रेंज / कलेक्शन लाइन (Fashion Range / Collection Line)", "स्टॉक रूम (Stock room)", "रिजेक्ट माल (Rejected lot)", "कटिंग टेबल (Cutting table)"], ans: 1 },
+                { q: "डिझाइन शीटवर वापरल्या जाणाऱ्या कापडाचे छोटे चौकोनी तुकडे लावण्याच्या क्रियेला काय म्हणतात? / What are the small sample pieces of actual fabric attached to a design specification sheet called?", options: ["पॅचेस (Patches)", "फॅब्रिक स्वॉचेस (Fabric Swatches)", "कटपीस (Cut-pieces)", "धागे (Threads)"], ans: 1 },
+                { q: "फॅशन डिझायनरने तयार केलेल्या सर्वोत्तम स्केचेस, टेक्निकल फ्लॅट्स आणि स्वॉचेसच्या व्यावसायिक संग्रहाच्या फाईलला काय म्हणतात? / What is the professional folder or digital presentation showcasing a designer's best sketches, technical drawings, and fabric swatches called?", options: ["लेजर बुक (Ledger book)", "फॅशन पोर्टफोलिओ (Fashion Portfolio)", "पासबुक (Passbook)", "मेजरमेंट बुक (Measurement book)"], ans: 1 },
+                { q: "प्रत्यक्ष महागड्या कापडावर कटिंग करण्यापूर्वी स्वस्त सुती कापडावर (Muslin) कपड्याचा नमुना शिवून फिटिंग तपासण्याच्या प्रक्रियेला काय म्हणतात? / What is the test garment made from inexpensive muslin fabric to check fit and silhouette before cutting the final fabric called?", options: ["फायनल ड्रेस (Final dress)", "टॉयले / मस्लिन प्रोटोटाइप (Toile / Muslin prototype)", "अस्तराचे कापड (Lining piece)", "पॅचवर्क (Patchwork)"], ans: 1 },
+                { q: "उत्पादन विभागासाठी तयार केलेल्या 'टेक पॅक' (Tech Pack / Specification Sheet) मध्ये कोणती माहिती असते? / What critical information is included in a garment 'Tech Pack' (Technical Package) for production?", options: ["ग्राहकाचा वाढदिवस (Customer's birthday)", "फ्लॅट स्केच, अचूक मोजमापे (POM), शिलाई तपशील, कापड आणि बटणांची माहिती (Technical flat sketch, exact measurements, stitch details, fabric specs, and trims)", "दुकानाचे भाडे (Shop rent)", "फक्त जाहिरात (Only advertisement)"], ans: 1 },
+                { q: "कोणताही पोशाख कोणत्या हवामानासाठी (उन्हाळा, हिवाळा किंवा पावसाळा) आणि कोणत्या प्रसंगासाठी (पार्टी, ऑफिस किंवा कॅज्युअल) बनवला आहे, याचा विचार करणे म्हणजे काय? / Evaluating whether a design suits a specific climate, occasion, and lifestyle falls under which factor?", options: ["फॅब्रिक वेस्टेज (Fabric wastage)", "एंड-यूज / फंक्शनॅलिटी (End-use / Functionality)", "मशिन दुरुस्ती (Machine repair)", "पॅकिंग (Packing)"], ans: 1 },
+                { q: "डिझाइन डेव्हलपमेंटमध्ये 'कस्टमर प्रोफाइल' (Customer Profile / Target Audience) तयार करणे का आवश्यक असते? / Why is defining a 'Target Customer Profile' essential before developing garment designs?", options: ["फोन नंबर जमा करण्यासाठी (To collect phone numbers)", "ग्राहकाचे वय, आवड, शरीरयष्टी, व्यवसाय आणि बजेटनुसार योग्य डिझाइन व किंमत ठरवण्यासाठी (To tailor the style, fit, fabric, and price point to the target buyer's age, lifestyle, and budget)", "फॅशन शो रद्द करण्यासाठी (To cancel fashion shows)", "फक्त रंग संपवण्यासाठी (To use up extra paints)"], ans: 1 }
+            ],
+                        "Set 6: Market Survey & Fashion Forecasting (51-60)": [
+                { q: "ग्राहकांची आवड, सध्या बाजारात चालणारे ट्रेंड्स, स्पर्धकांच्या किमती आणि कापडाची उपलब्धता जाणून घेण्यासाठी केल्या जाणाऱ्या अभ्यासाला काय म्हणतात? / What is the systematic process of gathering data about customer preferences, competitor pricing, and current fabric trends called?", options: ["पॅटर्न ग्रेडिंग (Pattern grading)", "मार्केट सर्वेक्षण (Market Survey)", "शिलाई तपासणी (Stitch inspection)", "स्टॉक मोजणी (Stock counting)"], ans: 1 },
+                { q: "बाजारपेठ सर्वेक्षणात (Market Survey) ग्राहकांकडून थेट माहिती गोळा करण्यासाठी वापरल्या जाणाऱ्या प्रश्नांच्या यादीला काय म्हणतात? / What is the structured set of written or digital questions used to collect feedback directly from target customers called?", options: ["इनव्हॉइस (Invoice)", "प्रश्नावली (Questionnaire)", "मेजरमेंट चार्ट (Measurement chart)", "लेबल (Garment label)"], ans: 1 },
+                { q: "आगामी हंगामात (Upcoming season) कोणते रंग, कापड आणि कपड्यांचे आकार (Silhouettes) लोकप्रिय होणार आहेत याचा शास्त्रीय अंदाज बांधण्याच्या प्रक्रियेला काय म्हणतात? / What is the practice of predicting upcoming fashion trends, colours, fabrics, and styles for future seasons called?", options: ["फॅशन कटिंग (Fashion cutting)", "फॅशन फोरकास्टिंग (Fashion Forecasting)", "रिटेल बिलिंग (Retail billing)", "टेलरिंग (Tailoring)"], ans: 1 },
+                { q: "जे कपडे किंवा डिझाइन्स अनेक वर्षे फॅशनमधून बाहेर जात नाहीत आणि नेहमीच लोकप्रिय राहतात (उदा. साडी, पांढरा शर्ट, निळी जीन्स), त्यांना काय म्हणतात? / What are timeless garment styles that remain popular and acceptable over many years without going out of fashion called?", options: ["फॅड (Fad)", "क्लासिक स्टाईल (Classic style)", "अवंत-गार्डे (Avant-garde)", "सीझनल प्रिंट (Seasonal print)"], ans: 1 },
+                { q: "एखादी फॅशन खूप झपाट्याने लोकप्रिय होते आणि तितक्याच लवकर (काही आठवड्यांत किंवा महिन्यांत) नाहीशी होते, तिला काय म्हणतात? / What is a short-lived fashion trend that gains sudden popularity and fades away very quickly called?", options: ["क्लासिक (Classic)", "फॅड (Fad)", "ट्रॅडिशनल (Traditional)", "फॉर्मल वेअर (Formal wear)"], ans: 1 },
+                { q: "स्थानिक कापड बाजाराचे (Fabric Market Survey) सर्वेक्षण करताना डिझायनर कोणती मुख्य माहिती तपासतो? / Which key factors does a designer evaluate during a wholesale fabric market survey?", options: ["दुकानाचा रंग (Shop wall colour)", "कापडाचा दर्जा, रुंदी (Width/Pana), प्रति मीटर दर (Price per meter) आणि कलर फास्टनेस (Fabric quality, width, per-meter cost, and colour fastness)", "ग्राहकांचे घर (Customer's home)", "मशीनचा आवाज (Machine noise)"], ans: 1 },
+                { q: "'स्पर्धक विश्लेषण' (Competitor Analysis) मार्केट सर्वेक्षणात का केले जाते? / Why is 'Competitor Analysis' an important part of a boutique market survey?", options: ["भांडण करण्यासाठी (To start arguments)", "इतर दुकाने कोणत्या किमतीत, कोणत्या दर्जाचे आणि कोणत्या डिझाइनचे कपडे विकत आहेत हे समजून घेण्यासाठी (To understand the pricing, quality, strengths, and design offerings of rival shops in the area)", "दुकान बंद करण्यासाठी (To close shops)", "कापड लपवण्यासाठी (To hide fabric)"], ans: 1 },
+                { q: "'टार्गेट मार्केट' (Target Market) म्हणजे काय? / What does the term 'Target Market' refer to in fashion business?", options: ["संपूर्ण जगातील सर्व लोक (Everyone in the world)", "ज्या विशिष्ट वयोगटातील आणि उत्पन्न गटातील ग्राहकांसाठी कपडे बनवले जातात तो ग्राहक वर्ग (The specific group of consumers at which a boutique aims its products and marketing)", "फक्त कापड व्यापारी (Only fabric wholesalers)", "फक्त कामगार (Only tailors)"], ans: 1 },
+                { q: "बाजारपेठेतील 'मागणी आणि पुरवठा' (Demand and Supply) यांचा समतोल समजल्यास बुटीक मालकाला कोणता फायदा होतो? / How does understanding 'Demand and Supply' during a market survey benefit a boutique owner?", options: ["माल पडून राहतो (Creates dead stock)", "ग्राहकांना हव्या असलेल्या डिझाइन्सचे योग्य प्रमाणात उत्पादन होते आणि न विकला जाणारा माल (Dead stock) टळतो (Helps produce the right quantity of in-demand styles and avoids excess unsold inventory)", "नुकसान होते (Causes losses)", "किंमत ठरवता येत नाही (Prevents pricing)"], ans: 1 },
+                { q: "ऑनलाइन मार्केट सर्वेक्षणासाठी (Online Market Survey) आजकाल कोणती साधने सर्वाधिक वापरली जातात? / Which digital tools are commonly used today to conduct quick customer market surveys?", options: ["शिलाई मशीन (Sewing machine)", "गुगल फॉर्म्स, सोशल मीडिया पोल्स (Instagram/WhatsApp) आणि ई-कॉमर्स ट्रेंड्स (Google Forms, social media polls, and e-commerce trend tracking)", "इस्त्री (Steam iron)", "मोजपट्टी (Measuring tape)"], ans: 1 }
+            ],
+                        "Set 7: Boutique Management – Setup & Location (61-70)": [
+                { q: "'बुटीक' (Boutique) म्हणजे काय? / What is a 'Boutique' in the fashion and garment industry?", options: ["मोठा सिमेंट कारखाना (Large cement factory)", "ग्राहकांच्या आवडीनुसार खास डिझायनर कपडे, कस्टमाइज्ड स्टिचिंग आणि अ‍ॅक्सेसरीज विकणारे लहान व आकर्षक दुकान (A small, specialized fashion store offering designer, customized, or limited-edition clothing and accessories)", "किराणा दुकान (Grocery store)", "कापसाची गिरणी (Cotton ginning mill)"], ans: 1 },
+                { q: "नवीन बुटीक सुरू करण्यासाठी जागा (Location) निवडताना सर्वात महत्त्वाची गोष्ट कोणती पाहावी? / Which factor is most critical when selecting a physical location for a new boutique?", options: ["निर्जन आणि अंधारी गल्ली (Isolated dark lane)", "टार्गेट ग्राहकांची वर्दळ, सहज पोहोचण्याची सोय आणि पार्किंगची उपलब्धता (High visibility/footfall of target customers, easy accessibility, and parking availability)", "खूप उंच डोंगरावर (Top of a remote hill)", "कारखान्याच्या आत (Inside a heavy factory)"], ans: 1 },
+                { q: "बुटीकच्या आतील रचनेत (Boutique Layout) कोणते मुख्य विभाग असणे आवश्यक असते? / Which essential functional zones should be planned in a professional boutique floor layout?", options: ["फक्त स्वयंपाकघर (Only kitchen)", "डिस्प्ले एरिया, ट्रायल रूम (Trial room), कस्टमर कन्सल्टेशन टेबल आणि वर्कशॉप/शिलाई विभाग (Display area, fitting/trial room, consultation desk, and production/stitching workshop)", "फक्त गोदाम (Only warehouse)", "फक्त पार्किंग (Only parking)"], ans: 1 },
+                { q: "बुटीकच्या दर्शनी भागात (Window Display) डमीवर (Mannequin) सर्वात आकर्षक पोशाख का लावले जातात? / Why is an attractive 'Window Display' with dressed mannequins placed at the entrance of a boutique?", options: ["सूर्यप्रकाश अडवण्यासाठी (To block sunlight)", "रस्त्यावरून जाणाऱ्या ग्राहकांचे लक्ष वेधून त्यांना बुटीकमध्ये येण्यास आकर्षित करण्यासाठी (To attract passersby, showcase new collections, and draw customers inside the store)", "जागा भरण्यासाठी (To fill empty space)", "धूळ अडवण्यासाठी (To stop dust)"], ans: 1 },
+                { q: "बुटीकमधील 'ट्रायल रूम / फिटिंग रूम' (Trial Room) कशी असावी? / What are the essential requirements of a customer 'Trial Room' in a boutique?", options: ["आरसा नसलेली (Without a mirror)", "संपूर्ण उंचीचा आरसा (Full-length mirror), पुरेसा प्रकाश, कपडे टांगण्यासाठी हुक्स आणि पूर्ण गोपनीयता (Full-length mirror, good lighting, hanging hooks, ventilation, and complete privacy)", "खूप अंधारी (Very dark)", "दरवाजा नसलेली (Without a door)"], ans: 1 },
+                { q: "बुटीकमध्ये प्रकाशयोजना (Lighting) कशी असावी जेणेकरून कापडाचे खरे रंग ग्राहकांना अचूक दिसतील? / What type of lighting is ideal inside a boutique so customers can see the true colours of fabrics accurately?", options: ["खूप मंद लाल दिवा (Dim red bulb)", "नैसर्गिक दिवसाच्या प्रकाशासारखे उजळ पांढरे/वॉर्म व्हाईट एलईडी दिवे (Bright, balanced natural-daylight or warm-white LED lighting)", "अंधार (Complete darkness)", "चमकणारे डिस्को दिवे (Flashing disco lights)"], ans: 1 },
+                { q: "बुटीक सुरू करण्यासाठी लागणाऱ्या सुरुवातीच्या पैशांना (जागा, मशीन, फर्निचर आणि कापड खरेदी) काय म्हणतात? / What is the initial money invested to set up a boutique (rent deposit, machines, interiors, and initial stock) called?", options: ["नफा (Profit)", "भांडवल (Capital / Startup Investment)", "कर (Tax)", "सूट (Discount)"], ans: 1 },
+                { q: "बुटीकच्या वर्कशॉपमध्ये शिलाई कामगारांसाठी कोणत्या गोष्टींची सोय असणे आवश्यक असते? / What basic facilities must be provided in the boutique's back-end stitching workshop?", options: ["फक्त एक खुर्ची (Only one chair)", "पुरेसा प्रकाश व हवा, कटिंग टेबल, शिलाई व ओव्हरलॉक मशीन आणि स्टीम इस्त्रीची सोय (Good lighting/ventilation, sturdy cutting table, sewing & overlock machines, and a steam pressing station)", "फक्त पंखा (Only a fan)", "कोणतीही सोय नको (No facilities needed)"], ans: 1 },
+                { q: "बुटीकमध्ये 'मॅनेक्विन' (Mannequin / Dress Form) वापरण्याचा मुख्य फायदा काय असतो? / What is the primary purpose of using mannequins or dress forms in a boutique?", options: ["कपडे धुण्यासाठी (For washing clothes)", "कपड्यांचा प्रत्यक्ष शरीरावर पडणारा आकार, फिटिंग आणि ड्रेप ग्राहकांना त्रिमीय (3D) स्वरूपात दाखवण्यासाठी (To display how garments drape, fit, and look in 3D on a human silhouette)", "वजन मोजण्यासाठी (For weighing fabric)", "धागे गुंडाळण्यासाठी (For winding thread)"], ans: 1 },
+                { q: "बुटीक चालवण्यासाठी स्थानिक महानगरपालिका किंवा नगरपालिकेकडून कोणता मूलभूत व्यवसाय परवाना घ्यावा लागतो? / Which basic local registration is commonly required in India to legally operate a retail boutique or shop?", options: ["ड्रायव्हिंग लायसन्स (Driving license)", "शॉप अ‍ॅक्ट लायसन्स / गुमास्ता परवाना आणि उद्यम नोंदणी (Shop & Establishment Act License and Udyam Registration)", "पासपोर्ट (Passport)", "मतदार ओळखपत्र (Voter ID)"], ans: 1 }
+            ],
+                        "Set 8: Costing, Pricing & Inventory Management (71-80)": [
+                { q: "एका ड्रेसची उत्पादन किंमत (Cost Price) काढताना कोणत्या खर्चांचा समावेश केला जातो? / Which expenses are included when calculating the total 'Cost Price' of a boutique garment?", options: ["फक्त बटणांची किंमत (Only button cost)", "कापड, अस्तर, ट्रिम्स (झिप/लेस), शिलाई मजुरी, पॅकिंग आणि ओव्हरहेड खर्च (Fabric, lining, trims, tailoring labour, packaging, and overhead expenses)", "फक्त कापडाची किंमत (Only main fabric cost)", "फक्त वीज बिल (Only electricity bill)"], ans: 1 },
+                { q: "वीज बिल, दुकानाचे भाडे, टेलिफोन बिल आणि देखभाल खर्च यांसारख्या नियमित खर्चांना व्यवसायाच्या भाषेत काय म्हणतात? / What are fixed ongoing business expenses like shop rent, electricity, internet, and maintenance called?", options: ["कच्चा माल (Raw material)", "ओव्हरहेड खर्च (Overhead Expenses)", "निव्वळ नफा (Net profit)", "बोनस (Bonus)"], ans: 1 },
+                { q: "बुटीकमधील कपड्यांची विक्री किंमत (Selling Price) ठरवण्याचे अचूक सूत्र कोणते आहे? / What is the basic formula for determining the 'Selling Price' of a garment?", options: ["उत्पादन खर्च - नफा (Cost Price - Profit)", "एकूण उत्पादन खर्च + नफा (Total Cost Price + Profit Margin)", "फक्त कापडाचा दर (Only fabric rate)", "नफा ÷ खर्च (Profit ÷ Cost)"], ans: 1 },
+                { q: "बुटीकमध्ये उपलब्ध असलेला कच्चा माल (कापड, धागे, बटणे) आणि तयार कपड्यांच्या नोंदी ठेवण्याला काय म्हणतात? / What is the systematic tracking of raw materials (fabrics, trims) and finished garments in a boutique called?", options: ["ड्राफ्टिंग (Drafting)", "इन्व्हेंटरी / स्टॉक व्यवस्थापन (Inventory / Stock Management)", "फोरकास्टिंग (Forecasting)", "स्केचिंग (Sketching)"], ans: 1 },
+                { q: "जो माल किंवा कापड खूप महिने विकले न जाता बुटीकमध्ये पडून राहते, त्याला काय म्हणतात? / What is unsold merchandise or fabric that remains sitting in a boutique for a very long time called?", options: ["हॉट सेलिंग स्टॉक (Hot-selling stock)", "डेड स्टॉक (Dead Stock)", "नवीन कलेक्शन (New arrival)", "प्रीमियम स्टॉक (Premium stock)"], ans: 1 },
+                { q: "डेड स्टॉक किंवा जुना हंगामी साठा (Seasonal Stock) रिकामा करण्यासाठी बुटीक मालक कोणता उपाय वापरतात? / What strategy do boutique owners commonly use to clear out seasonal or slow-moving inventory?", options: ["कपडे जाळून टाकणे (Burning garments)", "हंगामी सवलत / क्लिअरन्स सेल किंवा कॉम्बो ऑफर्स देणे (Offering seasonal discounts, clearance sales, or combo deals)", "किंमत दुप्पट करणे (Doubling the price)", "दुकान बंद ठेवणे (Closing the store)"], ans: 1 },
+                { q: "कच्चा माल (कापड, अस्तर, दोरे) घाऊक बाजारातून (Wholesale Market) खरेदी करण्याचा मुख्य फायदा काय असतो? / What is the main financial advantage of purchasing fabrics and trims from wholesale markets?", options: ["कापड खराब मिळते (Poor quality)", "कमी दरात कापड मिळाल्यामुळे उत्पादन खर्च कमी होतो आणि नफ्याचे प्रमाण वाढते (Lower per-meter cost reduces production expenses and increases profit margins)", "रंग निघतो (Colour bleeds)", "मोजमाप चुकते (Wrong measurements)"], ans: 1 },
+                { q: "बुटीकमध्ये 'जॉब कार्ड / ऑर्डर फॉर्म' (Order Form / Job Sheet) का वापरले जाते? / Why is a written 'Customer Order Form / Job Sheet' essential for custom tailoring in a boutique?", options: ["सजावटीसाठी (For wall decoration)", "ग्राहकाचे नाव, अचूक मोजमापे, डिझाइन स्केच, डिलिव्हरीची तारीख, एकूण बिल आणि अ‍ॅडव्हान्स रकमेची स्पष्ट नोंद ठेवण्यासाठी (To record client details, exact measurements, design sketch, delivery date, total price, and advance paid without confusion)", "कापड पुसण्यासाठी (For wiping tables)", "फक्त फोन नंबरसाठी (Only for phone numbers)"], ans: 1 },
+                { q: "बुटीकमधील सर्व आर्थिक व्यवहार (जमा आणि खर्च) दररोज नोंदवून ठेवण्याला काय म्हणतात? / What is the daily recording of all financial income, sales, and expenses in a boutique called?", options: ["पॅटर्न मेकिंग (Pattern making)", "बुक-कीपिंग / हिशोब व्यवस्थापन (Book-keeping / Accounting)", "मर्चंडायझिंग (Merchandising)", "ड्रेपिंग (Draping)"], ans: 1 },
+                { q: "कस्टमाइज्ड ऑर्डर (Custom Order) घेताना ग्राहकाकडून आगाऊ रक्कम (Advance Payment — उदा. ५०%) घेणे का महत्त्वाचे असते? / Why is collecting an advance deposit (e.g., 50%) standard practice when accepting a custom-stitched order?", options: ["ग्राहकाला त्रास देण्यासाठी (To trouble the client)", "कापड व मजुरीच्या खर्चाची सुरक्षितता राहते आणि ग्राहक ऑर्डर रद्द करत नाही (It covers initial fabric/labour costs and ensures customer commitment to pick up the custom garment)", "हिशोब विसरण्यासाठी (To forget accounts)", "कर वाचवण्यासाठी (To evade taxes)"], ans: 1 }
+            ],
+                         "Set 9: Customer Service, Branding & Marketing (81-90)": [
+                { q: "बुटीकचे नाव, खास लोगो (Logo) आणि टॅगलाइन तयार करून बाजारात स्वतःची वेगळी ओळख निर्माण करण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of creating a unique name, logo, and visual identity for a boutique called?", options: ["कटिंग (Cutting)", "ब्रँडिंग (Branding)", "प्रेसिंग (Pressing)", "पॅकिंग (Packing)"], ans: 1 },
+                { q: "ग्राहक बुटीकमध्ये आल्यावर त्याच्याशी कसे वागावे? / How should a boutique owner or consultant interact with a walk-in customer?", options: ["दुर्लक्ष करावे (Ignore the customer)", "हसतमुखाने स्वागत करून त्यांच्या गरजा, प्रसंग आणि बजेट शांतपणे समजून घ्यावे (Greet warmly, listen attentively to their occasion, preferences, and budget, and offer helpful suggestions)", "लगेच रागवावे (Speak rudely)", "महागडे कपडे जबरदस्तीने द्यावेत (Force expensive items)"], ans: 1 },
+                { q: "एका समाधानी ग्राहकाने आपल्या मित्रपरिवाराला आणि नातेवाईकांना बुटीकची शिफारस करण्याला कोणते मार्केटिंग म्हणतात? / What is the most trusted form of marketing where satisfied customers recommend your boutique to friends and family?", options: ["टीव्ही जाहिरात (TV commercial)", "वर्ड ऑफ माऊथ मार्केटिंग (Word-of-Mouth Marketing)", "वर्तमानपत्र जाहिरात (Newspaper ad)", "पोस्टर लावणे (Wall posters)"], ans: 1 },
+                { q: "आजच्या डिजिटल युगात बुटीकच्या नवीन डिझाइन्सचे फोटो आणि रील्स (Reels) ग्राहकांपर्यंत पोहोचवण्यासाठी कोणते माध्यम सर्वात प्रभावी आहे? / Which marketing channel is most cost-effective and impactful today for showcasing boutique outfits via photos and short videos?", options: ["तार पाठवणे (Telegram)", "सोशल मीडिया मार्केटिंग (Instagram, WhatsApp Business, Facebook)", "रेडिओ (AM Radio)", "हस्तपत्रके (Handwritten letters)"], ans: 1 },
+                { q: "कपड्यांवर लावलेल्या 'ब्रँड लेबल' (Brand Label) आणि 'केअर लेबल' (Care Label) चा मुख्य उद्देश काय असतो? / What is the purpose of stitching a 'Brand Label' and 'Wash Care Label' inside a boutique garment?", options: ["कपडा जड करण्यासाठी (To make garment heavy)", "ब्रँडची ओळख निर्माण करणे आणि ग्राहकाला कपडा कसा धुवावा व इस्त्री करावा याची सूचना देणे (To reinforce brand identity and instruct the customer on proper washing and ironing methods)", "शिलाई लपवण्यासाठी (To hide seams)", "कापड फाडण्यासाठी (To tear fabric)"], ans: 1 },
+                { q: "बुटीकमध्ये 'आफ्टर-सेल्स सर्व्हिस' (After-Sales Service) म्हणजे काय? / What does good 'After-Sales Service' include in a custom tailoring boutique?", options: ["ग्राहकाला ओळख न देणे (Refusing to recognize the client)", "कपडा नेल्यानंतर काही किरकोळ फिटिंग किंवा अल्टरेशन (Alteration) लागल्यास ते आनंदाने आणि वेळेत करून देणे (Providing prompt, polite minor fitting alterations or support after garment delivery)", "पैसे परत न करणे (Being rude on phone)", "दुकान बंद करणे (Closing shop)"], ans: 1 },
+                { q: "नियमित येणाऱ्या ग्राहकांना (Repeat Customers) टिकवून ठेवण्यासाठी कोणती योजना वापरली जाते? / What marketing strategy rewards loyal, repeat customers with special discounts, birthday offers, or early access to collections?", options: ["दंड आकारणे (Charging penalties)", "कस्टमर लॉयल्टी प्रोग्राम (Customer Loyalty Program)", "माल लपवणे (Hiding stock)", "किंमत वाढवणे (Increasing prices)"], ans: 1 },
+                { q: "सणासुदीच्या काळात (उदा. दिवाळी, लग्नसराई) बुटीकमध्ये विक्री वाढवण्यासाठी काय नियोजन करावे? / How should a boutique prepare ahead of major festive or wedding seasons in India?", options: ["सुट्टी घेणे (Take a long vacation)", "सणांच्या २-३ महिने आधीच नवीन कलेक्शन तयार करणे, कच्चा माल भरून ठेवणे आणि आकर्षक ऑफर्स जाहीर करणे (Plan and stitch festive collections 2–3 months in advance, stock trims, and launch promotional campaigns)", "मशीन बंद ठेवणे (Turn off machines)", "फक्त साधे कपडे ठेवणे (Keep only plain white cloth)"], ans: 1 },
+                { q: "ग्राहकाने दिलेल्या डिलिव्हरीच्या तारखेला (Delivery Date) कपडा तयार करून देणे का महत्त्वाचे असते? / Why is punctual on-time delivery critical for a boutique's reputation?", options: ["कारण ग्राहकाला लग्न किंवा कार्यक्रमासाठी तो ड्रेस वेळेत हवा असतो आणि वेळेवर काम दिल्याने विश्वास वाढतो (Customers need outfits for specific events, and punctuality builds strong trust and repeat business)", "काही फरक पडत नाही (It makes no difference)", "कापड जुने होते (Fabric gets old)", "मशीन खराब होते (Machine breaks)"], ans: 1 },
+                { q: "बुटीकमधील तयार कपड्यांचे पॅकिंग (Packaging) कसे असावे? / How should finished designer garments be packaged when handing them over to a customer?", options: ["जुन्या वर्तमानपत्रात गुंडाळून (Wrapped in old newspaper)", "स्वच्छ इस्त्री करून, हँगरवर किंवा ब्रँडचे नाव असलेल्या आकर्षक गारमेंट बॅग/बॉक्समध्ये नीटनेटके पॅक करून (Neatly pressed, placed on a hanger inside a branded garment cover or sturdy boutique bag)", "गोणीत भरून (Stuffed in a sack)", "न दुमडता तसेच (Unfolded and wrinkled)"], ans: 1 }
+            ],
+                        "Set 10: Quality Control, Staff Management & Complete Revision (91-100)": [
+                { q: "ग्राहकाला कपडा देण्यापूर्वी त्याची शिलाई, फिनिशिंग, बटणे आणि मोजमापे तपासण्याच्या प्रक्रियेला काय म्हणतात? / What is the final inspection of stitching, measurements, threads, buttons, and pressing before delivering a garment called?", options: ["मार्केट सर्वेक्षण (Market survey)", "क्वालिटी कंट्रोल / गुणवत्ता तपासणी (Quality Control / Final Inspection)", "फोरकास्टिंग (Forecasting)", "पॅटर्न ड्राफ्टिंग (Pattern drafting)"], ans: 1 },
+                { q: "बुटीकमधील मास्टर कटर्स, शिंपी (Tailors) आणि एम्ब्रॉयडरी कारागिरांचे काम सुरळीत चालण्यासाठी त्यांच्यात काय असणे आवश्यक आहे? / What is essential for smooth coordination among pattern masters, tailors, and hand-embroidery artisans in a boutique?", options: ["गोंधळ (Confusion)", "स्पष्ट कामाची विभागणी, अचूक जॉब कार्ड आणि वेळेवर पगार/मजुरी (Clear division of labour, accurate job sheets, and timely wages)", "मोजमाप न देणे (Withholding measurements)", "ओरडणे (Constant shouting)"], ans: 1 },
+                { q: "डिझाइन स्केचपासून ते तयार कपड्यापर्यंतचा योग्य क्रम (Workflow Sequence) कोणता आहे? / Which sequence correctly represents the workflow from concept to finished boutique garment?", options: ["कटिंग -> स्केचिंग -> पॅकिंग -> शिलाई (Cutting -> Sketching -> Packing -> Stitching)", "स्केचिंग व डिझाइन -> पॅटर्न ड्राफ्टिंग -> कटिंग -> शिलाई व फिनिशिंग -> क्वालिटी चेक व डिलिव्हरी (Sketching -> Pattern Drafting -> Cutting -> Stitching & Finishing -> Quality Check & Delivery)", "पॅकिंग -> ड्राफ्टिंग -> कटिंग -> स्केचिंग (Packing -> Drafting -> Cutting -> Sketching)", "शिलाई -> कटिंग -> मार्केट सर्वे -> पॅकिंग (Stitching -> Cutting -> Survey -> Packing)"], ans: 1 },
+                { q: "बुटीकमध्ये 'मर्चंडायझिंग' (Visual Merchandising) म्हणजे काय? / What does 'Visual Merchandising' mean in boutique retail management?", options: ["हिशोब लिहिणे (Writing accounts)", "दुकानातील कपडे, रंग आणि प्रकाशयोजना अशा आकर्षक पद्धतीने मांडणे जेणेकरून विक्री वाढेल (Strategically arranging garments, colours, props, and lighting inside the store to maximize sales)", "मशीन दुरुस्त करणे (Repairing machines)", "कापड रंगवणे (Dyeing fabric)"], ans: 1 },
+                { q: "कस्टमाइज्ड बुटीकमध्ये ग्राहकांची मोजमापे भविष्यातील ऑर्डर्ससाठी जपून ठेवण्याचा काय फायदा होतो? / Why should a boutique maintain a digital or physical record of regular clients' body measurements?", options: ["जागा भरण्यासाठी (To fill notebooks)", "ग्राहक पुन्हा ऑर्डर देताना फोनवरूनही सहज नवीन ड्रेस बनवून घेऊ शकतो आणि वेळेची बचत होते (Clients can easily place repeat orders remotely without visiting for measurements every time)", "कागद वाया घालवण्यासाठी (To waste paper)", "काहीच फायदा नाही (No benefit)"], ans: 1 },
+                { q: "पॅटर्न मेकिंग आणि कटिंग करताना उरलेल्या चांगल्या कापडाच्या तुकड्यांचा (Fabric Scraps) बुटीकमध्ये कसा पुनर्वापर करता येतो? / How can a boutique creatively utilize leftover quality fabric scraps from cutting?", options: ["कचऱ्यात फेकून देणे (Throwing in trash)", "मॅचिंग पोटली बॅग्स, हेअर बँड्स (Scrunchies), लटकन (Tassels) किंवा पॅचवर्क कुशन कव्हर्स बनवून (Creating matching potli bags, scrunchies, blouse tassels, or patchwork accessories)", "जाळून टाकणे (Burning them)", "जमीन पुसण्यासाठी (Mopping floors)"], ans: 1 },
+                { q: "जर एखाद्या ग्राहकाने कपड्याच्या फिटिंगबद्दल तक्रार केली, तर बुटीक मालकाची प्रतिक्रिया कशी असावी? / How should a professional boutique manager handle a customer complaint regarding garment fit?", options: ["ग्राहकाशी वाद घालावा (Argue with the customer)", "शांतपणे ऐकून घ्यावे, दिलगिरी व्यक्त करावी आणि त्वरित मोफत अल्टरेशन करून ग्राहकाला समाधानी करावे (Listen calmly, apologize politely, and perform prompt free alterations to ensure satisfaction)", "फोन उचलू नये (Ignore calls)", "जादा पैसे मागावेत (Demand extra money)"], ans: 1 },
+                { q: "बुटीक व्यवसायात 'नफा-तोटा पत्रक' (Profit and Loss Statement) दरमहा तपासणे का गरजेचे असते? / Why is reviewing a monthly 'Profit and Loss Statement' essential for boutique management?", options: ["चित्र काढण्यासाठी (For drawing)", "व्यवसाय नफ्यात चालला आहे की कुठे अनावश्यक खर्च होतोय हे समजून योग्य आर्थिक निर्णय घेण्यासाठी (To track whether the business is profitable, control unnecessary expenses, and plan future growth)", "टेलर बदलण्यासाठी (To fire tailors)", "दुकान रंगवण्यासाठी (To paint walls)"], ans: 1 },
+                { q: "भारतीय आणि पाश्चात्य पोशाखांचे मिश्रण करून तयार केलेल्या आधुनिक स्टाईलला (उदा. धोती पँटसोबत क्रॉप टॉप किंवा साडी गाऊन) काय म्हणतात? / What is the modern fashion style that blends Indian ethnic elements with Western silhouettes (e.g., dhoti pants with a crop top or saree gown) called?", options: ["शुद्ध पाश्चात्य (Pure Western)", "इंडो-वेस्टर्न / फ्यूजन वेअर (Indo-Western / Fusion wear)", "युनिफॉर्म (Uniform)", "नाईटवेअर (Nightwear)"], ans: 1 },
+                { q: "'Garment Sketching, Market Survey & Boutique Management' या संपूर्ण घटकाचा मुख्य उद्देश काय आहे? / What is the ultimate goal of learning Garment Sketching, Market Survey, and Boutique Management in Dressmaking?", options: ["फक्त पुस्तके वाचणे (Only reading textbooks)", "स्वतःचे कल्पक डिझाइन्स साकारून, बाजारपेठेची मागणी ओळखून एक यशस्वी फॅशन डिझायनर किंवा बुटीक उद्योजक बनणे (To combine creative garment sketching with market research and business skills to succeed as a fashion designer or boutique entrepreneur)", "फक्त कात्री चालवणे (Only using shears)", "फक्त रंग खरेदी करणे (Only buying paints)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(ch22SketchingSets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = ch22SketchingSets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>
+
+        

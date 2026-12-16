@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 18 - Human Figures & Body Measurements</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0fdf4; margin: 0; padding: 0; }
+        header { background: #15803d; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #15803d; }
+        .timer-bar { display: flex; justify-content: space-between; background: #dcfce7; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #15803d; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: bold; }
+        .next-btn { background: #15803d; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 18 (Sem II)</h1>
+        <p>Human Figures & Body Measurements (मानवी शरीर रचना व शरीर मापे)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh18Sets = {
+            "Set 1: Human Figures & Standard Eight-Head Proportion (1-10)": [
+                { q: "फॅशन डिझायनिंग आणि ड्रेसमेकिंगमध्ये आदर्श मानवी शरीराचे प्रमाण (Ideal Human Figure Proportion) मोजण्यासाठी कोणते मानक वापरले जाते? / Which standard unit is used to measure ideal human body proportions in fashion and dressmaking?", options: ["मीटर (Meter)", "आठ-डोके सिद्धांत / एट-हेड थिअरी (Eight-Head Theory)", "किलोग्रॅम (Kilogram)", "लिटर (Liter)"], ans: 1 },
+                { q: "आठ-डोके सिद्धांतानुसार (Eight-Head Theory) मानवी शरीराची एकूण उंची डोक्याच्या उंचीच्या किती पट असते? / According to the Eight-Head Theory, the total height of an ideal human figure is equal to how many times the height of the head?", options: ["५ पट (5 heads)", "८ पट (8 heads)", "१० पट (10 heads)", "६ पट (6 heads)"], ans: 1 },
+                { q: "आठ-डोके प्रमाणानुसार (8-Head proportion) मानवी शरीराचा मध्यबिंदू (Midpoint / 4th head line) कोठे येतो? / According to the 8-head proportion, where does the midpoint (4th head level) of the human body fall?", options: ["खांद्यावर (At the shoulders)", "हिप लाइन / प्युबिक बोन जवळ (At the hip / pubic area)", "गुडघ्यावर (At the knees)", "कंबरेवर (At the waist)"], ans: 1 },
+                { q: "सामान्य मानवी शरीर रचनेत (Normal/Average human figure) शरीराची उंची साधारण किती डोके (Heads) इतकी असते? / In an average real-life human figure, what is the typical height in head units?", options: ["४ ते ५ डोके (4 to 5 heads)", "७ ते ७.५ डोके (7 to 7.5 heads)", "१२ डोके (12 heads)", "३ डोके (3 heads)"], ans: 1 },
+                { q: "फॅशन इलस्ट्रेशन (Fashion illustration / Croquis) काढताना मॉडेलची उंची अधिक आकर्षक दिसण्यासाठी ती किती डोके इतकी दाखवली जाते? / In fashion illustration (croquis), how many heads tall is a stylized fashion figure usually drawn?", options: ["५ ते ६ डोके (5 to 6 heads)", "९ ते १० डोके (9 to 10 heads)", "३ ते ४ डोके (3 to 4 heads)", "१५ डोके (15 heads)"], ans: 1 },
+                { q: "आदर्श मानवी शरीराच्या प्रमाणानुसार दोन्ही हातांची लांबी (बोटांच्या टोकापर्यंत) कोठपर्यंत पोहोचते? / According to ideal body proportions, how far down do the fingertips reach when arms hang straight down?", options: ["कंबरेपर्यंत (Up to the waist)", "मांडीच्या मध्यभागापर्यंत (Mid-thigh level)", "गुडघ्यापर्यंत (Up to the knees)", "घोट्यापर्यंत (Up to the ankles)"], ans: 1 },
+                { q: "महिलांच्या आणि पुरुषांच्या शरीर रचनेतील मुख्य फरक कोणता आहे? / What is the primary structural difference between standard female and male body figures?", options: ["दोघांची रचना तंतोतंत सारखी असते (Both are identical)", "पुरुषांचे खांदे रुंद व कंबर सरळ असते, तर महिलांचे खांदे निमुळते, कंबर बारीक आणि हिप्स (सीट) रुंद असतात (Men have broader shoulders and straighter waists, while women have narrower shoulders, defined waists, and wider hips)", "महिलांचे खांदे खूप रुंद असतात (Women have much wider shoulders)", "पुरुषांचे हिप्स खूप रुंद असतात (Men have wider hips)"], ans: 1 },
+                { q: "खालीलपैकी कोणता मानवी शरीराच्या आकाराचा (Body Shape / Figure Type) एक प्रकार आहे? / Which of the following is a recognized human body shape / figure type?", options: ["त्रिकोणी / पिअर शेप (Pear / Triangle shape)", "आवरग्लास / वाळूच्या घड्याळासारखा आकार (Hourglass shape)", "सफरचंद / अ‍ॅपल शेप (Apple / Oval shape)", "वरील सर्व (All of the above)"], ans: 3 },
+                { q: "ज्या महिलांच्या शरीराची रचना वरून (खांदे व छाती) अरुंद आणि खालून (हिप्स व मांड्या) रुंद असते, त्या शरीर प्रकाराला काय म्हणतात? / Which body figure type is characterized by narrower shoulders/bust and wider hips/thighs?", options: ["इनव्हर्टेड ट्रँगल (Inverted Triangle)", "पिअर शेप / ट्रँगल शेप (Pear / Triangle shape)", "रेक्टँगल शेप (Rectangle shape)", "अ‍ॅपल शेप (Apple shape)"], ans: 1 },
+                { q: "ज्या शरीर रचनेत खांदे आणि हिप्स (सीट) समान रुंदीचे असतात आणि कंबर अत्यंत सुबक व बारीक असते, त्या आदर्श आकाराला काय म्हणतात? / Which figure type has balanced bust and hip widths with a well-defined narrow waist?", options: ["अ‍ॅपल शेप (Apple shape)", "आवरग्लास शेप (Hourglass shape)", "रेक्टँगल शेप (Rectangle shape)", "ओव्हल शेप (Oval shape)"], ans: 1 }
+            ],
+                        "Set 2: Anatomical Landmarks & Reference Lines (11-20)": [
+                { q: "शरीराची मापे अचूक घेण्यासाठी शरीरावरील ठराविक हाडे किंवा बिंदू (उदा. मानेचे हाड, खांद्याचे टोक, कंबर) निश्चित केले जातात, त्यांना काय म्हणतात? / What are the specific anatomical points on the human body used as reference guides for taking measurements called?", options: ["सीम लाइन्स (Seam lines)", "बॉडी लँडमार्क्स (Body landmarks)", "ग्रेन लाइन्स (Grain lines)", "डार्ट पॉइंट्स (Dart points)"], ans: 1 },
+                { q: "शरीर मापे घेण्यापूर्वी ग्राहकाच्या नैसर्गिक कंबरेवर (Natural waistline) एक पातळ दोरी किंवा रिबन का बांधली जाते? / Why is a thin cord or elastic band tied around the client's natural waist before taking body measurements?", options: ["फॅशनसाठी (For fashion)", "उभी मापे (उदा. कंबरेची उंची, स्कर्टची लांबी) अचूक मोजण्यासाठी कंबरेची स्थिर रेषा निश्चित व्हावी म्हणून (To establish a fixed reference line for accurate vertical measurements like waist length and skirt length)", "श्वास रोखण्यासाठी (To hold breath)", "कंबर पातळ दिसण्यासाठी (To make the waist look thinner)"], ans: 1 },
+                { q: "मानेच्या मागच्या बाजूला (Nape of the neck) सर्वात वरचे उंच हाड असते, त्याला ड्रेसमेकिंगमध्ये काय म्हणतात? / What is the prominent bone at the base of the back of the neck used as a starting landmark for back length called?", options: ["शोल्डर टिप (Shoulder tip)", "नेप पॉइंट / सर्व्हायकल बोन (Nape point / Cervical vertebra)", "अ‍ॅपेक्स (Apex)", "कॉलर बोन (Collar bone)"], ans: 1 },
+                { q: "खांद्याच्या बाहेरील बाजूला जिथे खांद्याचे हाड संपून बाही (Arm) सुरू होते, त्या बिंदूला काय म्हणतात? / What is the bony prominence at the outer tip of the shoulder where the sleeve seam sits called?", options: ["नेप पॉइंट (Nape point)", "शोल्डर टिप / अ‍ॅक्रोमियन बोन (Shoulder tip / Acromion point)", "बस्ट पॉइंट (Bust point)", "एल्बो पॉइंट (Elbow point)"], ans: 1 },
+                { q: "छातीच्या सर्वात उंच बिंदूला (Bust point) पॅटर्न मेकिंग आणि शरीर मापनाच्या भाषेत काय म्हणतात? / What is the highest point of the bust mound called in dressmaking and pattern drafting?", options: ["अ‍ॅपेक्स / बस्ट पॉइंट (Apex / Bust point)", "नेप (Nape)", "क्रॉच (Crotch)", "इनसीम (Inseam)"], ans: 0 },
+                { q: "मानवी शरीराची मापे प्रामुख्याने कोणत्या दोन गटांत विभागली जातात? / Into which two main categories are human body measurements primarily classified?", options: ["जड आणि हलकी मापे (Heavy and light measurements)", "घेराची / आडवी मापे (Circumference/Horizontal) आणि लांबीची / उभी मापे (Length/Vertical measurements)", "स्वस्त आणि महाग मापे (Cheap and expensive measurements)", "जुनी आणि नवीन मापे (Old and new measurements)"], ans: 1 },
+                { q: "खांद्यापासून खांद्यापर्यंतची पाठ रुंदी (Across Back) मोजताना माप कोठून कोठपर्यंत घेतले जाते? / From where to where is the 'Across Back' measurement taken?", options: ["कंबरेपासून गुडघ्यापर्यंत (Waist to knee)", "एका बाजूच्या काखेच्या घड्यापासून (Armscye crease) दुसऱ्या बाजूच्या काखेच्या घड्यापर्यंत पाठीवरून आडवे (Horizontally across the back from one armhole crease to the other, about 4-5 inches below the nape)", "मानेपासून कंबरेपर्यंत (Nape to waist)", "छातीच्या पुढील भागावरून (Across the front chest)"], ans: 1 },
+                { q: "उभी मापे (Vertical measurements) म्हणजे शरीराच्या वरपासून खालपर्यंत मोजली जाणारी मापे. खालीलपैकी कोणते 'उभे माप' आहे? / Which of the following is a 'vertical (length) measurement'?", options: ["छातीचा घेर (Bust circumference)", "कंबरेचा घेर (Waist circumference)", "खांद्यापासून कंबरेपर्यंतची उंची (Shoulder to waist length)", "दंडघेर (Bicep round)"], ans: 2 },
+                { q: "आडवी किंवा घेराची मापे (Circumference measurements) मोजताना मोजपट्टी (Measuring tape) कशी असावी? / How should the measuring tape be positioned when taking circumference measurements (Bust, Waist, Hip)?", options: ["समोरून वर आणि मागून खाली (Higher in front and lower in back)", "संपूर्ण शरीराभोवती जमिनीला पूर्णपणे समांतर (Parallel to the floor all around the body)", "तिरकी (Diagonally)", "खूप सैल लोंबकळणारी (Hanging loosely)"], ans: 1 },
+                { q: "शरीर मापे घेताना ग्राहकाने (Client) कसे उभे राहावे? / How should the client stand while body measurements are being taken?", options: ["वाकून किंवा खाली बसून (Slouching or sitting down)", "नैसर्गिक आणि सरळ स्थितीत, दोन्ही पाय एकत्र ठेवून व हात बाजूला सैल सोडून (Standing naturally erect with feet together and arms relaxed at the sides)", "हात वर करून (With arms raised up)", "एका पायावर उभे राहून (Standing on one leg)"], ans: 1 }
+            ],
+                        "Set 3: Upper Body & Torso Measurements (21-30)": [
+                { q: "गळ्याचा घेर (Neck round / Neck circumference) मोजताना मोजपट्टी गळ्याभोवती कोठे ठेवावी? / Where should the measuring tape be placed around the neck when taking the neck circumference measurement?", options: ["गळ्याच्या सर्वात वरच्या भागावर (At the top of the throat)", "गळ्याच्या बुडाशी (Base of the neck) कॉलरबोनवरून सहज फिटिंगमध्ये (Around the base of the neck resting over the collarbone with ease)", "खांद्यावरून (Over the shoulders)", "हनुवटीवरून (Over the chin)"], ans: 1 },
+                { q: "छातीच्या वरचा घेर (High Bust / Upper Chest) मोजण्याची गरज केव्हा पडते? / When is it especially useful to measure the 'High Bust' (above the bustline, under the arms)?", options: ["पँट शिवताना (When stitching pants)", "ब्लाऊज किंवा फिटेड ड्रेससाठी अचूक खांदा व आर्महोल साईज ठरवण्यासाठी (To determine accurate shoulder and armhole size for fitted bodices and blouses)", "स्कर्ट शिवताना (When stitching a skirt)", "दुपट्टा मोजताना (When measuring a dupatta)"], ans: 1 },
+                { q: "बस्ट पॉइंट (Apex) ची उंची मोजताना माप कोठून कोठपर्यंत घेतले जाते? / From where to where is the 'Bust Point Height' (Shoulder to Apex) measured?", options: ["कंबरेपासून छातीपर्यंत (Waist to bust)", "खांद्याच्या सर्वात उंच बिंदूपासून (HPS - गळ्याजवळून) छातीच्या सर्वात उंच टोकापर्यंत (Apex) (From the Highest Point of Shoulder near the neck down to the bust apex)", "काखेपासून गळ्यापर्यंत (Underarm to neck)", "मानेपासून कंबरेपर्यंत (Nape to waist)"], ans: 1 },
+                { q: "दोन बस्ट पॉइंटमधील अंतर (Apex-to-Apex / Bust Span) मोजण्याचा मुख्य उपयोग काय होतो? / What is the main purpose of measuring the distance between the two bust points (Bust Span)?", options: ["बाहीची लांबी ठरवण्यासाठी (To decide sleeve length)", "पुढील भागातील डार्ट्सची (Dart placement) अचूक जागा निश्चित करण्यासाठी (To accurately position the front waist and bust darts on the pattern)", "गळ्याची खोली ठरवण्यासाठी (To decide neck depth)", "कंबरेची रुंदी मोजण्यासाठी (To measure waist width)"], ans: 1 },
+                { q: "पुढील कंबरेची उंची (Front Waist Length) मोजताना मोजपट्टी कशी ठेवली जाते? / How is the measuring tape held when measuring 'Front Waist Length'?", options: ["खांद्यापासून सरळ खाली हवेत लोंबकळत (Hanging straight down in the air)", "खांद्याच्या गळ्याजवळील बिंदूपासून (HPS) छातीच्या उंचवट्यावरून (Apex) नैसर्गिक कंबरेच्या दोरीपर्यंत (From HPS over the bust point down to the waist cord)", "काखेपासून हिप लाइनपर्यंत (From underarm to hip)", "गळ्याच्या मध्यभागापासून गुडघ्यापर्यंत (From center front neck to knee)"], ans: 1 },
+                { q: "मागील कंबरेची उंची (Back Waist Length) मोजताना माप कोठून कोठपर्यंत घेतले जाते? / From where to where is the 'Back Waist Length' measured?", options: ["खांद्याच्या टोकापासून कोपऱ्यापर्यंत (Shoulder tip to elbow)", "मानेच्या मागच्या हाडापासून (Nape point) पाठीच्या मणक्यावरून कंबरेच्या दोरीपर्यंत (From the nape of the neck down the center back spine to the waist cord)", "कंबरेपासून टाचेपर्यंत (Waist to heel)", "काखेपासून कंबरेपर्यंत (Underarm to waist)"], ans: 1 },
+                { q: "पुढील छातीची रुंदी (Across Front / Across Chest) मोजताना माप कोठे घेतले जाते? / Where is the 'Across Front' (Across Chest) measurement taken?", options: ["पोटावरून (Across the stomach)", "गळ्याच्या खड्ड्यापासून सुमारे ३ ते ४ इंच खाली, एका काखेच्या घड्यापासून दुसऱ्या काखेच्या घड्यापर्यंत आडवे (Horizontally across the chest about 3-4 inches below the neck hollow, from armhole crease to armhole crease)", "छातीच्या सर्वात फुगीर भागावरून (Over the fullest bust)", "कंबरेवरून (Across the waist)"], ans: 1 },
+                { q: "खांद्याची लांबी (Shoulder Length) मोजताना माप कोठून कोठपर्यंत घेतले जाते? / From where to where is the single 'Shoulder Length' measured?", options: ["एका खांद्याच्या टोकापासून दुसऱ्या खांद्याच्या टोकापर्यंत (Shoulder tip to shoulder tip)", "गळ्याच्या बाजूच्या बुडापासून (Side neck point) खांद्याच्या बाहेरील हाडाच्या टोकापर्यंत (Shoulder tip) (From the base of the side neck out to the shoulder tip/acromion)", "काखेपासून कंबरेपर्यंत (Underarm to waist)", "मानेपासून कोपऱ्यापर्यंत (Nape to elbow)"], ans: 1 },
+                { q: "पुढील गळ्याची खोली (Front Neck Depth) मोजताना मोजपट्टी कशी ठेवली जाते? / How is the measuring tape placed when measuring 'Front Neck Depth'?", options: ["मानेच्या मागून (From the back of the neck)", "खांद्याच्या गळ्याजवळील बिंदूपासून (HPS) छातीच्या मध्यभागावर (Center Front) जिथपर्यंत गळा हवा आहे तिथपर्यंत तिरकी (Diagonally from the neck-shoulder point down to the desired depth on the center front line)", "काखेपासून गळ्यापर्यंत (From underarm to neck)", "कंबरेपासून गळ्यापर्यंत (From waist to neck)"], ans: 1 },
+                { q: "बाजूची लांबी (Side Seam Length / Underarm to Waist) मोजताना काखेखाली मोजपट्टी कशी ठेवावी? / How should the measuring tape be placed under the arm when measuring 'Side Seam Length' (underarm to waist)?", options: ["अगदी काखेच्या त्वचेला दाबून (Pressed tightly into the armpit skin)", "काखेच्या खाली सुमारे १ इंच जागा सोडून नैसर्गिक कंबरेपर्यंत (Starting about 1 inch below the armpit down to the natural waist)", "खांद्यावरून (Over the shoulder)", "कोपऱ्यापासून (From the elbow)"], ans: 1 }
+            ],
+
+            "Set 4: Arm, Sleeve & Lower Body Measurements (31-40)": [
+                { q: "पूर्ण बाहीची लांबी (Full Sleeve Length) मोजताना हाताची स्थिती (Arm position) कशी असावी? / How should the arm be positioned when measuring full sleeve length?", options: ["हात सरळ वर आकाशाकडे केलेला असावा (Arm raised straight overhead)", "हात कोपऱ्यात किंचित वाकवून (Slightly bent) कंबरेवर ठेवावा आणि खांद्याच्या टोकापासून कोपऱ्यावरून मनगटाच्या हाडापर्यंत मोजावे (Arm slightly bent at the elbow, measuring from shoulder tip over the elbow down to the wrist bone)", "हात पाठीमागे बांधलेला असावा (Arm held behind the back)", "हात टेबलावर सपाट ठेवावा (Arm resting flat on a table)"], ans: 1 },
+                { q: "आर्महोलचा घेर (Armhole / Armscye circumference) मोजताना मोजपट्टी कोठून फिरवली जाते? / How is the 'Armhole (Armscye) circumference' measured on the body?", options: ["मनगटाभोवती (Around the wrist)", "खांद्याच्या टोकावरून काखेखालून पुन्हा खांद्याच्या टोकापर्यंत गोलाकार (Around the shoulder joint, passing under the armpit and back up to the shoulder tip)", "गळ्याभोवती (Around the neck)", "कंबरेभोवती (Around the waist)"], ans: 1 },
+                { q: "दंडघेर (Bicep / Upper Arm circumference) मोजताना हाताच्या कोणत्या भागाचे माप घेतले जाते? / Which part of the arm is measured for the 'Upper Arm / Bicep circumference'?", options: ["मनगटाचा सर्वात बारीक भाग (Narrowest part of the wrist)", "हाताच्या वरच्या बाजूचा (दंडाचा) सर्वात जाड/फुगीर भाग (Fullest part of the upper arm/bicep)", "कोपऱ्याचा भाग (The elbow joint)", "बोटांचा भाग (The fingers)"], ans: 1 },
+                { q: "मनगटाचा घेर (Wrist circumference) मोजताना पूर्ण बाहीच्या कफसाठी किती ईझ (Ease) ठेवणे आवश्यक असते? / Why is ease added when measuring wrist circumference for a fitted full sleeve?", options: ["डिझाईनसाठी (For decoration)", "हात सहज आत-बाहेर जाता यावा आणि बटण बंद केल्यावर टोचू नये म्हणून (So the hand can pass through comfortably and the cuff doesn't feel tight when buttoned)", "कापड वाचवण्यासाठी (To save fabric)", "बाही लहान करण्यासाठी (To shorten the sleeve)"], ans: 1 },
+                { q: "सीटचा घेर (Hip circumference) मोजताना मोजपट्टी शरीराच्या कोणत्या भागावरून फिरवली जाते? / Where is the measuring tape placed when measuring the 'Hip circumference'?", options: ["कंबरेच्या सर्वात बारीक भागावरून (Narrowest part of the waist)", "सीटच्या (नितंबाच्या) सर्वात फुगीर भागावरून जमिनीला समांतर (Horizontally around the fullest part of the hips/buttocks, usually 7-9 inches below the waist)", "गुडघ्यावरून (Around the knees)", "पोटाच्या वरच्या भागावरून (Over the upper stomach)"], ans: 1 },
+                { q: "पँट किंवा सलवारसाठी मांडीचा घेर (Thigh circumference) कोठे मोजला जातो? / Where is the 'Thigh circumference' measured for trousers or churidar?", options: ["गुडघ्याच्या खाली (Below the knee)", "क्रॉचच्या (जांगेच्या) अगदी खाली मांडीच्या सर्वात रुंद/फुगीर भागावर (Just below the crotch level around the fullest part of the thigh)", "घोट्याजवळ (Near the ankle)", "कंबरेजवळ (Near the waist)"], ans: 1 },
+                { q: "पँटचे ड्राफ्टिंग करण्यासाठी 'इनसीम लेन्थ' (Inseam / Inside Leg Length) कोठून कोठपर्यंत मोजली जाते? / From where to where is the 'Inseam (Inside Leg Length)' measured for pants?", options: ["कंबरेपासून गुडघ्यापर्यंत (Waist to knee)", "आतील बाजूने क्रॉचच्या (जांगेच्या) टोकापासून घोट्याच्या हाडापर्यंत किंवा जमिनीपर्यंत (Along the inside of the leg from the crotch point down to the ankle bone or desired hem)", "बाहेरील बाजूने कंबरेपासून पायापर्यंत (Outer waist to foot)", "गुडघ्यापासून टाचेपर्यंत (Knee to heel)"], ans: 1 },
+                { q: "पँट किंवा ट्राउझरची 'क्रॉच डेप्थ / बॉडी राईज' (Crotch Depth / Body Rise) मोजण्याची सर्वात अचूक पद्धत कोणती आहे? / What is the most accurate way to measure 'Crotch Depth (Body Rise)' on a client?", options: ["ग्राहकाला उभे करून मोजणे (Measuring while standing)", "ग्राहकाला सपाट खुर्चीवर ताठ बसवून कंबरेच्या दोरीपासून खुर्चीच्या पृष्ठभागापर्यंत सरळ खाली मोजणे (Having the client sit upright on a flat chair and measuring vertically from the waist cord down to the chair seat)", "झोपवून मोजणे (Measuring while lying down)", "अंदाजे माप घेणे (Guessing the measurement)"], ans: 1 },
+                { q: "गुडघ्याचा घेर (Knee circumference) आणि घोट्याचा घेर (Ankle / Bottom circumference) प्रामुख्याने कोणत्या कपड्यासाठी आवश्यक असतात? / For which garments are Knee and Ankle circumference measurements essential?", options: ["कमीज आणि दुपट्टा (Kameez and Dupatta)", "चूडीदार पायजमा आणि फिटेड सिगारेट पँट (Churidar pajama and fitted cigarette trousers)", "लहेंगा (Lehenga)", "ब्लाऊज (Blouse)"], ans: 1 },
+                { q: "स्कर्टची लांबी (Skirt Length) मोजताना माप कोठून कोठपर्यंत घेतले जाते? / From where to where is the 'Skirt Length' measured?", options: ["खांद्यापासून गुडघ्यापर्यंत (Shoulder to knee)", "कंबरेच्या दोरीपासून (Waistline) खाली इच्छित लांबीपर्यंत (उदा. गुडघा किंवा घोटा) (From the natural waist cord straight down to the desired hem length)", "छातीपासून कंबरेपर्यंत (Bust to waist)", "हिप लाइनपासून टाचेपर्यंत (Hip line to heel)"], ans: 1 }
+            ],
+                        "Set 5: Measuring Tools, Posture Adjustments & Standard Size Charts (41-50)": [
+                { q: "शरीर मापे (Body measurements) घेण्यासाठी सर्वात योग्य आणि आवश्यक साधन कोणते आहे? / Which is the essential tool used for taking accurate human body measurements?", options: ["स्टीलची पट्टी (Rigid steel ruler)", "लवचिक फायबरग्लास मेजरिंग टेप (Flexible fiberglass measuring tape - 60 inches / 150 cm)", "लाकडी मीटर पट्टी (Wooden yardstick)", "कात्री (Scissors)"], ans: 1 },
+                { q: "मेजरिंग टेप जास्त जुना किंवा खेचला गेलेला (Stretched) असल्यास काय परिणाम होतो? / What happens if an old, stretched measuring tape is used to take body measurements?", options: ["कपडा अधिक सुंदर बनतो (Garment looks better)", "सर्व मापे चुकीची येऊन तयार कपडा अयोग्य फिटिंगचा बनतो (All measurements become inaccurate, leading to poor garment fitting)", "शिलाई मजबूत होते (Stitching becomes stronger)", "कापड वाचते (Fabric is saved)"], ans: 1 },
+                { q: "जर एखाद्या ग्राहकाचे खांदे नेहमीपेक्षा जास्त झुकलेले (Sloping shoulders) असतील, तर पॅटर्नमध्ये कोणता बदल करावा लागतो? / If a client has noticeably sloping shoulders, what adjustment is required in the pattern?", options: ["खांद्याचा उतार (Shoulder slope) वाढवावा लागतो (Increase the shoulder slope drop at the outer shoulder tip)", "खांद्याचा उतार कमी करावा लागतो (Decrease the shoulder slope)", "गळा रुंद करावा लागतो (Widen the neckline)", "बाही लहान करावी लागते (Shorten the sleeve)"], ans: 0 },
+                { q: "जर एखाद्या व्यक्तीचे खांदे सरळ आणि चौकोनी (Square shoulders) असतील, तर काय सुधारणा करावी लागते? / What pattern adjustment is needed for a figure with square shoulders?", options: ["खांद्याचा उतार (Shoulder slope) कमी करावा आणि आर्महोलची उंची थोडी वर घ्यावी (Reduce the shoulder slope drop and raise the armhole slightly)", "खांद्याचा उतार खूप जास्त करावा (Increase shoulder slope)", "कंबर सैल करावी (Loosen the waist)", "खालचा घेर कापावा (Cut the hem)"], ans: 0 },
+                { q: "वाकलेली पाठ (Stooped / Round back) असलेल्या व्यक्तीचे माप घेताना कोणती विशेष काळजी घ्यावी? / What special care must be taken when measuring a person with a stooped or rounded upper back?", options: ["फक्त पुढची लांबी मोजावी (Measure only the front length)", "मागील कंबरेची उंची (Back waist length) आणि पाठ रुंदी (Across back) अचूक मोजावी कारण ती सामान्य मापापेक्षा जास्त असते (Accurately measure the longer back waist length and wider across-back width)", "माप घेऊ नये (Do not measure)", "खांदे कापावेत (Cut the shoulders)"], ans: 0 },
+                { q: "फुगीर पोट (Prominent abdomen) असलेल्या ग्राहकाचे पँट किंवा कमीजचे माप घेताना मोजपट्टी कशी धरावी? / How should the tape be held when measuring the waist and hip of a client with a prominent abdomen?", options: ["पोट आत ओढायला सांगून घट्ट मोजावे (Ask them to suck in their stomach and pull tight)", "ग्राहकाला नैसर्गिक उभे राहण्यास सांगून पोटाच्या सर्वात फुगीर भागावरून सहज मोजपट्टी फिरवावी (Have the client stand naturally and pass the tape smoothly over the fullest part of the abdomen)", "फक्त पाठीमागून मोजावे (Measure only from the back)", "मोजपट्टी तिरकी धरावी (Hold the tape diagonally)"], ans: 1 },
+                { q: "रेडीमेड कपड्यांच्या उद्योगात (Garment Industry) मोठ्या प्रमाणावर कपडे तयार करण्यासाठी कोणत्या मापांचा वापर केला जातो? / Which type of measurements are used in the ready-to-wear garment industry for mass production?", options: ["प्रत्येक ग्राहकाचे वैयक्तिक माप (Individual custom measurements)", "प्रमाणित साईज चार्ट (Standardized Size Charts - S, M, L, XL, XXL)", "अंदाजे मापे (Random guesses)", "फक्त उंचीचे माप (Only height measurement)"], ans: 1 },
+                { q: "मानवी शरीराचे मोजमाप घेताना माप घेणाऱ्या टेलरने ग्राहकाच्या कोणत्या बाजूला उभे राहणे अधिक सोयीचे आणि व्यावसायिक असते? / On which side of the client is it most convenient and professional for a tailor to stand while taking measurements?", options: ["ग्राहकाच्या अगदी समोर तोंडासमोर (Directly face-to-face in front of the client)", "ग्राहकाच्या उजव्या बाजूला (To the right side of the client)", "ग्राहकाच्या डोक्यावर (Above the client)", "खूप लांब उभे राहून (Standing far away)"], ans: 1 },
+                { q: "माप घेताना मेजरिंग टेप आणि शरीरामध्ये १ किंवा २ बोटे (Fingers) का ठेवली जातात? / Why are one or two fingers placed inside the measuring tape when taking circumference measurements?", options: ["वेळ घालवण्यासाठी (To waste time)", "किमान हालचाल आणि श्वासोच्छ्वासासाठी आवश्यक असलेला 'किमान ईझ' (Minimum wearing ease) मिळवण्यासाठी (To allow minimum breathing and movement ease so the garment isn't skin-tight)", "टेप स्वच्छ ठेवण्यासाठी (To keep the tape clean)", "खूण करण्यासाठी (For marking)"], ans: 1 },
+                { q: "शरीराची सर्व मापे घेतल्यानंतर ती कुठे नोंदवून ठेवणे अत्यंत आवश्यक असते? / Where should all taken body measurements be recorded immediately?", options: ["लक्षात ठेवावीत, लिहू नयेत (Memorize without writing)", "ग्राहकाचे नाव, तारीख आणि स्टाईलच्या रेखाचित्रासह मापन वहीत (Measurement book / Order sheet) स्पष्टपणे लिहून ठेवावीत (Clearly recorded in a measurement book/order sheet with client name, date, and style sketch)", "कापडावर लिहावीत (Written directly on the fabric)", "भिंतीवर लिहावीत (Written on the wall)"], ans: 1 }
+            ],
+                        "Set 6: Semester I Revision – Sewing Tools, Stitches & Seams (51-60)": [
+                { q: "शिलाई मशीनमध्ये वरचा दोरा आणि खालचा दोरा (बॉबिनचा दोरा) एकत्र विणून कोणता मजबूत टाका तयार होतो? / Which strong stitch is formed in a standard sewing machine by interlocking the upper needle thread and lower bobbin thread?", options: ["चेन स्टिच (Chain stitch)", "लॉक स्टिच (Lock stitch)", "रनिंग स्टिच (Running stitch)", "ओव्हरलॉक स्टिच (Overlock stitch)"], ans: 1 },
+                { q: "शिलाई मशीनमध्ये खालचा दोरा गुंडाळून ठेवणाऱ्या लहान धातूच्या किंवा प्लॅस्टिकच्या चकतीला काय म्हणतात? / What is the small metal or plastic spool that holds the lower thread in a sewing machine called?", options: ["प्रेशर फूट (Presser foot)", "बॉबिन (Bobbin)", "फीड डॉग (Feed dog)", "टेक-अप लिव्हर (Take-up lever)"], ans: 1 },
+                { q: "कपड्याच्या दोन तुकड्यांचे कच्चे धागे (Raw edges) उसवू नयेत म्हणून कडांवर मारल्या जाणाऱ्या सुरक्षात्मक शिलाईला काय म्हणतात? / What is the protective stitching worked over raw fabric edges to prevent fraying called?", options: ["बॅस्टिंग (Basting)", "ओव्हरलॉकिंग / ओव्हरकास्टिंग (Overlocking / Overcasting)", "डार्टिंग (Darting)", "गॅदरिंग (Gathering)"], ans: 1 },
+                { q: "जाड डेनिम (Denim) किंवा कॅनव्हास कापड शिवण्यासाठी शिलाई मशीनची कोणती सुई (Needle size) योग्य असते? / Which sewing machine needle size is appropriate for stitching heavy denim or canvas fabric?", options: ["क्रमांक ९ किंवा ११ (Size 9 or 11)", "क्रमांक १६ किंवा १८ (Size 16 or 18)", "क्रमांक ६० (Size 60)", "हाताची सुई (Hand needle)"], ans: 1 },
+                { q: "शिलाई मशीन चालवताना कापड पुढे सरकवण्याचे काम कोणता भाग करतो? / Which part of the sewing machine moves the fabric forward under the needle while stitching?", options: ["बॉबिन वाइंडर (Bobbin winder)", "फीड डॉग (Feed dog)", "स्पूल पिन (Spool pin)", "टेन्शन डिस्क (Tension disc)"], ans: 1 },
+                { q: "ज्या शिवणीमध्ये कापडाच्या कडा आतल्या बाजूला पूर्णपणे बंदिस्त असतात (उदा. लहान मुलांचे कपडे किंवा पातळ कापड), त्या मजबूत शिवणीला काय म्हणतात? / Which self-enclosed seam is completely finished on the inside and ideal for sheer fabrics or children's garments?", options: ["प्लेन सीम (Plain seam)", "फ्रेंच सीम (French seam)", "लॅप्ड सीम (Lapped seam)", "बट सीम (Butt seam)"], ans: 1 },
+                { q: "कपड्याची कायमची शिलाई मारण्यापूर्वी कापडाचे भाग तात्पुरते एकत्र धरून ठेवण्यासाठी घातल्या जाणाऱ्या मोठ्या कच्च्या टाक्याला काय म्हणतात? / What is the temporary long stitch used to hold fabric pieces together before permanent machine stitching called?", options: ["बॅक स्टिच (Back stitch)", "बॅस्टिंग / कच्चा टाका (Basting / Tacking stitch)", "हेमिंग स्टिच (Hemming stitch)", "सॅटिन स्टिच (Satin stitch)"], ans: 1 },
+                { q: "जीन्स किंवा शर्टच्या बाजूच्या शिलाईवर (Side seam) अधिक मजबुती आणि सजावटीसाठी वापरल्या जाणाऱ्या दुहेरी सपाट शिवणीला काय म्हणतात? / Which strong, flat double-stitched seam is commonly used on jeans and men's shirts?", options: ["फ्रेंच सीम (French seam)", "फ्लॅट फेल्ड सीम / रन अँड फेल सीम (Flat-felled seam / Run and fell seam)", "ओपन सीम (Open seam)", "पिन टक (Pin tuck)"], ans: 1 },
+                { q: "कापडाच्या दोन्ही बाजूंच्या लांब विणलेल्या कडांना (ज्या उसवत नाहीत) काय म्हणतात? / What are the finished, non-fraying lengthwise edges of a woven fabric called?", options: ["बायस (Bias)", "सेल्व्हेज / किनार (Selvage / Selvedge)", "वेफ्ट (Weft)", "हेम (Hem)"], ans: 1 },
+                { q: "कापडाच्या उभ्या (Warp) आणि आडव्या (Weft) धाग्यांना ४५ अंशाच्या कोनात तिरके कापल्यास कोणती रेषा मिळते? / Which grain line is obtained by cutting fabric diagonally at a 45-degree angle to the lengthwise and crosswise threads?", options: ["स्ट्रेट ग्रेन (Straight grain)", "ट्रू बायस / उरेब (True bias)", "ऑफ-ग्रेन (Off-grain)", "क्रॉस ग्रेन (Cross grain)"], ans: 1 }
+            ],
+                        "Set 7: Semester I Revision – Fullness, Hems, Plackets & Pockets (61-70)": [
+                { q: "सपाट कापडाला शरीराच्या उंचवट्याचा त्रिमितीय (3D) आकार देण्यासाठी शिवल्या जाणाऱ्या त्रिकोणी घड्यांना काय म्हणतात? / What are the triangular folds stitched into flat fabric to shape it around body curves called?", options: ["हेमिंग (Hemming)", "डार्ट्स (Darts)", "पायपिंग (Piping)", "फेसिंग (Facing)"], ans: 1 },
+                { q: "ब्लाऊज किंवा कमीजमध्ये दोऱ्याने ओढून किंवा शिलाई मशीनच्या मोठ्या टाक्याने तयार केलेल्या बारीक चुण्यांना काय म्हणतात? / What are the soft, tiny folds drawn together along a stitching line to control fullness called?", options: ["बॉक्स प्लीट्स (Box pleats)", "गॅदर्स / चुण्या (Gathers)", "कफ्स (Cuffs)", "कॉलर (Collar)"], ans: 1 },
+                { q: "कपड्यावर सजावटीसाठी समोरासमोर तोंड करून घातलेल्या दोन प्लीट्सना (Pleats) काय म्हणतात? / Which type of pleat is formed when two knife pleats are folded toward each other so their edges meet?", options: ["नाईफ प्लीट (Knife pleat)", "इनव्हर्टेड प्लीट (Inverted pleat)", "अकॉर्डियन प्लीट (Accordion pleat)", "पिन टक (Pin tuck)"], ans: 1 },
+                { q: "कपड्याचा खालचा काठ (Hem) दुमडल्यानंतर बाहेरच्या बाजूने शिलाईचे धागे दिसू नयेत म्हणून हाताने कोणता टाका वापरला जातो? / Which hand stitch is used on garment hems so that stitches are nearly invisible on the right side?", options: ["चेन स्टिच (Chain stitch)", "ब्लाइंड हेमिंग / स्लिप हेमिंग स्टिच (Blind hemming / Slip hemming stitch)", "कच्चा टाका (Basting stitch)", "रनिंग स्टिच (Running stitch)"], ans: 1 },
+                { q: "सलवार किंवा पायजम्याच्या कंबरेत इलास्टिक किंवा नाडी घालण्यासाठी बनवलेल्या कापडाच्या बोगद्याला (पट्टीला) काय म्हणतात? / What is the folded fabric tunnel made at the waist of a salwar or pajama to hold elastic or a drawstring called?", options: ["प्लॅकेट (Placket)", "केसिंग / नेफा (Casing / Nefa)", "गसेट (Gusset)", "कॉलर (Collar)"], ans: 1 },
+                { q: "कपडा सहज अंगात घालता यावा आणि काढता यावा यासाठी गळ्याजवळ, कंबरेवर किंवा मनगटावर ठेवलेल्या उघड्या भागाच्या फिनिशिंगला काय म्हणतात? / What is the finished opening in a garment that allows it to be put on and taken off easily called?", options: ["डार्ट (Dart)", "प्लॅकेट / बटनपट्टी (Placket)", "हेम (Hem)", "योक (Yoke)"], ans: 1 },
+                { q: "पुरुषांच्या शर्टच्या पुढील बाजूला आणि पोलो टी-शर्टवर कोणती बटनपट्टी (Placket) सामान्यतः वापरली जाते? / Which placket style is commonly used on the front of men's shirts and polo T-shirts?", options: ["कंटीन्युअस बाउंड प्लॅकेट (Continuous bound placket)", "टेलर्ड / पट्टी प्लॅकेट (Tailored / Box placket)", "झिपर प्लॅकेट (Zipper placket)", "इनव्हिजिबल प्लॅकेट (Invisible placket)"], ans: 1 },
+                { q: "कपड्याच्या बाहेरच्या बाजूने वरून शिवलेल्या साध्या खिशाला (उदा. शर्टचा खिसा किंवा जीन्सचा मागचा खिसा) काय म्हणतात? / What is a pocket cut separately and stitched flat onto the outside of a garment called?", options: ["वेस्ट पॉकेट (Welt pocket)", "पॅच पॉकेट (Patch pocket)", "इन-सीम पॉकेट (In-seam pocket)", "फ्लॅप पॉकेट (Flap pocket)"], ans: 1 },
+                { q: "कमीज किंवा पँटच्या बाजूच्या शिलाईमध्ये लपवून शिवलेल्या खिशाला काय म्हणतात? / Which pocket is concealed within the side seam of a Kameez, skirt, or trouser?", options: ["पॅच पॉकेट (Patch pocket)", "इन-सीम साईड पॉकेट (In-seam side pocket)", "कार्गो पॉकेट (Cargo pocket)", "कंगारू पॉकेट (Kangaroo pocket)"], ans: 1 },
+                { q: "कपड्यावर अत्यंत बारीक (१/८ इंच रुंदीचे) सजावटीचे टक्स घातले जातात, त्यांना काय म्हणतात? / What are very narrow decorative tucks (about 1/8 inch wide) stitched close together called?", options: ["क्रॉस टक्स (Cross tucks)", "पिन टक्स (Pin tucks)", "शेल्ड टक्स (Shelled tucks)", "रिलीज्ड टक्स (Released tucks)"], ans: 1 }
+            ],
+                        "Set 8: Semester I Revision – Collars, Sleeves, Fasteners & Trimmings (71-80)": [
+                { q: "गळ्याभोवती सपाट (Flat) झोपून बसणाऱ्या गोलाकार कॉलरला काय म्हणतात? / Which collar lies flat against the garment neckline with rounded front ends?", options: ["चायनीज कॉलर (Chinese collar)", "पीटर पॅन कॉलर (Peter Pan collar)", "शॉल कॉलर (Shawl collar)", "टर्टल नेक (Turtle neck)"], ans: 1 },
+                { q: "शर्टच्या दोन भागांच्या कॉलरमध्ये कोणत्या कॉलरला दोन स्वतंत्र भाग (Collar band आणि Collar fall) असतात? / Which collar consists of two separate pieces: a standing collar band and a folded collar fall?", options: ["बँड कॉलर (Band collar)", "शर्ट कॉलर / टू-पीस कॉलर (Shirt collar / Two-piece collar)", "सेलर कॉलर (Sailor collar)", "केप कॉलर (Cape collar)"], ans: 1 },
+                { q: "कमीज किंवा जॅकेटच्या मुंड्यामध्ये (Armhole) जोडल्या जाणाऱ्या प्रमाणित बाहीला काय म्हणतात? / What is the standard sleeve cut separately and stitched into the armhole of a bodice called?", options: ["किमोनो स्लीव्ह (Kimono sleeve)", "सेट-इन स्लीव्ह (Set-in sleeve)", "रॅगलन स्लीव्ह (Raglan sleeve)", "डोलमन स्लीव्ह (Dolman sleeve)"], ans: 1 },
+                { q: "जी बाही गळ्याच्या रेषेपासून ते काखेपर्यंत तिरक्या शिवणीने जोडलेली असते (उदा. स्पोर्ट्स टी-शर्ट), तिला काय म्हणतात? / Which sleeve extends in one piece to the neckline with diagonal seams from underarm to neck?", options: ["पफ स्लीव्ह (Puff sleeve)", "रॅगलन स्लीव्ह (Raglan sleeve)", "बेल स्लीव्ह (Bell sleeve)", "कॅप स्लीव्ह (Cap sleeve)"], ans: 1 },
+                { q: "कपड्यावर बटण शिवताना बटण आणि कापड यामध्ये दोऱ्याचा 'थ्रेड शँक' (Thread shank) का ठेवला जातो? / Why is a 'thread shank' formed between the button and fabric when sewing on medium or thick fabrics?", options: ["दोरा संपवण्यासाठी (To finish thread)", "बटनहोलच्या (काजाच्या) जाडीला बसण्यासाठी पुरेशी जागा मिळावी म्हणून (To provide space for the thickness of the buttonhole when buttoned)", "बटण लपवण्यासाठी (To hide the button)", "डिझाईनसाठी (For decoration)"], ans: 1 },
+                { q: "ज्या प्रेस स्टडचे (Press stud) दोन भाग असतात, त्यातील 'बॉल' (Ball/Stud) भाग कोठे लावला जातो? / On which part of the garment is the 'ball' (stud) half of a press stud sewn?", options: ["खालच्या भागावर (Underlap)", "वरच्या ओव्हरलॅप होणाऱ्या पट्टीच्या आतील बाजूला (Underside of the upper overlap)", "बाहेरच्या बाजूला (Outside of garment)", "खांद्यावर (On the shoulder)"], ans: 1 },
+                { q: "ड्रेस किंवा स्कर्टच्या पाठीमागे झिपरचे दात अजिबात दिसू नयेत म्हणून कोणती झिपर वापरली जाते? / Which zipper is stitched into a seam so that the teeth are completely concealed on the outside?", options: ["ओपन-एंड झिपर (Open-end zipper)", "इनव्हिजिबल / कन्सील्ड झिपर (Invisible / Concealed zipper)", "मेटल झिपर (Metal zipper)", "टू-वे झिपर (Two-way zipper)"], ans: 1 },
+                { q: "कपड्याच्या कडांना किंवा शिवणीला उठून दिसणारी सजावट देण्यासाठी वापरल्या जाणाऱ्या दोरीयुक्त तिरक्या पट्टीला काय म्हणतात? / What is the narrow bias strip enclosing a cord that is inserted into seams for decoration called?", options: ["रिक-रॅक (Ric-rac)", "कॉर्देड पायपिंग (Corded piping)", "वेलक्रो (Velcro)", "इलास्टिक (Elastic)"], ans: 1 },
+                { q: "कपड्यावर लावलेले ट्रिमिंग्ज (उदा. कॉटन लेस) धुतल्यानंतर आकसू नयेत म्हणून शिवण्यापूर्वी काय करणे गरजेचे असते? / What should be done to cotton lace or trims before sewing them onto a garment to prevent future shrinkage?", options: ["रंग लावावा (Dye them)", "प्री-श्रिंक (पाण्यात भिजवून वाळवून इस्त्री करणे) करावे (Pre-shrink by soaking, drying, and pressing)", "डिंक लावावा (Apply glue)", "कात्रीने छोटे काप मारावेत (Clip notches)"], ans: 1 },
+                { q: "सुई-दोऱ्याने बटणे किंवा हुक शिवताना बोटाला सुई टोचू नये म्हणून मधल्या बोटात कोणते साधन घातले जाते? / Which protective cap is worn on the middle finger to push the needle safely during hand sewing?", options: ["बॉबिन (Bobbin)", "थिंबल / अंगुस्ताना (Thimble)", "सीम रिपर (Seam ripper)", "पिन कुशन (Pin cushion)"], ans: 1 }
+            ],
+                        "Set 9: Measurement Errors, Fitting Troubleshooting & Alterations (81-90)": [
+                { q: "शरीर मापे घेताना ग्राहकाने जाड स्वेटर किंवा सैल जॅकेट घातलेले असल्यास कोणती मोठी चूक होते? / What major error occurs if body measurements are taken over thick sweaters or bulky outerwear?", options: ["मापे खूप लहान येतात (Measurements come out too small)", "सर्व घेराची मापे (छाती, कंबर, दंडघेर) गरजेपेक्षा मोठी येतात आणि तयार कपडा खूप सैल (Loose) बनतो (All circumference measurements become oversized, resulting in a loose, ill-fitting garment)", "कापड आकसते (Fabric shrinks)", "शिलाई उसवते (Seams unravel)"], ans: 1 },
+                { q: "जर कंबरेचा घेर (Waist measurement) घेताना ग्राहकाने श्वास आत रोखून धरला असेल, तर शिवलेल्या कपड्यावर काय परिणाम होतो? / What happens to the finished garment if the client sucks in their stomach or holds their breath while the waist is measured?", options: ["कपडा सैल होतो (Garment becomes loose)", "कपडा कंबरेत खूप घट्ट (Tight) बसतो आणि परिधान केल्यावर अस्वस्थ वाटते (The garment turns out too tight at the waist and feels uncomfortable when worn)", "खांदे गळतात (Shoulders slip)", "बाही लांब होते (Sleeve becomes long)"], ans: 1 },
+                { q: "उभी मापे (उदा. ब्लाऊज किंवा कमीजची लांबी) मोजताना मेजरिंग टेप तिरका पकडला गेल्यास काय चूक होते? / What error occurs if the measuring tape is held diagonally instead of straight vertically when measuring garment length?", options: ["लांबी अचूक येते (Length is accurate)", "मोजलेली लांबी प्रत्यक्ष लांबीपेक्षा जास्त नोंदवली जाते आणि कपडा गरजेपेक्षा लांब शिवला जातो (The recorded length is longer than actual, making the garment too long)", "कपडा लहान होतो (Garment becomes short)", "गळा मोठा होतो (Neck becomes wide)"], ans: 1 },
+                { q: "खांद्यापासून खांद्यापर्यंतची रुंदी (Across Shoulder) घेताना जर दोन खांद्यांच्या हाडांच्या पलीकडे बाहीच्या भागापर्यंत मोजले गेले, तर कपड्यावर कोणता दोष दिसतो? / Which fitting defect appears if the 'Across Shoulder' measurement is taken past the shoulder bones onto the upper arms?", options: ["खांदे खूप घट्ट होतात (Shoulders feel tight)", "खांद्याची शिलाई बाहीवर खाली घरंगळते आणि आर्महोलजवळ चुण्या पडतात (Shoulder seams droop onto the upper arms and cause wrinkles near the armhole)", "गळा लहान होतो (Neck becomes small)", "कंबर सैल होते (Waist becomes loose)"], ans: 1 },
+                { q: "ब्लाऊज किंवा फिटेड ड्रेसमध्ये 'बस्ट पॉइंट' (Apex) चे माप चुकीचे घेतले गेले तर डार्ट्सवर (Darts) काय परिणाम होतो? / How does an inaccurate 'Bust Point (Apex)' measurement affect darts in a fitted blouse or dress?", options: ["डार्ट्सवर काहीच परिणाम होत नाही (No effect on darts)", "डार्ट्स छातीच्या उंचवट्याच्या खूप वर, खूप खाली किंवा बाजूला सरकतात, ज्यामुळे छातीजवळ विचित्र फुगवटा किंवा सुरकुत्या दिसतात (Darts end too high, too low, or off-center, causing unsightly puckers or bulges on the bust)", "बाही निखळते (Sleeve detaches)", "कॉलर वाकतो (Collar bends)"], ans: 1 },
+                { q: "उंच टाचांच्या चपला (High heels) घालून कार्यक्रमाला जाण्यासाठी गाऊन किंवा पलाझो पँटची लांबी मोजताना कोणती काळजी घ्यावी? / What precaution should be taken when measuring gown or palazzo length for a client who plans to wear high heels?", options: ["अनवाणी पायाने माप घ्यावे (Measure barefoot)", "ग्राहकाला त्याच उंचीच्या टाचांच्या चपला घालायला सांगून मग जमिनीपर्यंत लांबी मोजावी (Have the client wear the intended heel height while measuring the length to the floor)", "अंदाजे ५ इंच कमी करावेत (Subtract 5 inches randomly)", "बसून माप घ्यावे (Measure while sitting)"], ans: 1 },
+                { q: "मापे घेताना मेजरिंग टेप (Measuring tape) जर मध्येच वळलेला (Twisted) असेल तर काय होते? / What happens if the measuring tape is twisted on the back while taking circumference measurements?", options: ["काहीच फरक पडत नाही (Makes no difference)", "माप चुकीचे येते आणि मोजमापाची अचूकता बिघडते (It distorts the circumference reading and reduces measurement accuracy)", "टेप मजबूत होतो (Tape becomes stronger)", "कपडा सुंदर दिसतो (Garment looks better)"], ans: 1 },
+                { q: "पँट किंवा सलवारसाठी 'सीटचा घेर' (Hip measurement) मोजताना ग्राहकाच्या खिशात पाकीट किंवा मोबाईल फोन असल्यास काय करावे? / What must be done before measuring hip circumference if the client has a wallet or mobile phone in their pocket?", options: ["तसेच माप घ्यावे (Measure over them)", "खिशातील सर्व वस्तू बाहेर काढायला सांगून मगच सपाट पृष्ठभागावरून अचूक माप घ्यावे (Ask the client to empty their pockets first so the hip measurement is accurate)", "फोनवर दाब देऊन मोजावे (Press hard over the phone)", "सीटचे माप घेऊच नये (Skip the hip measurement)"], ans: 1 },
+                { q: "दंडघेर (Bicep) आणि मनगटाचा घेर (Wrist) मोजताना बाही खूप घट्ट होऊ नये म्हणून कोणती खबरदारी घ्यावी? / How do you prevent fitted sleeves from becoming too tight around the bicep or wrist?", options: ["मोजपट्टी खूप घट्ट ओढावी (Pull the tape tightly)", "हाताचे स्नायू सैल सोडून मोजमाप घ्यावे आणि कापडाच्या प्रकारानुसार किमान १ ते १.५ इंच ईझ (Ease) जोडावा (Measure with relaxed arm muscles and add at least 1 to 1.5 inches of ease depending on fabric)", "माप घेऊ नये (Do not measure)", "फक्त लांबी मोजावी (Measure length only)"], ans: 1 },
+                { q: "मापे घेणाऱ्या वहीत (Measurement book) उजवा आणि डावा भाग वेगवेगळा का तपासावा (उदा. दोन्ही खांद्यांची उंची किंवा दोन्ही हातांची लांबी)? / Why is it sometimes important to check both left and right sides of the body during measurement?", options: ["वेळ घालवण्यासाठी (To pass time)", "काही व्यक्तींच्या शरीराच्या दोन्ही बाजूंत किंचित नैसर्गिक फरक (Asymmetry) असू शकतो, जो पॅटर्नमध्ये दुरुस्त करता येतो (Some individuals have slight natural body asymmetry between left and right sides that can be adjusted in the pattern)", "कागद भरण्यासाठी (To fill pages)", "कपडा वाया घालवण्यासाठी (To waste fabric)"], ans: 1 }
+            ],
+                        "Set 10: Measurement Charting, Ethics & Workshop Best Practices (91-100)": [
+                { q: "शरीर मापे घेताना व्यावसायिक (Professional) टेलरने ग्राहकाशी कसे वर्तन ठेवावे? / How should a professional tailor behave while taking body measurements of a client?", options: ["ग्राहकाला सतत स्पर्श करत राहावे (Keep touching the client unnecessarily)", "नम्र, आदरयुक्त आणि आत्मविश्वासपूर्ण राहून ग्राहकाच्या वैयक्तिक जागेचा (Personal space) पूर्ण आदर राखावा (Remain polite, respectful, and confident while respecting the client's personal space)", "खूप घाईघाईने मापे घ्यावीत (Rush through measurements)", "ग्राहकाच्या शरीरयष्टीवर टीका करावी (Comment on the client's body shape)"], ans: 1 },
+                { q: "ग्राहकाची सर्व मापे घेण्याचा एक ठराविक क्रम (Sequence - उदा. वरून खाली: खांदा, छाती, कंबर, सीट, लांबी) पाळण्याचा मुख्य फायदा काय होतो? / What is the main advantage of following a fixed top-to-bottom sequence when taking body measurements?", options: ["टेप खराब होत नाही (Tape doesn't wear out)", "कोणतेही महत्त्वाचे माप चुकून विसरले जात नाही आणि वेळ वाचतो (Ensures no important measurement is accidentally missed and saves time)", "कापड स्वस्त मिळते (Fabric costs less)", "शिलाई मशीन वेगाने चालते (Sewing machine runs faster)"], ans: 1 },
+                { q: "शरीर मापे नोंदवताना (Recording measurements) कोणती काळजी घेणे अत्यावश्यक असते? / What essential care must be taken when recording body measurements in a notebook?", options: ["फक्त रफ कागदावर लिहावे (Write on rough scrap paper)", "मापे स्पष्ट अक्षरात लिहावीत, पूर्ण घेर (Full round) किंवा १/२ माप आहे ते स्पष्ट नमूद करावे आणि प्रत्येक माप दोनदा तपासावे (Write clearly, specify whether full or half measurements are noted, and double-check every figure)", "कोणालाही समजणार नाही असे लिहावे (Write illegibly)", "अंदाजे आकडे लिहावेत (Write approximate numbers)"], ans: 1 },
+                { q: "स्टँडर्ड साईज चार्ट (Standard Size Chart) तयार करताना कोणत्या संस्थेच्या किंवा मानकांच्या आधारे मापे निश्चित केली जातात? / On what basis are standard size charts developed for mass garment production?", options: ["एकाच व्यक्तीच्या मापावर (Based on a single person)", "मोठ्या लोकसंख्येच्या सरासरी शरीर मापांच्या सर्वेक्षणावर (Anthropometric survey data) (Based on anthropometric survey data of average body measurements across a population)", "दुकानदाराच्या आवडीवर (Shopkeeper's choice)", "कापडाच्या रंगावर (Fabric color)"], ans: 1 },
+                { q: "'अँथ्रोपोमेट्री' (Anthropometry) म्हणजे काय? / What is 'Anthropometry' in the context of dressmaking and apparel design?", options: ["कापड रंगवण्याची कला (Art of dyeing fabric)", "मानवी शरीराच्या विविध भागांची मोजमापे आणि प्रमाण यांचा शास्त्रोक्त अभ्यास (The scientific study of human body measurements and proportions)", "शिलाई मशीन दुरुस्ती (Sewing machine repair)", "एम्ब्रॉयडरी डिझाईन (Embroidery design)"], ans: 1 },
+                { q: "लेडीज सूटचे पॅटर्न बनवताना मूळ शरीर मापामध्ये (Actual Body Measurement) 'ईझ अलाउन्स' (Ease) जोडल्यानंतर जे माप तयार होते, त्याला काय म्हणतात? / What is the resulting measurement called after adding wearing ease to the actual body measurement for pattern drafting?", options: ["रफ माप (Rough measurement)", "पॅटर्न माप / वर्किंग मेजरमेंट (Pattern measurement / Working measurement)", "कटिंग वेस्ट (Cutting waste)", "हेम माप (Hem measurement)"], ans: 1 },
+                { q: "शरीर मापे घेण्यासाठी वापरण्यात येणाऱ्या मेजरिंग टेपवर कोणत्या दोन मोजमाप प्रणाली (Units) छापलेल्या असतात? / Which two measurement units are standardly printed on a tailor's measuring tape?", options: ["किलोग्रॅम आणि ग्रॅम (Kilograms and grams)", "इंच (Inches) आणि सेंटीमीटर (Centimeters)", "लिटर आणि मिलीलिटर (Liters and milliliters)", "मीटर आणि किलोमीटर (Meters and kilometers)"], ans: 1 },
+                { q: "१ इंच म्हणजे साधारण किती सेंटीमीटर (cm) असतात? / Approximately how many centimeters (cm) equal 1 inch?", options: ["१.५ सेंमी (1.5 cm)", "२.५४ सेंमी (2.54 cm)", "५ सेंमी (5 cm)", "१० सेंमी (10 cm)"], ans: 1 },
+                { q: "कार्यशाळेत (Tailoring Workshop) मोजपट्टी (Measuring tape) वापरून झाल्यावर ती कशी ठेवावी? / How should a measuring tape be stored after use in a tailoring workshop?", options: ["जमिनीवर टाकून द्यावी (Dropped on the floor)", "व्यवस्थित गुंडाळून (Rolled neatly) टूल बॉक्समध्ये किंवा हुकवर टांगून ठेवावी जेणेकरून ती तुटणार नाही किंवा तिचे आकडे पुसले जाणार नाहीत (Rolled neatly and kept in a toolbox or hung on a hook so it doesn't crease, tear, or fade)", "पाण्यात भिजवून ठेवावी (Soaked in water)", "गरम इस्त्रीवर ठेवावी (Placed on a hot iron)"], ans: 1 },
+                { q: "ड्रेसमेकिंगमध्ये अचूक पॅटर्न आणि उत्तम फिटिंगचा कपडा तयार होण्याचा सर्वात भक्कम पाया कोणता आहे? / What is the single most important foundation for drafting an accurate pattern and stitching a well-fitted garment?", options: ["महागडे बटण (Expensive buttons)", "अचूक शरीर मापे घेणे आणि त्यांचे योग्य विश्लेषण करणे (Taking accurate body measurements and analyzing figure proportions correctly)", "रंगीत दोरा (Colored thread)", "मोठी कात्री (Large scissors)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(drmCh18Sets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh18Sets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>

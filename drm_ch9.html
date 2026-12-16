@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 9 - Making Samples of Faced Hem & Hems</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 9</h1>
+        <p>Making Samples of Faced Hem & Hems (फेस्ड हेम व हेम्सचे प्रकार)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh9Sets = {
+            "Set 1: Hems – Basics & Types (1-10)": [
+                { q: "पोशाख शिवणकामात 'Hem' (हेम / तुरपाई) म्हणजे काय? / What is a 'Hem' in garment construction?", options: ["पोशाखाच्या खालच्या कच्च्या कडेचे धागे निघू नयेत म्हणून कापड आत दुमडून हाताने किंवा मशीनने पक्के करण्याची पद्धत / Finishing the lower edge of a garment by folding fabric inside and securing it by hand or machine", "कॉलर लावण्याची पद्धत / Attaching a collar", "बटनहोल कापण्याची पद्धत / Cutting buttonholes", "झिपर बसवण्याची पद्धत / Inserting a zipper"], ans: 0 },
+                { q: "पोशाखाची पूर्ण उंची (Finished Length) मोजल्यानंतर खालची कड दुमडण्यासाठी अतिरिक्त ठेवलेल्या कापडाला काय म्हणतात? / What is the extra fabric left below the finished hemline for folding called?", options: ["हेम अलाउन्स (Hem Allowance)", "सीम रिपर / Seam ripper", "गसेट / Gusset", "डार्ट / Dart"], ans: 0 },
+                { q: "सामान्य सरळ स्कर्ट किंवा ड्रेससाठी (Straight Skirt/Dress) किती 'Hem Allowance' ठेवला जातो? / What is the standard 'Hem Allowance' for a straight skirt or dress?", options: ["१.५ ते २.५ इंच (सुमारे ४ ते ६ सेमी) / 1.5 to 2.5 inches (4 to 6 cm)", "१० इंच / 10 inches", "०.१ इंच / 0.1 inch", "८ इंच / 8 inches"], ans: 0 },
+                { q: "घेरदार किंवा गोलाकार स्कर्टवर (Flared / Circular Skirt) हेम अलाउन्स कमी (१/२ ते १ इंच) का ठेवला जातो? / Why is a narrower hem allowance (1/2 to 1 inch) used on flared or circular skirts?", options: ["गोलाकार घेरावर जाड हेम दुमडल्यास सुरकुत्या (Puckers) पडतात म्हणून / Because a deep hem on a curved edge creates excess fullness and puckers", "कापड महाग असते म्हणून / Fabric is expensive", "सुई तुटते म्हणून / Needle breaks", "दोरा संपतो म्हणून / Thread runs out"], ans: 0 },
+                { q: "पोशाखाची खालची हेमलाईन (Hemline) जमिनीपासून अगदी समपातळीत मोजण्यासाठी कोणते साधन वापरतात? / Which tool is used to mark an even hemline parallel to the floor while a garment is worn?", options: ["स्कर्ट हेम मार्कर / यार्डस्टिक (Skirt Hem Marker / Yardstick)", "बॉबिन केस / Bobbin case", "थिंबल / Thimble", "ट्रेसिंग व्हील / Tracing wheel"], ans: 0 },
+                { q: "'Double-Fold Hem' (दुहेरी घडीचा हेम) कसा तयार केला जातो? / How is a 'Double-Fold Hem' constructed?", options: ["प्रथम कच्ची कड १/४ इंच आत दुमडून नंतर आवश्यक रुंदीचा दुसरा दुमडा घालून हेमिंग केले जाते / First fold raw edge under 1/4 inch, then fold up full hem allowance and stitch", "एकदाही न दुमडता / Unfolded edge", "कापून फेकून देऊन / Cut away", "चार वेळा गाठ मारून / Knotted four times"], ans: 0 },
+                { q: "खूप पातळ आणि पारदर्शक कापडावर (उदा. शिफॉन, ऑर्गॅन्झा, जॉर्जेट) कोणता हेम सर्वोत्तम दिसतो? / Which type of hem is best suited for sheer, lightweight fabrics like chiffon or organza?", options: ["नॅरो रोल्ड हेम (Narrow Rolled Hem)", "३ इंच जाड कॅनव्हास हेम / 3-inch heavy canvas hem", "जाड लेदर हेम / Thick leather hem", "फेल्ट हेम / Felt hem"], ans: 0 },
+                { q: "जीन्स पॅन्ट किंवा कॅज्युअल कॉटन ट्रॅउझर्सच्या मोहरीवर कोणता हेम वापरला जातो? / Which hem finish is standard at the bottom of denim jeans and casual trousers?", options: ["डबल-फोल्ड मशीन टॉपस्टिच्ड हेम (Double-Fold Machine Topstitched Hem)", "नॅपकिन हेम / Napkin hem", "शेल टक हेम / Shell tuck hem", "रोल्ड शिफॉन हेम / Rolled chiffon hem"], ans: 0 },
+                { q: "टी-शर्ट किंवा स्ट्रेच निटेड कपड्यांवर दोरा न तुटता ताण सहन करणारा मशीन हेम कोणता? / Which machine hem stretches with knit fabrics like T-shirts without popping stitches?", options: ["ट्विन-निडल हेम / कव्हरस्टिच हेम (Twin-Needle Hem / Coverstitch Hem)", "साधा सरळ लॉकस्टिच / Straight lockstitch", "बकरम हेम / Buckram hem", "लेदर हेम / Leather hem"], ans: 0 },
+                { q: "कपड्याच्या कोपऱ्यावर हेम दुमडताना जाडपणा टाळण्यासाठी ४५° कोनात बनवलेल्या कोपऱ्याला काय म्हणतात? / What neat 45°-angled corner finish is used on hems and napkins to eliminate overlapping bulk?", options: ["माइटर्ड कॉर्नर (Mitered Corner)", "चौकोनी गाठ / Square knot", "गोल भोक / Round hole", "कच्चा कोपरा / Raw corner"], ans: 0 }
+            ],
+                        "Set 2: Faced Hem – Purpose, Types & Procedure (11-20)": [
+                { q: "फोटोमध्ये दाखवलेला 'Faced Hem' (फेस्ड हेम) म्हणजे काय? / What is a 'Faced Hem' shown in Chapter 9?", options: ["कापडाची कड स्वतः दुमडण्याऐवजी वेगळी कापडाची पट्टी (Facing Strip) पोशाखाच्या खालच्या कडेला जोडून आतल्या बाजूला वळवून पूर्ण केलेला हेम / A hem finished by sewing a separate fabric strip (facing) to the lower edge and turning it completely to the inside", "फक्त कच्ची कड / Raw edge only", "बाहेरील खिसा / Patch pocket", "कॉलर पट्टी / Collar band"], ans: 0 },
+                { q: "पोशाखामध्ये 'Faced Hem' कधी वापरणे सर्वात उपयुक्त ठरते? / When is a 'Faced Hem' especially useful in dressmaking?", options: ["जेव्हा पोशाखाची उंची वाढवायची असते (Hem अलाउन्स अपुरा असतो), कापड खूप जाड असते किंवा घेर खूप गोलाकार असतो / When lengthening a garment lacking hem allowance, on bulky fabrics, or on curved/shaped edges", "फक्त रुमालावर / Only on handkerchiefs", "कापड फाटल्यावर / Only when torn", "बटण लावताना / When sewing buttons"], ans: 0 },
+                { q: "फेस्ड हेमसाठी कोणते तीन प्रकारचे फेसिंग (Facings) वापरले जातात? / What are the three main types of facings used for a Faced Hem?", options: ["शेप्ड फेसिंग (Shaped Facing), बायस फेसिंग (Bias Facing) आणि स्ट्रेट फेसिंग (Straight Facing)", "झिपर, बटण आणि हुक / Zipper, button, and hook", "कॉलर, कफ आणि खिसा / Collar, cuff, and pocket", "बॉबिन, शटल आणि सुई / Bobbin, shuttle, and needle"], ans: 0 },
+                { q: "गोलाकार किंवा स्कॅलॉप्ड (Scalloped / Circular) खालच्या कडेसाठी कोणते फेसिंग सर्वात अचूक बसते? / Which type of facing conforms most smoothly to deeply curved or scalloped hemlines?", options: ["शेप्ड फेसिंग (Shaped Facing - पोशाखाच्या खालच्या कडेच्या तंतोतंत आकारात कापलेली पट्टी) / Shaped facing cut to the exact grain and curve of the garment hem", "जाड सरळ पट्टी / Stiff straight band", "लेदर पट्टी / Leather strip", "वायर / Metal wire"], ans: 0 },
+                { q: "कमी गोलाकार हेमवर वापरली जाणारी तिरक्या धाग्याची (45° Bias) पट्टी कोणती असते? / Which narrow strip cut on a 45° angle is used to face gently curved hemlines?", options: ["बायस फेसिंग / बायस टेप (Bias Facing / Bias Tape)", "सेल्व्हेज पट्टी / Selvage strip", "वेल्क्रो टेप / Velcro tape", "बकरम पट्टी / Buckram strip"], ans: 0 },
+                { q: "फेस्ड हेम शिवताना मुख्य पोशाख आणि फेसिंग पट्टी कोणत्या बाजू एकमेकांसमोर ठेवून जोडल्या जातात? / How are the garment and facing strip placed together when stitching the first seam of a Faced Hem?", options: ["दोन्ही कापडांच्या सरळ बाजू एकमेकांसमोर (Right Sides Together) ठेवून खालच्या कडेवर शिलाई मारली जाते / Right sides together along the lower hemline edge", "उलट बाजू एकमेकांसमोर / Wrong sides together", "१ इंच अंतर सोडून / 1 inch apart", "तिरके ठेवून / Crossed diagonally"], ans: 0 },
+                { q: "फेसिंग पट्टी आतल्या बाजूला वळवल्यानंतर ती बाहेरून डोकावू नये म्हणून कोणती शिलाई मारतात? / Which stitch is sewn on the facing strip close to the seamline so the facing rolls neatly to the inside?", options: ["अंडरस्टिचिंग (Understitching)", "बास्टिंग / Basting", "डार्निंग / Darning", "ब्लँकेट स्टिच / Blanket stitch"], ans: 0 },
+                { q: "गोलाकार कडेवर फेसिंग आतल्या बाजूला वळवण्यापूर्वी शिलाई मार्जिनवर लहान खाचा (Notches / Clips) का पाडल्या जातात? / Why are small notches cut into the seam allowance of a curved faced hem before turning?", options: ["फुगवटा (Bulk) कमी होऊन खालची कड गुळगुळीत व सपाट बसावी म्हणून / To remove excess bulk so the curved edge lies completely flat and smooth when turned", "कापड फाडण्यासाठी / To tear cloth", "दोरा कापण्यासाठी / To cut thread", "सुई लपवण्यासाठी / To hide needle"], ans: 0 },
+                { q: "फेस्ड हेमची वरची मोकळी कड पोशाखाच्या मुख्य कापडावर कशी पक्की केली जाते? / How is the upper folded edge of a Faced Hem secured to the main garment?", options: ["स्लिप स्टिच किंवा ब्लाईंड हेमिंग टाक्याने पोशाखाचा फक्त १ धागा उचलून अदृश्यपणे पक्की केली जाते / Secured invisibly using Slip Stitch or Blind Hemming picking up just 1 yarn of the main fabric", "जाड लोखंडी खिळ्याने / Metal staple", "सरळ बाजूवर मोठ्या टाक्यांनी / Big stitches on right side", "गोंद लावून / Gluing down"], ans: 0 },
+                { q: "जाड लोकरीच्या कोट किंवा जॅकेटमध्ये फेस्ड हेमसाठी कोणते कापड फेसिंग म्हणून वापरणे उत्तम असते? / Which fabric is ideal as a facing strip for a heavy wool coat or jacket hem?", options: ["हलके व गुळगुळीत अस्तर कापड (Lightweight Lining / Taffeta / Satin) जेणेकरून जाडपणा कमी राहील / Lightweight smooth lining fabric (taffeta/satin) to eliminate bulk", "दुहेरी जाड कॅनव्हास / Double thick canvas", "गोणपाट / Burlap", "जाड डेनिम / Heavy denim"], ans: 0 }
+            ],
+                        "Set 3: Hemming Stitches, Tools & Defects (21-30)": [
+                { q: "पोशाखाच्या सरळ बाजूवरून पूर्णपणे अदृश्य राहणारा हाताचा हेमिंग टाका कोणता? / Which hand stitch makes a hem completely invisible from the right side?", options: ["स्लिप स्टिच / ब्लाईंड हेमिंग (Slip Stitch / Blind Hemming)", "साधा धावदोरा / Plain running stitch", "ब्लँकेट स्टिच / Blanket stitch", "बॅक स्टिच / Back stitch"], ans: 0 },
+                { q: "निटेड किंवा स्ट्रेच कापडावर हेमिंग करण्यासाठी कोणता हाताचा टाका योग्य असतो? / Which hand stitch provides stretch and flexibility for hemming knit fabrics?", options: ["कॅच स्टिच / हेरिंगबोन स्टिच (Catch Stitch / Herringbone Stitch)", "प्रिक स्टिच / Prick stitch", "ओव्हरहँड स्टिच / Overhand stitch", "बॅक स्टिच / Back stitch"], ans: 0 },
+                { q: "हेमची रुंदी तंतोतंत मोजण्यासाठी वापरल्या जाणाऱ्या लहान ६ इंची सरकत्या खूणपट्टीला काय म्हणतात? / What is the small 6-inch metal ruler with a sliding marker used to measure uniform hem widths called?", options: ["सीम गेज / हेम गेज (Seam Gauge / Hem Gauge)", "टेलर स्क्वेअर / Tailor's square", "फ्रेंच कर्व्ह / French curve", "बॉबिन वाइंडर / Bobbin winder"], ans: 0 },
+                { q: "हेमिंग पूर्ण झाल्यानंतर जर कापडाच्या सरळ बाजूवर दोऱ्याचे लहान खड्डे (Dimples) दिसत असतील तर त्याचे कारण काय असते? / What causes tiny dimples or puckers to appear on the right side of a garment after hand hemming?", options: ["हेमिंग करताना दोरा खूप घट्ट ओढला गेला आहे किंवा सुईने मुख्य कापडाचे खूप जास्त धागे उचलले आहेत / Thread was pulled too tightly while stitching, or the needle picked up too many yarns of the main fabric", "कापड धुतले नाही म्हणून / Fabric wasn't washed", "इस्त्री थंड होती म्हणून / Iron was cold", "कात्री बोथट होती म्हणून / Scissors were blunt"], ans: 0 },
+                { q: "अस्तर असलेल्या स्कर्टमध्ये (Lined Skirt) अस्तराचा हेम मुख्य स्कर्टच्या हेमपेक्षा किती लहान (वर) ठेवला जातो? / How much shorter should the lining hem be compared to the outer skirt hem in a lined skirt?", options: ["मुख्य स्कर्टच्या हेमपेक्षा १/२ ते १ इंच वर (लहान) ठेवला जातो जेणेकरून अस्तर खालून बाहेर डोकावणार नाही / 1/2 to 1 inch shorter (higher) than the outer skirt hem so the lining never peeks below", "२ इंच खाली लोंबत ठेवला जातो / 2 inches longer than outer skirt", "बरोबर समान लांबीचा / Exact same length", "अस्तराचा हेम शिवतच नाहीत / Lining is left unhemmed"], ans: 0 },
+                { q: "हेमच्या वरच्या कडेचा ठसा (Hem Ridge / Imprint) पोशाखाच्या सरळ बाजूवर उमटू नये म्हणून इस्त्री कशी करावी? / How do you prevent the upper edge of a thick hem from leaving a ridge on the right side during pressing?", options: ["इस्त्री करण्यापूर्वी हेमच्या घडीच्या आत जाड ब्राऊन कागदाची पट्टी सरकवून त्यावरून इस्त्री करावी / Slip a strip of heavy brown paper between the hem allowance and the garment before pressing", "जोरात दगडाने ठेचावे / Pound with stone", "थेट सरळ बाजूवर दाबून इस्त्री करावी / Press hard directly on right side", "पाणी शिंपडून दाबावे / Splash water and press hard"], ans: 0 },
+                { q: "'Grading Seam Allowances' म्हणजे काय जे फेस्ड हेममध्ये केले जाते? / What is 'Grading Seam Allowances' in a Faced Hem?", options: ["आतील जाडपणा कमी करण्यासाठी फेसिंगचा शिलाई मार्जिन मुख्य कापडाच्या शिलाई मार्जिनपेक्षा किंचित जास्त कापून पातळ करणे / Trimming the facing seam allowance slightly narrower than the garment seam allowance to stagger bulk", "शिलाईला गुण देणे / Giving marks to seam", "कापडावर रेषा ओढणे / Drawing lines on cloth", "दोरा मोजणे / Measuring thread"], ans: 0 },
+                { q: "'French Tack' किंवा 'Swing Tack' कोठे वापरला जातो? / Where is a 'French Tack' (Swing Tack) used in hem construction?", options: ["लांब कोट किंवा स्कर्टचे मोकळे अस्तर आणि मुख्य पोशाखाचा हेम यांना साईड सीमजवळ १/२ ते १ इंच लांब दोऱ्याच्या साखळीने जोडण्यासाठी / Connecting a free-hanging lining hem to the garment hem at side seams with a 1/2 to 1-inch thread chain", "बटण लावण्यासाठी / Sewing buttons", "कॉलर शिवण्यासाठी / Sewing collar", "खिसा बंद करण्यासाठी / Closing pocket"], ans: 0 },
+                { q: "फेस्ड हेम सॅम्पलमध्ये सराव करताना विरुद्ध रंगाचा दोरा (Contrasting Thread) का वापरला जातो? / Why is contrasting thread used when making Faced Hem practice samples in class?", options: ["हेमिंग टाक्यांची लांबी, समांतरता आणि स्वच्छता स्पष्ट तपासता यावी म्हणून / Makes stitch spacing, neatness, and invisibility on the right side clearly visible for evaluation", "दोरा महाग असतो म्हणून / Thread is expensive", "डिझाइन बदलण्यासाठी / To change design", "इस्त्री गरम होऊ नये म्हणून / To keep iron cool"], ans: 0 },
+                { q: "Chapter 9 मधील 'Making samples of Faced Hem & Hems' शिकण्याचे मुख्य उद्दिष्ट काय आहे? / What is the primary learning objective of Chapter 9?", options: ["कापडाचा प्रकार आणि घेराच्या आकारानुसार योग्य हेम व फेसिंग निवडणे आणि सुबक, अदृश्य, सपाट हेम नमुने तयार करणे / Selecting appropriate hem and facing methods based on fabric and silhouette, and producing neat, flat, invisible hem samples", "फक्त बटण शिवणे / Only sewing buttons", "कापड फाडणे / Tearing cloth", "मशीन बंद ठेवणे / Keeping machine off"], ans: 0 }
+            ],
+                "Set 4: Edge Finishes for Hems (31-40)": [
+                { q: "मध्यम वजनाच्या सुती कापडावर हेमची कच्ची कड लपवण्यासाठी सर्वात स्वच्छ पद्धत कोणती? / Which is the cleanest edge finish for hems on medium-weight cotton fabrics?", options: ["क्लीन-फिनिश्ड हेम (वरची कड १/४ इंच आत दुमडून एज-स्टिच मारणे) / Clean-finished hem (turn raw edge under 1/4 inch and edge-stitch)", "कड जाळणे / Burning edge", "कड कच्ची सोडणे / Leaving raw edge", "गोंद लावणे / Gluing edge"], ans: 0 },
+                { q: "जे कापड विरघळत नाही (उदा. फेल्ट, डबल निट) तिथे कोणता हेम फिनिश वापरतात? / Which hem finish is used on non-fraying fabrics like felt or double knits?", options: ["पिंक्ड किंवा अनफिनिश्ड हेम (Pinked or Raw Edge Hem with Catch Stitch)", "ट्रिपल फोल्ड हेम / Triple fold hem", "फ्रेंच हेम / French hem", "बायस पाईपिंग हेम / Bias piping hem"], ans: 0 },
+                { q: "ओव्हरलॉक मशीन (Serger) उपलब्ध असल्यास हेमची कच्ची कड कशी फिनिश केली जाते? / How is the upper raw edge of a hem finished using a serger?", options: ["ओव्हरलॉक / सर्ज्ड एज फिनिश (Overlocked / Serged Edge Finish) मारून नंतर हेमिंग करणे / Serge raw edge first, then blind-hem", "बटण लावून / Sewing buttons", "पिन लावून / Pinning edge", "कापून फेकून / Cutting off"], ans: 0 },
+                { q: "पातळ कापडावर हेमचे धागे निघू नयेत म्हणून 'Hong Kong Finish' कसा केला जातो? / How is a 'Hong Kong Finish' applied to a hem edge?", options: ["हेमच्या कच्च्या कडेभोवती अतिशय पातळ बायस पट्टी (Sheer Bias Strip) गुंडाळून शिवणे / Encasing the raw hem edge in a lightweight bias binding strip", "कड जाळून / Burning edge", "जाड दोरी शिवून / Sewing thick rope", "प्लास्टिक टेप लावून / Plastic tape"], ans: 0 },
+                { q: "'Stitched and Pinked Hem' म्हणजे काय? / What is a 'Stitched and Pinked Hem'?", options: ["कच्च्या कडेपासून १/४ इंच अंतरावर शिलाई मारून कड पिंकिंग कात्रीने कापणे / Sewing 1/4 inch from raw edge and trimming with pinking shears", "गुलाबी रंगाने रंगवणे / Dyeing pink", "फक्त पिन लावणे / Only pinning", "गोंद लावणे / Gluing"], ans: 0 },
+                { q: "'Eased and Bound Hem' कोणत्या प्रकारच्या स्कर्टमध्ये वापरला जातो? / In which type of skirt is an 'Eased and Bound Hem' used?", options: ["ए-लाईन (A-Line) किंवा गोलाकार स्कर्ट जिथे जास्तीचा घेर बायस टेपने बांधला जातो / A-line or flared skirts where fullness is eased and bound with bias tape", "फक्त सरळ पॅन्ट / Straight pants", "शर्ट कॉलर / Shirt collar", "टाय / Necktie"], ans: 0 },
+                { q: "'Mitered Corner' बनवताना दोन्ही हेम अलाउन्स कोणत्या कोनात एकमेकांना भेटतात? / At what angle do the two hem folds meet in a 'Mitered Corner'?", options: ["४५ अंश (45° Diagonal Seamline)", "१८० अंश / 180°", "१० अंश / 10°", "शून्य अंश / 0°"], ans: 0 },
+                { q: "हेम दुमडताना आतील साईड सीममधील जाडपणा कमी करण्यासाठी काय करतात? / How is bulk reduced at side seams inside a deep folded hem?", options: ["हेमच्या आत येणारे सीम अलाउन्स निम्म्या रुंदीपर्यंत कापून (Trimming / Grading) पातळ करणे / Trimming or grading seam allowances inside the hem to half width", "अधिक कापड जोडणे / Adding more cloth", "मोठी गाठ मारणे / Tying big knot", "गोंद भरणे / Filling glue"], ans: 0 },
+                { q: "पॅन्ट किंवा स्कर्टच्या हेमला पिन लावताना पिन कोणत्या दिशेने लावाव्यात? / In which direction should pins be inserted when pinning a hem?", options: ["हेमलाईनला काटकोनात (Perpendicular / उभ्या दिशेने) / Perpendicular (at right angles) to the folded hemline", "हेमलाईनला समांतर / Parallel to fold", "तिरक्या वाकड्या / Random angles", "पिन लावूच नयेत / Never pin"], ans: 0 },
+                { q: "मशीनवरील 'Blind Hem Foot' वापरताना सुई मुख्य कापडाला किती अंतरानंतर पकडते? / When sewing a machine blind hem, how does the needle catch the main garment fabric?", options: ["दर ३ ते ५ सरळ टाक्यांनंतर एक झिगझॅग टाका मुख्य कापडाचा १ धागा पकडतो / After every 3–5 straight stitches, one zigzag swing catches 1 yarn of main fabric", "प्रत्येक टाक्यात पूर्ण कापड पकडते / Every stitch catches full cloth", "अजिबात पकडत नाही / Never catches cloth", "उलट दिशेने फिरते / Runs backward"], ans: 0 }
+            ],
+                        "Set 5: Step-by-Step Procedure for Making Faced Hem Sample (41-50)": [
+                { q: "Chapter 9 मधील 'Making Sample of Faced Hem' साठी मुख्य कापडाचा नमुना (Swatch) किती आकाराचा घेतला जातो? / What is the standard fabric swatch size used for a 'Faced Hem' sample?", options: ["८ इंच × ६ इंच किंवा १० इंच × ८ इंच सुती कापडाचा तुकडा / 8\" × 6\" or 10\" × 8\" cotton swatch", "१ इंच × १ इंच / 1\" × 1\"", "५० इंच × ५० इंच / 50\" × 50\"", "२ सेमी × २ सेमी / 2 cm × 2 cm"], ans: 0 },
+                { q: "फेस्ड हेम सॅम्पलसाठी स्वतंत्र फेसिंग पट्टीची (Facing Strip) रुंदी किती ठेवली जाते? / What is the standard width of the separate facing strip cut for a Faced Hem sample?", options: ["२ ते २.५ इंच रुंद (आणि मुख्य कापडाच्या रुंदीइतकी लांब) / 2 to 2.5 inches wide", "१० इंच रुंद / 10 inches wide", "०.२ इंच रुंद / 0.2 inch wide", "१५ इंच रुंद / 15 inches wide"], ans: 0 },
+                { q: "फेसिंग पट्टी मुख्य कापडाला जोडण्यापूर्वी पट्टीच्या वरच्या मोकळ्या कडेचे काय केले जाते? / What is done to the upper raw edge of the facing strip before attaching it?", options: ["ती कड १/४ इंच आत दुमडून स्वच्छ एज-स्टिच (Clean-Finish Edge Stitch) मारली जाते / Folded under 1/4 inch and edge-stitched neatly", "कापून टाकली जाते / Cut away", "गोंद लावला जातो / Glued down", "तशीच कच्ची सोडली जाते / Left raw"], ans: 0 },
+                { q: "फेसिंग पट्टी आणि मुख्य कापड खालच्या हेमलाईनवर किती सीम अलाउन्स सोडून शिवले जातात? / What seam allowance is used when stitching the facing strip to the lower hem edge?", options: ["१/४ ते १/२ इंच (0.6 ते 1.2 सेमी) / 1/4 to 1/2 inch", "३ इंच / 3 inches", "०.०५ इंच / 0.05 inch", "५ इंच / 5 inches"], ans: 0 },
+                { q: "फेसिंग जोडल्यानंतर शिलाई मार्जिन (Seam Allowance) किंचित कमी कापून का पातळ केले जाते? / Why is the seam allowance trimmed or graded after stitching the facing?", options: ["फेसिंग आत दुमडल्यावर खालची कड जाड न दिसता पातळ आणि सपाट बसावी म्हणून / To reduce bulk so the turned hemline edge lies thin and flat", "दोरा वाचवण्यासाठी / To save thread", "कापड लहान करण्यासाठी / To shrink cloth", "सुई धारदार करण्यासाठी / To sharpen needle"], ans: 0 },
+                { q: "फेस्ड हेममध्ये 'Understitching' कुठे केली जाते? / Where is 'Understitching' sewn on a Faced Hem?", options: ["फेसिंग पट्टीवर खालच्या शिलाई रेषेपासून १/१६ इंच अंतरावर (खालच्या शिलाई मार्जिनसह) / Stitched through facing and seam allowances 1/16 inch from seamline", "मुख्य पोशाखाच्या सरळ बाजूवर / On right side of garment", "वरच्या खिशावर / On top pocket", "कॉलरवर / On collar"], ans: 0 },
+                { q: "फेसिंग पट्टी उलट बाजूला दुमडून इस्त्री केल्यानंतर ती कशी पक्की केली जाते? / After turning the facing to the wrong side and pressing, how is its upper edge secured?", options: ["स्लिप स्टिच किंवा ब्लाईंड हेमिंगने मुख्य कापडाचा १ धागा उचलून हाताने पक्की केली जाते / Secured by hand using Slip Stitch or Blind Hemming", "लोखंडी स्क्रू लावून / Using metal screw", "दोन इंच जाड शिलाई मारून / Thick double seam", "पिन तशीच ठेवून / Leaving pins inside"], ans: 0 },
+                { q: "गोलाकार स्कर्टसाठी 'Shaped Facing' कापताना कापडाचा धागा (Grainline) कसा ठेवला जातो? / How must the grainline of a 'Shaped Facing' be aligned when cutting?", options: ["मुख्य पोशाखाच्या खालच्या भागाच्या तंतोतंत समान ग्रेनलाईनवर ठेवून कापले जाते / Aligned on the exact same grainline as the lower garment section", "नेहमी उलट दिशेने / Always opposite grain", "कसेही तिरके / Any random angle", "सेल्व्हेज कापून / Cutting selvage"], ans: 0 },
+                { q: "बायस फेसिंग (Bias Facing) गोलाकार हेमवर बसवताना ती आधी इस्त्रीने आकारात कशी वाकवली जाते? / How is a straight bias strip shaped before stitching it to a curved hemline?", options: ["वाफेच्या इस्त्रीने बाहेरील कड किंचित ताणून आणि आतील कड आकसून गोलाकारात वाकवली जाते / Shaped into a curve using steam iron by stretching outer edge and shrinking inner edge", "पाण्यात भिजवून / Soaking in water", "कात्रीने कापून / Snipping edge", "दोरी बांधून / Tying with rope"], ans: 0 },
+                { q: "हेमिंग करण्यापूर्वी दुमडलेल्या घडीला हलकी इस्त्री का केली जाते? / Why should a hem fold be pressed lightly before permanent hemming?", options: ["घडीची धार सपाट बसते, ज्यामुळे हाताने किंवा मशीनने टाके घालणे सोपे व सुबक होते / Creates a crisp fold line so hand or machine hemming stays accurate", "कापड जळावे म्हणून / To scorch fabric", "दोरा वितळावा म्हणून / To melt thread", "रंग उडावा म्हणून / To fade color"], ans: 0 }
+            ],
+              "Set 6: Special Hems & Hand Hemming Techniques (51-60)": [
+                { q: "'Slant Hemming' आणि 'Vertical Hemming' यात मुख्य फरक कोणता? / What is the main difference between 'Slant Hemming' and 'Vertical Hemming'?", options: ["स्लँट हेमिंगमध्ये तिरके टाके कडेवर दिसतात, तर व्हर्टिकल हेमिंगमध्ये उभे सूक्ष्म टाके घडीत लपतात / Slant hemming shows diagonal stitches; vertical hemming hides tiny upright stitches in the fold", "दोन्ही एकच आहेत / Both are identical", "व्हर्टिकल हेमिंगमध्ये दोरा नसतो / Vertical uses no thread", "स्लँट हेमिंग फक्त लेदरवर होते / Slant is only for leather"], ans: 0 },
+                { q: "'Horsehair Braid' कोणत्या प्रकारच्या पोशाखांच्या हेममध्ये वापरली जाते? / In which garments is 'Horsehair Braid' sewn into the hem?", options: ["लग्नाचे गाऊन किंवा पार्टी वेअर स्कर्टच्या खालच्या घेराला कडकपणा आणि भरीव आकार देण्यासाठी / Bridal gowns and evening skirts to add crisp body and flare to the hem", "रोजच्या बनियनवर / Daily undershirt", "पायमोजांवर / Socks", "रुमालावर / Handkerchief"], ans: 0 },
+                { q: "'Lettuce Hem' कसा तयार केला जातो? / How is a wavy 'Lettuce Hem' created on knit fabrics?", options: ["ओव्हरलॉक किंवा झिगझॅग शिलाई मारताना कापडाची कड ताणून शिवल्याने लाटांसारखा आकार येतो / Stretching raw knit edge while sewing a serged or zigzag stitch to create ruffled waves", "जाड कॅनव्हास जोडून / Adding stiff canvas", "इस्त्रीने दाबून / Pressing flat", "दोरी बांधून / Tying with rope"], ans: 0 },
+                { q: "'Rolled Hem Foot' शिलाई मशीनवर कशासाठी वापरला जातो? / What is the function of a 'Rolled Hem Foot' on a sewing machine?", options: ["पातळ कापडाची कच्ची कड आपोआप दोनदा आत गुंडाळून अतिशय बारीक हेम शिवण्यासाठी / Automatically curls raw fabric edge twice and stitches a tiny narrow hem", "झिपर बसवण्यासाठी / Inserting zippers", "बटनहोल कापण्यासाठी / Cutting buttonholes", "चुण्या पाडण्यासाठी / Gathering thick wool"], ans: 0 },
+                { q: "लहान मुलांच्या कपड्यांवर भविष्यात उंची वाढवता यावी म्हणून कोणता हेम वापरतात? / Which hem allows children's garments to be lengthened as the child grows?", options: ["ग्रोथ हेम / डीप हेम किंवा टक्ड हेम (Deep Growth Hem / Tucked Hem)", "कापलेला नॅरो हेम / Trimmed narrow hem", "लेस हेम / Lace hem", "रोल्ड हेम / Rolled hem"], ans: 0 },
+                      { q: "पॅन्ट किंवा स्कर्टची उंची वाढवायची असल्यास फेस्ड हेमचा काय फायदा होतो? / How does a Faced Hem help lengthen a short garment?", options: ["पूर्ण हेम अलाउन्स खाली सोडून नवीन फेसिंग पट्टी आतून जोडल्याने पोशाखाची लांबी १.५ ते २ इंचांनी वाढते / Letting down the existing hem and adding a facing strip adds 1.5–2 inches of length", "पोशाख लहान होतो / Garment becomes shorter", "कापड फाटते / Fabric tears", "काहीही फायदा होत नाही / No benefit"], ans: 0 },
+                { q: "कपड्याच्या कडेवर गोलाकार शंखासारखी नक्षी तयार करणाऱ्या सजावटीच्या हेमला काय म्हणतात? / What is a decorative narrow hem forming scalloped shell ridges called?", options: ["शेल हेम / शेल एज (Shell Hem / Shell Edge)", "पॅन्ट हेम / Pant hem", "कोट हेम / Coat hem", "कॅनव्हास हेम / Canvas hem"], ans: 0 },
+                { q: "मेजपोश (Tablecloth) आणि नॅपकिन्सच्या कोपऱ्यांवर कोणता पारंपरिक हेम वापरतात? / Which traditional hand hem is used on fine linen tablecloths and napkins?", options: ["नॅपकिन हेम / डॅमास्क हेम (Napkin Hem / Damask Hem)", "कफ हेम / Cuff hem", "हँगिंग हेम / Hanging hem", "इलास्टिक हेम / Elastic hem"], ans: 0 },
+                { q: "पॅन्टच्या मोहरीला बाहेरच्या बाजूने दुमडून बनवलेल्या रुंद घडीला काय म्हणतात? / What is a turned-up folded band at the bottom of trousers called?", options: ["टर्न-अप कफ हेम (Turn-Up Cuff Hem)", "नॅरो बेबी हेम / Narrow baby hem", "रोल्ड हेम / Rolled hem", "कॉलर हेम / Collar hem"], ans: 0 },
+                { q: "लोकरीच्या जाड कापडावर हेमची कच्ची कड न दुमडता सपाट ठेवण्यासाठी कोणती पट्टी लावतात? / What narrow trim is sewn along the raw edge of a single-fold hem on woolens?", options: ["हेम टेप / सीम बाइंडिंग (Hem Tape / Seam Binding)", "वेल्क्रो टेप / Velcro tape", "इलास्टिक पट्टी / Elastic band", "प्लास्टिक पट्टी / Plastic strip"], ans: 0 }
+            ],
+                     "Set 7: Fabric Selection & Hem Matching Rules (61-70)": [
+                { q: "जाड डेनिम हेम मारताना जाड साईड सीमवर सुई तुटू नये म्हणून काय करतात? / How do you prevent needle breakage over thick denim side seams when hemming?", options: ["जाड सीम लाकडी हातोड्याने (Mallet/Clapper) ठोकून व हंप जंपर (Hump Jumper) वापरून फूट समपातळीत ठेवतात / Flatten thick seams with a mallet and use a hump jumper under the presser foot", "मशीन वेगाने चालवावी / Run machine fast", "९ नंबरची बारीक सुई वापरावी / Use Size 9 needle", "दोरा कापावा / Cut thread"], ans: 0 },
+                { q: "रेशमी, सॅटिन किंवा मखमली कपड्यांवर हेमिंग करताना इस्त्री कशी करावी? / How should a hem on silk, satin, or velvet be pressed?", options: ["प्रेस क्लॉथ (Press Cloth) ठेवून उलट बाजूने हलक्या वाफेने इस्त्री करावी / Press gently from wrong side using a press cloth", "सरळ बाजूवर गरम इस्त्री घासावी / Scrub directly on right side", "पाणी ओतून इस्त्री करावी / Pour water and iron", "इस्त्री करूच नये / Never press"], ans: 0 },
+                { q: "कोणत्या कापडासाठी 'Faced Hem' हा 'Double-Fold Hem' पेक्षा जास्त योग्य ठरतो? / When is a 'Faced Hem' superior to a 'Double-Fold Hem'?", options: ["अत्यंत जाड कापड (ब्रोकेड, लोकर, वेल्वेट) किंवा गोलाकार हेम जिथे दुमडल्यास खूप जाडपणा येतो / Very thick fabrics (brocade, wool, velvet) or curved hems where folding creates bulk", "पातळ मलमल / Thin muslin", "रुमालाची कड / Handkerchief edge", "बनियन कापड / T-shirt jersey"], ans: 0 },
+                { q: "फेसिंग पट्टी निवडताना तिचे वजन मुख्य पोशाखाच्या कापडाच्या तुलनेत कसे असावे? / How should the weight of facing fabric compare to the main garment fabric?", options: ["मुख्य कापडाएवढेच किंवा किंचित हलके, पण कधीही जास्त जाड नसावे / Equal to or slightly lighter than the main fabric—never heavier", "मुख्य कापडापेक्षा दुप्पट जाड / Twice as heavy", "प्लास्टिकसारखे कडक / Stiff like plastic", "जाळीदार दोरीसारखे / Like coarse rope"], ans: 0 },
+                { q: "पारदर्शक कापडावर फेस्ड हेम लावताना फेसिंगची रुंदी कशी ठेवावी? / How should the facing width be planned on sheer fabric?", options: ["एकसमान व रुंद (३ ते ४ इंच) ठेवली जाते जेणेकरून बाहेरून दिसणारी सावली सुंदर बॉर्डरसारखी दिसेल / Cut uniformly wide (3–4 inches) so its shadow looks like a neat border", "वाकडी-तिकडी कापावी / Cut uneven", "तुकड्यांचे जोड द्यावेत / Pieced from scraps", "शून्य रुंदी ठेवावी / Zero width"], ans: 0 },
+                    { q: "चौकटीचे (Plaids) किंवा पट्टेरी (Stripes) कापडावर हेम दुमडताना काय काळजी घ्यावी? / What alignment rule applies when hemming plaid or striped fabrics?", options: ["हेमच्या घडीवरील आणि मुख्य पोशाखावरील उभ्या रेषा व चौकटी तंतोतंत जुळल्या पाहिजेत / Stripes and plaid lines on the hem must match those on the main garment", "रेषा तिरक्या ठेवाव्यात / Misalign stripes", "काहीही जुळवण्याची गरज नाही / No matching needed", " फक्त रंग पाहावा / Only check color"], ans: 0 },
+                { q: "गोल घेराच्या स्कर्टचा हेम शिवण्यापूर्वी तो २४ तास हँगरवर का टांगून ठेवला जातो? / Why is a circular or bias skirt hung for 24 hours before marking the hem?", options: ["तिरक्या धाग्यावरील कापड ताणून लोंबते; २४ तासांनी हेमलाईन कापल्यास नंतर घेरा असमान होत नाही / Bias areas stretch under gravity; hanging 24 hours before leveling prevents uneven sagging", "कापड सुकण्यासाठी / To dry fabric", "रंग पक्का होण्यासाठी / To set dye", "धूळ बसण्यासाठी / To collect dust"], ans: 0 },
+                { q: "'Contrast Faced Hem' डिझायनिंगमध्ये कशासाठी वापरतात? / Why do designers use a 'Contrast Faced Hem'?", options: ["चालताना आतील बाजूने आकर्षक डिझायनर फिनिश व विरुद्ध रंगाची झलक दिसावी म्हणून / To create a stylish designer detail and pop of contrast color inside when moving", "कापड खराब करण्यासाठी / To ruin garment", "शिलाई लपवण्यासाठी / To hide broken stitches", "वजन कमी करण्यासाठी / To reduce weight"], ans: 0 },
+                { q: "हेममध्ये 'Fusible Hem Tape' इस्त्रीने चिकटवून हेमिंग करणे कोठे उपयुक्त ठरते? / Where is iron-on 'Fusible Hem Tape' useful?", options: ["तात्काळ दुरुस्तीसाठी किंवा सरळ हेमसाठी जलद फिनिश देते, पण नाजूक कापडावर वापरू नये / Provides a fast no-sew finish for quick repairs, though unsuitable for delicate fabrics", "सर्वच कपड्यांवर उत्तम / Best for all fabrics", "फक्त चामड्यावर / Only on leather", "पाण्यात विरघळते / Dissolves in water"], ans: 0 },
+                { q: "गोलाकार घेराच्या हेममध्ये वरच्या कडेचा जास्तीचा घेर कसा आटोक्यात आणला जातो? / How is excess fullness eased into the upper edge of a curved hem?", options: ["वरच्या कडेजवळ बारीक रनिंग स्टिच घालून दोरा ओढून चुण्या समप्रमाणात पसरवून वाफ दिली जाते / Sewing an easing stitch near raw edge, pulling gently to distribute fullness, and steaming", "कात्रीने कापून / Cutting notches", "पिन लावून सोडून / Leaving pins in", "जोरात खेचून / Pulling hard"], ans: 0 }
+            ],
+                        "Set 8: Tools, Equipment & Safety in Hemming (71-80)": [
+                { q: "हेमलाईनवर तात्पुरत्या खुणा करण्यासाठी कोणते साधन सुरक्षित असते? / Which marking tool is safe for marking temporary hemlines?", options: ["टेलर्स चॉक किंवा पाण्यात विरघळणारा फॅब्रिक पेन / Tailor's chalk or water-soluble marking pen", "कायमस्वरूपी बॉलपेन / Permanent ballpoint pen", "स्केच पेन / Permanent marker", "पेन्सिल शाई / Ink pen"], ans: 0 },
+                { q: "इस्त्री करताना हेमच्या घडीवर अचूक दाब देऊन ती थंड होईपर्यंत सपाट ठेवण्यासाठी कोणते लाकडी साधन वापरतात? / Which hardwood block is pressed onto a steamed hem to flatten the crease?", options: ["टेलर्स क्लॅपर (Tailor's Clapper)", "पिनकुशन / Pincushion", "सीम रिपर / Seam ripper", "थिंबल / Thimble"], ans: 0 },
+                { q: "हेमिंग करताना बोटांच्या संरक्षणासाठी कोणती काळजी घ्यावी? / What safety practice should be followed when pinning and hand-hemming?", options: ["पिन तोंडात न धरता पिनकुशनमध्ये ठेवाव्यात, थिंबल घालावे आणि काम झाल्यावर सर्व पिन काढाव्यात / Keep pins in pincushion, wear a thimble, and remove all pins after basting", "पिन कपड्यातच विसरून सोडाव्यात / Leave pins inside", "पिन तोंडात ठेवाव्यात / Hold pins in mouth", "अंधारात सुई वापरावी / Sew in dark"], ans: 0 },
+                { q: "'Flexible Ruler' किंवा 'French Curve' फेस्ड हेम तयार करताना कशासाठी वापरतात? / What is a 'French Curve' used for when drafting a Faced Hem?", options: ["गोलाकार किंवा स्कॅलॉप्ड हेमलाईन आणि त्याच्या आकाराची फेसिंग पट्टी आखण्यासाठी / Drafting smooth curved hemlines and matching shaped facing patterns", "धागा कापण्यासाठी / Cutting thread", "मशीन साफ करण्यासाठी / Cleaning machine", "बटण मोजण्यासाठी / Measuring buttons"], ans: 0 },
+                { q: "फेस्ड हेममधील वळणांवर खाचा पाडण्यासाठी कोणती लहान कात्री सर्वोत्तम असते? / Which scissors are ideal for notching curved seam allowances inside a Faced Hem?", options: ["लहान धारदार टोकाची एम्ब्रॉयडरी किंवा ट्रिमिंग कात्री / Small sharp-pointed trimming/embroidery scissors", "मोठी १२ इंची कात्री / Heavy 12-inch shears", "पिंकिंग कात्री / Pinking shears", "पेपर कटर / Paper cutter"], ans: 0 },
+                                { q: "इस्त्री करताना कापडावर चमक येऊ नये म्हणून हेम आणि इस्त्री यामध्ये काय ठेवतात? / What is placed between the iron and hem to prevent shine on dark fabrics?", options: ["प्रेस क्लॉथ (सुती मलमलचे कापड) / A cotton muslin Press Cloth", "प्लास्टिक पिशवी / Plastic bag", "वर्तमानपत्र / Newspaper", "कार्बन पेपर / Carbon paper"], ans: 0 },
+                { q: "हाताने हेमिंग करताना दोरा किती लांब कापावा जेणेकरून गाठी पडणार नाहीत? / What is the ideal thread length for hand-hemming?", options: ["१८ ते २४ इंच / 18 to 24 inches", "८० इंच / 80 inches", "४ इंच / 4 inches", "१ मीटर / 1 meter"], ans: 0 },
+                { q: "मशीनवर हेम शिवताना सुईचा नंबर कशावर अवलंबून असतो? / What determines the machine needle size used when stitching a hem?", options: ["कापडाचे वजन आणि जाडी (पातळसाठी क्र. ९–११, मध्यमसाठी १४, जाड डेनिमसाठी १६–१८) / Fabric weight and thickness", "दोऱ्याचा रंग / Thread color", "दिवसाची वेळ / Time of day", "कात्रीचा आकार / Scissor size"], ans: 0 },
+                { q: "हेम उसवायचा असल्यास कोणते साधन वापरणे सर्वात सुरक्षित असते? / Which tool is safest for unpicking an uneven hem stitch?", options: ["सीम रिपर (Seam Ripper)", "मोठी टेलरिंग कात्री / Large shears", "ब्लेड / Razor blade", "सुई / Needle"], ans: 0 },
+                { q: "फोटोमधील सॅम्पल नमुन्यांमध्ये (Chapter 9 Image) पांढऱ्या कापडावर गडद दोऱ्याने कोणते काम दाखवले आहे? / What is shown on the white swatches with dark thread in the Chapter 9 image?", options: ["फेस्ड हेम आणि विविध हेमिंग टाक्यांचे नमुने (Faced Hem & Hem Stitch Samples)", "कॉलर कटिंग / Collar cutting", "बटनहोल कटिंग / Buttonhole cutting", "झिपर बसवणे / Zipper insertion"], ans: 0 }
+            ],
+                 "Set 9: Quality Defects in Hems & Troubleshooting (81-90)": [
+                { q: "हेम दुमडल्यानंतर खालच्या कडेवर पिरगळल्यासारख्या सुरकुत्या (Twisting) पडल्यास त्याचे कारण काय? / What causes 'Twisting' along a folded hem?", options: ["कापडाचा उभा-आडवा धागा (Grainline) अचूक जुळवला गेला नाही किंवा वरचा थर ओढला गेला / Fabric grainlines were not aligned when folding, or layers shifted", "इस्त्री नवीन होती म्हणून / Iron was new", "सुई स्वच्छ होती म्हणून / Needle was clean", "कापड पांढरे होते म्हणून / Cloth was white"], ans: 0 },
+                { q: "फेस्ड हेम पूर्ण झाल्यावर आतील फेसिंग पट्टी सरळ बाजूवरून बाहेर डोकावत असेल तर कोणती पायरी राहून गेली? / If the facing strip peeks out to the right side of a Faced Hem, which step was missed?", options: ["अंडरस्टिचिंग (Understitching) आणि कडेला वळवून योग्य इस्त्री करणे राहून गेले / Understitching the facing and pressing the edge cleanly", "बटण लावणे / Sewing buttons", "कॉलर कापणे / Cutting collar", "झिपर लावणे / Sewing zipper"], ans: 0 },
+                { q: "गोलाकार फेस्ड हेम उलटवल्यानंतर कडेवर घट्टपणा आणि ओढ जाणवत असल्यास काय करावे? / What causes tightness along a curved Faced Hem after turning?", options: ["आतील शिलाई मार्जिनवर लहान खाचा (Clips / Notches) पाडल्या गेल्या नाहीत / Failure to clip or notch the curved seam allowance before turning", "दोरा काळा होता म्हणून / Thread was black", "पट्टी रुंद होती म्हणून / Strip was wide", "कापड सुती होते म्हणून / Cloth was cotton"], ans: 0 },
+                { q: "मशीनने मारलेला 'Blind Hem' सरळ बाजूवरून मोठ्या टाक्यांसारखा दिसत असल्यास काय बदलावे? / If a machine blind hem shows large stitches on the right side, what adjustment is needed?", options: ["झिगझॅग रुंदी (Stitch Width) कमी करावी जेणेकरून सुई मुख्य कापडाचा फक्त १ धागा पकडेल / Decrease zigzag stitch width so the needle barely catches 1 yarn", "झिगझॅग रुंदी वाढवावी / Increase stitch width", "सुई काढावी / Remove needle", "स्पीड वाढवावा / Increase speed"], ans: 0 },
+                { q: "स्कर्टचा हेम परिधान केल्यावर मागच्या बाजूने खाली लोंबत असल्यास त्याचे कारण काय? / Why might a skirt hem droop lower at the back when worn?", options: ["शरीराच्या उंचवट्यानुसार जमिनीपासून समान अंतरावर हेम मार्क केलेला नसतो / Body contours (hips) were not accounted for by marking evenly from the floor", "पुढचा भाग लांब कापला गेला / Front was cut long", "दोरा जाड होता / Thread was thick", "कात्री वाकडी होती / Scissors were bent"], ans: 0 },
+                                { q: "हेमिंगचा दोरा काही दिवसांतच तुटून हेम मोकळा होत असल्यास काय चूक झाली आहे? / Why does a hand-sewn hem unravel quickly?", options: ["शेवटी दोरा २–३ बॅकस्टिच मारून पक्का (Fasten Off) केलेला नसतो / Thread was not secured properly with backstitches/knots", "कापड धुतले म्हणून / Garment was washed", "इस्त्री केली म्हणून / Garment was pressed", "दोरा मऊ होता म्हणून / Thread was soft"], ans: 0 },
+                { q: "फेस्ड हेम सॅम्पलचे मूल्यांकन कोणत्या मुद्द्यांवर केले जाते? / Which criteria are used to grade a 'Faced Hem' sample?", options: ["एकसारखी फेसिंग रुंदी, सपाट खालची कड, अचूक अंडरस्टिचिंग, अदृश्य हेमिंग टाके आणि स्वच्छ इस्त्री / Uniform width, crisp flat edge, accurate understitching, invisible stitches, and neat pressing", "फक्त स्वाचचा आकार / Only swatch size", "कागदाचा रंग / Paper color", "अक्षरांची शैली / Handwriting style"], ans: 0 },
+                { q: "फेसिंग पट्टी मुख्य कापडापेक्षा आखूड कापली गेली आणि ओढून जोडली गेली तर काय होईल? / What happens if the facing strip is cut shorter than the hemline and stretched while sewing?", options: ["पोशाखाचा खालचा घेर आकसून सरळ बाजूवर सुरकुत्या पडतील / It will draw in and pucker the lower edge of the garment", "हेम सुंदर दिसेल / Hem will look better", "उंची वाढेल / Length will increase", "काहीही होणार नाही / Nothing will happen"], ans: 0 },
+                { q: "'Catch Stitch' हेमिंग करताना दोरा क्रॉस ('X') आकारात का शिवला जातो? / Why is 'Catch Stitch' worked in a criss-cross 'X' pattern?", options: ["या रचनेमुळे हेममध्ये लवचिकता (Elasticity) येते, त्यामुळे निटेड कापड ताणल्यास दोरा तुटत नाही / Provides natural elasticity so stitches stretch with knit fabrics without snapping", "फक्त नक्षी दिसण्यासाठी / Only for decoration", "कापड कापण्यासाठी / To cut fabric", "सुई वाकण्यासाठी / To bend needle"], ans: 0 },
+                { q: "फेस्ड हेम सॅम्पलमध्ये सराव करताना विरुद्ध रंगाचा दोरा का वापरला जातो? / Why is contrasting thread used in Faced Hem practice samples?", options: ["टाक्यांची लांबी, समांतरता आणि स्वच्छता स्पष्ट तपासता यावी म्हणून / Makes stitch spacing and neatness clearly visible for evaluation", "दोरा महाग असतो म्हणून / Thread is expensive", "डिझाइन बदलण्यासाठी / To change design", "इस्त्री गरम होऊ नये म्हणून / To keep iron cool"], ans: 0 }
+            ],
+                        "Set 10: Mixed Revision - Chapter 9 Hems & Faced Hem (91-100)": [
+                { q: "वेगळी कापडाची पट्टी जोडून आतल्या बाजूला वळवून पूर्ण केलेल्या हेमला काय म्हणतात? / What is a hem finished by attaching a separate fabric strip and turning it inside called?", options: ["फेस्ड हेम (Faced Hem)", "बास्टिंग हेम / Basting hem", "कच्चा हेम / Raw hem", "ओव्हरहँड हेम / Overhand hem"], ans: 0 },
+                { q: "फेसिंग पट्टी बाहेरून दिसू नये म्हणून शिलाई मार्जिनवर मारल्या जाणाऱ्या शिलाईला काय म्हणतात? / Which stitch keeps a facing rolled neatly to the inside of the hem edge?", options: ["अंडरस्टिचिंग (Understitching)", "टॉपस्टिचिंग / Topstitching", "चेन स्टिचिंग / Chain stitching", "डार्निंग / Darning"], ans: 0 },
+                { q: "सरळ स्कर्टसाठी सामान्य हेम अलाउन्स किती ठेवला जातो? / What is the standard hem allowance for a straight skirt?", options: ["१.५ ते २.५ इंच / 1.5 to 2.5 inches", "१२ इंच / 12 inches", "०.१ इंच / 0.1 inch", "९ इंच / 9 inches"], ans: 0 },
+                { q: "पोशाखाच्या सरळ बाजूवरून पूर्णपणे अदृश्य राहणारा हेमिंग टाका कोणता? / Which hand stitch makes a hem completely invisible from the right side?", options: ["स्लिप स्टिच / ब्लाईंड हेमिंग (Slip Stitch / Blind Hemming)", "साधा धावदोरा / Plain running stitch", "ब्लँकेट स्टिच / Blanket stitch", "बॅक स्टिच / Back stitch"], ans: 0 },
+                { q: "गोलाकार किंवा स्कॅलॉप्ड हेमसाठी कोणते फेसिंग सर्वोत्तम असते? / Which facing matches deeply curved or scalloped hemlines most accurately?", options: ["शेप्ड फेसिंग (Shaped Facing)", "सरळ सेल्व्हेज पट्टी / Straight selvage band", "जाड लेदर पट्टी / Thick leather strip", "वायर / Metal wire"], ans: 0 },
+                                { q: "निटेड किंवा स्ट्रेच कापडावर हेमिंग करण्यासाठी कोणता हाताचा टाका योग्य असतो? / Which hand stitch provides stretch for hemming knit fabrics?", options: ["कॅच स्टिच / हेरिंगबोन स्टिच (Catch Stitch / Herringbone Stitch)", "प्रिक स्टिच / Prick stitch", "ओव्हरहँड स्टिच / Overhand stitch", "बॅक स्टिच / Back stitch"], ans: 0 },
+                { q: "कोपऱ्यावर हेम दुमडताना जाडपणा टाळण्यासाठी ४५° कोनात बनवलेल्या कोपऱ्याला काय म्हणतात? / What is a neat 45°-angled corner finish used on hems called?", options: ["माइटर्ड कॉर्नर (Mitered Corner)", "गोल कोपरा / Round corner", "कच्चा कोपरा / Raw corner", "गाठ कोपरा / Knotted corner"], ans: 0 },
+                { q: "गोलाकार फेस्ड हेम आत वळवण्यापूर्वी शिलाई मार्जिनवर खाचा का पाडतात? / Why are notches cut into a curved faced hem seam allowance before turning?", options: ["फुगवटा (Bulk) कमी होऊन कड गुळगुळीत व सपाट बसावी म्हणून / To eliminate bulk so the curved edge lies flat and smooth", "कापड लहान करण्यासाठी / To shorten cloth", "रंग बदलण्यासाठी / To change color", "दोरा काढण्यासाठी / To pull thread"], ans: 0 },
+                { q: "हेमची रुंदी एकसमान मोजण्यासाठी सरकत्या खूणपट्टीचे साधन कोणते? / Which small ruler with a sliding marker measures hem depth accurately?", options: ["सीम / हेम गेज (Seam / Hem Gauge)", "बॉबिन केस / Bobbin case", "पिंकिंग कात्री / Pinking shears", "थिंबल / Thimble"], ans: 0 },
+                { q: "Chapter 9 शिकण्याचे मुख्य उद्दिष्ट काय आहे? / What is the primary learning objective of Chapter 9?", options: ["कापडाच्या प्रकारानुसार योग्य हेम व फेसिंग निवडणे आणि सुबक, अदृश्य, सपाट हेम नमुने तयार करणे / Selecting appropriate hem and facing methods and producing neat, flat, invisible hem samples", "फक्त बटण शिवणे / Only sewing buttons", "कापड फाडणे / Tearing cloth", "मशीन बंद ठेवणे / Keeping machine off"], ans: 0 }
+            ]
+        };
+
+        let currentSet = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timeLeft = 300;
+        let timerInterval;
+
+        const setListDiv = document.getElementById("set-list");
+        for (let setName in drmCh9Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        }
+
+        function showScreen(id) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(id).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = drmCh9Sets[setName].map(item => {
+                let correctText = item.options[item.ans];
+                let shuffled = [...item.options].sort(() => Math.random() - 0.5);
+                return { q: item.q, options: shuffled, ans: shuffled.indexOf(correctText) };
+            });
+            currentIndex = 0;
+            userAnswers = new Array(currentSet.length).fill(null);
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                let s = (timeLeft % 60).toString().padStart(2, '0');
+                document.getElementById("timer").innerText = `Time: ${m}:${s}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); finishQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            let qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            let optDiv = document.getElementById("options-container");
+            optDiv.innerHTML = "";
+            qObj.options.forEach((opt, i) => {
+                let b = document.createElement("button");
+                b.className = "option-btn" + (userAnswers[currentIndex] === i ? " selected" : "");
+                b.innerText = opt;
+                b.onclick = () => { userAnswers[currentIndex] = i; loadQuestion(); };
+                optDiv.appendChild(b);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentSet.length - 1) { currentIndex++; loadQuestion(); }
+            else { clearInterval(timerInterval); finishQuiz(); }
+        }
+
+        function finishQuiz() {
+            showScreen("result-screen");
+            let score = 0;
+            let reviewHTML = "";
+            currentSet.forEach((qObj, idx) => {
+                let uAns = userAnswers[idx];
+                let isCorrect = uAns === qObj.ans;
+                if (isCorrect) score++;
+                reviewHTML += `<div style="padding:10px; border-bottom:1px solid #e2e8f0; background:${isCorrect ? '#f0fdf4' : '#fef2f2'}; margin-bottom:8px; border-radius:6px;">
+                    <strong>Q${idx + 1}: ${qObj.q}</strong><br>
+                    Your Answer: <span style="color:${isCorrect ? 'green' : 'red'}; font-weight:bold;">${uAns !== null ? qObj.options[uAns] : 'Not Answered'}</span><br>
+                    Correct Answer: <span style="color:green; font-weight:bold;">${qObj.options[qObj.ans]}</span>
+                </div>`;
+            });
+            document.getElementById("score-text").innerText = `You Scored: ${score} / ${currentSet.length}`;
+            document.getElementById("review-container").innerHTML = reviewHTML;
+        }
+    </script>
+</body>
+</html>
+                                               

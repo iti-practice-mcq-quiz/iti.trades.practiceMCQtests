@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 1</h1>
+        <p>Introduction: Trade & Institute</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh1Sets = {
+            "Set 1: ITI Institute Overview (1-10)": [
+                { q: "ITI चे पूर्ण रूप काय आहे? / Full form of ITI?", options: ["Industrial Training Institute", "Indian Technical Institute", "International Textile Institute", "Industrial Trade Industry"], ans: 0 },
+                { q: "ITI संस्थेच्या प्रमुखांना काय म्हणतात? / Who is the head of an ITI?", options: ["प्राचार्य / Principal", "पर्यवेक्षक / Supervisor", "लिपिक / Clerk", "स्टोअर कीपर / Store Keeper"], ans: 0 },
+                { q: "संस्थेशी ओळख करून घेण्याचा मुख्य उद्देश काय? / Main purpose of institute familiarization?", options: ["संस्थेचे विभाग, नियम आणि सोयीसुविधा समजून घेणे / Understanding departments, rules & facilities", "फक्त इमारत मोजणे / Measuring building", "मैदान पाहणे / Watching ground", "सुट्ट्या मोजणे / Counting holidays"], ans: 0 },
+                { q: "ITI मधील शिक्षकांना काय म्हणतात? / What are ITI teachers called?", options: ["वोकेशनल इन्स्ट्रक्टर / Vocational Instructor", "प्राध्यापक / Professor", "कोच / Coach", "ट्युटर / Tutor"], ans: 0 },
+                { q: "कार्यशाळेत प्रवेश केल्यावर आधी काय तपासावे? / What to check first in workshop?", options: ["प्रथमोपचार पेटी व अग्निशामक यंत्र / First aid box & fire extinguisher", "फक्त आरसा / Only mirror", "पडदे / Curtains", "भिंतीचा रंग / Wall paint"], ans: 0 },
+                { q: "ITI मध्ये किमान किती टक्के उपस्थिती आवश्यक आहे? / Minimum attendance required in ITI?", options: ["८०% / 80%", "५०% / 50%", "६०% / 60%", "४०% / 40%"], ans: 0 },
+                { q: "साधने व साहित्य सुरक्षित ठेवण्याच्या विभागाला काय म्हणतात? / Section where tools are stored?", options: ["स्टोअर रूम / Store Room", "कॅन्टीन / Canteen", "ग्रंथालय / Library", "कार्यालय / Office"], ans: 0 },
+                { q: "ITI ग्रंथालय कशासाठी उपयुक्त आहे? / How is ITI library useful?", options: ["फॅशन मासिके व ड्राफ्टिंग पुस्तके वाचण्यासाठी / Reading fashion magazines & drafting books", "कपडे धुण्यासाठी / Washing clothes", "मशीन दुरुस्तीसाठी / Machine repair", "इस्त्रीसाठी / Ironing"], ans: 0 },
+                { q: "दररोजच्या प्रात्यक्षिक कामाची नोंद कोणत्या वहीत ठेवतात? / Notebook for daily practical record?", options: ["लॉग बुक / Log Book", "कॅश बुक / Cash Book", "चेक बुक / Check Book", "पास बुक / Pass Book"], ans: 0 },
+                { q: "संस्थेत शिस्त राखण्यासाठी काय पाळावे? / What to follow for institute discipline?", options: ["नियम, वेळेचे भान आणि युनिफॉर्म / Rules, punctuality & uniform", "मोबाईल वापरणे / Using mobile", "उशिरा येणे / Coming late", "अस्वच्छता / Untidiness"], ans: 0 }
+            ],
+               "Set 2: Dress Making Trade Basics (11-20)": [
+                { q: "ड्रेस मेकिंग व्यवसायाची व्याख्या काय? / Definition of Dress Making?", options: ["मापे घेऊन कटिंग व शिलाईद्वारे पोशाख तयार करणे / Measuring, cutting & stitching garments", "फक्त कापड विणणे / Only weaving", "फक्त रंगवणे / Only dyeing", "धागा बनवणे / Making yarn"], ans: 0 },
+                { q: "ITI अभ्यासक्रम कोणत्या मंत्रालयांतर्गत चालतात? / Under which ministry are ITIs run?", options: ["MSDE (कौशल्य विकास मंत्रालय)", "आरोग्य मंत्रालय / Health Ministry", "कृषी मंत्रालय / Agriculture Ministry", "संरक्षण मंत्रालय / Defence Ministry"], ans: 0 },
+                { q: "DGT चे पूर्ण रूप काय आहे? / Full form of DGT?", options: ["Directorate General of Training", "Department of Garment Tech", "Digital Garment Training", "Directorate of Textiles"], ans: 0 },
+                { q: "NCVT चे पूर्ण रूप काय आहे? / Full form of NCVT?", options: ["National Council for Vocational Training", "National Centre for Textiles", "New Council for Trade", "National Committee of Teachers"], ans: 0 },
+                { q: "कोर्स पूर्ण झाल्यावर कोणते प्रमाणपत्र मिळते? / Certificate awarded after course?", options: ["NTC (National Trade Certificate)", "SSC", "HSC", "MBA"], ans: 0 },
+                { q: "अभ्यासक्रमात कोणते प्रमुख विषय असतात? / Main subjects in curriculum?", options: ["Trade Practical, Theory & Employability Skills", "फक्त इतिहास / Only History", "फक्त रसायनशास्त्र / Only Chemistry", "फक्त जीवशास्त्र / Only Biology"], ans: 0 },
+                { q: "ड्रेस मेकिंगचे मुख्य तीन टप्पे कोणते? / Three main stages of Dress Making?", options: ["मापे घेणे, कटिंग आणि शिलाई / Measuring, Cutting & Stitching", "धुणे, वाळवणे व घडी / Washing, Drying & Folding", "पॅकिंग व विक्री / Packing & Selling", "रंगवणे व छपाई / Dyeing & Printing"], ans: 0 },
+                { q: "ड्रेस फॉर्म (Dummy) कशासाठी वापरतात? / Use of Dress Form (Dummy)?", options: ["फिटिंग तपासणे व ड्रेपिंगसाठी / Checking fitting & draping", "कपडे सुकवण्यासाठी / Drying clothes", "कापड कापण्यासाठी / Cutting cloth", "मशीन ठेवण्यासाठी / Keeping machines"], ans: 0 },
+                { q: "कामाचा दर्जा सुधारण्यासाठी काय महत्त्वाचे आहे? / What improves work quality?", options: ["अचूक माप व स्वच्छ फिनिशिंग / Accurate measurement & neat finishing", "घाई करणे / Hurrying", "दुर्लक्ष करणे / Ignoring", "अंदाजे कापणे / Guessing"], ans: 0 },
+                { q: "CTS चे पूर्ण रूप काय आहे? / Full form of CTS?", options: ["Craftsmen Training Scheme", "Clothing Tailoring System", "Central Technical School", "Creative Textile Studio"], ans: 0 }
+            ],
+               "Set 3: Workshop Layout & Facilities (21-30)": [
+                { q: "कटिंग टेबल (Cutting Table) कसे असावे? / How should a Cutting Table be?", options: ["मोठे, सपाट आणि गुळगुळीत / Large, flat & smooth", "लहान आणि वाकडे / Small & tilted", "खडबडीत दगडाचे / Rough stone", "एका पायाचे / One-legged"], ans: 0 },
+                { q: "पूर्ण लांबीचा आरसा का लावलेला असतो? / Why is a full-length mirror installed?", options: ["फिटिंग व लूक तपासण्यासाठी / To check fitting & look", "केस विंचरण्यासाठी / Combing hair", "भिंत झाकण्यासाठी / Covering wall", "प्रकाशासाठी / For light"], ans: 0 },
+                { q: "इस्त्री विभागात कोणती काळजी घ्यावी? / Safety precaution in Pressing Area?", options: ["गरम इस्त्री स्टँडवर ठेवणे व काम झाल्यावर स्विच बंद करणे / Keep on stand & switch off after use", "ओल्या हाताने स्विच लावणे / Wet hands on switch", "कापडावर इस्त्री सोडणे / Leave iron on cloth", "तार ओढणे / Pulling wire"], ans: 0 },
+                { q: "ड्राफ्टिंग बोर्ड कशासाठी वापरतात? / Use of Drafting Board?", options: ["ब्राऊन पेपरवर पॅटर्न आखण्यासाठी / Drawing patterns on brown paper", "जेवणासाठी / For lunch", "कापड धुण्यासाठी / Washing cloth", "इस्त्रीसाठी / Ironing"], ans: 0 },
+                { q: "शिलाई मशीन्सची मांडणी कशी असावी? / Arrangement of sewing machines?", options: ["प्रकाश डाव्या बाजूने येईल अशी / Light falling from left side", "पूर्ण अंधारात / In darkness", "एकमेकांवर / On top of each other", "दरवाजा आडवून / Blocking door"], ans: 0 },
+                { q: "कापडाचे तुकडे टाकण्यासाठी काय वापरतात? / Used to dispose fabric scraps?", options: ["कचराकुंडी / Dustbin", "कटिंग टेबल / Cutting Table", "मशीन ड्रॉवर / Machine Drawer", "पॅटर्न रॅक / Pattern Rack"], ans: 0 },
+                { q: "कार्यशाळेत हवेशीरपणा का महत्त्वाचा आहे? / Why is ventilation important?", options: ["कापडाची धूळ बाहेर जाण्यासाठी / To remove fabric dust/lint", "कापड उडवण्यासाठी / To blow fabric", "थंडीसाठी / For cold", "आवाजासाठी / For noise"], ans: 0 },
+                { q: "अग्निशामक यंत्र कुठे ठेवावे? / Where to place fire extinguisher?", options: ["सहज दिसेल व पोहोचता येईल अशा जागी / Visible & easily accessible spot", "कुलूपबंद कपाटात / Locked cupboard", "टेबलखाली लपवून / Under table", "छतावर / On roof"], ans: 0 },
+                { q: "पॅटर्न रॅकचा उपयोग काय आहे? / Use of Pattern Rack?", options: ["पेपर पॅटर्न न चुरगळता टांगून ठेवण्यासाठी / Hanging patterns without creasing", "कपडे सुकवण्यासाठी / Drying clothes", "दप्तरे ठेवण्यासाठी / Keeping bags", "सुया ठेवण्यासाठी / Storing needles"], ans: 0 },
+                { q: "कार्यशाळा सोडण्यापूर्वी काय करावे? / What to do before leaving workshop?", options: ["मशीन झाकणे, साधने जागेवर ठेवणे व वीज बंद करणे / Cover machines, return tools & switch off power", "साधने पसरवून जाणे / Leave tools scattered", "मशीन चालू ठेवणे / Leave machines on", "कात्र्या उघड्या ठेवणे / Leave scissors open"], ans: 0 }
+            ],
+              "Set 4: Scope & Career in Dress Making (31-40)": [
+                { q: "प्रशिक्षण पूर्ण झाल्यावर कोणती नोकरी मिळू शकते? / Job roles after Dress Making?", options: ["फॅशन डिझायनर असिस्टंट, पॅटर्न मेकर / Fashion Designer Assistant, Pattern Maker", "बँक मॅनेजर / Bank Manager", "पायलट / Pilot", "डॉक्टर / Doctor"], ans: 0 },
+                { q: "गारमेंट इंडस्ट्रीमध्ये 'सॅम्पलर' चे काम काय? / Role of a 'Sampler' in garment industry?", options: ["पोशाखाचा पहिला नमुना शिवणे / Stitching first sample garment", "कपडे पॅक करणे / Packing clothes", "हिशोब ठेवणे / Accounting", "सुरक्षा रक्षक / Security guard"], ans: 0 },
+                { q: "ITI नंतर इन्स्ट्रक्टर होण्यासाठी कोणता कोर्स आहे? / Course after ITI to become instructor?", options: ["CITS (Craft Instructor Training Scheme)", "MBBS", "LLB", "B.Arch"], ans: 0 },
+                { q: "अप्रेंटिसशिप प्रशिक्षणाचा मुख्य फायदा काय? / Main benefit of Apprenticeship?", options: ["कंपनीत कामाचा अनुभव व स्टायपेंड मिळतो / Real industry experience & stipend", "फक्त घरी अभ्यास / Only home study", "काहीही शिकायला मिळत नाही / Nothing to learn", "परीक्षा नसते / No exams"], ans: 0 },
+                { q: "स्वतःच्या व्यवसायासाठी कोणती सरकारी योजना उपयुक्त आहे? / Govt scheme for self-employment?", options: ["मुद्रा योजना / PMEGP कर्ज योजना / Mudra / PMEGP Loan", "पोलिओ मोहीम / Polio Campaign", "स्वच्छ भारत कर / Swachh Bharat Tax", "जनगणना / Census"], ans: 0 },
+                { q: "हौट कॉउचर (Haute Couture) म्हणजे काय? / What is Haute Couture?", options: ["खास हाताने बनवलेले डिझायनर कपडे / High-end custom-fitted designer wear", "स्वस्त रेडीमेड कपडे / Cheap readymade clothes", "जुने कपडे / Old clothes", "शाळेचा गणवेश / School uniform"], ans: 0 },
+                { q: "प्रेत-आ-पोर्टर (Prêt-à-Porter) याचा अर्थ काय? / Meaning of Prêt-à-Porter?", options: ["रेडी-टू-वेअर (तयार पोशाख) / Ready-to-Wear garments", "फक्त लग्नाचे कपडे / Only wedding wear", "हाताने विणलेले कापड / Handloom cloth", "कच्चा माल / Raw material"], ans: 0 },
+                { q: "मर्चंडायझर (Merchandiser) चे काम काय असते? / Role of a Merchandiser?", options: ["बायर आणि फॅक्टरी यांच्यात समन्वय साधणे / Coordinating between buyer & factory", "फक्त बटणे लावणे / Fixing buttons", "मशीन साफ करणे / Cleaning machines", "सुरक्षा तपासणे / Checking security"], ans: 0 },
+                { q: "ऑनलाईन बुटिकचा फायदा काय आहे? / Advantage of online boutique?", options: ["कमी खर्चात देशभरात विक्री करता येते / Nationwide reach at low cost", "फक्त शेजाऱ्यांना विक्री / Sell only to neighbors", "जास्त दुकान भाडे / High shop rent", "कपडे शिवता येत नाहीत / Cannot stitch"], ans: 0 },
+                { q: "फॅशन ट्रेंड (Fashion Trend) म्हणजे काय? / What is a Fashion Trend?", options: ["विशिष्ट काळात लोकप्रिय असलेली कपड्यांची शैली / Style popular during a specific period", "कायम जुनी फॅशन / Always old fashion", "मशीनचा प्रकार / Machine type", "कापडाचा डाग / Fabric stain"], ans: 0 }
+            ],
+             "Set 5: Safety, 5S & Ethics (41-50)": [
+                { q: "5S मधील पहिल्या 'S' (Seiri / Sort) चा अर्थ काय? / Meaning of 1st 'S' (Sort)?", options: ["अनावश्यक वस्तू वेगळ्या काढून टाकणे / Removing unnecessary items", "सर्व वस्तू एकत्र टाकणे / Mixing all items", "मशीन बंद करणे / Turning off machines", "कपडे रंगवणे / Dyeing clothes"], ans: 0 },
+                { q: "5S मधील दुसऱ्या 'S' (Seiton / Set in Order) चा अर्थ काय? / Meaning of 2nd 'S' (Set in Order)?", options: ["प्रत्येक साधन ठरलेल्या जागी व्यवस्थित ठेवणे / Arranging tools in designated place", "वस्तू लपवून ठेवणे / Hiding items", "कात्र्या जमिनीवर टाकणे / Throwing scissors", "कचरा साठवणे / Collecting garbage"], ans: 0 },
+                { q: "5S मधील तिसऱ्या 'S' (Seiso / Shine) चा अर्थ काय? / Meaning of 3rd 'S' (Shine)?", options: ["कार्यशाळा व मशीन्स दररोज स्वच्छ ठेवणे / Keeping workshop & machines clean daily", "कपड्यांना चमक लावणे / Shining clothes", "भिंती रंगवणे / Painting walls", "दिवे बंद करणे / Turning off lights"], ans: 0 },
+                { q: "कात्री दुसऱ्या व्यक्तीला देताना कशी द्यावी? / Safe way to pass scissors?", options: ["पाते बंद करून मूठ समोरच्या व्यक्तीकडे देणे / Blades closed, handle towards person", "उघडी कात्री फेकणे / Throwing open scissors", "टोक समोर करणे / Pointing blades", "धावत देणे / Running"], ans: 0 },
+                { q: "मशीन चालवताना केसांची व कपड्यांची काय काळजी घ्यावी? / Hair & cloth safety on machine?", options: ["लांब केस बांधावेत व सैल ओढणी दूर ठेवावी / Tie long hair & keep loose dupatta away", "केस मोकळे सोडावेत / Leave hair open", "ओढणी चाकाजवळ ठेवावी / Dupatta near wheel", "काळजी घेऊ नये / No precaution"], ans: 0 },
+                { q: "सुई बदलताना किंवा दोरा ओवताना काय करावे? / While changing needle or threading?", options: ["मोटर स्विच बंद करून पाय पॅडलवरून बाजूला घ्यावा / Turn off switch & remove foot from pedal", "मशीन चालू ठेवावे / Keep machine on", "पॅडल दाबून ठेवावे / Press pedal", "डोळे बंद करावेत / Close eyes"], ans: 0 },
+                { q: "टाचण्या व सुया तोंडात का धरू नयेत? / Why not hold pins/needles in mouth?", options: ["गिळल्या जाण्याचा व इजा होण्याचा धोका असतो / Risk of swallowing & injury", "गंज लागतो / They rust", "त्या वाकतात / They bend", "दोरा तुटतो / Thread breaks"], ans: 0 },
+                { q: "टाचण्या सुरक्षित ठेवण्यासाठी काय वापरतात? / Used to safely hold pins?", options: ["पिन कुशन / मॅग्नेटिक पिन होल्डर / Pin Cushion / Magnetic Holder", "पाण्याचा ग्लास / Water glass", "कागदाचा तुकडा / Piece of paper", "खडूचा डबा / Chalk box"], ans: 0 },
+                { q: "व्यावसायिक नीतिमत्ता (Professional Ethics) म्हणजे काय? / What is Professional Ethics?", options: ["प्रामाणिकपणा, वेळेचे पालन व कामाप्रती निष्ठा / Honesty, punctuality & dedication", "फसवणूक करणे / Cheating", "काम टाळणे / Avoiding work", "कमी दर्जाचे कापड / Poor fabric"], ans: 0 },
+                { q: "Employability Skills मध्ये काय शिकवले जाते? / What is taught in Employability Skills?", options: ["संवाद कौशल्य, संगणक ज्ञान व उद्योजकता / Communication, IT literacy & entrepreneurship", "फक्त कटिंग / Only cutting", "फक्त बटणे लावणे / Only buttons", "फक्त इस्त्री / Only ironing"], ans: 0 }
+            ],
+             "Set 6: ITI Training & Exams (51-60)": [
+                { q: "ITI प्रशिक्षणाचा मुख्य पॅटर्न कशावर आधारित असतो? / Main pattern of ITI training?", options: ["७०% प्रात्यक्षिक आणि ३०% सैद्धांतिक / 70% Practical & 30% Theory", "१००% सैद्धांतिक / 100% Theory", "५०% खेळ / 50% Sports", "फक्त लेखी / Only Written"], ans: 0 },
+                { q: "AITT चे पूर्ण रूप काय आहे? / Full form of AITT?", options: ["All India Trade Test", "All India Textile Training", "Advanced Tailoring Test", "Association of Textile Teachers"], ans: 0 },
+                { q: "ITI ची ऑनलाइन परीक्षा कोणत्या पद्धतीने होते? / Mode of ITI online exam?", options: ["CBT (Computer Based Test)", "OMR Sheet", "तोंडी परीक्षा / Oral Exam", "पोस्टाद्वारे / By Post"], ans: 0 },
+                { q: "NSQF चे पूर्ण रूप काय आहे? / Full form of NSQF?", options: ["National Skills Qualifications Framework", "National Sewing Quality Forum", "New System of Fabrics", "National School of Fashion"], ans: 0 },
+                { q: "ड्रेस मेकिंग कोर्सचा NSQF लेव्हल किती असतो? / NSQF level of Dress Making?", options: ["लेव्हल ३ किंवा ४ / Level 3 or 4", "लेव्हल १० / Level 10", "लेव्हल ० / Level 0", "लेव्हल १ / Level 1"], ans: 0 },
+                { q: "दर महिन्याला घेतल्या जाणाऱ्या चाचणीला काय म्हणतात? / Periodic test in ITI?", options: ["फॉर्मेटिव्ह असेसमेंट / Formative Assessment", "फायनल बोर्ड / Final Board", "प्रवेश परीक्षा / Entrance Exam", "शारीरिक चाचणी / Physical Test"], ans: 0 },
+                { q: "NCVT MIS पोर्टलचा उपयोग कशासाठी होतो? / Use of NCVT MIS portal?", options: ["हॉल तिकीट, निकाल व प्रमाणपत्र डाउनलोड करण्यासाठी / Hall ticket, result & certificate download", "कपडे खरेदी / Buying clothes", "रेल्वे तिकीट / Train ticket", "मशीन विक्री / Selling machines"], ans: 0 },
+                { q: "'Bharat Skills' पोर्टल कशासाठी उपयुक्त आहे? / Use of Bharat Skills portal?", options: ["मोफत ई-बुक्स, प्रश्नपेढी व व्हिडिओसाठी / Free e-books, question banks & videos", "गाणी ऐकण्यासाठी / Songs", "चित्रपट पाहण्यासाठी / Movies", "खेळ खेळण्यासाठी / Games"], ans: 0 },
+                { q: "प्रशिक्षणार्थीला कार्यशाळेत काय सोबत ठेवणे आवश्यक आहे? / What to carry in institute?", options: ["संस्थेचे ओळखपत्र / Institute Identity Card", "ड्रायव्हिंग लायसन्स / Driving License", "पासपोर्ट / Passport", "रेशन कार्ड / Ration Card"], ans: 0 },
+                { q: "सुट्टी हवी असल्यास प्रशिक्षणार्थीने काय करावे? / What to do if leave is needed?", options: ["पूर्वपरवानगी घेऊन रजेचा अर्ज द्यावा / Submit leave application with prior permission", "न सांगता घरी बसावे / Stay home silently", "मित्राला सांगून जावे / Tell friend & leave", "महिन्याभराने कळवावे / Inform after a month"], ans: 0 }
+            ],
+             "Set 7: Garment Industry & Export (61-70)": [
+                { q: "भारताच्या अर्थव्यवस्थेत वस्त्रोद्योगाचे स्थान काय आहे? / Position of Textile industry in India?", options: ["शेतीनंतर सर्वाधिक रोजगार देणारे दुसरे मोठे क्षेत्र / 2nd largest employment sector after agriculture", "सर्वात लहान उद्योग / Smallest industry", "फक्त परदेशी उद्योग / Foreign only", "बंद पडलेला उद्योग / Closed industry"], ans: 0 },
+                { q: "गारमेंट एक्सपोर्ट हाऊस म्हणजे काय? / What is a Garment Export House?", options: ["परदेशात विक्रीसाठी मोठ्या प्रमाणावर कपडे बनवणारी कंपनी / Bulk garment manufacturer for export", "लॉंड्री / Laundry", "जुने कपडे दुकान / Second-hand shop", "फॅशन शो / Fashion show"], ans: 0 },
+                { q: "'CMT' चा गारमेंट उद्योगात पूर्ण अर्थ काय होतो? / Full form of 'CMT' in garment industry?", options: ["Cut, Make, Trim", "Cloth, Machine, Thread", "Color, Material, Texture", "Cotton, Measurement, Tailor"], ans: 0 },
+                { q: "'FOB' किंमत म्हणजे काय? / What is 'FOB' price?", options: ["बंदरापर्यंत माल पोहोचवण्यासह कपड्यांची किंमत / Cost including delivery up to shipping port", "मोफत कपडे / Free clothes", "फक्त बटणांची किंमत / Only buttons cost", "मशीन भाडे / Machine rent"], ans: 0 },
+                { q: "कपड्यांवर 'Wash Care Symbols' का दिलेले असतात? / Why are Wash Care Symbols on labels?", options: ["धुणे, वाळवणे व इस्त्रीची योग्य पद्धत सांगण्यासाठी / Guide washing, drying & ironing methods", "किंमत लपवण्यासाठी / Hide price", "सजावटीसाठी / Decoration", "पत्ता सांगण्यासाठी / Factory address"], ans: 0 },
+                { q: "'Size Label' कपड्यांवर कुठे लावले जाते? / Where is Size Label attached?", options: ["कॉलरच्या किंवा गळ्याच्या आतील मध्यभागी / Inside center back neck or collar", "खिशाबाहेर / Outside pocket", "बाहीच्या टोकावर / Sleeve hem", "गुडघ्यावर / On knee"], ans: 0 },
+                { q: "फॅशन सायकलचे पाच टप्पे कोणते आहेत? / Five stages of Fashion Cycle?", options: ["ओळख, वाढ, शिखर, घसरण आणि नकार / Introduction, Rise, Peak, Decline, Obsolescence", "कटिंग, शिलाई, इस्त्री, पॅकिंग, विक्री / Cutting, Stitching, Ironing, Packing", "कापूस, धागा, कापड, रंग / Cotton, Yarn, Cloth, Dye", "सकाळ, दुपार, संध्याकाळ / Morning, Noon, Evening"], ans: 0 },
+                { q: "'Classic Fashion' म्हणजे काय? / What is Classic Fashion?", options: ["जी शैली अनेक वर्षे लोकप्रिय राहते (उदा. साडी, जीन्स) / Style popular for decades (e.g. Saree, Jeans)", "फक्त एका दिवसाची फॅशन / One day fashion", "फाटलेले कपडे / Torn clothes", "खेळणी / Toys"], ans: 0 },
+                { q: "'Fad' (तात्पुरती फॅशन) म्हणजे काय? / What is a 'Fad'?", options: ["कमी काळासाठी लोकप्रिय होऊन लगेच बंद होणारी फॅशन / Short-lived trend that fades quickly", "शंभर वर्षे चालणारी फॅशन / 100-year fashion", "गणवेश / Uniform", "पारंपरिक पोशाख / Traditional dress"], ans: 0 },
+                { q: "'Silhouettes' (सिल्हूट) म्हणजे काय? / What is a Silhouette?", options: ["पोशाखाचा बाह्य आकार किंवा बाह्यरेषा / Outer outline or shape of a garment", "दोऱ्याचा रंग / Thread color", "सुईचा नंबर / Needle number", "बटणाचा आकार / Button size"], ans: 0 }
+            ],
+            "Set 8: Workshop Etiquette & Tools Care (71-80)": [
+                { q: "ड्रेस मेकिंग कार्यशाळेत कोणते पादत्राणे घालणे सुरक्षित असते? / Safest footwear in workshop?", options: ["बंद बूट किंवा सपाट चप्पल / Closed flat shoes", "उंच टाचेच्या सँडल / High heels", "अनवाणी चालणे / Barefoot", "निसरड्या स्लीपर / Slippery slippers"], ans: 0 },
+                { q: "शिलाई मशीनजवळ पाणी किंवा चहा का ठेवू नये? / Why not keep water/tea near sewing machine?", options: ["कापडावर डाग पडतात व शॉर्ट सर्किटचा धोका असतो / Risk of fabric stains & electrical short circuit", "मशीनला तहान लागते / Machine gets thirsty", "दोरा ओला होतो / Thread gets wet", "सुई वाकते / Needle bends"], ans: 0 },
+                { q: "कापडाची कात्री कागद कापण्यासाठी का वापरू नये? / Why not cut paper with fabric shears?", options: ["कात्रीची धार बोथट होते / Dulls the sharp blades", "कागद फाटतो / Paper tears", "कात्री तुटते / Scissors break", "रंग लागतो / Color stains"], ans: 0 },
+                { q: "मोजपट्टी (Measuring Tape) वापरल्यानंतर कशी ठेवावी? / How to store measuring tape?", options: ["व्यवस्थित गोल गुंडाळून डब्यात ठेवावी / Rolled neatly in a box", "गाठ मारून ठेवावी / Tied in a knot", "जमिनीवर टाकावी / Thrown on floor", "पाण्यात भिजवून / Soaked in water"], ans: 0 },
+                { q: "टेलर्स चॉक वापरताना कोणती काळजी घ्यावी? / Precaution while using Tailor's Chalk?", options: ["कापडाच्या उलट बाजूला हलक्या हाताने आखणी करावी / Mark lightly on wrong side of fabric", "सरळ बाजूला गडद रेषा ओढाव्यात / Dark lines on right side", "चॉक ओला करावा / Wet the chalk", "चॉक वापरू नये / Do not use chalk"], ans: 0 },
+                { q: "इलेक्ट्रिक वायर उघडी दिसल्यास काय करावे? / What if an electric wire is damaged/exposed?", options: ["तात्काळ निदेशकांना कळवावे व मशीन वापरू नये / Inform instructor immediately & stop using machine", "हाताने वायर जोडावी / Join wire with hands", "तशीच मशीन चालवावी / Keep running machine", "पाणी टाकावे / Pour water"], ans: 0 },
+                { q: "5S मधील चौथ्या 'S' (Seiketsu / Standardize) चा अर्थ काय? / Meaning of 4th 'S' (Standardize)?", options: ["स्वच्छतेचे नियम कायमस्वरूपी लागू करणे / Creating standard rules for cleanliness", "वस्तू खरेदी करणे / Buying items", "मशीन विकणे / Selling machines", "सुट्टी घेणे / Taking leave"], ans: 0 },
+                { q: "5S मधील पाचव्या 'S' (Shitsuke / Sustain) चा अर्थ काय? / Meaning of 5th 'S' (Sustain)?", options: ["स्वयंशिस्त पाळून चांगल्या सवयी सातत्याने चालू ठेवणे / Maintaining self-discipline & good habits", "नियम मोडणे / Breaking rules", "काम बंद करणे / Stopping work", "अस्वच्छता करणे / Creating mess"], ans: 0 },
+                { q: "प्रथमोपचार पेटीत (First Aid Box) कोणते साहित्य असावे? / Items needed in First Aid Box?", options: ["बँडेज, कापूस, अँटीसेप्टिक लोशन व बर्न क्रीम / Bandages, cotton, antiseptic & burn cream", "मशीनचे तेल / Machine oil", "बटणे आणि हुक / Buttons & hooks", "खडू आणि पट्टी / Chalk & ruler"], ans: 0 },
+                { q: "बोटाला सुई टोचून रक्त आल्यास आधी काय करावे? / First step if needle pricks finger?", options: ["जखम स्वच्छ धुवून अँटीसेप्टिक लावावे व बँडेज बांधावे / Wash wound, apply antiseptic & bandage", "तसेच काम चालू ठेवावे / Keep working", "कापडाने रक्त पुसावे / Wipe blood on garment", "दुर्लक्ष करावे / Ignore it"], ans: 0 }
+            ],
+              "Set 9: Entrepreneurship & Boutique (81-90)": [
+                { q: "उद्योजक (Entrepreneur) म्हणजे कोण? / Who is an Entrepreneur?", options: ["स्वतःची गुंतवणूक व कौशल्य वापरून व्यवसाय सुरू करणारी व्यक्ती / Person who starts a business with own risk & skill", "फक्त नोकरी करणारा / Only salaried employee", "ग्राहक / Customer", "विद्यार्थी / Student"], ans: 0 },
+                { q: "नवीन बुटिकसाठी जागा निवडताना काय पाहावे? / What to check when choosing boutique location?", options: ["ग्राहकांना सहज पोहोचता येईल अशी मुख्य बाजारपेठ / Easily accessible market or residential area", "निर्जन जंगल / Isolated forest", "जिथे कोणी येत नाही / Place nobody visits", "अस्वच्छ जागा / Dirty area"], ans: 0 },
+                { q: "शिलाई किंमत ठरवताना कोणते घटक विचारात घेतात? / Factors for fixing stitching price?", options: ["डिझाईनची क्लिष्टता, वेळ, अस्तर आणि मजुरी / Design complexity, time, lining & labor cost", "फक्त कापडाचा रंग / Only fabric color", "ग्राहकाचे नाव / Customer name", "फक्त दुकान भाडे / Only shop rent"], ans: 0 },
+                { q: "ग्राहक समाधान (Customer Satisfaction) का महत्त्वाचे आहे? / Why is Customer Satisfaction important?", options: ["समाधानी ग्राहक पुन्हा येतात व इतरांना शिफारस करतात / Satisfied customers return & recommend others", "ग्राहक पुन्हा येत नाहीत / Never return", "नुकसान होते / Causes loss", "वेळ वाया जातो / Wastes time"], ans: 0 },
+                { q: "'Order Book' मध्ये कोणती माहिती लिहिली जाते? / Details recorded in Order Book?", options: ["नाव, फोन नंबर, मापे, डिझाईन व डिलिव्हरी तारीख / Name, phone, measurements, design & delivery date", "फक्त गाणी / Only songs", "हवामान / Weather", "पाककृती / Recipes"], ans: 0 },
+                { q: "'Alteration' (अल्टरेशन) म्हणजे काय? / What is Alteration?", options: ["तयार कपड्यांचे फिटिंग किंवा लांबी बदलून देणे / Adjusting fit or length of stitched garment", "नवीन कापड घेणे / Buying new cloth", "रंगवणे / Dyeing", "जाळणे / Burning"], ans: 0 },
+                { q: "बुटिकमध्ये 'Trial Room' ची गरज का असते? / Why is Trial Room needed in boutique?", options: ["ग्राहकांना कपडे घालून फिटिंग तपासता यावे म्हणून / So customers can try garments & check fit", "झोपण्यासाठी / For sleeping", "कचरा ठेवण्यासाठी / For garbage", "जेवणासाठी / For eating"], ans: 0 },
+                { q: "नफा-तोटा मोजण्यासाठी काय ठेवणे गरजेचे आहे? / Needed to track profit & loss?", options: ["उत्पन्न आणि खर्चाची अचूक नोंद / Accurate record of income & expenses", "काहीही न लिहिणे / Writing nothing", "अंदाज बांधणे / Guessing", "बिले फाडणे / Tearing bills"], ans: 0 },
+                { q: "'Word of Mouth' मार्केटिंग म्हणजे काय? / What is Word of Mouth marketing?", options: ["समाधानी ग्राहकाने इतरांना तोंडी केलेली शिफारस / Verbal recommendation by satisfied customer", "टीव्ही जाहिरात / TV ad", "पेपर जाहिरात / Newspaper ad", "बॅनर / Banner"], ans: 0 },
+                { q: "डिजिटल पेमेंट (UPI / QR) ठेवण्याचा फायदा काय? / Benefit of UPI/QR in tailoring shop?", options: ["सुट्ट्या पैशांची अडचण न येता त्वरित पेमेंट होते / Instant payment without change issues", "पैसे मिळत नाहीत / No money received", "हिशोब चुकतो / Accounting fails", "दुकान बंद होते / Shop closes"], ans: 0 }
+            ],
+                  "Set 10: Mixed Revision - Ch 1 (91-100)": [
+                { q: "ड्रेस मेकिंगमध्ये 'Dummy' चे दुसरे नाव काय आहे? / Another name for 'Dummy'?", options: ["ड्रेस फॉर्म / मॅनेक्विन / Dress Form / Mannequin", "पिन कुशन / Pin Cushion", "बॉबिन केस / Bobbin Case", "थिंबल / Thimble"], ans: 0 },
+                { q: "शिलाई कार्यशाळेतील खुर्चीची उंची कशी असावी? / Height of chair in sewing workshop?", options: ["मशीन टेबलशी सुसंगत व पाठीला आधार देणारी / Matching table height with back support", "खूपच उंच / Very tall", "जमिनीला चिकटलेली / Touching floor", "तुटलेली / Broken"], ans: 0 },
+                { q: "'Bespoke Tailoring' म्हणजे काय? / What is Bespoke Tailoring?", options: ["ग्राहकाच्या खास मागणीनुसार शून्यापासून तयार केलेला पोशाख / Custom-made clothing crafted from scratch", "कारखान्यातील स्वस्त कपडे / Cheap factory clothes", "जुने कपडे / Old clothes", "फक्त टोप्या शिवणे / Only caps"], ans: 0 },
+                { q: "'Portfolio' फॅशन डिझायनरसाठी का महत्त्वाचा असतो? / Why is Portfolio important for designer?", options: ["स्वतःच्या उत्कृष्ट डिझाईन्स व कामाचे नमुने दाखवण्यासाठी / To showcase best designs & work samples", "पैसे ठेवण्यासाठी / Keeping money", "कात्र्या ठेवण्यासाठी / Keeping scissors", "जेवण ठेवण्यासाठी / Keeping food"], ans: 0 },
+                { q: "गारमेंट फॅक्टरीमध्ये 'Tech Pack' कोण तयार करतो? / Who prepares 'Tech Pack'?", options: ["फॅशन / टेक्निकल डिझायनर / Fashion / Technical Designer", "सुरक्षा रक्षक / Security Guard", "ड्रायव्हर / Driver", "स्वच्छता कर्मचारी / Sweeper"], ans: 0 },
+                { q: "'Pre-Production Sample' का शिवला जातो? / Why is Pre-Production Sample stitched?", options: ["डिझाईन, मापे आणि शिलाईतील चुका आधी तपासण्यासाठी / To check design, measurements & stitching beforehand", "कापड वाया घालवण्यासाठी / Waste fabric", "वेळ घालवण्यासाठी / Pass time", "मशीन बिघडवण्यासाठी / Break machines"], ans: 0 },
+                { q: "'Lead Time' म्हणजे काय? / What is 'Lead Time' in merchandising?", options: ["ऑर्डर मिळाल्यापासून माल पाठवण्यापर्यंतचा एकूण कालावधी / Total time from order to final delivery", "जेवणाची सुट्टी / Lunch break", "मशीन बंद वेळ / Machine off time", "प्रवास खर्च / Travel cost"], ans: 0 },
+                { q: "ITI मध्ये 'Workshop Calculation & Science' का शिकवले जाते? / Why is WCS taught in ITI?", options: ["कापडाचे मोजमाप, टक्केवारी व गणिती हिशोब अचूक करण्यासाठी / For accurate fabric calculations & measurements", "कविता लिहिण्यासाठी / Writing poems", "चित्र काढण्यासाठी / Drawing pictures", "गाणी गाण्यासाठी / Singing songs"], ans: 0 },
+                { q: "कार्यशाळेत मार्गदर्शनासाठी कोणाशी संपर्क साधावा? / Whom to approach for guidance in workshop?", options: ["संबंधित ट्रेड इन्स्ट्रक्टर / Respective Trade Instructor", "बाहेरील व्यक्ती / Outsider", "कोणीही नाही / Nobody", "कँटीन चालक / Canteen owner"], ans: 0 },
+                { q: "यशस्वी ड्रेस मेकर बनण्याची महत्त्वाची त्रिसूत्री कोणती? / Key formula for successful dressmaker?", options: ["अचूक माप + स्वच्छ कटिंग + नीटनेटकी शिलाई / Accurate Measurement + Clean Cutting + Neat Stitching", "घाई + दुर्लक्ष + अस्वच्छता / Hurry + Negligence + Untidiness", "अंदाजे कटिंग / Guess cutting", "फक्त महागडे कापड / Only expensive fabric"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in drmCh1Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh1Sets[setName];
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                                                                                         

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 21 - Drawing & Colouring Quiz (1-100)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0fdf4; margin: 0; padding: 0; }
+        header { background: #15803d; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #15803d; }
+        .timer-bar { display: flex; justify-content: space-between; background: #dcfce7; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #15803d; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: bold; }
+        .next-btn { background: #15803d; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+    
+</head>
+<body>
+    <header>
+        <h1>DRM - Kids Wear Quiz</h1>
+        <p>Drafting of Children's Block Pattern Set (1 to 100 Questions)</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmKidsSets = {
+            "Set 1: Introduction to Kids Wear & Body Proportions (1-10)": [
+                { q: "लहान मुलांचे कपडे (Kids wear) डिझाईन व ड्राफ्टिंग करताना सर्वात महत्त्वाची गोष्ट कोणती असते? / What is the most important factor to consider when designing and drafting kids' wear?", options: ["खूप घट्ट फिटिंग (Very tight fitting)", "आरामदायीपणा, मुक्त हालचाल (Ease) आणि मऊ कापड (Comfort, freedom of movement, and soft fabric)", "जड भरतकाम (Heavy embroidery)", "खूप लांब घेर (Extra long train)"], ans: 1 },
+                { q: "लहान मुलांच्या (Toddlers/Children) शरीराच्या प्रमाणानुसार (Body proportions) प्रौढांच्या तुलनेत कोणता भाग तुलनेने मोठा व गोलसर असतो? / Compared to adults, which body proportion is naturally larger and rounder in toddlers and young children?", options: ["खांदे (Shoulders)", "डोके आणि पोटाचा घेर (Head circumference and abdomen/tummy)", "कंबर (Waistline)", "हात (Arms)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांसाठी (Kids wear) सर्वात योग्य आणि सुरक्षित कापड कोणते मानले जाते? / Which fabric is considered the safest and most suitable for children's daily wear?", options: ["जाड सिंथेटिक नायलॉन (Heavy synthetic nylon)", "१००% मऊ सुती / कॉटन कापड (100% soft breathable cotton fabric)", "कडक पॉलिस्टर (Stiff polyester)", "खडबडीत ज्यूट (Rough jute)"], ans: 1 },
+                { q: "'Children's Block Pattern Set' मध्ये प्रामुख्याने कोणते मूलभूत भाग समाविष्ट असतात? / Which basic pattern pieces are typically included in a standard Children's Block Pattern Set?", options: ["फक्त कॉलर आणि खिसा (Only collar and pocket)", "पुढील बॉडीस (Front Bodice), मागील बॉडीस (Back Bodice), बाही (Sleeve) आणि स्कर्ट किंवा पँट ब्लॉक (Skirt or Trouser Block)", "फक्त बटणपट्टी (Only placket)", "फक्त बेल्ट (Only belt)"], ans: 1 },
+                { q: "लहान मुलांच्या ब्लॉक पॅटर्नमध्ये प्रौढ महिलांच्या (Adult female) बॉडीस ब्लॉकप्रमाणे 'बस्ट डार्ट' (Bust dart) का दिला जात नाही? / Why is a 'Bust dart' omitted when drafting a children's basic bodice block?", options: ["वेळ वाचवण्यासाठी (To save time)", "लहान मुलांची छाती आणि पाठ सपाट (Flat) असते आणि तिथे फुगीरपणाची गरज नसते (Because children have a flat chest contour and do not require bust shaping)", "डार्ट शिवता येत नाही म्हणून (Because darts cannot be sewn)", "कापड वाचवण्यासाठी (To save fabric)"], ans: 1 },
+                { q: "लहान मुलांचे कपडे जलद गतीने वाढणाऱ्या वयामुळे लवकर लहान होऊ नयेत म्हणून ड्राफ्टिंगमध्ये काय केले जाते? / What adjustment is commonly made in children's wear drafting to accommodate rapid physical growth?", options: ["कपडा खूप घट्ट शिवतात (Stitching very tightly)", "जास्तीचे शिलाई मार्जिन (Seam inlay), रुंद हेम (Deep hem) किंवा गॅदर्स/प्लीट्स दिले जातात (Adding extra seam allowance, deep hems, or gathers/pleats for growth)", "गळा खूप लहान ठेवतात (Making necklines tiny)", "बाही कापून टाकतात (Cutting off sleeves)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉक किंवा टॉपच्या गळ्याचा घेर (Neckline) ड्राफ्टिंग करताना कोणत्या गोष्टीची विशेष काळजी घ्यावी लागते? / What must be ensured when drafting the neckline opening of a child's garment?", options: ["गळा खूप घट्ट असावा (Neckline must be tight)", "मुलांचे डोके सहजतेने आत-बाहेर जाईल इतका गळा रुंद असावा किंवा पाठीमागे पूर्ण उघडणारी बटणपट्टी (Back placket) असावी (The neckline must be wide enough for the child's head to pass easily, or include a deep back opening)", "गळ्याला कॉलर नसावी (No collar allowed)", "गळा चौकोनीच असावा (Must be square)"], ans: 1 },
+                { q: "नवजात बाळापासून ते १२ महिन्यांपर्यंतच्या (Infants) कपड्यांचे माप कशावरून ठरवले जाते? / How are infant clothing sizes (0 to 12 months) primarily determined?", options: ["कंबरेच्या मापावरून (By waist size)", "बाळाची उंची (Height/Length) आणि वजन (Weight) यावरून (By the baby's height/length and weight)", "हाताच्या लांबीवरून (By arm length)", "डोक्याच्या आकारावरून (By head shape)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवर बटणे, हुक किंवा बो (Bow) लावताना सुरक्षिततेचा कोणता नियम पाळला जातो? / Which safety rule must be followed when attaching buttons, snaps, or decorative bows on children's wear?", options: ["ते कच्च्या धाग्याने बांधावेत (Attach loosely with basting thread)", "लहान मुलांनी तोंडात घालून गिळू नयेत म्हणून सर्व बटणे व सजावटीचे साहित्य अत्यंत घट्ट व पक्के शिवलेले असावे (All buttons and trims must be securely double-stitched so they cannot detach and pose a choking hazard)", "काचेचे तुकडे लावावेत (Use glass pieces)", "पिन लावून ठेवावे (Leave safety pins attached)"], ans: 1 },
+                { q: "लहान मुलांच्या बेसिक ब्लॉक पॅटर्नमध्ये ईझ अलाउन्स (Ease allowance) प्रौढांच्या तुलनेत कसा ठेवला जातो? / How is ease allowance kept in a children's block pattern compared to tailored adult garments?", options: ["खूप कमी (Very minimal)", "थोडा जास्त (सुमारे २ ते ३ इंच) जेणेकरून खेळताना व धावताना कपडा ओढला जाऊ नये (Generous ease—around 2 to 3 inches—so the garment never restricts running and playing)", "अजिबात नसावा (Zero ease)", "५ इंच कमी (5 inches less)"], ans: 1 }
+            ],
+                        "Set 2: Drafting of Children's Bodice, Sleeve & Frock Block (11-20)": [
+                { q: "लहान मुलांचा बेसिक बॉडीस ब्लॉक (Children's Basic Bodice Block) ड्राफ्टिंग करताना एकूण रुंदी (Block width) कोणत्या मापावर आधारित असते? / Which body measurement determines the overall width when drafting a children's basic bodice block?", options: ["कंबरेचा घेर (Waist circumference)", "छातीचा घेर (Chest circumference) + ईझ अलाउन्स (Ease)", "गळ्याचा घेर (Neck circumference)", "हाताचा घेर (Wrist circumference)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकचे ड्राफ्टिंग करताना खांद्याचा उतार (Shoulder slope) साधारण किती घेतला जातो? / What is the standard shoulder drop (slope) typically used when drafting a child's bodice block?", options: ["३ इंच (3 inches)", "१/२ ते ३/४ इंच (१.२५ ते २ सेंमी) (1/2 to 3/4 inch / 1.25 to 2 cm)", "२.५ इंच (2.5 inches)", "० इंच (0 inch)"], ans: 1 },
+                { q: "लहान मुलांच्या बॉडीस ब्लॉकमध्ये पाठीमागच्या गळ्याची खोली (Back neck depth) पुढील गळ्याच्या खोलीपेक्षा कशी असते? / How does the back neck depth compare to the front neck depth on a children's basic bodice block?", options: ["खूप जास्त खोल (Much deeper)", "कमी खोल (सुमारे १/२ इंच) असते, तर पुढील गळा सुमारे २ ते २.५ इंच खोल असतो (Shallow—about 1/2 inch deep—whereas the front neck is about 2 to 2.5 inches deep)", "दोन्ही समान असतात (Both are identical)", "पाठीमागे गळा नसतोच (No back neck)"], ans: 1 },
+                { q: "फोटोतील लहान मुलीच्या फ्रॉकमध्ये दाखवल्याप्रमाणे छातीच्या वरच्या भागावर (Yoke) खालचा घेरदार भाग जोडताना कोणती पद्धत वापरली जाते? / As seen in the child's frock image, which technique is used to attach the full flared skirt portion to the upper bodice/yoke?", options: ["बॉक्स प्लीट (Box pleat)", "गॅदर्स / चुण्या (Gathers / Shirring)", "डार्ट (Dart)", "टक्स (Tucks)"], ans: 1 },
+                { q: "लहान मुलांच्या बेसिक स्लीव्ह ब्लॉक (Children's Sleeve Block) ड्राफ्टिंग करताना बाहीची रुंदी (Sleeve width) कशावरून ठरवली जाते? / How is the sleeve width calculated when drafting a basic set-in sleeve block for children?", options: ["कंबरेच्या घेरावरून (From waist size)", "आर्महोलच्या घेरावरून (Armhole depth/circumference) (From the bodice armhole measurement)", "गळ्याच्या घेरावरून (From neck size)", "उंचीवरून (From total height)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकमध्ये योक (Yoke) देण्याचा मुख्य फायदा काय असतो? / What is the main functional and aesthetic advantage of adding a 'Yoke' to a child's frock?", options: ["कापड वाया जाते (Wastes fabric)", "खांद्यावर व्यवस्थित फिटिंग बसते आणि खालच्या घेरदार भागाला (Gathers) आधार मिळतो (It provides a neat fit across the shoulders while supporting the fullness/gathers of the lower skirt)", "गळा बंद होतो (Closes the neck)", "बाही लावता येत नाही (Prevents attaching sleeves)"], ans: 1 },
+                { q: "लहान मुलांच्या पँट किंवा शॉर्ट्सचा (Children's Trouser/Shorts Block) क्रॉच डेप्थ (Crotch depth / सीटची खोली) मोजताना डायपर (Diaper) घालणाऱ्या लहान मुलांसाठी काय बदल करावा लागतो? / What adjustment is needed in the crotch depth when drafting shorts or pants for toddlers who wear diapers?", options: ["क्रॉच डेप्थ कमी करावी (Reduce crotch depth)", "डायपरच्या जागेसाठी क्रॉच डेप्थ आणि हिप घेरामध्ये १ ते १.५ इंच जास्तीचे माप वाढवावे (Add 1 to 1.5 inches extra ease in crotch depth and hip width to accommodate the diaper)", "क्रॉच शिवू नये (Leave crotch open)", "पँट खूप घट्ट करावी (Make pants very tight)"], ans: 1 },
+                { q: "लहान मुलांच्या स्कर्ट किंवा शॉर्ट्सच्या कंबरेला इलॅस्टिक (Elastic waistband) लावायचे असल्यास पॅटर्नची कंबर कशी आखली जाते? / How is the waistline drafted on a children's skirt or shorts pattern when an elastic waistband is planned?", options: ["कंबरेच्या मापाइतकीच घट्ट (Exact waist measurement)", "हिप घेराइतकी (Hip measurement) रुंद ठेवली जाते जेणेकरून इलॅस्टिक ताणल्यावर कपडा हिपवरून सहज वर चढेल (Drafted equal to the hip measurement so the garment can easily pull up over the hips when stretched)", "कंबरेपेक्षा निम्मी (Half of waist)", "गळ्याइतकी (Equal to neck)"], ans: 1 },
+                { q: "ब्लॉक पॅटर्न सेटमध्ये (Block Pattern Set) 'Balance Marks' किंवा 'Notches' का दिले जातात? / Why are 'Balance Marks' or 'Notches' marked on every piece of a Children's Block Pattern Set?", options: ["सजावटीसाठी (For decoration)", "पुढील बाही (Front sleeve) पुढील आर्महोललाच जोडली जावी आणि सर्व भाग अचूक जुळावेत म्हणून (To ensure the front sleeve matches the front armhole and all seams align accurately during assembly)", "कागद फाडण्यासाठी (For tearing paper)", "खडू वाचवण्यासाठी (To save chalk)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये कोणत्या प्रकारच्या शिलाईचा (Seam) वापर केल्यास आतील धागे टोचत नाहीत आणि कपडा मजबूत राहतो? / Which seam finish is best for children's wear so raw edges do not irritate delicate skin and seams stay durable?", options: ["कच्ची शिलाई (Unfinished plain seam)", "फ्रेंच सीम (French seam) किंवा फेल सीम (Flat-felled seam)", "कच्चा टाका (Basting stitch)", "साधी घडी (Single fold)"], ans: 1 }
+            ],
+                        "Set 3: Children's Garment Styles, Closures & Trims (21-30)": [
+                { q: "लहान मुलींच्या फ्रॉकमध्ये छातीच्या भागावर (Bodice) कोणत्याही कंबरेच्या शिवणीशिवाय (No waist seam) खांद्यापासून खालपर्यंत सैलसर घेर पसरत जाणाऱ्या स्टाईलला काय म्हणतात? / What is the popular children's dress style that hangs loosely from the shoulders without a horizontal waist seam?", options: ["पेप्लम फ्रॉक (Peplum frock)", "ए-लाइन फ्रॉक / टेंट फ्रॉक (A-line frock / Tent frock)", "पेंसिल स्कर्ट (Pencil skirt)", "जंपसूट (Jumpsuit)"], ans: 1 },
+                { q: "लहान मुलांचे कपडे सहजतेने घालता व काढता यावेत म्हणून पाठीमागे गळ्यापासून कंबरेपर्यंत उघडणाऱ्या पट्टीला काय म्हणतात? / What is the back opening strip extending from the neckline down to the waist on a child's dress called?", options: ["कफ (Cuff)", "बॅक प्लॅकेट (Back placket)", "कॉलर (Collar)", "गसेट (Gusset)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकवर वापरला जाणारा गोलाकार, सपाट आणि दोन्ही टोकांना गोलाकार आकार असलेला कॉलर कोणता आहे? / Which flat, rounded collar is most classically used on children's dresses and shirts?", options: ["मँडरिन कॉलर (Mandarin collar)", "पीटर पॅन कॉलर (Peter Pan collar)", "शॉल कॉलर (Shawl collar)", "टर्टल नेक (Turtle neck)"], ans: 1 },
+                { q: "नवजात बाळांच्या (Infants) कपड्यांमध्ये बटणे किंवा मेटल झिपर ऐवजी कशाचा वापर करणे अधिक सुरक्षित असते? / What type of fastener is safer and more comfortable than hard buttons or metal zippers on infant clothing?", options: ["मोठे काचेचे मणी (Large glass beads)", "मऊ वेल्क्रो (Soft Velcro), स्नॅप बटणे (Press studs) किंवा कापडी नाड्या (Fabric ties)", "लोखंडी हुक (Heavy iron hooks)", "सेफ्टी पिन्स (Safety pins)"], ans: 1 },
+                { q: "लहान मुलांच्या टॉप किंवा शर्टला बाही जोडताना लहान व फुगीर आकार देण्यासाठी कोणती बाही सर्वात लोकप्रिय आहे? / Which short, gathered sleeve style is most commonly used on little girls' frocks and tops?", options: ["रॅगलन स्लीव्ह (Raglan sleeve)", "पफ स्लीव्ह (Puff sleeve)", "बिशप स्लीव्ह (Bishop sleeve)", "किमोनो स्लीव्ह (Kimono sleeve)"], ans: 1 },
+                { q: "लहान मुलांच्या शर्ट व जॅकेटसाठी खांद्याची शिलाई नसलेली आणि थेट गळ्यापासून काखेपर्यंत तिरकी शिलाई असणारी आरामदायी बाही कोणती? / Which comfortable sleeve style extends in one piece fully to the collar, leaving a diagonal seam from underarm to collarbone?", options: ["कॅप स्लीव्ह (Cap sleeve)", "रॅगलन स्लीव्ह (Raglan sleeve)", "बेल स्लीव्ह (Bell sleeve)", "ट्यूलिप स्लीव्ह (Tulip sleeve)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'रॉम्पर्स' (Rompers) म्हणजे काय? / What is a 'Romper' in children's wear?", options: ["फक्त टोपी (Only a cap)", "शर्ट आणि शॉर्ट्स एकत्र जोडलेला एकसंध (One-piece) आरामदायी पोशाख (A one-piece garment combining a top and shorts for babies and toddlers)", "पायातले मोजे (Socks)", "स्वेटर (Sweater)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांना सुंदर सजावट करण्यासाठी वापरली जाणारी लेस (Lace) कशी असावी? / What quality is essential when choosing decorative lace or trim for children's garments?", options: ["कडक व टोकदार (Stiff and scratchy)", "मऊ सुती (Soft cotton lace) जी बाळाच्या नाजूक त्वचेला टोचणार नाही (Soft cotton lace that will not scratch or irritate sensitive skin)", "धातूच्या तारांची (Metallic wire lace)", "प्लास्टिकची (Hard plastic lace)"], ans: 1 },
+                { q: "पफ स्लीव्ह (Puff sleeve) चे ड्राफ्टिंग करताना मूळ बाहीच्या पॅटर्नमध्ये काय बदल केला जातो? / How is a basic sleeve block modified when drafting a puff sleeve?", options: ["बाहीची रुंदी कमी केली जाते (Sleeve width is reduced)", "बाहीचा पॅटर्न मध्यभागी उभा कापून (Slash and spread) बाजूला पसरवला जातो जेणेकरून चुण्यांसाठी जास्तीचे कापड मिळेल (The basic sleeve pattern is slashed vertically and spread apart to add fullness for gathers)", "बाही कापून टाकली जाते (Sleeve is shortened to zero)", "आर्महोल बंद केला जातो (Armhole is closed)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवर कंबरेला बांधण्यासाठी किंवा फोटोत दाखवल्याप्रमाणे सजावटीसाठी लावलेल्या मोठ्या रिबीन गाठीला काय म्हणतात? / As seen in the frock image, what is the decorative folded ribbon or fabric ornament attached at the front bodice called?", options: ["कॉलर (Collar)", "बो (Bow)", "कफ (Cuff)", "योक (Yoke)"], ans: 1 }
+            ],
+                        "Set 4: Children's Trousers, Shorts & Skirt Drafting (31-40)": [
+                { q: "लहान मुलांच्या पँट किंवा शॉर्ट्सचे ड्राफ्टिंग करताना पाठीमागचा सीटचा भाग (Back rise / Crotch extension) पुढील भागापेक्षा कसा आखला जातो? / How is the back crotch extension drafted compared to the front crotch extension on a child's trouser block?", options: ["लहान आणि कमी उंच (Smaller and shorter)", "अधिक रुंद आणि थोडा उंच (Wider and slightly higher at the center back waist to allow comfortable sitting and bending)", "अगदी सारखा (Completely identical)", "त्रिकोणी (Triangular)"], ans: 1 },
+                { q: "लहान मुलांच्या शॉर्ट्समध्ये (Shorts) मागील भाग पुढील भागापेक्षा वरच्या बाजूला १/२ ते १ इंच जास्त का वाढवला जातो? / Why is the center back waist raised by 1/2 to 1 inch higher than the front waist when drafting children's pants?", options: ["डिझाईनसाठी (For decoration)", "मुले खाली बसल्यावर किंवा वाकल्यावर पाठीमागून पँट खाली सरकू नये म्हणून (To prevent the back waistband from slipping down when the child sits, squats, or bends)", "कापड वाया घालवण्यासाठी (To waste fabric)", "खिसे लावण्यासाठी (To attach pockets)"], ans: 1 },
+                { q: "लहान मुलांचा 'गॅदर्ड स्कर्ट' (Gathered Skirt) बनवण्यासाठी पॅटर्नची रुंदी कंबरेच्या घेराच्या किती पट घेतली जाते? / How wide is the fabric panel typically cut relative to the waist measurement when making a gathered skirt for a child?", options: ["कंबरेइतकीच (1x waist)", "कंबरेच्या घेराच्या २ ते २.५ पट (2 to 2.5 times the waist measurement)", "कंबरेच्या निम्मी (0.5x waist)", "५ पट (5 times waist)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवर 'बॉक्स प्लीट' (Box Pleat) कशी तयार केली जाते? / How is a 'Box Pleat' formed on a child's skirt or frock?", options: ["सर्व घड्या एकाच दिशेने दुमडून (Folding all pleats in one direction)", "दोन घड्या एकमेकांच्या विरुद्ध दिशेने (बाहेरील बाजूस) दुमडून ज्यामुळे आतल्या बाजूला दोन्ही घड्यांची टोके एकत्र येतात (Folding two pleats away from each other on the right side so their edges meet underneath)", "कापड खेचून (By stretching fabric)", "फक्त इस्त्री करून (By ironing only)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'बिब' (Bib) म्हणजे काय? / What is a 'Bib' in infant and toddler wear?", options: ["पायातला बूट (A shoe)", "जेवताना किंवा लाळ गळताना कपडे खराब होऊ नयेत म्हणून गळ्याभोवती बांधला जाणारा संरक्षक कापडी भाग (A protective cloth piece worn around a baby's neck over the chest during feeding)", "डोक्याचा स्कार्फ (Head scarf)", "हातमोजा (Mitten)"], ans: 1 },
+                { q: "डंगरी (Dungaree / Overalls) ड्राफ्टिंग करताना कोणते दोन मुख्य भाग एकत्र जोडलेले असतात? / Which two garment sections are combined when drafting a child's Dungaree?", options: ["कॉलर आणि टोपी (Collar and cap)", "पँट/शॉर्ट्स आणि छातीवरचा बिब व खांद्याचे पट्टे (Trousers/shorts combined with a front chest bib and shoulder straps)", "बाही आणि स्कर्ट (Sleeve and skirt)", "फक्त बेल्ट (Only belt)"], ans: 1 },
+                { q: "लहान मुलांच्या स्कर्टच्या खालच्या घेरावर (Hemline) किती इंच हेम अलाउन्स (Hem allowance) सोडणे चांगले असते? / How much hem allowance is ideal on a child's frock or skirt so it can be let down as the child grows taller?", options: ["१/४ इंच (1/4 inch)", "२ ते ३ इंच (5 ते 7.5 सेंमी) (2 to 3 inches / 5 to 7.5 cm)", "० इंच (0 inch)", "६ इंच (6 inches)"], ans: 1 },
+                { q: "लहान मुलांच्या टी-शर्ट किंवा स्वेटरसाठी गळ्याला कोणते कापड वापरल्यास डोके सहज आत जाते आणि गळा ताणला जातो? / Which fabric trim is stitched around the neckline of children's knit T-shirts so it stretches easily over the head?", options: ["कडक कॅनव्हास (Stiff canvas)", "रिब निट कापड (Rib knit fabric band)", "डेनिम (Denim)", "ज्यूट (Jute)"], ans: 1 },
+                { q: "लहान मुलांच्या ब्लॉक पॅटर्नमध्ये 'सीम अलाउन्स' (Seam allowance) सामान्यतः किती ठेवला जातो? / What is the standard seam allowance added to side and shoulder seams on children's garments?", options: ["२ इंच (2 inches)", "१/२ ते ५/८ इंच (१.२५ ते १.५ सेंमी) (1/2 to 5/8 inch / 1.25 to 1.5 cm)", "१/८ इंच (1/8 inch)", "३ इंच (3 inches)"], ans: 1 },
+                { q: "लहान मुलांचे पॅटर्न ड्राफ्टिंग करताना कोणत्या रेषेला 'Grain Line' म्हणतात? / What does the 'Grain Line' marked on every piece of a children's pattern block indicate?", options: ["शिलाईची रेषा (Stitching line)", "कापडाच्या किनारीला (Selvage) समांतर पॅटर्न ठेवण्याची अचूक दिशा (The direction parallel to the fabric selvage along which the pattern must be aligned)", "कापण्याची रेषा (Cutting line)", "इस्त्रीची रेषा (Ironing line)"], ans: 1 }
+            ],
+                        "Set 5: Practical Cutting, Stitching & Safety Standards (41-50)": [
+                { q: "लहान मुलांचे कपडे शिवण्यापूर्वी नवीन कापड धुवून वाळवणे (Pre-washing / Pre-shrinking) का महत्त्वाचे आहे? / Why is pre-washing fabric particularly important before cutting and sewing children's clothes?", options: ["रंग काढण्यासाठी (To fade color)", "कापडातील स्टार्च व रासायनिक घटक निघून जाऊन त्वचेला अ‍ॅलर्जी होऊ नये आणि कापड आकसून लहान होऊ नये म्हणून (To remove chemical finishes/sizing that could irritate sensitive skin and to prevent post-wash shrinkage)", "कापड कडक करण्यासाठी (To stiffen fabric)", "वेळ घालवण्यासाठी (To pass time)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये कोणत्या प्रकारच्या नाड्या (Drawstrings) गळ्याजवळ वापरणे आंतरराष्ट्रीय सुरक्षा नियमांनुसार धोकादायक मानले जाते? / Which garment feature around the hood or neckline is strictly restricted by safety standards in children's wear?", options: ["मऊ सुती पट्टी (Soft cotton binding)", "लांब लोंबकळणाऱ्या दोऱ्या / ड्रॉस्ट्रिंग्ज (Long loose drawstrings that pose a strangulation/entanglement hazard)", "पीटर पॅन कॉलर (Peter Pan collar)", "फ्रेंच सीम (French seam)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांची शिलाई करताना कोणता धागा (Sewing thread) वापरणे सर्वोत्तम असते? / Which type of sewing thread is best suited for stitching children's everyday cotton garments?", options: ["जाड नायलॉन दोरा (Thick monofilament nylon)", "मऊ आणि मजबूत मर्सराइज्ड कॉटन किंवा स्पन पॉलिस्टर धागा (Soft, durable mercerized cotton or spun polyester thread)", "धातूचा धागा (Metallic zari thread)", "लोकरीचा धागा (Thick wool yarn)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवरील लेबल (Size/Brand tag) लावताना कोणती काळजी घ्यावी जेणेकरून ते मानेला टोचणार नाही? / How should size or care labels be applied on infant and toddler garments to prevent neck irritation?", options: ["कडक प्लास्टिकचे लेबल मानेवर लावावे (Sew stiff plastic tags on the neck)", "लेबल कापडावर थेट प्रिंट (Tagless print) करावे किंवा बाहेरील बाजूला/बाजूच्या शिवणीत मऊ लेबल लावावे (Use tagless printed labels or stitch soft labels into the lower side seam instead of the back neck)", "पिनने लावावे (Attach with a pin)", "लेबल लावू नये (Never use labels)"], ans: 1 },
+                { q: "'फ्रेंच सीम' (French Seam) शिवताना पहिली शिलाई कापडाच्या कोणत्या बाजूला मारली जाते? / When sewing a French seam on a child's frock, which side of the fabric is stitched first?", options: ["उलट बाजू एकत्र ठेवून (Wrong sides together)", "सरळ बाजू एकत्र ठेवून (Right sides together) प्रथम पातळ शिलाई मारली जाते आणि नंतर उलटवून दुसरी शिलाई मारली जाते (Right sides together first, then turned to enclose the raw edge)", "फक्त कडेवर (Only on the edge)", "तिरक्या बाजूला (On the bias)"], ans: 1 },
+                { q: "लहान मुलांच्या पॅटर्न सेटमध्ये (Block Set) प्रत्येक तुकड्यावर कोणती माहिती लिहिलेली असणे गरजेचे असते? / Which information must be clearly labeled on each piece of a Children's Block Pattern Set?", options: ["फक्त दुकानदाराचे नाव (Only shop name)", "वयोगट/साईज (उदा. 2-3 Yrs), तुकड्याचे नाव (Front/Back), ग्रेन लाइन आणि कटिंग संख्या (Age/Size group, piece name, grain line, and cut quantity)", "कापडाची किंमत (Fabric cost)", "धाग्याचा रंग (Thread color)"], ans: 1 },
+                { q: "लहान मुलांचे कपडे धुण्यासाठी आणि देखभालीसाठी कोणता गुणधर्म कापडात असणे अत्यंत गरजेचे आहे? / Which fabric performance property is most essential for children's daily wear?", options: ["फक्त ड्राय क्लीन करता येणारे (Dry clean only)", "वारंवार धुतल्यानंतरही रंग न जाणारे (Colorfast) आणि सहज धुता येणारे (Easy-care, machine washable, and colorfast)", "खूप नाजूक व फाटणारे (Delicate and fragile)", "जड व जाड (Heavy and stiff)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'स्मोकिंग' (Smocking) ही सजावटीची कला कोठे वापरली जाते? / Where is decorative 'Smocking' (elasticized embroidery over tiny gathers) traditionally used on children's dresses?", options: ["पँटच्या तळाशी (At trouser hem)", "फ्रॉकच्या पुढील छातीच्या भागावर (Bodice front) किंवा बाहीच्या कफवर (Across the front chest bodice or sleeve cuffs)", "कॉलरच्या आत (Inside the collar)", "खिशाच्या आत (Inside pockets)"], ans: 1 },
+                { q: "लहान मुलांच्या ब्लॉक पॅटर्नवरून नवीन डिझाईन तयार करण्याच्या प्रक्रियेला काय म्हणतात? / What is the process of developing various fashionable frock and top designs from a basic Children's Block Pattern Set called?", options: ["स्प्रेडिंग (Spreading)", "पॅटर्न अ‍ॅडॉप्टेशन / स्टाईल डेव्हलपमेंट (Pattern adaptation / Style development)", "टिकेटिंग (Ticketing)", "प्रेसिंग (Pressing)"], ans: 1 },
+                { q: "लहान मुलांचे कपडे बनवताना 'मास्टर पॅटर्न' (Master Pattern) जपून ठेवण्याचा मुख्य फायदा काय असतो? / What is the main advantage of preserving a verified Children's Master Block Pattern Set?", options: ["कागद विकता येतो (Paper can be sold)", "त्याच वयोगटासाठी वारंवार नवीन मोजमाप व ड्राफ्टिंग न करता झटपट व अचूक कपडे तयार करता येतात (Garments for that age group can be produced quickly and accurately without re-drafting from scratch every time)", "शिलाई मशीन स्वच्छ राहते (Keeps sewing machine clean)", "कापड रंगवता येते (Can dye fabric)"], ans: 1 }
+            ],
+                        "Set 6: Children's Garment Construction & Fasteners (51-60)": [
+                { q: "लहान मुलांच्या फ्रॉक किंवा शर्टमध्ये गळ्याच्या पाठीमागे किंवा खांद्यावर 'की-होल ओपनिंग' (Key-hole opening) का दिली जाते? / Why is a 'Key-hole opening' often added at the back neck or shoulder of children's tops?", options: ["बाही लावण्यासाठी (To attach sleeves)", "लहान मुलांचे डोके गळ्यातून सहज आत-बाहेर जावे आणि गळा घट्ट बसू नये म्हणून (So the child's head can pass easily through the neckline while keeping a neat fit)", "खिसा बनवण्यासाठी (To make a pocket)", "इस्त्री करण्यासाठी (For pressing)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांना पाठीमागे पूर्ण उघडणारी बटणपट्टी (Full back placket) बनवताना कोणत्या प्लॅकेटचा सर्वाधिक वापर केला जातो? / Which placket type is most commonly used for the full back opening of a child's dress?", options: ["टेलर्ड शर्ट प्लॅकेट (Tailored shirt placket)", "कन्टिन्युअस बाउंड प्लॅकेट (Continuous bound placket)", "फ्लाय प्लॅकेट (Fly placket)", "झिपर प्लॅकेट (Zipper placket)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवर झिपर (Zipper) लावायची असल्यास कोणती झिपर सर्वात सुरक्षित आणि मऊ असते? / Which type of zipper is safest and most flexible for children's clothing?", options: ["जाड धातूची (Heavy brass metal zipper)", "नायलॉन कॉइल झिपर (Nylon coil zipper) आतून कापडी पट्टीचे (Zipper guard) आवरण असलेली", "उघडी प्लास्टिक दातांची झिपर (Exposed heavy plastic teeth zipper)", "औद्योगिक झिपर (Industrial zipper)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांच्या आत झिपरच्या टोकावर 'झिपर गार्ड' (Zipper guard / Tab) लावण्याचा मुख्य फायदा काय असतो? / What is the main purpose of sewing a fabric 'Zipper guard' behind a zipper on kids' wear?", options: ["झिपर रंगवण्यासाठी (To color the zipper)", "झिपर बंद करताना बाळाची नाजूक त्वचा किंवा मान झिपरमध्ये अडकून इजा होऊ नये म्हणून (To prevent the zipper teeth from pinching or scratching the child's delicate skin)", "झिपर जड करण्यासाठी (To make the zipper heavy)", "शिलाई लपवण्यासाठी (To hide stitches)"], ans: 1 },
+                { q: "नवजात बाळांच्या (Newborn) हाताच्या नखांनी त्यांच्या चेहऱ्यावर ओरखडे येऊ नयेत म्हणून हाताला घालायच्या मऊ कापडी पिशवीला काय म्हणतात? / What are the soft fabric hand coverings worn by newborns to prevent them from scratching their faces called?", options: ["बुटीज (Booties)", "मिटन्स (Mittens)", "बिब (Bib)", "बॉनेट (Bonnet)"], ans: 1 },
+                { q: "लहान बाळांच्या डोक्याला थंडी व वाऱ्यापासून संरक्षण देण्यासाठी बांधल्या जाणाऱ्या पारंपारिक कापडी टोपीला काय म्हणतात? / What is the traditional soft cloth cap tied under the chin to protect a baby's head called?", options: ["फेडोरा (Fedora)", "बेबी बॉनेट (Baby bonnet)", "पगडी (Turban)", "हेल्मेट (Helmet)"], ans: 1 },
+                { q: "लहान बाळांच्या पायात घालायच्या मऊ कापडी किंवा लोकरीच्या मोज्यांना काय म्हणतात? / What are soft cloth or knitted footwear pieces for infants called?", options: ["सँडल (Sandals)", "बेबी बुटीज (Baby booties)", "शूज (Shoes)", "चप्पल (Slippers)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'फेल सीम' (Flat-felled seam) कोणत्या कपड्यांसाठी सर्वाधिक उपयुक्त ठरते? / On which children's garments is a durable 'Flat-felled seam' most commonly used?", options: ["नाजूक नेटचा फ्रॉक (Delicate net frock)", "डेनिम जीन्स, शॉर्ट्स आणि डंगरी (Denim jeans, shorts, and dungarees)", "सिल्क स्कार्फ (Silk scarf)", "मखमली टोपी (Velvet cap)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकच्या गळ्याला सुबक फिनिशिंग देण्यासाठी तिरक्या कापडाची पट्टी (Bias binding) का वापरली जाते? / Why is a 'Bias binding' strip used to finish curved necklines and armholes on children's frocks?", options: ["कापड वाया घालवण्यासाठी (To waste fabric)", "तिरक्या कापडात नैसर्गिक लवचिकता (Stretch) असल्याने ते गोलाकार गळ्यावर सुरकुत्या न पडता सपाट बसते (Bias fabric stretches smoothly around curves without puckering)", "कापड कडक करण्यासाठी (To stiffen fabric)", "धागा वाचवण्यासाठी (To save thread)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकच्या खालच्या घेराला फुगीरपणा (Volume) येण्यासाठी आतून लावल्या जाणाऱ्या मऊ कापडाच्या थराला काय म्हणतात? / What is the soft inner layer sewn underneath a child's party frock to give fullness and protect skin from net fabric called?", options: ["कॉलर (Collar)", "लाइनिंग / अस्तर (Cotton lining)", "कफ (Cuff)", "प्लॅकेट (Placket)"], ans: 1 }
+            ],
+                        "Set 7: Children's Size Chart, Growth Allowances & Measurements (61-70)": [
+                { q: "लहान मुलांचे कपडे ड्राफ्टिंग करताना 'स्टँडर्ड साईज चार्ट' (Standard Size Chart) कशावर आधारित तयार केला जातो? / What is the primary basis for categorizing children's clothing in a Standard Size Chart?", options: ["फक्त आवडता रंग (Favorite color)", "वयोगट (Age group), उंची (Height) आणि छातीचा घेर (Chest circumference)", "पायाचा आकार (Foot size)", "केसांची लांबी (Hair length)"], ans: 1 },
+                { q: "लहान मुलांच्या वाढत्या वयानुसार कपडे जास्त काळ वापरता यावेत म्हणून खांद्याच्या पट्ट्यांवर (Shoulder straps) कोणती युक्ती केली जाते? / What practical feature is added to the shoulder straps of a child's pinafore or dungaree to allow length adjustment as the child grows?", options: ["पट्ट्या कायमच्या शिवून टाकतात (Stitch straps permanently)", "पट्ट्यांवर एकापेक्षा जास्त बटणे (Multiple buttons) किंवा अ‍ॅडजस्टेबल बकल लावले जातात (Attach two or more spaced buttons or adjustable buckles on the straps)", "पट्ट्या कापून लहान करतात (Cut straps shorter)", "पट्ट्या लावतच नाहीत (Omit straps)"], ans: 1 },
+                { q: "लहान मुलांच्या पँट किंवा फ्रॉकमध्ये कंबरेला 'ग्रोथ टक' (Growth tuck) देणे म्हणजे काय? / What is a 'Growth tuck' stitched into a child's dress or trousers?", options: ["खिशाची शिलाई (Pocket stitch)", "कापडात आडवी दुमड घालून मारलेली जास्तीची शिलाई, जी मूल उंच झाल्यावर उसवून कपड्याची लांबी वाढवता येते (A horizontal stitched fold in the fabric that can be unpicked later to lengthen the garment as the child grows)", "गळ्याची शिलाई (Neck stitch)", "बाहीची डिझाईन (Sleeve design)"], ans: 1 },
+                { q: "२ ते ३ वर्षांच्या लहान मुलाचा सामान्य छातीचा घेर (Chest circumference) अंदाजे किती असतो? / What is the approximate standard chest circumference of a 2- to 3-year-old child?", options: ["१२ इंच (12 inches)", "२१ ते २२ इंच (५३ ते ५६ सेंमी) (21 to 22 inches / 53 to 56 cm)", "३६ इंच (36 inches)", "४२ इंच (42 inches)"], ans: 1 },
+                { q: "५ ते ६ वर्षांच्या मुलाचा सामान्य छातीचा घेर (Chest circumference) अंदाजे किती असतो? / What is the approximate standard chest circumference of a 5- to 6-year-old child?", options: ["१५ इंच (15 inches)", "२४ ते २५ इंच (६१ ते ६३.५ सेंमी) (24 to 25 inches / 61 to 63.5 cm)", "३८ इंच (38 inches)", "४४ इंच (44 inches)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांचे माप घेताना मोजपट्टी (Measuring tape) कशी धरावी? / How should the measuring tape be held when taking body measurements of a child?", options: ["खूप घट्ट खेचून (Pulled very tightly)", "शरीराभोवती आरामदायी (Snug but not tight) धरून दोन बोटे सहज आत जातील इतकी सैलसर ठेवावी (Held comfortably around the body with room for two fingers underneath)", "५ इंच लांब धरून (Held 5 inches away)", "तिरकी धरून (Held diagonally)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकची पूर्ण लांबी (Full length) कोठून कोठपर्यंत मोजली जाते? / From which point to which point is the 'Full length' of a child's frock measured?", options: ["काखेपासून कंबरेपर्यंत (From underarm to waist)", "खांद्याच्या सर्वात उंच बिंदूपासून (HPS) गुडघ्यापर्यंत किंवा आवश्यक लांबीपर्यंत (From the Highest Point of Shoulder down to the desired hem length)", "गळ्यापासून छातीपर्यंत (From neck to chest)", "कोपरापासून मनगटापर्यंत (From elbow to wrist)"], ans: 1 },
+                { q: "लहान मुलांच्या बाहीची लांबी (Sleeve length) मोजताना हात कसा ठेवावा? / How should a child's arm be positioned when measuring full sleeve length?", options: ["हात डोक्यावर उंचावून (Arm raised overhead)", "कोपरापासून थोडा वाकवून (Slightly bent at the elbow) खांद्याच्या हाडापासून मनगटापर्यंत मोजावी (Slightly bent at the elbow, measuring from shoulder tip over elbow to wrist)", "हात पाठीमागे बांधून (Arm behind back)", "हात सरळ ताठ ठेवून (Arm locked stiffly)"], ans: 1 },
+                { q: "लहान मुलांच्या पँटची 'आऊटसीम' (Outseam / पूर्ण लांबी) आणि 'इनसीम' (Inseam) यातील फरक काय दर्शवतो? / What does the difference between 'Outseam' and 'Inseam' measurements represent on a child's trouser block?", options: ["गळ्याचा घेर (Neck size)", "क्रॉच डेप्थ / सीटची खोली (Crotch depth / Rise)", "बाहीची रुंदी (Sleeve width)", "खांद्याची रुंदी (Shoulder width)"], ans: 1 },
+                { q: "लहान मुलांच्या ब्लॉक पॅटर्नवर 'Construction Lines' कशा आखल्या जातात? / How are 'Construction Lines' drawn when drafting a Children's Block Pattern on brown paper?", options: ["जाड काळ्या मार्करने (With thick black marker)", "तीक्ष्ण पेन्सिलने हलक्या आणि अचूक रेषांमध्ये जेणेकरून दुरुस्ती करणे सोपे जाईल (Lightly and accurately with a sharp pencil so adjustments can be easily erased)", "लाल रंगाच्या खडूने (With red wax chalk)", "पेनने (With ballpoint pen)"], ans: 1 }
+            ],
+                        "Set 8: Pattern Adaptation for Kids Wear Styles (71-80)": [
+                { q: "मूळ बॉडीस ब्लॉकवरून (Basic Bodice Block) 'ए-लाइन फ्रॉक' (A-line Frock) तयार करण्यासाठी कोणती पद्धत वापरली जाते? / How is a basic children's bodice block adapted to draft an 'A-line Frock'?", options: ["खालचा घेर कमी केला जातो (Reduce bottom hem width)", "साइड सीमच्या खालच्या बाजूला (Hemline) २ ते ४ इंच बाहेरच्या दिशेने वाढवून खांद्यापासून किंवा काखेपासून तिरकी रेषा जोडली जाते (Flare out the side seams at the hem by 2 to 4 inches and connect smoothly to the underarm)", "गळा बंद केला जातो (Close the neckline)", "बाही जोडली जाते (Attach sleeves)"], ans: 1 },
+                { q: "'अम्ब्रेला फ्रॉक' (Umbrella / Circular Skirt Frock) साठी खालचा घेर कापताना कापडाची कोणती घडी वापरली जाते? / Which fabric fold is used to draft and cut a full circular umbrella skirt for a child's frock?", options: ["सिंगल फोल्ड (Single fold)", "चार पदरी रुमाल घडी / कोन फोल्ड (Four-layer handkerchief / cone fold)", "झिग-झॅग फोल्ड (Zig-zag fold)", "ओपन लेआऊट (Open layout)"], ans: 1 },
+                { q: "'पीटर पॅन कॉलर' (Peter Pan Collar) चे ड्राफ्टिंग करण्यासाठी कोणते दोन पॅटर्न तुकडे खांद्यावर एकत्र ठेवून ट्रेस केले जातात? / Which two pattern pieces are overlapped at the shoulder tips to draft a flat 'Peter Pan Collar'?", options: ["पुढील आणि मागील बाही (Front and back sleeve)", "पुढील बॉडीस (Front Bodice) आणि मागील बॉडीस (Back Bodice) खांद्याच्या टोकावर १/२ इंच ओव्हरलॅप करून (Front and Back Bodice overlapped by 1/2 inch at the shoulder tips)", "स्कर्ट आणि बेल्ट (Skirt and belt)", "खिसा आणि कफ (Pocket and cuff)"], ans: 1 },
+                { q: "लहान मुलींच्या फ्रॉकमध्ये 'एम्पायर लाइन' (Empire Line) कुठे असते? / Where is the waistline seam placed in an 'Empire Line' frock for girls?", options: ["कंबरेच्या खाली हिपवर (Below the waist at hip level)", "नैसर्गिक कंबरेच्या वर, थेट छातीच्या खाली (High waist seam positioned just below the chest line)", "गुडघ्याजवळ (Near the knees)", "गळ्याजवळ (Near the neck)"], ans: 1 },
+                { q: "'पिनॅफोर ड्रेस' (Pinafore Dress) म्हणजे काय? / What is a 'Pinafore Dress' in kids' wear?", options: ["पूर्ण बाह्यांचा कोट (Full-sleeved coat)", "बाह्या नसलेला (Sleeveless) आणि मोठा गळा/आर्महोल असलेला फ्रॉक, जो आतून शर्ट किंवा टी-शर्टवर घातला जातो (A sleeveless apron-like dress worn over a shirt, blouse, or T-shirt)", "पायातला पायजमा (Pajama)", "स्विमिंग सूट (Swimsuit)"], ans: 1 },
+                { q: "'कॅप स्लीव्ह' (Cap Sleeve) चे वैशिष्ट्य काय असते? / What is the key feature of a 'Cap Sleeve' on children's tops?", options: ["ती मनगटापर्यंत लांब असते (Reaches the wrist)", "ती फक्त खांद्याच्या टोकावर लहान टोपीसारखी पसरलेली असते आणि काखेच्या खाली नसते (It covers only the top cap of the shoulder and tapers to nothing under the arm)", "ती कफ असलेली असते (Has a cuff)", "ती कोपरापर्यंत असते (Reaches the elbow)"], ans: 1 },
+                { q: "'ट्युलिप स्लीव्ह' (Tulip / Petal Sleeve) कशी दिसते? / How is a 'Tulip' or 'Petal' sleeve constructed on a child's frock?", options: ["ती सरळ नळीसारखी असते (Straight tube)", "बाहीचे दोन गोलाकार भाग एकमेकांवर पाकळीसारखे ओव्हरलॅप करून शिवलेले असतात (Two curved sleeve sections overlap each other at the top like flower petals)", "तिला इलॅस्टिक असते (Has elastic at wrist)", "ती गुडघ्यापर्यंत लांब असते (Reaches the knees)"], ans: 1 },
+                { q: "लहान मुलांच्या शर्टवर 'पॅच पॉकेट' (Patch Pocket) लावताना खिशाचे वरचे कोपरे मजबूत करण्यासाठी कोणती शिलाई केली जाते? / How are the top corners of a 'Patch Pocket' reinforced on children's clothes so they don't tear when kids put toys or hands inside?", options: ["कच्च्या धाग्याने बांधतात (Tied with loose thread)", "त्रिकोणी शिलाई (Triangle reinforcement) किंवा दाट झिग-झॅग टाका (Bar-tack) मारला जातो (Reinforced with a small stitched triangle or dense bar-tack)", "डिंक लावतात (Glued down)", "पिन लावून ठेवतात (Pinned)"], ans: 1 },
+                { q: "'रफल / फ्रिल' (Ruffle / Frill) तयार करण्यासाठी कापडाची पट्टी कोणत्या दिशेने कापणे सर्वात उत्तम असते? / Which fabric grain direction gives the best drape and least fraying when cutting ruffles or frills for kids' frocks?", options: ["जाड किनारे (Selvage)", "क्रॉसवाइज ग्रेन (Crosswise grain) किंवा ट्रू बायस (True bias)", "फक्त लांबीची किनार (Only lengthwise edge)", "ऑफ-ग्रेन (Off-grain)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'इंटरफेसिंग' (Interfacing / कॅनव्हास) कोठे वापरले जाते? / Where is lightweight 'Interfacing' used in children's garments?", options: ["संपूर्ण स्कर्टमध्ये (Throughout the entire skirt)", "कॉलर, कफ आणि बटनपट्टीला (Placket) सुबक आकार व कडकपणा देण्यासाठी (Inside collars, cuffs, and button plackets to give crisp structure and support)", "बाहीच्या चुण्यांमध्ये (Inside sleeve gathers)", "इलॅस्टिक बेल्टमध्ये (Inside elastic waist)"], ans: 1 }
+            ],
+                        "Set 9: Practical Layout, Cutting & Quality Inspection (81-90)": [
+                { q: "लहान मुलांच्या कपड्यांचे पॅटर्न आकारमानाने लहान असल्याने कापडावर लेआऊट करताना कोणता मोठा फायदा होतो? / Because children's pattern pieces are relatively small, what major advantage do they offer during fabric layout?", options: ["कापड वाया जाते (Wastes fabric)", "लहान तुकडे मोठ्या तुकड्यांच्या मधल्या मोकळ्या जागेत सहज बसतात व कापडाची मोठी बचत होते (Small pieces nest easily into gaps between larger pieces, achieving very high fabric economy)", "कापड कापता येत नाही (Cannot be cut)", "इस्त्री लागत नाही (Needs no pressing)"], ans: 1 },
+                { q: "लहान मुलांच्या सुती फ्रॉकसाठी ४४ इंच पन्हा असलेले कापड असेल, तर २ ते ३ वर्षांच्या मुलीसाठी साधारण किती कापड लागते? / Approximately how much 44-inch wide cotton fabric is required to stitch a basic frock for a 2- to 3-year-old girl?", options: ["३ मीटर (3 meters)", "१.०० ते १.२५ मीटर (1.00 to 1.25 meters)", "०.२५ मीटर (0.25 meter)", "४ मीटर (4 meters)"], ans: 1 },
+                { q: "एकाच कापडातून लहान मुलांचे विविध भाग कापताना 'नॉचेस' (Notches) किती खोल कापावेत? / How deep should 'Notches' be snipped into the seam allowance when cutting children's garments?", options: ["१ इंच खोल (1 inch deep)", "फक्त १/८ ते १/४ इंच (शिलाई मार्जिनच्या निम्म्यापर्यंत) (Only 1/8 to 1/4 inch, well within the seam allowance)", "शिलाई रेषेच्या आतपर्यंत (Past the stitching line)", "कापूच नयेत (Never cut notches)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांची गुणवत्ता तपासणी (Quality Inspection) करताना सर्वात आधी काय तपासले जाते? / What is checked first during the final quality inspection of a finished children's garment?", options: ["कापडाची किंमत (Price of fabric)", "सुटलेले दोरे (Loose threads), तुटलेल्या सुया तर आत राहिल्या नाहीत ना (Needle detection) आणि बटणांची मजबुती (Trimming loose threads, checking for any broken needle fragments, and testing button security)", "दुकानाचे नाव (Shop name)", "पॅकिंग पिशवी (Packing bag)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'नीडल डिटेक्टर' (Needle Detector) मशीनचा वापर गारमेंट फॅक्टरीत का अनिवार्य असतो? / Why is passing finished children's garments through a metal 'Needle Detector' mandatory in apparel factories?", options: ["रंग तपासण्यासाठी (To check color)", "शिलाई करताना तुटलेल्या सुईचा बारीक तुकडा कपड्यात राहून बाळाला इजा होऊ नये म्हणून (To ensure no broken sewing needle fragments remain trapped inside the garment that could harm a child)", "कापड मोजण्यासाठी (To measure fabric)", "इस्त्री करण्यासाठी (To iron clothes)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकवरील गॅदर्स (चुण्या) सर्व बाजूंनी समान पसरलेल्या आहेत की नाही हे कसे तपासतात? / How do you ensure gathers are evenly distributed when attaching a skirt to a child's bodice?", options: ["अंदाजे ओढून (Pulling randomly)", "स्कर्ट आणि बॉडीसचे मध्यबिंदू (Center Front/Back) व बाजूच्या शिवणी पिन्सने जुळवून मग चुण्या समान वाटून घ्याव्यात (Pin center front, center back, and side seams together first, then distribute fullness evenly between pins)", "इस्त्रीने दाबून (Pressing flat)", "कात्रीने कापून (Cutting with shears)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांवर चुण्या (Gathers) पाडण्यासाठी शिलाई मशीनच्या टाक्याची लांबी (Stitch length) कशी ठेवावी? / How should the sewing machine stitch length be set when sewing gathering rows on a child's dress?", options: ["सर्वात लहान टाका (1.0 mm) (Shortest stitch)", "सर्वात मोठा कच्चा टाका (4.0 ते 5.0 mm) दोन समांतर ओळींमध्ये मारावा (Longest basting stitch—4.0 to 5.0 mm—sewn in two parallel rows)", "झिग-झॅग टाका (Zig-zag stitch)", "उलटा टाका (Reverse stitch)"], ans: 1 },
+                { q: "लहान मुलांच्या पँटच्या कंबरेला इलॅस्टिक (Elastic) घालताना इलॅस्टिकची लांबी साधारण किती घेतली जाते? / How is the length of elastic typically calculated for a child's elastic waistband?", options: ["कंबरेच्या घेरापेक्षा ५ इंच जास्त (5 inches more than waist)", "मुलाच्या प्रत्यक्ष कंबरेच्या घेरापेक्षा १ ते २ इंच कमी (1 to 2 inches less than the child's actual waist measurement for a comfortable, secure fit)", "कंबरेच्या निम्मी (Half of waist)", "हिप घेराइतकी (Equal to hip size)"], ans: 1 },
+                { q: "इलॅस्टिक कंबरेच्या पट्टीत (Casing) घातल्यानंतर ते आतल्या आत मुरगळू (Twisting) नये म्हणून काय केले जाते? / What technique prevents elastic from twisting or rolling inside a child's waistband casing after washing?", options: ["इलॅस्टिक कापून टाकतात (Cut the elastic)", "इलॅस्टिक पूर्ण ताणून त्याच्या मधोमध एक सरळ शिलाई (Stitch-in-the-ditch किंवा सेंटर स्टिच) मारली जाते (Stretch the elastic fully and sew a straight line down the center of the waistband)", "डिंक लावतात (Apply glue)", "पिन लावून ठेवतात (Leave safety pins)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांना इस्त्री (Pressing) करताना तापमानाची कोणती काळजी घ्यावी? / What pressing precaution must be taken when ironing children's garments?", options: ["नेहमी सर्वात जास्त गरम इस्त्री वापरावी (Always use maximum heat)", "कापडाच्या प्रकारानुसार (उदा. कॉटन, नेट किंवा सिंथेटिक) योग्य तापमान ठेवावे व सजावटीच्या रिबीन/बटणांवर थेट गरम इस्त्री फिरवू नये (Adjust heat according to fabric type and avoid pressing directly over plastic buttons, elastic, or synthetic bows)", "इस्त्री करूच नये (Never press)", "ओल्या कापडावर जाळावे (Scorch wet fabric)"], ans: 1 }
+            ],
+                        "Set 10: Practical Record, Pattern Storage & Revision (91-100)": [
+                { q: "प्रॅक्टिकल रेकॉर्ड बुकमध्ये (Practical Journal) 'Children's Block Pattern Set' चे ड्राफ्टिंग काढताना कोणत्या स्केलचा वापर केला जातो? / Which drafting scale is used to draw miniature block patterns neatly inside a student's practical record book?", options: ["पूर्ण स्केल (Full scale 1:1)", "१/४ किंवा १/५ रिड्यूस्ड कार्ड स्केल (1/4th or 1/5th reduced cardboard drafting scale)", "टेलर्स एल-स्केल (Full-size L-scale)", "फक्त अंदाज (Freehand only)"], ans: 1 },
+                { q: "पूर्ण आकाराचे (Full-size) 'Children's Block Pattern Set' बनवण्यासाठी कोणता कागद वापरणे सर्वात योग्य असते? / Which paper is best suited for drafting full-size, durable children's block patterns?", options: ["पातळ टिश्यू पेपर (Thin tissue paper)", "जाड ब्राऊन क्राफ्ट पेपर किंवा ड्युप्लेक्स पॅटर्न कार्डबोर्ड (Thick brown craft paper or duplex pattern cardboard)", "वर्तमानपत्राचा कागद (Newspaper)", "कार्बन पेपर (Carbon paper)"], ans: 1 },
+                { q: "एकाच ब्लॉक पॅटर्न सेटवरून पुढच्या किंवा मागच्या वयोगटाचा साईज तयार करण्याच्या प्रक्रियेला काय म्हणतात? / What is the systematic process of scaling a children's block pattern up or down to create adjacent age sizes called?", options: ["स्प्रेडिंग (Spreading)", "पॅटर्न ग्रेडिंग (Pattern grading)", "ड्रेपिंग (Draping)", "हेमिंग (Hemming)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांमध्ये 'वॉश केअर लेबल' (Wash Care Label) लावण्याचा मुख्य उद्देश काय असतो? / What is the primary purpose of attaching a 'Wash Care Label' inside children's garments?", options: ["मुलाचे नाव लिहिण्यासाठी (To write child's name)", "पालकांना कपडे धुणे, वाळवणे आणि इस्त्री करण्याच्या योग्य सूचना देण्यासाठी जेणेकरून कपड्याचा रंग व आकार टिकून राहील (To guide parents on proper washing, drying, and ironing instructions to maintain garment color and fit)", "दुकानदाराचा पत्ता देण्यासाठी (To give shop address)", "कापड विकण्यासाठी (To sell fabric)"], ans: 1 },
+                { q: "लहान मुलांच्या 'स्लीपवेअर / नाईट सूट' (Children's Sleepwear) साठी कापड निवडताना कोणत्या सुरक्षितता गुणधर्माला प्राधान्य दिले जाते? / Which safety property is prioritized globally when selecting fabrics for children's sleepwear/pajamas?", options: ["खूप सैल व उडणारे कापड (Very loose flowing fabric)", "अग्निरोधक (Flame-resistant) किंवा शरीराला व्यवस्थित बसणारे मऊ सुती कापड (Flame-resistant properties or snug-fitting soft cotton fabric)", "जड धातूचे कापड (Heavy metallic fabric)", "प्लास्टिक कोटेड कापड (Plastic-coated fabric)"], ans: 1 },
+                { q: "लहान मुलांचे सर्व पॅटर्न तुकडे (Front, Back, Sleeve, Skirt) एकत्र बांधून ठेवण्यासाठी पॅटर्नच्या मध्यभागी कोणते साधन वापरले जाते? / Which tool is used to punch a hole and hang all pieces of a Children's Block Pattern Set together on a hook?", options: ["कात्री (Shears)", "पॅटर्न होल पंचर आणि पॅटर्न हुक (Pattern hole puncher and pattern hook)", "सुई-दोरा (Needle and thread)", "स्टेपलर (Stapler)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकचे कटिंग करताना गळ्याच्या आणि आर्महोलच्या गोलाकार कडांवर लहान काप (Clips/Notches) का मारले जातात? / Why are small snips (Clips) cut into the seam allowance along curved necklines and armholes before turning the facing?", options: ["कापड फाडण्यासाठी (To tear fabric)", "गोलाकार भाग उलटवल्यानंतर कापडात ओढ न बसता कडा सपाट आणि गुळगुळीत बसाव्यात म्हणून (To release tension so curved seams lie completely flat and smooth when turned right side out)", "धागा काढण्यासाठी (To pull threads)", "इस्त्री टाळण्यासाठी (To avoid pressing)"], ans: 1 },
+                { q: "लहान मुलांच्या कपड्यांच्या शिलाईसाठी मशीनची सुई (Sewing machine needle) कोणत्या नंबरची वापरणे योग्य असते? / Which sewing machine needle size is ideal for stitching lightweight to medium cotton children's garments?", options: ["जाड सुई नंबर १८ किंवा २१ (Thick needle size 18 or 21)", "मध्यम बारीक सुई नंबर ११ किंवा १४ (Fine to medium needle size 11 or 14)", "चामडे शिवण्याची सुई (Leather needle)", "हातशिलाईची दाभण (Darning needle)"], ans: 1 },
+                { q: "लहान मुलांच्या फ्रॉकवर 'पिको' (Pico / Rolled hem) कोठे केला जातो? / Where is a delicate 'Pico' (rolled hem finish) typically applied on girls' party frocks?", options: ["कंबरेच्या पट्ट्यावर (On the waistband)", "फ्रिल्स, रफल्स आणि पातळ कापडाच्या खालच्या घेरावर (Along the edges of ruffles, frills, and lightweight sheer skirt hems)", "खांद्याच्या शिवणीवर (On shoulder seams)", "कॉलरच्या आत (Inside the collar)"], ans: 1 },
+                { q: "'Drafting of Children's Block Pattern Set' या प्रात्यक्षिकाचा मुख्य शैक्षणिक व व्यावसायिक उद्देश काय आहे? / What is the ultimate educational and professional objective of mastering 'Drafting of Children's Block Pattern Set'?", options: ["फक्त रंगीत चित्रे काढणे (Only drawing colorful pictures)", "लहान मुलांच्या शरीराच्या प्रमाणानुसार आरामदायी, सुरक्षित आणि अचूक फिटिंगचे विविध पोशाख तयार करण्याचे कौशल्य प्राप्त करणे (To acquire the technical skill to draft accurate, safe, comfortable, and well-fitting garments tailored to children's body proportions)", "फक्त बटणे लावणे (Only sewing buttons)", "कापड गोळा करणे (Collecting fabric scraps)"], ans: 1 }
+            ]
+        };
+                let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setList = document.getElementById('set-list');
+        Object.keys(drmKidsSets).forEach(setName => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setList.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById('set-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmKidsSets[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen('quiz-screen');
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `Time: ${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('q-counter').innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedOption = idx;
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showScreen('result-screen');
+            let score = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            currentQuestions.forEach((qData, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === qData.ans;
+                if (isCorrect) score++;
+
+                const div = document.createElement('div');
+                div.style.padding = '12px';
+                div.style.marginBottom = '10px';
+                div.style.borderRadius = '8px';
+                div.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                div.style.borderLeft = isCorrect ? '5px solid #16a34a' : '5px solid #dc2626';
+
+                const userText = userAns !== null && userAns !== undefined ? qData.options[userAns] : "Not Answered";
+                const correctText = qData.options[qData.ans];
+
+                div.innerHTML = `
+                    <p style="margin:0 0 6px; font-weight:bold; color:#1e293b;">Q${idx + 1}: ${qData.q}</p>
+                    <p style="margin:0 0 4px;">Your Answer: <span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${userText}</span></p>
+                    ${!isCorrect ? `<p style="margin:0;">Correct Answer: <span style="color:#16a34a; font-weight:bold;">${correctText}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(div);
+            });
+
+            document.getElementById('score-text').innerText = `You Scored: ${score} / ${currentQuestions.length}`;
+        }
+    </script>
+</body>
+</html>

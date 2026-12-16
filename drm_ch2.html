@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRM Chapter 2 - Tools & Safety</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e293b; margin-top: 0; }
+        .back-btn { display: inline-block; padding: 10px 15px; background: #64748b; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; margin-bottom: 15px; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: left; }
+        .btn:hover { background: #1d4ed8; }
+        .timer-bar { display: flex; justify-content: space-between; background: #e0e7ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; text-align: left; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DRM - Chapter 2</h1>
+        <p>Basic Industrial Terminology, Tools & Safety</p>
+    </header>
+    <div class="container">
+        <div id="set-screen">
+            <a href="Dressmaking.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" style="text-align:center;" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="Dressmaking.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+    <script>
+        const drmCh2Sets = {
+            "Set 1: Measuring Tools & Usage (1-10)": [
+                { q: "शरीराची व कापडाची मापे घेण्यासाठी सर्वात महत्त्वाचे साधन कोणते? / Essential tool for body & fabric measurements?", options: ["मोजपट्टी / Measuring Tape", "कात्री / Scissors", "थिंबल / Thimble", "पिन कुशन / Pin Cushion"], ans: 0 },
+                { q: "स्टँडर्ड टेलरिंग मोजपट्टीची एकूण लांबी किती असते? / Standard length of tailoring measuring tape?", options: ["६० इंच किंवा १५० सेमी / 60 inches or 150 cm", "१२ इंच / 12 inches", "२४ इंच / 24 inches", "१०० इंच / 100 inches"], ans: 0 },
+                { q: "मोजपट्टीच्या टोकांना धातूच्या पट्ट्या का बसवतात? / Why are metal tips fitted at ends of tape?", options: ["टोके झिजू नयेत व शून्यापासून अचूक मोजता यावे / Prevent fraying & measure accurately", "वजनासाठी / Extra weight", "सजावटीसाठी / Decoration", "कापण्यासाठी / Cutting"], ans: 0 },
+                { q: "आर्महोल व नेकलाईनचे वक्र आकार आखण्यासाठी काय वापरतात? / Tool used for armhole & neckline curves?", options: ["फ्रेंच कर्व्ह / French Curve", "सरळ पट्टी / Straight Ruler", "मोजपट्टी / Measuring Tape", "थिंबल / Thimble"], ans: 0 },
+                { q: "९० अंशाचा काटकोन आखण्यासाठी कोणते साधन वापरतात? / Tool used to mark 90-degree right angle?", options: ["एल-स्क्वेअर / L-Square", "फ्रेंच कर्व्ह / French Curve", "सीम रिपर / Seam Ripper", "बॉबिन / Bobbin"], ans: 0 },
+                { q: "कंबरेपासून हिपपर्यंतचा बाक आखण्यासाठी कोणते साधन उपयुक्त आहे? / Tool for shaping waist to hip curve?", options: ["हिप कर्व्ह / Hip Curve", "सीम गेज / Seam Gauge", "ट्रेसिंग व्हील / Tracing Wheel", "सुई / Needle"], ans: 0 },
+                { q: "शिलाईचे अंतर (Seam Allowance) मोजण्यासाठी कोणती छोटी पट्टी वापरतात? / Small ruler for seam allowance & hems?", options: ["सीम गेज / Seam Gauge", "यार्ड स्टिक / Yard Stick", "एल-स्क्वेअर / L-Square", "फ्रेंच कर्व्ह / French Curve"], ans: 0 },
+                { q: "मोठ्या प्रमाणावर कापड मोजण्यासाठी व सरळ रेषा आखण्यासाठी काय वापरतात? / Used for yardage & long straight lines?", options: ["यार्ड स्टिक / मीटर स्टिक / Yard / Meter Stick", "फ्रेंच कर्व्ह / French Curve", "बॉबिन केस / Bobbin Case", "स्टिलेटो / Stiletto"], ans: 0 },
+                { q: "चांगल्या मोजपट्टीचे मटेरियल कसे असावे? / Material of a good quality measuring tape?", options: ["न ताणले जाणारे फायबरग्लास / Non-stretchable fiberglass", "रबर / Rubber", "साधा कागद / Plain paper", "लोखंडी तार / Iron wire"], ans: 0 },
+                { q: "मोजपट्टी ताणली गेल्यास काय परिणाम होतो? / What happens if measuring tape stretches?", options: ["मापे चुकीची येतात व फिटिंग बिघडते / Inaccurate measurements & bad fit", "कापड फाटते / Fabric tears", "सुई तुटते / Needle breaks", "फरक पडत नाही / No difference"], ans: 0 }
+            ],
+                "Set 2: Marking Tools & Usage (11-20)": [
+                { q: "कापडावर कटिंग व शिलाईच्या खुणा करण्यासाठी कोणते साधन वापरतात? / Tool to mark cutting & stitching lines?", options: ["टेलर्स चॉक / Tailor's Chalk", "पांढरा खडू / Blackboard Chalk", "पेन / Ballpoint Pen", "कोळसा / Charcoal"], ans: 0 },
+                { q: "पॅटर्नवरील खुणा कापडावर उमटवण्यासाठी कोणते दातेरी चाक वापरतात? / Toothed wheel to transfer pattern markings?", options: ["ट्रेसिंग व्हील / Tracing Wheel", "बॉबिन वाईंडर / Bobbin Winder", "प्रेशर फूट / Presser Foot", "सीम रिपर / Seam Ripper"], ans: 0 },
+                { q: "ट्रेसिंग व्हीलसोबत खुणा उमटवण्यासाठी कोणता कागद वापरतात? / Paper used with tracing wheel?", options: ["ड्रेसमेकर्स कार्बन पेपर / Dressmaker's Carbon Paper", "सँड पेपर / Sand Paper", "टिश्यू पेपर / Tissue Paper", "न्यूज पेपर / Newspaper"], ans: 0 },
+                { q: "इस्त्री केल्यावर किंवा धुतल्यावर गायब होणाऱ्या खुणांसाठी काय वापरतात? / Marking tool that vanishes with iron/water?", options: ["फॅब्रिक मार्किंग पेन / Fabric Marking Pen", "पर्मनंट मार्कर / Permanent Marker", "स्केच पेन / Sketch Pen", "पेंट ब्रश / Paint Brush"], ans: 0 },
+                { q: "रेशमी व नाजूक कापडावर कोणते ट्रेसिंग व्हील वापरावे? / Tracing wheel for delicate fabrics like silk?", options: ["गुळगुळीत कडा असलेले / Smooth-edged Tracing Wheel", "टोकदार दात असलेले / Sharp needle-point wheel", "गंजलेले चाक / Rusted wheel", "गरम चाक / Heated wheel"], ans: 0 },
+                { q: "टेलर्स चॉक कोणत्या आकारात उपलब्ध असतात? / Common shapes of Tailor's Chalk?", options: ["त्रिकोणी, चौकोनी आणि पेन्सिल आकारात / Triangular, rectangular & pencil", "फक्त गोलाकार / Only round", "द्रव रूपात / Liquid form", "पावडर रूपात / Powder form"], ans: 0 },
+                { q: "कापडाच्या कोणत्या बाजूवर आखणी करावी? / On which side of fabric should markings be made?", options: ["कापडाच्या उलट बाजूवर / Wrong side of fabric", "सरळ बाजूवर / Right side", "दोन्ही बाजूंवर गडद / Dark on both sides", "कोपऱ्यात फक्त / Only in corner"], ans: 0 },
+                { q: "लोकरीच्या कापडावर कोणता चॉक वापरतात? / Type of chalk preferred for woolen fabrics?", options: ["मेणाचा चॉक / Wax Tailor's Chalk", "खडूची पावडर / Chalk powder", "शाईचा पेन / Ink pen", "पेन्सिल / Lead pencil"], ans: 0 },
+                { q: "'Notcher' साधनाचा उपयोग कशासाठी होतो? / Use of a 'Notcher' in pattern making?", options: ["पॅटर्नच्या कडेला 'V' किंवा 'U' खूण करण्यासाठी / Making 'V' or 'U' notches on pattern", "बटण लावण्यासाठी / Fixing buttons", "दोरा कापण्यासाठी / Cutting thread", "इस्त्रीसाठी / Ironing"], ans: 0 },
+                { q: "डार्ट्सचे मध्यबिंदू कापडावर दर्शवण्यासाठी कोणते टोकदार साधन वापरतात? / Pointed tool to mark dart points?", options: ["स्टिलेटो / ऑवल / Stiletto / Awl", "सीम रिपर / Seam Ripper", "बॉबिन / Bobbin", "थिंबल / Thimble"], ans: 0 }
+            ],
+               "Set 3: Cutting Tools & Usage (21-30)": [
+                { q: "कापड कापण्यासाठी वापरल्या जाणाऱ्या मोठ्या कात्रीला (८ ते १२ इंच) काय म्हणतात? / Large scissors (8-12 inch) for cutting fabric?", options: ["ड्रेसमेकर्स शेअर्स / Dressmaker's Shears", "एम्ब्रॉयडरी सिझर्स / Embroidery Scissors", "पेपर सिझर्स / Paper Scissors", "नेल कटर / Nail Cutter"], ans: 0 },
+                { q: "ड्रेसमेकर्स शेअर्सची मूठ (Handle) वाकडी का असते? / Why do dressmaker's shears have a bent handle?", options: ["कापड टेबलावर सपाट राहून अचूक कापता यावे / Lower blade rests flat on table", "दिसायला छान दिसावे / For good looks", "खिशात ठेवण्यासाठी / To keep in pocket", "वजन कमी करण्यासाठी / Reduce weight"], ans: 0 },
+                { q: "कापडाच्या कडेला झिगझॅग आकारात कापण्यासाठी कोणती कात्री वापरतात? / Scissors used to cut zig-zag edges?", options: ["पिंकिंग शेअर्स / Pinking Shears", "बटनहोल सिझर्स / Buttonhole Scissors", "थ्रेड क्लिपर / Thread Clipper", "नेल सिझर्स / Nail Scissors"], ans: 0 },
+                { q: "शिलाई करताना लहान दोरे त्वरित कापण्यासाठी कोणते साधन वापरतात? / Small spring tool to snip loose threads?", options: ["थ्रेड क्लिपर / Thread Clipper", "पिंकिंग शेअर्स / Pinking Shears", "हेवी ड्युटी शेअर्स / Heavy Duty Shears", "रोटरी कटर / Rotary Cutter"], ans: 0 },
+                { q: "चुकलेली शिलाई कापड न फाडता उसवण्यासाठी काय वापरतात? / Tool to unpick wrong stitches safely?", options: ["सीम रिपर / Seam Ripper", "पिंकिंग शेअर्स / Pinking Shears", "फ्रेंच कर्व्ह / French Curve", "ट्रेसिंग व्हील / Tracing Wheel"], ans: 0 },
+                { q: "बटणांचे काज (Buttonholes) अचूक मापात कापण्यासाठी कोणती कात्री वापरतात? / Specialized scissors for cutting buttonholes?", options: ["बटनहोल सिझर्स / Buttonhole Scissors", "पिंकिंग शेअर्स / Pinking Shears", "हेअर सिझर्स / Hair Scissors", "गार्डन शेअर्स / Garden Shears"], ans: 0 },
+                { q: "एकाच वेळी कापडाचे अनेक थर जलद कापण्यासाठी काय वापरतात? / Circular-blade tool to cut multiple layers?", options: ["रोटरी कटर / Rotary Cutter", "थिंबल / Thimble", "बॉबिन / Bobbin", "सीम गेज / Seam Gauge"], ans: 0 },
+                { q: "रोटरी कटर वापरताना कापडाखाली काय ठेवणे आवश्यक असते? / What must be placed beneath fabric for rotary cutter?", options: ["सेल्फ-हीलिंग कटिंग मॅट / Self-healing Cutting Mat", "काचेचे टेबल / Glass table", "वर्तमानपत्र / Newspaper", "प्लास्टिक पिशवी / Plastic bag"], ans: 0 },
+                { q: "कात्रीचा स्क्रू सैल झाल्यास काय परिणाम होतो? / What happens if scissors pivot screw is loose?", options: ["कापड कापले न जाता पात्यांमध्ये अडकते / Blades chew fabric instead of cutting", "कात्री जास्त धारदार होते / Gets sharper", "रंग बदलतो / Color changes", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "कशिदाकाम करताना बारीक दोरे कापण्यासाठी कोणती कात्री वापरतात? / Small sharp scissors for embroidery thread cutting?", options: ["एम्ब्रॉयडरी सिझर्स / Embroidery Scissors", "पिंकिंग शेअर्स / Pinking Shears", "टेलरिंग शेअर्स / Tailoring Shears", "पेपर कटर / Paper Cutter"], ans: 0 }
+            ],
+                        "Set 4: Sewing & Pressing Tools (31-40)": [
+                { q: "हातशिलाई करताना मधल्या बोटाचे सुई टोचण्यापासून रक्षण करण्यासाठी काय घालतात? / Worn on middle finger to protect from needle pricks?", options: ["थिंबल / Thimble", "अंगठी / Ring", "हातमोजे / Gloves", "बँडेज / Bandage"], ans: 0 },
+                { q: "कपडे शिवण्यापूर्वी तात्पुरते कापड एकत्र धरून ठेवण्यासाठी काय वापरतात? / Used to hold fabric pieces together before stitching?", options: ["ड्रेसमेकर्स पिन्स / Dressmaker's Pins", "खिळे / Iron Nails", "सेफ्टी पिन फक्त / Only Safety Pins", "गोंद / Glue"], ans: 0 },
+                { q: "हातशिलाईच्या सुयांचे कोणते प्रकार सर्वात सामान्य आहेत? / Most common hand sewing needles for general stitching?", options: ["शार्प्स / Sharps", "पॅकिंग सुई / Packing Needle", "कशिदा सुई फक्त / Only Tapestry Needle", "लेदर सुई / Leather Needle"], ans: 0 },
+                { q: "कपड्यांचे कोपरे वळवण्यासाठी आणि इलास्टिक ओवण्यासाठी काय वापरतात? / Tool to turn corners/collars and thread elastic?", options: ["लूप टर्नर / बॉडकिन / Loop Turner / Bodkin", "पिंकिंग शेअर्स / Pinking Shears", "सीम गेज / Seam Gauge", "थिंबल / Thimble"], ans: 0 },
+                { q: "शिलाईचे वक्र भाग चपटे व सुबक करण्यासाठी कोणते इस्त्री साधन वापरतात? / Pressing tool for curved seams like darts?", options: ["टेलर्स हॅम / Tailor's Ham", "कटिंग मॅट / Cutting Mat", "पॅटर्न रॅक / Pattern Rack", "ड्राफ्टिंग बोर्ड / Drafting Board"], ans: 0 },
+                { q: "बाहीच्या आतील शिलाईला सुरकुत्या न पडता इस्त्री करण्यासाठी काय वापरतात? / Narrow pressing board to iron sleeves?", options: ["स्लीव्ह बोर्ड / Sleeve Board", "ड्राफ्टिंग टेबल / Drafting Table", "एल-स्क्वेअर / L-Square", "हिप कर्व्ह / Hip Curve"], ans: 0 },
+                { q: "नाजूक कापडावर थेट गरम इस्त्री लावण्यापूर्वी त्यावर कोणते कापड ठेवतात? / Placed over delicate fabric before applying hot iron?", options: ["प्रेसिंग क्लॉथ / Pressing Cloth", "प्लास्टिक शीट / Plastic sheet", "कार्बन पेपर / Carbon paper", "ओला टॉवेल / Wet towel"], ans: 0 },
+                { q: "शिलाई मशीनच्या सुईमध्ये दोरा सहज ओवण्यासाठी काय वापरतात? / Small wire tool to pass thread through needle eye?", options: ["नीडल थ्रेडर / Needle Threader", "सीम रिपर / Seam Ripper", "थिंबल / Thimble", "बॉबिन / Bobbin"], ans: 0 },
+                { q: "'Pressing' आणि 'Ironing' यात मुख्य फरक काय आहे? / Main difference between Pressing and Ironing?", options: ["प्रेसिंगमध्ये इस्त्री उचलून दाबली जाते; आयर्निंगमध्ये सरकवली जाते / Pressing lifts & lowers; ironing slides back & forth", "दोन्ही एकच आहेत / Both are identical", "प्रेसिंग थंड पाण्याने करतात / Pressing uses cold water", "आयर्निंगला वीज लागत नाही / Ironing needs no power"], ans: 0 },
+                { q: "सुईचा गंज काढण्यासाठी पिन कुशनला जोडलेल्या छोट्या पिशवीला काय म्हणतात? / Small strawberry pouch on pin cushion to clean needles?", options: ["एमरी पिशवी / Emery Bag", "बॉबिन केस / Bobbin Case", "थ्रेड स्पूल / Thread Spool", "चॉक पाऊच / Chalk Pouch"], ans: 0 }
+            ],
+                        "Set 5: Basic Industrial Terminology (41-50)": [
+                { q: "कापडाच्या दोन्ही लांब बाजूंच्या विणलेल्या कडांना काय म्हणतात? / Tightly woven finished edges along fabric length?", options: ["सेल्वेज / Selvedge", "बायस / Bias", "हेम / Hem", "डार्ट / Dart"], ans: 0 },
+                { q: "कापडाच्या सेल्वेजला समांतर असलेल्या धाग्यांच्या दिशेला काय म्हणतात? / Direction of threads parallel to selvedge?", options: ["लेंथवाईज ग्रेन / वॉर्प / Lengthwise Grain / Warp", "क्रॉसवाईज ग्रेन / Crosswise Grain", "ट्रू बायस / True Bias", "सीम अलाउन्स / Seam Allowance"], ans: 0 },
+                { q: "कापडाला ४५ अंशाच्या कोनात तिरके कापल्यास मिळणाऱ्या लवचिक दिशेला काय म्हणतात? / 45-degree diagonal stretchable direction of fabric?", options: ["ट्रू बायस / True Bias", "वॉर्प / Warp", "वेफ्ट / Weft", "सेल्वेज / Selvedge"], ans: 0 },
+                { q: "दोन कापडाचे तुकडे एकत्र जोडणाऱ्या शिलाईच्या रेषेला काय म्हणतात? / Line of stitching joining two fabric pieces?", options: ["सीम / Seam", "प्लीट / Pleat", "गॅदर्स / Gathers", "टक / Tuck"], ans: 0 },
+                { q: "कपड्याला शरीराचा 3D आकार व फिटिंग देण्यासाठी दुमडून घेतलेल्या त्रिकोणी शिलाईला काय म्हणतात? / Triangular stitched fold for 3D shape & fit?", options: ["डार्ट / Dart", "हेम / Hem", "कॉलर / Collar", "कफ / Cuff"], ans: 0 },
+                { q: "शिलाईची रेषा आणि कापडाची कापलेली कड यामधील जागेला काय म्हणतात? / Space between stitching line and cut edge?", options: ["सीम अलाउन्स / Seam Allowance", "इज अलाउन्स / Ease Allowance", "हेमलाईन / Hemline", "नेकलाईन / Neckline"], ans: 0 },
+                { q: "पोशाखाची खालची कड दुमडून केलेल्या फिनिशिंगला काय म्हणतात? / Finished folded bottom edge of a garment?", options: ["हेम / Hem", "डार्ट / Dart", "योक / Yoke", "प्लॅकेट / Placket"], ans: 0 },
+                { q: "कपड्याचे दोरे उसवू नयेत म्हणून कडेला केलेल्या फिनिशिंगला काय म्हणतात? / Stitching along cut edges to prevent fraying?", options: ["ओव्हरलॉकिंग / एज फिनिशिंग / Overlocking / Edge Finishing", "बास्टिंग / Basting", "गॅदरिंग / Gathering", "स्मोकिंग / Smocking"], ans: 0 },
+                { q: "कपडे कायमस्वरूपी शिवण्यापूर्वी हाताने घेतलेल्या तात्पुरत्या टाक्यांना काय म्हणतात? / Temporary long hand stitches before permanent stitching?", options: ["बास्टिंग / कच्चा टाका / Basting / Tacking", "बॅक स्टिच / Back Stitch", "चेन स्टिच / Chain Stitch", "बटनहोल स्टिच / Buttonhole Stitch"], ans: 0 },
+                { q: "कपड्याचा घेर वाढवण्यासाठी दोरा ओढून केलेल्या छोट्या सुरकुत्यांना काय म्हणतात? / Tiny folds made by pulling threads for fullness?", options: ["गॅदर्स / चुण्या / Gathers", "डार्ट्स / Darts", "बॉन्ड्स / Bonds", "लेस / Lace"], ans: 0 }
+            ],
+                        "Set 6: Industrial Terminology - Part 2 (51-60)": [
+                { q: "कपडे घालणे व काढणे सोपे व्हावे म्हणून तयार केलेल्या उघड्या भागाला काय म्हणतात? / Finished opening in a garment for easy wearing?", options: ["प्लॅकेट / Placket", "योक / Yoke", "गसेट / Gusset", "डार्ट / Dart"], ans: 0 },
+                { q: "शर्ट किंवा स्कर्टच्या वरच्या खांद्याजवळच्या फिटिंग पट्ट्याला काय म्हणतात? / Shaped pattern piece fitted around shoulders or hips?", options: ["योक / Yoke", "कफ / Cuff", "कॉलर / Collar", "बेल्ट / Belt"], ans: 0 },
+                { q: "गळ्याच्या कडेला फिनिशिंग देण्यासाठी कापलेल्या तिरप्या पट्टीला काय म्हणतात? / Narrow fabric strip cut on bias to bind raw edges?", options: ["बायस टेप / पायपिंग पट्टी / Bias Strip / Bias Binding", "सेल्वेज / Selvedge", "इंटरफेसिंग / Interfacing", "प्लीट / Pleat"], ans: 0 },
+                { q: "कॉलर व कफला कडकपणा देण्यासाठी आतून लावल्या जाणाऱ्या कापडाला काय म्हणतात? / Extra layer placed inside collar/cuff for stiffness?", options: ["इंटरफेसिंग / फ्युजिंग / Interfacing / Fusible Canvas", "अस्तर / Lining", "लेस / Lace", "एम्ब्रॉयडरी / Embroidery"], ans: 0 },
+                { q: "पोशाखाच्या आतील शिलाई झाकण्यासाठी लावल्या जाणाऱ्या पातळ कापडाला काय म्हणतात? / Inner layer used to cover inside seams neatly?", options: ["अस्तर / Lining", "कॅनव्हास / Canvas", "वेलक्रो / Velcro", "बटण / Button"], ans: 0 },
+                { q: "सजावटीसाठी किंवा घेर देण्यासाठी कापडाची घडी घालून शिवलेल्या पट्ट्यांना काय म्हणतात? / Folds of fabric doubled back and stitched in place?", options: ["प्लीट्स / Pleats", "गॅदर्स / Gathers", "डार्ट्स / Darts", "सीम्स / Seams"], ans: 0 },
+                { q: "कपड्याच्या सरळ बाजूवर दिसणारी बारीक दुमडून घेतलेली सजावटीची शिलाई कोणती? / Narrow stitched fold on right side for decoration?", options: ["टक्स / पिन टक्स / Tucks / Pin Tucks", "ओव्हरलॉक / Overlock", "हेम / Hem", "योक / Yoke"], ans: 0 },
+                { q: "शिलाईच्या कडेवर दोरी घालून तयार केलेल्या पातळ किनारीला काय म्हणतात? / Corded trim inserted into a seam for decoration?", options: ["पायपिंग / Piping", "टक / Tuck", "प्लीट / Pleat", "डार्ट / Dart"], ans: 0 },
+                { q: "शरीराची हालचाल सहज व्हावी म्हणून मूळ मापापेक्षा जास्त ठेवलेल्या जागेला काय म्हणतात? / Extra measurement added to body size for comfort?", options: ["इज / लूजिंग / Ease Allowance", "सीम अलाउन्स / Seam Allowance", "हेम अलाउन्स / Hem Allowance", "श्रिंकेज / Shrinkage"], ans: 0 },
+                { q: "कपडा धुतल्यानंतर त्याची लांबी किंवा रुंदी कमी होण्याच्या प्रक्रियेला काय म्हणतात? / Reduction in fabric size after washing or steaming?", options: ["श्रिंकेज / आकुंचन / Shrinkage", "स्ट्रेचिंग / Stretching", "फेडिंग / Fading", "पिलिंग / Pilling"], ans: 0 }
+            ],
+                        "Set 7: Safety for Cutting Tools (61-70)": [
+                { q: "कात्री (Shears) टेबलावर ठेवताना ती कशी ठेवावी? / How should shears be placed on the cutting table?", options: ["पाते पूर्ण बंद करून टेबलाच्या मधोमध / Blades closed, away from table edge", "पाते उघडे ठेवून कडेला / Blades open at edge", "उभी टोचून / Standing upright", "खुर्चीवर / On chair"], ans: 0 },
+                { q: "हातातून कात्री खाली पडत असल्यास काय करावे? / What to do if scissors fall from your hand?", options: ["बाजूला व्हावे व पकडण्याचा प्रयत्न करू नये / Step back and never try to catch", "पायाने अडवावी / Stop with foot", "हाताने झेलावी / Catch with hands", "डोळे झाकावेत / Close eyes"], ans: 0 },
+                { q: "रोटरी कटर वापरल्यानंतर लगेच कोणती कृती करावी? / Action mandatory immediately after using rotary cutter?", options: ["सेफ्टी लॉक (Safety Guard) बंद करणे / Engage safety guard immediately", "पाते उघडे ठेवणे / Leave blade exposed", "कापडावर ठेवणे / Leave on fabric", "खिशात टाकणे / Put in pocket"], ans: 0 },
+                { q: "सीम रिपर (Seam Ripper) वापरताना कोणती काळजी घ्यावी? / Safety precaution while using seam ripper?", options: ["टोक शरीरापासून विरुद्ध दिशेला धरून हळूवार उसवावे / Point away from body & rip gently", "छातीकडे ओढावे / Pull towards chest", "जोरात खेचावे / Pull forcefully", "उघडे खिशात ठेवावे / Keep uncovered in pocket"], ans: 0 },
+                { q: "कात्रीला गंज लागू नये म्हणून काय करावे? / What to do to prevent rust on shears?", options: ["स्क्रूच्या सांध्यावर अधूनमधून मशीन ऑइल टाकावे / Apply drop of machine oil at pivot screw", "पाण्यात भिजवावी / Soak in water", "ओल्या कापडात गुंडाळावी / Wrap in wet cloth", "जमिनीवर घासावी / Rub on floor"], ans: 0 },
+                { q: "कापडाचे जाड थर कापताना कात्री का वाकवू नये? / Why should shears not be twisted while cutting thick layers?", options: ["पात्यांची अलाइनमेंट बिघडते व कटिंग चुकते / Ruins blade alignment & accuracy", "कापड रंग बदलते / Fabric changes color", "दोरा निघतो / Thread comes out", "टेबल तुटते / Table breaks"], ans: 0 },
+                { q: "गंजलेली किंवा बोथट कात्री का वापरू नये? / Why should rusted or blunt shears never be used?", options: ["कापडाचे धागे ओढले जातात व हातावर ताण येतो / Snags threads & strains hand", "कापड मऊ होते / Fabric becomes soft", "शिलाई लवकर होते / Stitching is faster", "इस्त्री गरम होते / Iron heats up"], ans: 0 },
+                { q: "कात्रीने तार, पुठ्ठा किंवा प्लास्टिक का कापू नये? / Why not cut wire, cardboard or plastic with shears?", options: ["पात्यांना खाचा पडतात व धार खराब होते / Creates nicks & ruins sharpness", "कात्री चमकते / Shears shine", "कापड लांब होते / Fabric stretches", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "प्रशिक्षणार्थींनी स्वतःची कात्री ओळखण्यासाठी काय करावे? / How should trainees identify their own shears?", options: ["मुठीवर नावाची चिठ्ठी किंवा रंगीत रिबीन बांधावी / Tie colored ribbon or name tag on handle", "पात्यावर ओरखडा काढावा / Scratch the blade", "लपवून ठेवावी / Hide shears", "दुसऱ्याची घ्यावी / Take others' shears"], ans: 0 },
+                { q: "रोटरी कटरचे पाते बोथट झाल्यास काय करावे? / What to do when rotary cutter blade gets dull?", options: ["जुने पाते कागदात गुंडाळून कचऱ्यात टाकावे व नवीन बसवावे / Wrap old blade in paper, dispose & fit new", "उघडेच कचऱ्यात टाकावे / Throw uncovered in bin", "दाताने धार लावावी / Sharpen with teeth", "तसेच जोर लावून वापरावे / Keep using with force"], ans: 0 }
+            ],
+                "Set 8: Safety for Needles & Pressing Tools (71-80)": [
+                { q: "जमिनीवर पडलेल्या टाचण्या व सुया गोळा करण्यासाठी कोणते साधन सुरक्षित आहे? / Safest tool to pick up spilled pins/needles?", options: ["मॅग्नेटिक पिन कलेक्टर / चुंबक / Magnetic Pin Collector", "अनवाणी पाय / Bare feet", "ओला फडका / Wet rag", "झाडू फक्त / Only broom"], ans: 0 },
+                { q: "शिलाई मशीनवर काम करताना टाचण्या कापडात कशा लावाव्यात? / How should pins be inserted when sewing on machine?", options: ["शिलाईच्या रेषेला काटकोनात लावून सुई येण्याआधी काढाव्यात / Perpendicular to seam & removed before needle", "शिलाई रेषेवर समांतर ठेवून / Parallel & sewn over", "तोंडात धरून / Held in mouth", "कुठेही टोचून / Anywhere randomly"], ans: 0 },
+                { q: "मशीनची सुई वाकलेली किंवा बोथट असल्यास काय करावे? / What if sewing machine needle is bent or blunt?", options: ["तात्काळ बदलून नवीन सुई बसवावी / Replace immediately with new needle", "हातोडीने सरळ करावी / Straighten with hammer", "तशीच वापरत राहावी / Continue using", "तेल लावावे / Apply oil"], ans: 0 },
+                { q: "तुटलेल्या सुईचे तुकडे कुठे टाकावेत? / Where should broken needle pieces be disposed?", options: ["बंद डब्यात किंवा कागदात गुंडाळून कचराकुंडीत / Closed container or wrapped in paper in bin", "जमिनीवर / On workshop floor", "कापडाच्या तुकड्यांमध्ये / Inside fabric scraps", "ड्रॉवरमध्ये मोकळे / Loose in drawer"], ans: 0 },
+                { q: "स्टीम आयर्न (Steam Iron) मध्ये कोणते पाणी वापरणे योग्य असते? / Which water is best to use in steam iron?", options: ["डिस्टिल्ड वॉटर / स्वच्छ गाळलेले पाणी / Distilled / Filtered Water", "खारट पाणी / Salty water", "गढूळ पाणी / Muddy water", "साबणाचे पाणी / Soapy water"], ans: 0 },
+                { q: "इस्त्रीचा शॉक लागू नये म्हणून कोणती काळजी घेणे आवश्यक आहे? / Precaution to prevent electric shock from iron?", options: ["योग्य अर्थिंग असलेला थ्री-पिन प्लग व सुके हात वापरणे / Proper earthing 3-pin plug & dry hands", "ओल्या हाताने प्लग लावणे / Plugging with wet hands", "फाटलेली वायर वापरणे / Using frayed cord", "अनवाणी उभे राहून स्विच दाबणे / Standing barefoot on wet floor"], ans: 0 },
+                { q: "गरम इस्त्रीची तार (Cord) इस्त्रीच्या गरम तळाशी का लागू देऊ नये? / Why must cord never touch hot soleplate of iron?", options: ["वायरचे आवरण वितळून शॉर्ट सर्किट होऊ शकते / Insulation melts causing short circuit", "तार लांब होते / Cord stretches", "इस्त्री थंड होते / Iron cools down", "काहीही होत नाही / Nothing happens"], ans: 0 },
+                { q: "इस्त्रीचा तळ (Soleplate) चिकट झाल्यास तो कसा स्वच्छ करावा? / How to clean a sticky iron soleplate?", options: ["इस्त्री बंद करून थंड झाल्यावर ओलसर मऊ कापडाने पुसावे / Unplug, cool completely & wipe with damp cloth", "सुरीने खरवडावे / Scrape with knife", "चालू इस्त्रीवर पाणी ओतावे / Pour water on hot iron", "वाळूने घासावे / Rub with sand"], ans: 0 },
+                { q: "थिंबल (Thimble) निवडताना त्याची साईज कशी असावी? / How should thimble size be selected?", options: ["मधल्या बोटात घट्ट न बसता आरामदायी बसेल अशी / Fits comfortably on middle finger", "खूप सैल / Very loose", "अत्यंत घट्ट / Extremely tight", "अंगठ्याची साईज / Thumb size"], ans: 0 },
+                { q: "लाकडी व धातूच्या मोजपट्ट्या कशा साठवून ठेवाव्यात? / How should wooden and metal rulers be stored?", options: ["भिंतीवरील हुकाला टांगून ठेवणे / Hanging vertically on wall hooks", "वाकवून कपाटात कोंबणे / Bent inside cupboard", "जमिनीवर टाकणे / Left on floor", "पाण्यात ठेवणे / Kept in water"], ans: 0 }
+            ],
+                        "Set 9: Tools Classification & Maintenance (81-90)": [
+                { q: "ड्रेस मेकिंग साधनांचे मुख्य चार गट कोणते आहेत? / Main four categories of dressmaking tools?", options: ["मोजमाप, आखणी, कटिंग आणि शिलाई/प्रेसिंग साधने / Measuring, Marking, Cutting & Sewing/Pressing", "फक्त सुया व दोरे / Only needles & threads", "फक्त मशीन्स / Only machines", "स्वयंपाकाची साधने / Cooking tools"], ans: 0 },
+                { q: "खालीलपैकी कोणते साधन 'Marking Tool' (आखणी साधन) नाही? / Which of the following is NOT a marking tool?", options: ["पिंकिंग शेअर्स / Pinking Shears", "टेलर्स चॉक / Tailor's Chalk", "ट्रेसिंग व्हील / Tracing Wheel", "फॅब्रिक मार्कर / Fabric Marker"], ans: 0 },
+                { q: "खालीलपैकी कोणते साधन 'Measuring Tool' (मोजमाप साधन) आहे? / Which of the following is a measuring tool?", options: ["सीम गेज / Seam Gauge", "सीम रिपर / Seam Ripper", "थिंबल / Thimble", "बॉबिन / Bobbin"], ans: 0 },
+                { q: "साधनांची नियमित देखभाल करण्याचा मुख्य फायदा काय? / Main benefit of regular tool maintenance?", options: ["साधनांचे आयुष्य वाढते आणि काम अचूक होते / Increases tool life & ensures accurate work", "साधने लवकर खराब होतात / Tools spoil fast", "खर्च वाढतो / Cost increases", "वेळ वाया जातो / Wastes time"], ans: 0 },
+                { q: "कटिंग टेबलावर कात्रीला टाचण्या किंवा खिळे का लागू देऊ नयेत? / Why should scissors avoid hitting metal pins?", options: ["कात्रीच्या धारेला खड्डे पडून ती निकामी होते / Dents cutting edge & ruins sharpness", "टाचणी कापली जाते / Pin gets cut", "कापड चमकते / Fabric shines", "आवाज छान येतो / Good sound"], ans: 0 },
+                { q: "पिन कुशनमध्ये कोणते भरण असल्यास टाचण्या गंजत नाहीत? / Which stuffing in pin cushion prevents rusting?", options: ["लोकरीचे धागे, केस किंवा भुसा / Wool roving, hair or sawdust", "ओला कापूस / Wet cotton", "मीठ / Salt", "वाळू / Sand"], ans: 0 },
+                { q: "कार्बन पेपर वापरताना कोणती बाजू कापडाच्या उलट बाजूकडे ठेवावी? / Which side of carbon paper faces wrong side of fabric?", options: ["रंगीत मेणाची बाजू / Waxed/Colored side", "साधी कोरी बाजू / Plain back side", "कोणतीही बाजू / Any side", "कागद फाडून / Torn paper"], ans: 0 },
+                { q: "प्रेशर फूट (Presser Foot) शिलाई मशीनमध्ये काय काम करतो? / Function of presser foot in sewing machine?", options: ["शिलाई करताना कापड दाबून सपाट ठेवणे / Holds fabric flat while stitching", "दोरा कापणे / Cuts thread", "बॉबिन भरणे / Winds bobbin", "इस्त्री करणे / Irons cloth"], ans: 0 },
+                { q: "शिलाई मशीनमधील 'Feed Dog' चे काम काय असते? / Function of 'Feed Dog' in sewing machine?", options: ["प्रत्येक टाक्यानंतर कापड पुढे सरकवणे / Moves fabric forward evenly after each stitch", "सुई पकडणे / Holds needle", "तेल देणे / Oils machine", "प्रकाश देणे / Gives light"], ans: 0 },
+                { q: "बॉबिन (Bobbin) शिलाई मशीनमध्ये कुठे बसवली जाते? / Where is the bobbin placed in a sewing machine?", options: ["बॉबिन केसमध्ये (मशीनच्या तळाशी) / Inside bobbin case (under needle plate)", "सुईच्या वर / Above needle", "हँड व्हीलवर / On hand wheel", "प्रेशर फूटवर / On presser foot"], ans: 0 }
+            ],
+                        "Set 10: Mixed Revision - Ch 2 (91-100)": [
+                { q: "गारमेंट उद्योगात 'WIP' चा पूर्ण अर्थ काय होतो? / What does 'WIP' stand for in garment industry?", options: ["Work In Progress", "Wash Iron Pack", "Width In Pattern", "Wool In Production"], ans: 0 },
+                { q: "'QC' चा गारमेंट फॅक्टरीमध्ये पूर्ण अर्थ काय आहे? / What does 'QC' stand for in garment factory?", options: ["Quality Control", "Quick Cutting", "Quiet Corner", "Quality Cotton"], ans: 0 },
+                { q: "'SOP' चा उद्योगात पूर्ण अर्थ काय होतो? / What does 'SOP' stand for in industry?", options: ["Standard Operating Procedure", "Sewing On Pattern", "Size Of Pocket", "Sale Of Products"], ans: 0 },
+                { q: "'PPE' म्हणजे काय जे कार्यशाळेत सुरक्षेसाठी वापरले जाते? / What does 'PPE' stand for in workshop safety?", options: ["Personal Protective Equipment", "Pattern Paper Edge", "Pressing Pad Equipment", "Pin Pocket Elastic"], ans: 0 },
+                { q: "जाड कापड (उदा. डेनिम/कॅनव्हास) शिवण्यासाठी कोणती मशीन सुई वापरतात? / Machine needle size for heavy fabrics like denim?", options: ["नंबर १६ किंवा १८ / Size 16 or 18", "नंबर ९ / Size 9", "नंबर ११ / Size 11", "नंबर ७ / Size 7"], ans: 0 },
+                { q: "पातळ व नाजूक कापड (उदा. शिफॉन) शिवण्यासाठी कोणती सुई वापरतात? / Needle size for lightweight fabrics like chiffon?", options: ["नंबर ९ किंवा ११ / Size 9 or 11", "नंबर १८ / Size 18", "नंबर २१ / Size 21", "लेदर सुई / Leather needle"], ans: 0 },
+                { q: "कापडाची उभी विण (Warp) ही आडव्या विणीपेक्षा (Weft) कशी असते? / How is lengthwise grain (Warp) compared to Weft?", options: ["जास्त मजबूत आणि कमी ताणली जाणारी / Stronger and less stretchable", "खूप सैल व ताणली जाणारी / Very loose and stretchy", "अत्यंत कमकुवत / Very weak", "दोन्ही सारख्याच / Exactly identical"], ans: 0 },
+                { q: "'Grainline' बाण पेपर पॅटर्नवर का काढला जातो? / Why is 'Grainline' arrow marked on paper pattern?", options: ["पॅटर्न कापडाच्या धाग्यांच्या अचूक दिशेने ठेवण्यासाठी / To align pattern accurately with fabric grain", "सजावटीसाठी / For decoration", "किंमत लिहिण्यासाठी / To write price", "नाव लिहिण्यासाठी / To write name"], ans: 0 },
+                { q: "'Notch' (खाच) कापडावर कापताना ती किती खोल असावी? / How deep should a notch be cut in seam allowance?", options: ["सीम अलाउन्सच्या आत फक्त १/८ ते १/४ इंच / Only 1/8 to 1/4 inch inside seam allowance", "२ इंच आतपर्यंत / 2 inches deep", "शिलाई रेषा ओलांडून / Past stitching line", "कापडाच्या मध्यापर्यंत / Up to center of fabric"], ans: 0 },
+                { q: "साधने हाताळण्याचा सुवर्ण नियम कोणता आहे? / Golden rule of handling tools in dress making?", options: ["योग्य कामासाठी योग्य साधन वापरणे आणि काम झाल्यावर जागेवर ठेवणे / Use right tool for right job & return after use", "कोणतेही साधन कसेही वापरणे / Use any tool randomly", "साधने जमिनीवर सोडणे / Leave tools on floor", "ओल्या जागी ठेवणे / Keep in wet area"], ans: 0 }
+            ]
+        };
+
+        let currentQuestions = [], currentIndex = 0, score = 0, selectedOption = null, userAnswers = [], timerInterval, timeLeft = 300;
+        const setList = document.getElementById("set-list");
+        for (let s in drmCh2Sets) {
+            let btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = s;
+            btn.onclick = () => startQuiz(s);
+            setList.appendChild(btn);
+        }
+
+        function startQuiz(setName) {
+            currentQuestions = drmCh2Sets[setName];
+            currentIndex = 0; score = 0; userAnswers = []; timeLeft = 300;
+            showScreen("quiz-screen");
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let min = Math.floor(timeLeft / 60), sec = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            let qObj = currentQuestions[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optContainer = document.getElementById("options-container");
+            optContainer.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) { alert("Please select an option!"); return; }
+            userAnswers.push(selectedOption);
+            if (selectedOption === currentQuestions[currentIndex].ans) score++;
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) loadQuestion(); else endQuiz();
+        }
+
+        function endQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            document.getElementById("score-text").innerText = `Your Score: ${score} / ${currentQuestions.length}`;
+            const reviewBox = document.getElementById("review-container");
+            if (reviewBox) {
+                reviewBox.innerHTML = "<h3>Answer Review (उत्तरांची तपासणी):</h3>";
+                currentQuestions.forEach((qObj, i) => {
+                    let uAns = userAnswers[i];
+                    let isCorrect = (uAns === qObj.ans);
+                    let userText = (uAns !== undefined) ? qObj.options[uAns] : "उत्तर दिले नाही (Not Answered)";
+                    let correctText = qObj.options[qObj.ans];
+                    let card = document.createElement("div");
+                    card.style.cssText = `padding:12px; margin:10px 0; border-radius:8px; border-left:5px solid ${isCorrect ? '#16a34a' : '#dc2626'}; background:${isCorrect ? '#f0fdf4' : '#fef2f2'};`;
+                    card.innerHTML = `<b>Q${i+1}: ${qObj.q}</b><br><span style="color:${isCorrect ? '#15803d' : '#b91c1c'};">तुमचे उत्तर: ${userText} ${isCorrect ? '✅' : '❌'}</span><br>${!isCorrect ? `<span style="color:#15803d; font-weight:bold;">बरोबर उत्तर: ${correctText} ✅</span>` : ''}`;
+                    reviewBox.appendChild(card);
+                });
+            }
+        }
+
+        function showScreen(id) {
+            clearInterval(timerInterval);
+            ["set-screen", "quiz-screen", "result-screen"].forEach(s => document.getElementById(s).classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
+                         
