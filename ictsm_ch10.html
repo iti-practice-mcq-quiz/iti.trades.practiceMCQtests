@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 10 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 10</h1>
+        <p>Familiarize charging of acid battery and verify connections (NOS: SSC/N9417)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Lead-Acid Battery Basics": [
+                { q: "1. रासायनिक ऊर्जेचे रूपांतर विद्युत ऊर्जेत करणाऱ्या आणि पुन्हा चार्ज करता येणाऱ्या घटकास काय म्हणतात? (Which rechargeable electrochemical device converts chemical energy into electrical energy?)", options: ["सेकंडरी सेल / बॅटरी (Secondary Cell / Storage Battery)", "प्रायमरी सेल (Primary Cell)", "ट्रान्सफॉर्मर (Transformer)", "रेक्टिफायर (Rectifier)"], ans: 0 },
+                { q: "2. लीड-ॲसिड बॅटरीच्या एका सेलचा नाममात्र (Nominal) विद्युत दाब किती असतो? (What is the nominal cell voltage of a single Lead-Acid battery cell?)", options: ["2.0 V ते 2.1 V", "1.5 V", "3.7 V", "12.0 V"], ans: 0 },
+                { q: "3. 12 V लीड-ॲसिड बॅटरीमध्ये एकूण किती सेल्स एकसर जोडणीत (Series) जोडलेले असतात? (How many 2V cells are connected in series inside a standard 12V Lead-Acid battery?)", options: ["६ सेल्स (6 Cells)", "३ सेल्स (3 Cells)", "१२ सेल्स (12 Cells)", "४ सेल्स (4 Cells)"], ans: 0 },
+                { q: "4. पूर्ण चार्ज असलेल्या लीड-ॲसिड बॅटरीच्या पॉझिटिव्ह प्लेटवर (+) कोणता सक्रिय पदार्थ (Active Material) असतो? (What is the active material on the Positive plate of a fully charged Lead-Acid battery?)", options: ["लेड पेरॉक्साइड - गडद तपकिरी रंग (PbO2 - Dark Brown)", "स्पंजी लेड - राखाडी रंग (Pb - Spongy Grey)", "शुद्ध तांबे (Cu)", "जस्त (Zn)"], ans: 0 },
+                { q: "5. पूर्ण चार्ज असलेल्या लीड-ॲसिड बॅटरीच्या निगेटिव्ह प्लेटवर (-) कोणता सक्रिय पदार्थ असतो? (What is the active material on the Negative plate of a fully charged Lead-Acid battery?)", options: ["स्पंजी लेड - राखाडी रंग (Pb - Spongy Lead)", "लेड पेरॉक्साइड (PbO2)", "लेड सल्फेट (PbSO4)", "कार्बन पावडर"], ans: 0 },
+                { q: "6. लीड-ॲसिड बॅटरीमध्ये इलेक्ट्रोलाइट (Electrolyte) म्हणून कोणते द्रावण वापरले जाते? (Which chemical solution is used as the electrolyte in a Lead-Acid battery?)", options: ["सौम्य सल्फ्युरिक ॲसिड (H2SO4 आणि डिस्टिल्ड वॉटरचे मिश्रण)", "हायड्रोक्लोरिक ॲसिड (HCl)", "नायट्रिक ॲसिड (HNO3)", "मीठ पाणी (NaCl)"], ans: 0 },
+                { q: "7. बॅटरीच्या पॉझिटिव्ह आणि निगेटिव्ह प्लेट्स एकमेकांना स्पर्शून शॉर्ट होऊ नयेत म्हणून त्यांच्यामध्ये काय बसवलेले असते? (What is placed between positive and negative plates in a battery to prevent internal short circuits?)", options: ["सेपरेटर (Separator - मायक्रोपोरस रबर किंवा पीव्हीसी शीट)", "तांब्याची जाळी", "लोखंडी पट्टी", "कापूस"], ans: 0 },
+                { q: "8. कोणत्याही एका सेलमध्ये निगेटिव्ह प्लेट्सची संख्या पॉझिटिव्ह प्लेट्सपेक्षा किती असते? (In a Lead-Acid battery cell, how does the number of negative plates compare to positive plates?)", options: ["पॉझिटिव्ह प्लेट्सपेक्षा एक जास्त असते (One more negative plate than positive plates, so both outer plates are negative)", "निम्मी असते", "समान असते", "शून्य असते"], ans: 0 },
+                { q: "9. चार्जिंग करताना बॅटरीमध्ये तयार होणारे वायू बाहेर पडण्यासाठी व इलेक्ट्रोलाइट भरण्यासाठी वरच्या झाकणाला काय म्हणतात? (What are the removable caps with tiny air holes on top of a flooded lead-acid battery called?)", options: ["व्हेंट प्लग्स (Vent Plugs)", "स्पार्क प्लग्स (Spark Plugs)", "डमी प्लग्स (Dummy Plugs)", "फ्यूज प्लग्स (Fuse Plugs)"], ans: 0 },
+                { q: "10. बॅटरी डिस्चार्ज होत असताना दोन्ही प्लेट्सवर कोणता पांढरट पदार्थ तयार होतो? (What chemical compound forms on both positive and negative plates when a Lead-Acid battery discharges?)", options: ["लेड सल्फेट (PbSO4)", "लेड पेरॉक्साइड (PbO2)", "कॉपर सल्फेट (CuSO4)", "झिंक ऑक्साइड (ZnO)"], ans: 0 }
+            ],
+            "Set 2: Electrolyte & Specific Gravity": [
+                { q: "11. बॅटरीतील इलेक्ट्रोलाइटचे विशिष्ट गुरुत्व (Specific Gravity) मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to measure the Specific Gravity of battery electrolyte?)", options: ["हायड्रोमीटर (Hydrometer)", "हायग्रोमीटर (Hygrometer)", "बॅरोमीटर (Barometer)", "लॅक्टोमीटर (Lactometer)"], ans: 0 },
+                { q: "12. पूर्ण चार्ज झालेल्या (100% Charged) लीड-ॲसिड बॅटरीच्या इलेक्ट्रोलाइटचे विशिष्ट गुरुत्व (Specific Gravity) किती असते? (What is the specific gravity of electrolyte in a fully charged Lead-Acid battery at 27°C?)", options: ["1.260 ते 1.280", "1.100 ते 1.120", "1.000", "2.500"], ans: 0 },
+                { q: "13. पूर्ण डिस्चार्ज झालेल्या (Discharged) लीड-ॲसिड बॅटरीचे विशिष्ट गुरुत्व किती खाली येते? (To what value does the specific gravity drop when a Lead-Acid battery is completely discharged?)", options: ["सुमारे 1.110 ते 1.150", "1.280", "1.500", "0.500"], ans: 0 },
+                { q: "14. बॅटरीतील इलेक्ट्रोलाइटची पातळी (Level) कमी झाल्यास त्यामध्ये काय टाकावे? (What liquid should be added to top up low electrolyte levels in a Lead-Acid battery?)", options: ["फक्त डिस्टिल्ड वॉटर (Distilled Water - शुद्ध ऊर्ध्वपातित पाणी)", "नळाचे पाणी (Tap water)", "तीव्र सल्फ्युरिक ॲसिड", "पेट्रोल"], ans: 0 },
+                { q: "15. बॅटरीमध्ये साधे नळाचे पाणी (Tap water) का टाकू नये? (Why should ordinary tap water NEVER be added to a Lead-Acid battery?)", options: ["नळाच्या पाण्यातील क्षार आणि खनिजे प्लेट्स खराब करून सेल्फ-डिस्चार्ज वाढवतात व बॅटरीचे आयुष्य कमी करतात", "पाणी गोठते", "बॅटरी फुटते", "व्होल्टेज दुप्पट होते"], ans: 0 },
+                { q: "16. बॅटरीच्या प्लेट्सच्या वरच्या कडेपासून इलेक्ट्रोलाइटची पातळी किती उंच असावी? (How high above the top edge of the battery plates should the electrolyte level be maintained?)", options: ["सुमारे 10 mm ते 15 mm (अर्धा इंच वर)", "0 mm (प्लेट्स कोरड्या ठेवाव्यात)", "100 mm", "फक्त तळाशी"], ans: 0 },
+                { q: "17. लोड अंतर्गत बॅटरीची खरी क्षमता व आरोग्य तपासण्यासाठी कोणते उपकरण वापरले जाते? (Which testing instrument applies a heavy load across battery terminals to check its true cranking/load health?)", options: ["हाय-रेट डिस्चार्ज सेल टेस्टर (High-Rate Discharge Cell Tester)", "थर्मामीटर", "ऑसिलोस्कोप", "फंक्शन जनरेटर"], ans: 0 },
+                { q: "18. पूर्ण चार्ज असलेल्या 12 V लीड-ॲसिड बॅटरीचे ओपन-सर्किट व्होल्टेज (OCV) किती असते? (What is the open-circuit voltage of a healthy, fully charged 12V Lead-Acid battery?)", options: ["12.6 V ते 12.8 V", "10.5 V", "9.0 V", "18.0 V"], ans: 0 },
+                { q: "19. बॅटरीची क्षमता (Capacity) कोणत्या एककात मोजली जाते? (In which unit is the storage capacity of a battery expressed?)", options: ["अँपिअर-तास (Ampere-Hour - Ah)", "वॅट (Watt)", "हर्ट्झ (Hz)", "ओहम (Ohm)"], ans: 0 },
+                { q: "20. जर एखादी 100 Ah क्षमतेची बॅटरी 10 A करंट देत असेल, तर ती पूर्ण डिस्चार्ज होण्यास किती तास चालेल? (How long will a 100 Ah battery last if it delivers a constant load current of 10 A?)", options: ["10 तास (10 Hours)", "100 तास", "1 तास", "5 तास"], ans: 0 }
+            ],
+                        "Set 3: Battery Charging Methods": [
+                { q: "21. बॅटरी चार्ज करण्यासाठी चार्जरमधून कोणता विद्युत पुरवठा दिला जातो? (Which type of electrical supply is required to charge a battery?)", options: ["शुद्ध किंवा फिल्टर्ड DC (Direct Current) पुरवठा", "230V AC पुरवठा थेट", "50 Hz साईन वेव्ह", "काहीही चालते"], ans: 0 },
+                { q: "22. बॅटरी चार्जर जोडताना चार्जरचे पॉझिटिव्ह (+) आणि निगेटिव्ह (-) टर्मिनल्स बॅटरीला कसे जोडले जातात? (How are charger leads connected to battery terminals during charging?)", options: ["चार्जरचा पॉझिटिव्ह (+) बॅटरीच्या पॉझिटिव्ह (+) ला आणि निगेटिव्ह (-) बॅटरीच्या निगेटिव्ह (-) ला", "उलट्या पद्धतीने (+ ला -)", "फक्त एकच वायर जोडतात", "कसेही जोडले तरी चालते"], ans: 0 },
+                { q: "23. 12 V लीड-ॲसिड बॅटरी पूर्ण चार्ज करण्यासाठी चार्जरचे आउटपुट व्होल्टेज किती सेट केले जाते? (What charging voltage is typically applied to fully charge a 12V Lead-Acid battery?)", options: ["सुमारे 14.2 V ते 14.8 V DC (प्रति सेल 2.35V ते 2.45V)", "12.0 V DC", "10.0 V DC", "24.0 V DC"], ans: 0 },
+                { q: "24. पूर्ण चार्ज झालेल्या बॅटरीला तिचा नैसर्गिक सेल्फ-डिस्चार्ज (Self-discharge) भरून काढण्यासाठी अत्यंत कमी करंटने सतत चार्ज करत ठेवण्याच्या पद्धतीस काय म्हणतात? (What is the method of continuously charging a fully charged battery at a very low current rate to compensate for self-discharge called?)", options: ["ट्रिकल चार्जिंग (Trickle Charging)", "बूस्ट चार्जिंग (Boost Charging)", "फास्ट चार्जिंग (Fast Charging)", "रॅपिड डिस्चार्जिंग"], ans: 0 },
+                { q: "25. बॅटरी चार्जिंगच्या मुख्य दोन पद्धती कोणत्या आहेत? (What are the two fundamental methods of battery charging?)", options: ["कॉन्स्टंट करंट पद्धत (Constant Current) आणि कॉन्स्टंट व्होल्टेज पद्धत (Constant Voltage)", "एसी चार्जिंग आणि इंडक्टिव्ह चार्जिंग", "फक्त सोलर चार्जिंग", "हाफ-वेव्ह आणि फुल-वेव्ह"], ans: 0 },
+                { q: "26. लीड-ॲसिड बॅटरीसाठी मानक सुरक्षित चार्जिंग करंट दर (C/10 Rate) किती असतो? (What is the standard safe charging current rate (C/10) for a 100 Ah Lead-Acid battery?)", options: ["बॅटरीच्या Ah क्षमतेच्या १०% (उदा. 100 Ah साठी 10 A)", "100 A", "50 A", "0.1 A"], ans: 0 },
+                { q: "27. बॅटरी पूर्ण चार्ज झाली आहे हे ओळखण्याची तीन मुख्य लक्षणे कोणती आहेत? (What are the three clear signs that a flooded Lead-Acid battery is fully charged?)", options: ["विशिष्ट गुरुत्व 1.260–1.280 स्थिर होणे, सेल व्होल्टेज ~2.5V–2.7V होणे आणि मुक्तपणे वायूचे बुडबुडे (Free Gassing) येणे", "बॅटरी बर्फासारखी थंड होणे", "व्होल्टेज शून्य होणे", "इलेक्ट्रोलाइट काळे होणे"], ans: 0 },
+                { q: "28. कॉन्स्टंट व्होल्टेज चार्जिंग (Constant Voltage Charging) पद्धतीचा मुख्य फायदा कोणता? (What is the main advantage of the Constant Voltage charging method?)", options: ["बॅटरी जशी चार्ज होत जाते तसा चार्जिंग करंट आपोआप कमी होतो, त्यामुळे ओव्हरचार्जिंग टाळले जाते", "करंट कायम १०० अँपिअर राहतो", "बॅटरी ५ मिनिटांत चार्ज होते", "चार्जर बंद पडतो"], ans: 0 },
+                { q: "29. नवीन कोरड्या (Dry Charged) बॅटरीमध्ये प्रथमच इलेक्ट्रोलाइट भरल्यानंतर ताबडतोब पूर्ण लोड न देता थोडा वेळ कमी करंटने चार्ज करण्याच्या प्रक्रियेस काय म्हणतात? (What is the initial low-rate charge given to a newly filled dry-charged battery called?)", options: ["फ्रेशनिंग चार्ज (Freshening Charge)", "ट्रिकल चार्ज (Trickle Charge)", "रिव्हर्स चार्ज", "शॉर्ट चार्ज"], ans: 0 },
+                { q: "30. अत्यंत डिस्चार्ज झालेल्या बॅटरीला कमी वेळेत पुन्हा कार्यान्वित करण्यासाठी जास्त करंटने (योग्य तापमान नियंत्रणासह) चार्ज करण्यास काय म्हणतात? (What is high-current rapid charging for a short duration called?)", options: ["बूस्ट चार्जिंग (Boost Charging)", "ट्रिकल चार्जिंग", "फ्लोट चार्जिंग", "डीप डिस्चार्जिंग"], ans: 0 }
+            ],
+            "Set 4: Series & Parallel Connections": [
+                { q: "31. जर दोन किंवा अधिक बॅटरी एकसर जोडणीत (Series Connection) जोडल्या, तर एकूण व्होल्टेज आणि Ah क्षमतेवर काय परिणाम होतो? (When batteries are connected in Series, how do total voltage and Ah capacity change?)", options: ["एकूण व्होल्टेजची बेरीज होते (Voltage increases), पण Ah क्षमता समान राहते (Ah remains same)", "व्होल्टेज समान राहते आणि Ah वाढते", "दोन्ही वाढतात", "दोन्ही कमी होतात"], ans: 0 },
+                { q: "32. जर दोन किंवा अधिक बॅटरी समांतर जोडणीत (Parallel Connection) जोडल्या, तर एकूण व्होल्टेज आणि Ah क्षमतेवर काय परिणाम होतो? (When identical batteries are connected in Parallel, what happens to voltage and Ah capacity?)", options: ["एकूण व्होल्टेज समान राहते (Voltage remains same), पण Ah क्षमता वाढते (Ah capacity adds up)", "व्होल्टेज दुप्पट होते आणि Ah समान राहते", "दोन्ही दुप्पट होतात", "व्होल्टेज शून्य होते"], ans: 0 },
+                { q: "33. एकसर जोडणीत (Series Connection) दोन बॅटरी कशा जोडल्या जातात? (How are two batteries wired together in a Series connection?)", options: ["पहिल्या बॅटरीचा निगेटिव्ह (-) टर्मिनल दुसऱ्या बॅटरीच्या पॉझिटिव्ह (+) टर्मिनलला जोडला जातो", "पॉझिटिव्हला पॉझिटिव्ह आणि निगेटिव्हला निगेटिव्ह", "फक्त पॉझिटिव्ह जोडतात", "शॉर्ट करतात"], ans: 0 },
+                { q: "34. समांतर जोडणीत (Parallel Connection) दोन बॅटरी कशा जोडल्या जातात? (How are batteries wired together in a Parallel connection?)", options: ["सर्व पॉझिटिव्ह (+) टर्मिनल्स एकत्र आणि सर्व निगेटिव्ह (-) टर्मिनल्स एकत्र जोडले जातात", "एकाचा पॉझिटिव्ह दुसऱ्याच्या निगेटिव्हला", "एकसर जोडणीत", "वेगवेगळे ठेवले जातात"], ans: 0 },
+                { q: "35. 48 V इन्व्हर्टर सिस्टीम तयार करण्यासाठी 12 V च्या किती बॅटरी एकसर (Series) जोडणीत जोडाव्या लागतील? (How many 12V batteries must be connected in series to build a 48V battery bank?)", options: ["४ बॅटरी (4 Batteries)", "२ बॅटरी", "३ बॅटरी", "६ बॅटरी"], ans: 0 },
+                { q: "36. जर चार 12 V, 100 Ah बॅटरी एकसर (Series) जोडणीत जोडल्या तर एकूण आउटपुट रेटिंग किती असेल? (What is the total voltage and capacity if four 12V, 100Ah batteries are connected in series?)", options: ["48 V, 100 Ah", "12 V, 400 Ah", "48 V, 400 Ah", "24 V, 200 Ah"], ans: 0 },
+                { q: "37. जर तीन 12 V, 150 Ah बॅटरी समांतर (Parallel) जोडणीत जोडल्या तर एकूण आउटपुट रेटिंग किती असेल? (What is the total voltage and capacity if three 12V, 150Ah batteries are connected in parallel?)", options: ["12 V, 450 Ah", "36 V, 150 Ah", "36 V, 450 Ah", "12 V, 50 Ah"], ans: 0 },
+                { q: "38. २४ व्होल्ट आणि २०० अँपिअर-तास (24 V, 200 Ah) बॅटरी बँक तयार करण्यासाठी 12 V, 100 Ah च्या एकूण किती बॅटरी लागतील (सेरीज-पॅरॅलल जोडणीत)? (How many 12V, 100Ah batteries are required in a series-parallel combination to get 24V, 200Ah?)", options: ["४ बॅटरी (दोन-दोन बॅटरींचे दोन सेरीज संच समांतर जोडून)", "२ बॅटरी", "३ बॅटरी", "६ बॅटरी"], ans: 0 },
+                { q: "39. जास्त व्होल्टेज मिळवण्यासाठी बॅटरी कोणत्या जोडणीत जोडतात? (Which battery connection is used when higher system voltage is required?)", options: ["एकसर जोडणी (Series Connection)", "समांतर जोडणी (Parallel Connection)", "डेल्टा जोडणी", "ब्रिज जोडणी"], ans: 0 },
+                { q: "40. जास्त बॅकअप वेळ (Higher Ah / Current capacity) मिळवण्यासाठी बॅटरी कोणत्या जोडणीत जोडतात? (Which connection is used to increase total Ampere-Hour capacity while keeping voltage constant?)", options: ["समांतर जोडणी (Parallel Connection)", "एकसर जोडणी (Series Connection)", "ओपन सर्किट", "शॉर्ट सर्किट"], ans: 0 }
+            ],
+                        "Set 5: Battery Defects & Maintenance": [
+                { q: "41. बॅटरी दीर्घकाळ डिस्चार्ज अवस्थेत ठेवल्यास प्लेट्सवर लेड सल्फेटचा कठीण थर जमा होऊन बॅटरी पुन्हा चार्ज न होण्याच्या दोषाला काय म्हणतात? (What is the battery defect called when hard lead sulfate crystals form on plates due to prolonged undercharging or sitting discharged?)", options: ["सल्फेशन (Sulphation)", "बकलिंग (Buckling)", "सेडिमेंटेशन (Sedimentation)", "कोरोजन (Corrosion)"], ans: 0 },
+                { q: "42. अतिजास्त करंटने चार्जिंग किंवा शॉर्ट सर्किटमुळे बॅटरीच्या प्लेट्स वाकण्याच्या (Bending/Warping) दोषाला काय म्हणतात? (What is the physical bending or warping of battery plates due to excessive charging/discharging current called?)", options: ["बकलिंग (Buckling)", "सल्फेशन (Sulphation)", "ट्रिकलिंग (Trickling)", "व्हेंटिंग (Venting)"], ans: 0 },
+                { q: "43. बॅटरीच्या तळाशी प्लेट्समधून सुटलेला सक्रिय पदार्थ साचून प्लेट्स शॉर्ट होण्याच्या दोषाला काय म्हणतात? (What is the accumulation of shed active material at the bottom of a battery cell causing internal short circuits called?)", options: ["सेडिमेंटेशन / स्लज फॉर्मेशन (Sedimentation / Sludge Formation)", "सल्फेशन", "गॅसिंग", "ओवरव्होल्टेज"], ans: 0 },
+                { q: "44. बॅटरीच्या टर्मिनल्सवर साचणारा पांढरा किंवा हिरवट क्षार (Corrosion) कशाने स्वच्छ करावा? (How should white/greenish sulfate corrosion on battery terminals be cleaned?)", options: ["गरम पाणी आणि बेकिंग सोडा (Baking Soda) द्रावण व वायर ब्रशने स्वच्छ करून नंतर पेट्रोलियम जेली / व्हॅसलीन लावावे", "तीव्र सल्फ्युरिक ॲसिड ओतावे", "हातोडीने ठोकून काढावे", "तेल किंवा पेट्रोल ओतावे"], ans: 0 },
+                { q: "45. बॅटरी टर्मिनल्स स्वच्छ केल्यानंतर पुन्हा गंज/क्षार चढू नये म्हणून टर्मिनल्सवर काय लावले जाते? (What is applied on clean battery terminals to prevent future corrosion?)", options: ["पेट्रोलियम जेली / व्हॅसलीन किंवा नॉन-कंडक्टिव्ह टर्मिनल ग्रीस (Petroleum jelly / Vaseline)", "मीठ पाणी", "सल्फ्युरिक ॲसिड", "साधे पाणी"], ans: 0 },
+                { q: "46. 'SMF' बॅटरीचा पूर्ण अर्थ काय आहे (जी कॉम्प्युटर UPS मध्ये वापरली जाते)? (What does SMF stand for in UPS batteries?)", options: ["Sealed Maintenance Free", "Standard Metal Frame", "Series Magnetic Field", "Static Main Fuse"], ans: 0 },
+                { q: "47. 'VRLA' बॅटरीचा पूर्ण अर्थ काय आहे? (What does VRLA stand for in modern lead-acid batteries?)", options: ["Valve Regulated Lead Acid", "Voltage Regulated Lithium Array", "Variable Resistance Lead Anode", "Vacuum Sealed Lead Acid"], ans: 0 },
+                { q: "48. सामान्य लीड-ॲसिड बॅटरीपेक्षा VRLA / SMF बॅटरीचा मुख्य फायदा कोणता? (What is the main advantage of VRLA/SMF batteries over flooded lead-acid batteries?)", options: ["यामध्ये वरचेवर डिस्टिल्ड वॉटर टाकण्याची गरज नसते (Maintenance-free) आणि ती कोणत्याही स्थितीत गळती न होता वापरता येते", "तिचे व्होल्टेज १०० व्होल्ट असते", "ती कधीच खराब होत नाही", "तिला चार्जर लागत नाही"], ans: 0 },
+                { q: "49. बॅटरी वापरत नसतानाही हळूहळू तिचा चार्ज कमी होण्याच्या प्रक्रियेस काय म्हणतात? (What is the gradual loss of charge when a battery is sitting idle without any connected load called?)", options: ["सेल्फ-डिस्चार्ज (Self-Discharge)", "ट्रिकल चार्ज (Trickle Charge)", "बूस्ट चार्ज", "अर्थ फॉल्ट"], ans: 0 },
+                { q: "50. जर 12 V बॅटरीच्या ६ सेल्सपैकी एका सेलचे विशिष्ट गुरुत्व 1.110 आणि व्होल्टेज शून्य दाखवत असेल (इतर ५ सेल्स 1.270 असताना), तर दोष कोणता? (If one cell in a 12V battery reads 1.110 specific gravity and ~0V while other 5 cells read 1.270, what is the fault?)", options: ["तो एक सेल आतून शॉर्ट / डेड (Dead / Shorted Cell) झाला आहे", "चार्जर खराब आहे", "वायर सैल आहे", "सर्व सेल्स चांगले आहेत"], ans: 0 }
+            ],
+            "Set 6: Battery Safety Precautions": [
+                { q: "51. बॅटरी चार्जिंग करताना कोणता अत्यंत ज्वलनशील आणि स्फोटक वायू बाहेर पडतो? (Which highly explosive gas is evolved during the charging of a Lead-Acid battery?)", options: ["हायड्रोजन वायू (Hydrogen Gas - H2)", "नायट्रोजन वायू (N2)", "कार्बन डायऑक्साइड (CO2)", "हेलियम वायू (He)"], ans: 0 },
+                { q: "52. बॅटरी चार्जिंग रूममध्ये धूम्रपान करणे, काडेपेटी पेटवणे किंवा स्पार्क करणे का सक्त मनाई असते? (Why are smoking, open flames, and sparks strictly prohibited in a battery charging area?)", options: ["चार्जिंग दरम्यान बाहेर पडणारा हायड्रोजन वायू ठिणगीच्या संपर्कात आल्यास बॅटरीचा मोठा स्फोट (Explosion) होऊ शकतो", "बॅटरी थंड होते", "व्होल्टेज कमी होते", "काहीच धोका नाही"], ans: 0 },
+                { q: "53. सल्फ्युरिक ॲसिड (H2SO4) आणि डिस्टिल्ड वॉटर मिसळून इलेक्ट्रोलाइट तयार करताना कोणता अत्यंत महत्त्वाचा सुरक्षा नियम पाळावा? (What is the golden safety rule when diluting concentrated sulfuric acid with distilled water?)", options: ["नेहमी पाण्यात हळूहळू ॲसिड टाकावे (Always add Acid slowly to Water - A&W); कधीही ॲसिडमध्ये पाणी ओतू नये", "ॲसिडमध्ये एकदम पाणी ओतावे", "दोन्ही उकळून मिसळावे", "हाताने ढवळावे"], ans: 0 },
+                { q: "54. जर चुकून तीव्र ॲसिडमध्ये पाणी ओतले तर काय होईल? (What happens if water is poured directly into concentrated sulfuric acid?)", options: ["तीव्र उष्णता निर्माण होऊन ॲसिड उकळून चेहऱ्यावर व अंगावर उडू शकते (Violent exothermic reaction causing acid to boil and splash)", "मिश्रण थंड होते", "गोड पाणी तयार होते", "काहीच होत नाही"], ans: 0 },
+                { q: "55. बॅटरीतील ॲसिड चुकून त्वचेवर किंवा डोळ्यांत उडाल्यास ताबडतोब काय करावे? (What immediate first aid should be given if battery acid splashes onto skin or eyes?)", options: ["ताबडतोब भरपूर स्वच्छ वाहत्या पाण्याने किमान १५ मिनिटे धुवावे आणि डॉक्टरांचा सल्ला घ्यावा", "कापडाने जोरात पुसावे", "पेट्रोल लावावे", "तसेच ठेवावे"], ans: 0 },
+                { q: "56. वाहनातील किंवा इन्व्हर्टरमधील बॅटरीची केबल जोडताना आणि काढताना कोणता क्रम सुरक्षित असतो? (What is the safest sequence when disconnecting and reconnecting battery cables?)", options: ["काढताना प्रथम निगेटिव्ह (-) केबल काढावी आणि जोडताना शेवटी निगेटिव्ह (-) केबल जोडावी (Disconnect Negative first, reconnect Negative last)", "नेहमी पॉझिटिव्ह प्रथम काढावा", "दोन्ही एकाच वेळी स्पॅनरने जोडावेत", "कोणताही क्रम चालतो"], ans: 0 },
+                { q: "57. बॅटरी चार्जिंग सुरू करण्यापूर्वी आणि बंद करताना स्पार्क टाळण्यासाठी कोणती काळजी घ्यावी? (How do you prevent sparks when connecting/disconnecting battery charger clamps?)", options: ["चार्जरचा मुख्य AC स्विच बंद (OFF) ठेवूनच बॅटरीला क्लिप्स जोडाव्यात किंवा काढाव्यात", "चार्जर चालू ठेवून क्लिप्स लावाव्यात", "क्लिप्स एकमेकांना घासून पहाव्यात", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "58. बॅटरी रूममध्ये काम करताना कोणती वैयक्तिक सुरक्षा साधने (PPE) वापरणे अनिवार्य आहे? (Which PPE must be worn while handling battery electrolyte and charging batteries?)", options: ["ॲसिड-प्रतिरोधक रबर हातमोजे, सेफ्टी गॉगल्स आणि ॲप्रन (Acid-resistant gloves, safety goggles, and apron)", "लोकरीचे हातमोजे", "धातूचे ब्रेसलेट व घड्याळ", "काहीही नाही"], ans: 0 },
+                { q: "59. जड लीड-ॲसिड बॅटरी उचलताना कोणती काळजी घ्यावी? (What safety precaution should be followed when lifting or moving heavy Lead-Acid batteries?)", options: ["बॅटरीचे हँडल किंवा कॅरियर स्ट्रॅप वापरावा; टर्मिनल पोस्ट्स धरून कधीही उचलू नये", "टर्मिनल्सना धरून ओढावे", "बॅटरी उलटी करून उचलावी", "जमिनीवरून फरफटत न्यावी"], ans: 0 },
+                { q: "60. बॅटरी चार्जिंग रूममध्ये हवा खेळती (Proper Ventilation) असणे का गरजेचे आहे? (Why is good ventilation essential in a battery charging room?)", options: ["चार्जिंग दरम्यान तयार होणारा हायड्रोजन वायू व ॲसिडची वाफ बाहेर पडून स्फोटाचा धोका टळावा म्हणून", "खोली थंड राहून बर्फ जमावा म्हणून", "बॅटरी लवकर डिस्चार्ज व्हावी म्हणून", "काहीच कारण नाही"], ans: 0 }
+            ],
+                        "Set 7: Connection Verification & Troubleshooting": [
+                { q: "61. समांतर जोडणीत (Parallel Connection) बॅटरी जोडताना कोणती सर्वात मोठी चूक टाळणे गरजेचे आहे? (What critical mistake must be strictly avoided when connecting batteries in parallel?)", options: ["एका बॅटरीचा पॉझिटिव्ह (+) दुसऱ्या बॅटरीच्या निगेटिव्ह (-) ला चुकून जोडणे (Reverse connection causes dead short circuit and explosion)", "समान व्होल्टेजच्या बॅटरी जोडणे", "जाड केबल वापरणे", "नट-बोल्ट घट्ट करणे"], ans: 0 },
+                { q: "62. दोन बॅटरी समांतर (Parallel) जोडण्यापूर्वी काय तपासणे आवश्यक आहे? (What must be verified before paralleling two batteries together?)", options: ["दोन्ही बॅटरींचे नाममात्र व्होल्टेज आणि चार्ज पातळी (Voltage & State of Charge) समान असली पाहिजे", "एक बॅटरी 12V आणि दुसरी 24V असावी", "एक बॅटरी पूर्ण डेड असावी", "काहीही तपासण्याची गरज नाही"], ans: 0 },
+                { q: "63. जर दोन 12 V बॅटरी एकसर जोडणीत (Series) जोडल्या, पण चुकून एक बॅटरी उलटी जोडली गेली, तर एकूण आउटपुट व्होल्टेज किती दिसेल? (If two 12V batteries are wired in series, but one is accidentally reversed, what will be the net output voltage?)", options: ["0 V (12 V - 12 V = 0 V)", "24 V", "48 V", "6 V"], ans: 0 },
+                { q: "64. बॅटरी बँकमधील सैल जोडणीमुळे (Loose Terminal Connection) कोणता त्रास होतो? (What problem is caused by a loose cable connection at a battery terminal?)", options: ["जास्त कॉन्टॅक्ट रोधामुळे टर्मिनल अतिगरम होऊन वितळू शकते आणि लोडवर व्होल्टेज ड्रॉप होतो", "बॅटरी लवकर चार्ज होते", "बॅकअप दुप्पट होतो", "काहीच होत नाही"], ans: 0 },
+                { q: "65. बॅटरीच्या पॉझिटिव्ह (+) आणि निगेटिव्ह (-) टर्मिनल पोस्ट्सच्या आकारात काय फरक असतो (ओळखण्यासाठी)? (How do the physical sizes of Positive and Negative terminal posts differ on an automotive/tubular Lead-Acid battery?)", options: ["पॉझिटिव्ह (+) पोस्ट किंचित जाड (Larger diameter) असते आणि निगेटिव्ह (-) पोस्ट किंचित बारीक असते", "दोन्ही अगदी समान असतात", "निगेटिव्ह पोस्ट जाड असते", "पोस्ट नसतातच"], ans: 0 },
+                { q: "66. हायड्रोमीटर वापरून इलेक्ट्रोलाइट तपासताना रीडिंग कसे वाचावे? (How should the float level inside a hydrometer barrel be read accurately?)", options: ["हायड्रोमीटर सरळ उभा धरून, फ्लोट काचेला चिकटलेला नसताना डोळ्यांच्या समपातळीत (Eye level) मिनिस्कस वाचावा", "तिरका धरून वाचावे", "सर्व ॲसिड जमिनीवर सांडून वाचावे", "फक्त अंदाज बांधावा"], ans: 0 },
+                { q: "67. जर बॅटरी चार्जर चालू केला तरी अँमीटरवर करंट शून्य (0 A) दिसत असेल तर काय तपासावे? (If the ammeter on a battery charger reads 0 A when switched ON, what should be checked first?)", options: ["चार्जरचा DC/AC फ्यूज, आउटपुट क्लिप्सची जोडणी आणि सल्फेशनमुळे बॅटरी ओपन तर झाली नाही ना ते तपासावे", "बॅटरी फोडून पहावी", "हायड्रोमीटर तोडावा", "काहीच तपासू नये"], ans: 0 },
+                { q: "68. बॅटरी बँक जोडण्यासाठी कोणत्या प्रकारची केबल आणि लग्ज (Lugs) वापरावेत? (What type of wires and connectors should be used to interconnect batteries in a bank?)", options: ["जाड गेजच्या मल्टि-स्ट्रँड कॉपर केबल्स आणि व्यवस्थित क्रिम्प केलेले कॉपर लग्ज (Heavy-gauge copper cables with crimped lugs)", "पातळ टेलिफोन वायर", "पीळ घालून उघड्या तारा", "लोखंडी तार"], ans: 0 },
+                { q: "69. बॅटरी पूर्ण डिस्चार्ज (Deep Discharge) होण्यापासून रोखण्यासाठी इन्व्हर्टर किंवा चार्ज कंट्रोलरमध्ये कोणते वैशिष्ट्य असते? (Which protective feature in an inverter/UPS disconnects the load before battery voltage drops dangerously low?)", options: ["लो बॅटरी कट-ऑफ (Low Battery Cut-Off - LBCO, सुमारे 10.5V प्रति 12V बॅटरी)", "हाय व्होल्टेज बूस्ट", "ट्रिकल चार्ज", "कोल्ड स्टार्ट"], ans: 0 },
+                { q: "70. सोलर किंवा इन्व्हर्टर सिस्टीममध्ये बॅटरी बँक आणि इन्व्हर्टर यांमध्ये कोणते सुरक्षा उपकरण बसवले जाते? (Which protective device is installed in series with the positive battery cable in an inverter/UPS installation?)", options: ["योग्य रेटिंगचा DC फ्यूज किंवा DC MCB (High-current DC Fuse or DC Circuit Breaker)", "झेनर डायोड", "एलईडी बल्ब", "साधा स्विच"], ans: 0 }
+            ],
+            "Set 8: Battery Chargers & Types": [
+                { q: "71. बॅटरी चार्जरचे मुख्य दोन घटक कोणते असतात जे 230V AC चे रुपांतर कमी व्होल्टेज DC मध्ये करतात? (Which two main blocks inside a basic battery charger convert 230V AC into low-voltage DC?)", options: ["स्टेप-डाउन ट्रान्सफॉर्मर आणि ब्रिज रेक्टिफायर (Step-down Transformer and Bridge Rectifier)", "इन्व्हर्टर आणि मोटर", "ऑसिलेटर आणि स्पीकर", "फ्यूज आणि इंडक्टर फक्त"], ans: 0 },
+                { q: "72. आधुनिक 'स्मार्ट / मल्टि-स्टेज बॅटरी चार्जर' (Smart 3-Stage Charger) चे तीन टप्पे कोणते असतात? (What are the three charging stages of a modern smart Lead-Acid battery charger?)", options: ["बल्क चार्ज (Bulk), ॲब्सॉर्प्शन चार्ज (Absorption) आणि फ्लोट चार्ज (Float)", "स्टार्ट, रन आणि स्टॉप", "शॉर्ट, ओपन आणि लीक", "कट-ऑफ, ॲक्टिव्ह आणि सॅच्युरेशन"], ans: 0 },
+                { q: "73. बॅटरी चार्जिंग करंट मोजण्यासाठी चार्जरमध्ये कोणते मीटर जोडलेले असते? (Which panel meter is connected in series with the charger output to monitor charging current?)", options: ["डीसी अँमीटर (DC Ammeter)", "एसी व्होल्टमीटर", "फ्रिक्वेन्सी मीटर", "वॅटमीटर"], ans: 0 },
+                { q: "74. सोलर पॅनेलवरून बॅटरी सुरक्षितपणे चार्ज करण्यासाठी कोणते उपकरण वापरले जाते? (Which device regulates voltage and current from solar panels to safely charge a battery bank?)", options: ["सोलर चार्ज कंट्रोलर (Solar Charge Controller - PWM किंवा MPPT)", "इन्व्हर्टर", "ट्रान्सफॉर्मर", "फंक्शन जनरेटर"], ans: 0 },
+                { q: "75. कॉन्स्टंट करंट बॅटरी चार्जरमध्ये चार्जिंग करंट नियंत्रित करण्यासाठी ट्रान्सफॉर्मरवर काय दिलेले असते? (How is charging current adjusted in a manual constant-current battery charger?)", options: ["प्रायमरी किंवा सेकंडरी टॅप सिलेक्टर रोटरी स्विच किंवा व्हेरिएबल रियोस्टॅटद्वारे", "व्हेंट प्लग उघडून", "बॅटरी हलवून", "फ्यूज बदलून"], ans: 0 },
+                { q: "76. एकाच वेळी अनेक 12 V बॅटरी कॉन्स्टंट करंट चार्जरवर चार्ज करायच्या असल्यास त्या कशा जोडल्या जातात? (How are multiple 12V batteries connected when charged together using a Constant Current charger?)", options: ["एकसर जोडणीत (In Series - सर्व बॅटरींमधून समान करंट जाण्यासाठी)", "समांतर जोडणीत", "शॉर्ट करून", "एकत्र जोडत नाहीत"], ans: 0 },
+                { q: "77. कॉन्स्टंट व्होल्टेज चार्जरवर अनेक 12 V बॅटरी एकत्र चार्ज करायच्या असल्यास त्या कशा जोडल्या जातात? (How are multiple 12V batteries connected when charged on a Constant Voltage charger?)", options: ["समांतर जोडणीत (In Parallel - प्रत्येक बॅटरीला समान व्होल्टेज मिळण्यासाठी)", "एकसर जोडणीत", "उलट्या जोडणीत", "जोडत नाहीत"], ans: 0 },
+                { q: "78. सल्फेशन झालेल्या जुन्या बॅटरीला पुन्हा कार्यान्वित करण्यासाठी वापरल्या जाणाऱ्या विशेष प्रक्रियेस काय म्हणतात? (What is the special low-current controlled overcharge process used to equalize cell voltages and reverse mild sulfation called?)", options: ["इक्वलायझिंग चार्ज (Equalizing Charge)", "कोल्ड क्रँकिंग", "शॉर्ट सर्किट टेस्ट", "रॅपिड डिस्चार्ज"], ans: 0 },
+                { q: "79. बॅटरी चार्जरमधील ब्रिज रेक्टिफायरमध्ये कोणते घटक वापरलेले असतात? (Which components form the rectifier stage inside a heavy-duty battery charger?)", options: ["उच्च करंट क्षमतेचे पॉवर डायोड्स (High-current Silicon Power Diodes mounted on heat sinks)", "छोटे झेनर डायोड्स", "फक्त LEDs", "फक्त कॅपॅसिटर"], ans: 0 },
+                { q: "80. ट्यूब्युलर लीड-ॲसिड बॅटरी (Tubular Battery) घरगुती इन्व्हर्टरसाठी फ्लॅट प्लेट बॅटरीपेक्षा का चांगली मानली जाते? (Why are Tubular Lead-Acid batteries preferred over flat-plate batteries for home inverters and UPS?)", options: ["जास्त आयुष्य (Longer cycle life), डीप डिस्चार्ज सहन करण्याची जास्त क्षमता आणि कमी शेडिंग", "खूप लहान असते", "त्यात ॲसिड नसते", "स्वस्त असते फक्त"], ans: 0 }
+            ],
+                        "Set 9: Calculations & Battery Ratings": [
+                { q: "81. जर 12 V, 120 Ah क्षमतेची बॅटरी 80% कार्यक्षमतेने 240 W लोड चालवत असेल, तर अंदाजे बॅकअप वेळ किती तास मिळेल? (Calculate approximate backup time for a 12V, 120Ah battery at 80% efficiency powering a 240W load.)", options: ["सुमारे 4.8 तास ((12 × 120 × 0.8) / 240 = 4.8 hrs)", "10 तास", "1 तास", "24 तास"], ans: 0 },
+                { q: "82. पूर्ण डिस्चार्ज झालेली 150 Ah बॅटरी 15 A चार्जिंग करंटने पूर्ण चार्ज होण्यास अंदाजे किती तास लागतील? (Approximately how many hours will it take to charge a discharged 150Ah battery at 15A charging rate?)", options: ["सुमारे 10 ते 12 तास", "2 तास", "1 तास", "50 तास"], ans: 0 },
+                { q: "83. एका सेलचे व्होल्टेज 2 V असेल तर 24 V बॅटरीमध्ये एकूण किती सेल्स एकसर जोडलेले असतात? (How many 2V cells are connected in series inside a 24V Lead-Acid battery bank?)", options: ["१२ सेल्स (12 Cells)", "६ सेल्स", "२४ सेल्स", "१० सेल्स"], ans: 0 },
+                { q: "84. जर दोन 6 V, 200 Ah बॅटरी एकसर जोडणीत (Series) जोडल्या तर कोणते बँक रेटिंग मिळेल? (What is the resulting rating if two 6V, 200Ah batteries are connected in series?)", options: ["12 V, 200 Ah", "6 V, 400 Ah", "12 V, 400 Ah", "24 V, 200 Ah"], ans: 0 },
+                { q: "85. जर चार 6 V, 200 Ah बॅटरी समांतर जोडणीत (Parallel) जोडल्या तर कोणते बँक रेटिंग मिळेल? (What is the resulting rating if four 6V, 200Ah batteries are connected in parallel?)", options: ["6 V, 800 Ah", "24 V, 200 Ah", "24 V, 800 Ah", "12 V, 400 Ah"], ans: 0 },
+                { q: "86. 'वॅट-अवर' (Watt-Hour - Wh) ऊर्जा क्षमता काढण्याचे सूत्र कोणते आहे? (What is the formula for calculating battery energy capacity in Watt-Hours?)", options: ["Wh = Voltage (V) × Ampere-Hour (Ah)", "Wh = V / Ah", "Wh = Ah / V", "Wh = V + Ah"], ans: 0 },
+                { q: "87. 12 V, 100 Ah बॅटरीची एकूण ऊर्जा साठवण क्षमता किती वॅट-अवर (Wh) किंवा युनिट (kWh) आहे? (What is the total energy storage of a 12V, 100Ah battery in Wh / kWh?)", options: ["1200 Wh किंवा 1.2 kWh", "120 Wh", "12 Wh", "100 Wh"], ans: 0 },
+                { q: "88. बॅटरीची 'ॲम्पिअर-तास कार्यक्षमता' (ηAh) आणि 'वॅट-तास कार्यक्षमता' (ηWh) यांपैकी कोणाचे मूल्य नेहमी जास्त असते? (Between Ampere-Hour efficiency and Watt-Hour efficiency of a Lead-Acid battery, which is always higher?)", options: ["ॲम्पिअर-तास कार्यक्षमता (ηAh सुमारे 90-95%, तर ηWh सुमारे 75-80%)", "वॅट-तास कार्यक्षमता", "दोन्ही १००% असतात", "दोन्ही ५०% असतात"], ans: 0 },
+                { q: "89. CCA (Cold Cranking Amps) हे रेटिंग प्रामुख्याने कोणत्या प्रकारच्या बॅटरीसाठी वापरले जाते? (For which type of battery is Cold Cranking Amps - CCA an important specification?)", options: ["ऑटोमोटिव्ह / स्टार्टर बॅटरी (Automotive / Engine Starter Battery)", "घड्याळाचा सेल", "सोलर स्ट्रीट लाईट बॅटरी फक्त", "मोबाईल बॅटरी"], ans: 0 },
+                { q: "90. तापमान वाढल्यास इलेक्ट्रोलाइटच्या विशिष्ट गुरुत्वाच्या रीडिंगवर काय परिणाम होतो? (How does an increase in electrolyte temperature affect the hydrometer specific gravity reading?)", options: ["तापमान वाढल्यास इलेक्ट्रोलाइट प्रसरण पावून विशिष्ट गुरुत्व थोडे कमी दिसते (सुमारे 0.0007 प्रति 1°C ने कमी होते)", "विशिष्ट गुरुत्व दुप्पट होते", "काहीच परिणाम होत नाही", "शून्य होते"], ans: 0 }
+            ],
+            "Set 10: Revision & Quick Recap": [
+                { q: "91. सर्किट आकृतीमध्ये बॅटरी दर्शवण्यासाठी कोणते इंग्रजी अक्षर वापरले जाते? (Which reference designator letter is used for a Battery in circuit schematics?)", options: ["B किंवा BT / BAT (उदा. B1, BT1)", "R1", "C1", "L1"], ans: 0 },
+                { q: "92. बॅटरीच्या प्रतीकामध्ये (Symbol) मोठी पातळ रेषा कोणते टर्मिनल दर्शवते आणि आखूड जाड रेषा कोणते टर्मिनल दर्शवते? (In a battery schematic symbol, what do the longer thin line and shorter thick line represent?)", options: ["मोठी पातळ रेषा पॉझिटिव्ह (+) आणि आखूड जाड रेषा निगेटिव्ह (-) दर्शवते", "मोठी रेषा निगेटिव्ह (-) दर्शवते", "दोन्ही पॉझिटिव्ह असतात", "दोन्ही ग्राउंड असतात"], ans: 0 },
+                { q: "93. चार्जिंग करताना लीड-ॲसिड बॅटरीच्या इलेक्ट्रोलाइटची घनता (Specific Gravity) का वाढते? (Why does the specific gravity of electrolyte increase during battery charging?)", options: ["प्लेट्सवरील लेड सल्फेटचे रूपांतर पुन्हा लेड पेरॉक्साइड व स्पंजी लेडमध्ये होऊन सल्फ्युरिक ॲसिड द्रावणात परत येते म्हणून", "पाणी गोठते म्हणून", "पाण्याची वाफ वाढते म्हणून", "काहीच कारण नाही"], ans: 0 },
+                { q: "94. कोणत्या प्रकारची जोडणी बॅटरी बँकेचे आउटपुट व्होल्टेज वाढवते? (Which connection increases the output voltage of a battery bank?)", options: ["एकसर जोडणी (Series Connection)", "समांतर जोडणी (Parallel Connection)", "फक्त अर्थिंग", "शंट जोडणी"], ans: 0 },
+                { q: "95. बॅटरीच्या पॉझिटिव्ह टर्मिनल केबलचा मानक रंग कोणता असतो? (What is the standard color coding for a positive (+) battery cable?)", options: ["लाल (Red)", "काळा (Black)", "हिरवा (Green)", "निळा (Blue)"], ans: 0 },
+                { q: "96. बॅटरीच्या निगेटिव्ह टर्मिनल केबलचा मानक रंग कोणता असतो? (What is the standard color coding for a negative (-) battery cable?)", options: ["काळा (Black)", "लाल (Red)", "पिवळा (Yellow)", "पांढरा (White)"], ans: 0 },
+                { q: "97. नवीन बॅटरी स्टोअरमध्ये दीर्घकाळ न वापरता ठेवताना दर किती महिन्यांनी फ्रेशनिंग चार्ज देणे आवश्यक असते? (How often should stored Lead-Acid batteries be given a freshening charge to prevent sulfation?)", options: ["दर ३ ते ४ महिन्यांनी (Every 3 to 4 months)", "दर १० वर्षांनी", "कधीच नाही", "दर तासाला"], ans: 0 },
+                { q: "98. बॅटरीचे अंतर्गत रोध (Internal Resistance) बॅटरी जुनी व खराब झाल्यावर कसे बदलते? (How does the internal resistance of a battery change as it ages or becomes discharged?)", options: ["अंतर्गत रोध खूप वाढतो (Increases significantly, causing voltage drop under load)", "अंतर्गत रोध शून्य होतो", "अंतर्गत रोध कमी होतो", "बदलत नाही"], ans: 0 },
+                { q: "99. लीड-ॲसिड बॅटरीचे मुख्य दोन पर्यावरणीय व सुरक्षितता धोके कोणते आहेत? (What are the two major safety/environmental hazards associated with Lead-Acid batteries?)", options: ["गंजणारे सल्फ्युरिक ॲसिड + स्फोटक हायड्रोजन वायू आणि विषारी शिसे (Lead) प्रदूषण", "फक्त आवाज", "चुंबकीय लहरी", "काहीच धोका नाही"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 10) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 10?)", options: ["SSC/N9417", "SSC/N9416", "SSC/N9415", "SSC/N9418"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+        

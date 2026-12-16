@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 7 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 7</h1>
+        <p>Construct and test an application circuit using different types of Semiconductors (NOS: SSC/N9414)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: JFET Basics & Construction": [
+                { q: "1. JFET चा पूर्ण अर्थ काय आहे? (What does JFET stand for?)", options: ["Junction Field Effect Transistor", "Joint Frequency Electric Tube", "Junction Forward Emitter Terminal", "Japanese Field Electronic Transistor"], ans: 0 },
+                { q: "2. JFET च्या तीन टर्मिनल्सना कोणती नावे आहेत? (What are the three terminals of a JFET?)", options: ["सोर्स (Source), ड्रेन (Drain) आणि गेट (Gate)", "एमिटर, बेस आणि कलेक्टर", "ॲनोड, कॅथोड आणि गेट", "फेज, न्यूट्रल आणि अर्थ"], ans: 0 },
+                { q: "3. BJT च्या तुलनेत FET (Field Effect Transistor) हे कोणत्या प्रकारचे डिव्हाइस आहे? (Compared to a current-controlled BJT, what type of control device is a FET?)", options: ["व्होल्टेज-कंट्रोल्ड डिव्हाइस (Voltage-Controlled Device)", "करंट-कंट्रोल्ड डिव्हाइस (Current-Controlled Device)", "मॅग्नेटिक डिव्हाइस (Magnetic Device)", "थर्मल डिव्हाइस (Thermal Device)"], ans: 0 },
+                { q: "4. JFET हे 'युनिपोलर' (Unipolar) डिव्हाइस का मानले जाते? (Why is a JFET called a Unipolar device?)", options: ["कारण यात फक्त एकाच प्रकारच्या बहुसंख्य प्रभार वाहकांमार्फत (एकतर इलेक्ट्रॉन्स किंवा होल्स) करंट वाहतो", "कारण याला एकच टर्मिनल असतो", "कारण यात सेमीकंडक्टर नसतो", "कारण ते फक्त DC वर चालते"], ans: 0 },
+                { q: "5. JFET चा इनपुट इम्पिडन्स (Input Impedance) कसा असतो? (How is the input impedance of a JFET compared to a BJT?)", options: ["अत्यंत जास्त (Very High - मेगाव्होल्टमध्ये, कारण गेट-सोर्स जंक्शन रिव्हर्स बायस असते)", "खूप कमी (Very Low)", "शून्य (Zero)", "१ ओहम (1 Ohm)"], ans: 0 },
+                { q: "6. N-चॅनेल JFET योग्य प्रकारे कार्य करण्यासाठी गेट-सोर्स जंक्शन (VGS) कोणत्या बायसिंगमध्ये ठेवले जाते? (How is the Gate-Source junction biased during normal operation of an N-channel JFET?)", options: ["रिव्हर्स बायस (Reverse Bias - गेट निगेटिव्ह व सोर्स पॉझिटिव्ह/ग्राउंड)", "फॉरवर्ड बायस (Forward Bias)", "शॉर्ट करून (Shorted)", "AC डायरेक्ट जोडून"], ans: 0 },
+                { q: "7. N-चॅनेल JFET च्या प्रतीक चिन्हामध्ये (Symbol) गेटवरील बाण (Arrow) कोणत्या दिशेने असतो? (In the schematic symbol of an N-channel JFET, which way does the gate arrow point?)", options: ["आतल्या दिशेने (Pointing Inward toward the channel)", "बाहेरच्या दिशेने (Pointing Outward)", "बाण नसतोच", "वरच्या दिशेने फक्त"], ans: 0 },
+                { q: "8. ज्या रिव्हर्स गेट-सोर्स व्होल्टेजला (VGS) JFET मधील ड्रेन करंट (ID) पूर्णपणे शून्य होतो, त्या व्होल्टेजला काय म्हणतात? (What is the gate-source reverse voltage that completely cuts off drain current in a JFET called?)", options: ["पिंच-ऑफ व्होल्टेज / कट-ऑफ व्होल्टेज (VP किंवा VGS(off))", "नी व्होल्टेज (Knee Voltage)", "झेनर व्होल्टेज (Zener Voltage)", "सॅच्युरेशन व्होल्टेज"], ans: 0 },
+                { q: "9. जेव्हा VGS = 0 V असते, तेव्हा JFET मधून वाहणाऱ्या कमाल ड्रेन करंटला काय म्हणतात? (What is the maximum drain current that flows in a JFET when VGS = 0 V called?)", options: ["IDSS (Drain-to-Source Saturation Current with gate shorted)", "ICEO", "IBO", "IRMS"], ans: 0 },
+                { q: "10. JFET कोणत्या मोडमध्ये (Mode) कार्य करतो? (In which operating mode does a JFET work?)", options: ["फक्त डिप्लीशन मोडमध्ये (Depletion Mode only)", "फक्त एन्हान्समेंट मोडमध्ये (Enhancement Mode only)", "दोन्ही मोडमध्ये", "कट-ऑफ मोडमध्ये फक्त"], ans: 0 }
+            ],
+            "Set 2: JFET Amplifier & Testing": [
+                { q: "11. JFET ॲम्प्लिफायरमधील सर्वात सामान्य जोडणी (Configuration) कोणती जी BJT मधील कॉमन एमिटरप्रमाणे कार्य करते? (Which JFET amplifier configuration is analogous to the BJT Common Emitter amplifier?)", options: ["कॉमन सोर्स (CS - Common Source)", "कॉमन गेट (CG - Common Gate)", "कॉमन ड्रेन (CD - Common Drain)", "कॉमन बेस (CB)"], ans: 0 },
+                { q: "12. कॉमन सोर्स (Common Source) JFET ॲम्प्लिफायरमध्ये इनपुट आणि आउटपुट सिग्नलमध्ये किती अंश फेज शिफ्ट होतो? (What is the phase shift between input and output signals in a Common Source JFET amplifier?)", options: ["180° (आउटपुट सिग्नल उलटा / Inverted असतो)", "0°", "90°", "45°"], ans: 0 },
+                { q: "13. कॉमन ड्रेन (Common Drain) JFET ॲम्प्लिफायरला दुसरे कोणते नाव दिले जाते? (By what other name is the Common Drain JFET circuit known?)", options: ["सोर्स फॉलोअर (Source Follower)", "एमिटर फॉलोअर (Emitter Follower)", "गेट फॉलोअर (Gate Follower)", "फेज इन्व्हर्टर (Phase Inverter)"], ans: 0 },
+                { q: "14. JFET ॲम्प्लिफायरच्या गेनच्या सूत्रात वापरल्या जाणाऱ्या 'ट्रान्सकंडक्टन्स' (gm) चे एकक कोणते आहे? (What is the SI unit of Transconductance gm in a JFET?)", options: ["सीमेन्स / मो (Siemens - S किंवा Mho - ℧)", "ओहम (Ohm - Ω)", "हेन्री (Henry - H)", "फॅरड (Farad - F)"], ans: 0 },
+                { q: "15. JFET चा ट्रान्सकंडक्टन्स (gm) काढण्याचे सूत्र कोणते आहे? (What is the formula for Transconductance gm of a JFET?)", options: ["gm = ΔID / ΔVGS (स्थिर VDS असताना)", "gm = ΔVGS / ΔID", "gm = ID × VDS", "gm = RD × CS"], ans: 0 },
+                { q: "16. JFET ॲम्प्लिफायरमध्ये व्होल्टेज गेन (AV) काढण्याचे अंदाजे सूत्र कोणते? (What is the approximate voltage gain formula for a Common Source JFET amplifier with drain resistor RD?)", options: ["AV = gm × RD", "AV = gm / RD", "AV = RD / gm", "AV = gm + RD"], ans: 0 },
+                { q: "17. खालीलपैकी कोणता लोकप्रिय N-चॅनेल JFET नंबर प्रयोगशाळेत ॲम्प्लिफायर बनवण्यासाठी वापरला जातो? (Which of the following is a commonly used N-channel JFET in lab amplifier circuits?)", options: ["BFW10 / BFW11 / 2N5457 / MPF102", "1N4007", "LM7805", "BT136"], ans: 0 },
+                { q: "18. JFET ॲम्प्लिफायरमध्ये सेल्फ-बायसिंग (Self-biasing) मिळवण्यासाठी कोणत्या टर्मिनलला रेझिस्टर (RS) जोडला जातो? (In a self-biased JFET circuit, to which terminal is the bias resistor RS connected?)", options: ["सोर्स टर्मिनलला (Source terminal)", "ड्रेन टर्मिनलला", "गेटला थेट सप्लायशी", "कोठेही नाही"], ans: 0 },
+                { q: "19. चांगल्या N-चॅनेल JFET ची मल्टीमीटरने (डायोड मोडवर) तपासणी केल्यास ड्रेन (D) आणि सोर्स (S) यांमध्ये काय दिसते? (When testing a healthy N-channel JFET with a multimeter in Ohm/Diode mode, what is observed between Drain and Source?)", options: ["दोन्ही दिशांनी समान मध्यम रोध (काही शे ओहम ते काही किलो-ओहम - चॅनेल रेझिस्टन्स) दिसतो", "अनंत रोध (OL) दोन्ही दिशांनी", "शून्य ओहम (0 Ω)", "फक्त एका दिशेने ०.७ व्होल्ट"], ans: 0 },
+                { q: "20. JFET ॲम्प्लिफायरची चाचणी करताना सोर्स बायपास कॅपॅसिटर (CS) लावण्याचा मुख्य फायदा कोणता? (What is the effect of connecting a bypass capacitor CS across the source resistor RS in a CS JFET amplifier?)", options: ["AC व्होल्टेज गेन वाढतो (Increases AC voltage gain)", "गेन शून्य होतो", "इनपुट इम्पिडन्स कमी होतो", "सप्लाय बंद होतो"], ans: 0 }
+            ],
+                        "Set 3: MOSFET Basics & Types": [
+                { q: "21. MOSFET चा पूर्ण अर्थ काय आहे? (What does MOSFET stand for?)", options: ["Metal Oxide Semiconductor Field Effect Transistor", "Modular Output Silicon Field Electronic Tube", "Metal Operational Series Frequency Transistor", "Magnetic Oxide Semiconductor Terminal"], ans: 0 },
+                { q: "22. MOSFET ला दुसरे कोणते नाव दिले जाते? (By what other name is a MOSFET known because its gate is insulated from the channel?)", options: ["IGFET (Insulated Gate Field Effect Transistor)", "UJT (Unijunction Transistor)", "SCR", "DIAC"], ans: 0 },
+                { q: "23. MOSFET मध्ये मेटल गेट आणि सेमीकंडक्टर चॅनेल यांमध्ये कोणता अत्यंत पातळ विद्युत रोधक थर असतो? (Which thin insulating layer separates the metal gate from the semiconductor channel in a MOSFET?)", options: ["सिलिकॉन डायऑक्साइड (SiO2)", "तांब्याचा थर (Copper layer)", "ॲल्युमिनियम फॉईल", "कार्बन पावडर"], ans: 0 },
+                { q: "24. कार्यानुसार MOSFET चे मुख्य दोन प्रकार कोणते आहेत? (What are the two main operational types of MOSFET?)", options: ["डिप्लीशन टाईप (Depletion MOSFET) आणि एन्हान्समेंट टाईप (Enhancement MOSFET)", "NPN आणि PNP", "हाफ-वेव्ह आणि फुल-वेव्ह", "ॲनालॉग आणि मॅग्नेटिक"], ans: 0 },
+                { q: "25. जेव्हा गेट-सोर्स व्होल्टेज शून्य (VGS = 0 V) असते, तेव्हा कोणत्या प्रकारच्या MOSFET मध्ये कोणताही ड्रेन करंट वाहत नाही (Normally OFF)? (Which type of MOSFET is 'Normally OFF' when VGS = 0 V and requires a threshold voltage VGS(th) to conduct?)", options: ["एन्हान्समेंट टाईप MOSFET (E-MOSFET)", "डिप्लीशन टाईप MOSFET (D-MOSFET)", "JFET", "जर्मेनियम डायोड"], ans: 0 },
+                { q: "26. ज्या किमान गेट-सोर्स व्होल्टेजला (VGS) E-MOSFET मध्ये चॅनेल तयार होऊन करंट वाहण्यास सुरुवात होते, त्या व्होल्टेजला काय म्हणतात? (What is the minimum gate-to-source voltage required to turn ON an Enhancement MOSFET called?)", options: ["थ्रेशोल्ड व्होल्टेज (VGS(th) किंवा VT)", "पिंच-ऑफ व्होल्टेज (VP)", "झेनर व्होल्टेज (VZ)", "PIV"], ans: 0 },
+                { q: "27. MOSFET च्या प्रतीक चिन्हामध्ये (Symbol) सबस्ट्रेट/चॅनेलची रेषा तुटक (Broken/Dashed line) असल्यास तो कोणता MOSFET आहे? (In a MOSFET schematic symbol, what does a broken/dashed channel line indicate?)", options: ["एन्हान्समेंट मोड MOSFET (Enhancement MOSFET)", "डिप्लीशन मोड MOSFET (Depletion MOSFET - यात अखंड रेषा असते)", "JFET", "BJT"], ans: 0 },
+                { q: "28. उच्च पॉवर स्विचिंग (उदा. SMPS, UPS, इन्व्हर्टर, मोटर कंट्रोल) मध्ये BJT पेक्षा पॉवर MOSFET का जास्त वापरले जातात? (Why are Power MOSFETs preferred over BJTs in high-frequency switching circuits like SMPS and Inverters?)", options: ["अत्यंत जलद स्विचिंग वेग, खूप उच्च इनपुट इम्पिडन्स आणि थर्मल रनअवे नसतो (Very fast switching speed, high input impedance, and no thermal runaway)", "खूप हळू काम करतात", "जास्त बेस करंट लागतो", "फक्त कमी व्होल्टेजवर चालतात"], ans: 0 },
+                { q: "29. खालीलपैकी कोणता लोकप्रिय N-चॅनेल पॉवर MOSFET आहे? (Which of the following is a widely used N-channel Power MOSFET?)", options: ["IRF540 / IRFZ44N / IRF840", "BC547", "1N4148", "7400"], ans: 0 },
+                { q: "30. IRF540 (TO-220 पॅकेज) MOSFET ची समोरची छापील बाजू पाहिल्यास डावीकडून उजवीकडे पिनआउट कोणता असतो? (Looking at the front marked face of an IRF540 TO-220 MOSFET with leads down, what is the pinout from left to right?)", options: ["Gate - Drain - Source (G - D - S)", "Source - Drain - Gate (S - D - G)", "Drain - Gate - Source (D - G - S)", "Base - Collector - Emitter (B - C - E)"], ans: 0 }
+            ],
+            "Set 4: MOSFET Applications & Testing": [
+                { q: "31. डिजिटल कॉम्प्युटर प्रोसेसर व मेमरी चिप्समध्ये अत्यंत कमी वीज वापरण्यासाठी कोणते MOSFET तंत्रज्ञान वापरले जाते? (Which complementary MOSFET technology is used in modern microprocessors and digital ICs for ultra-low power consumption?)", options: ["सीमॉस (CMOS - Complementary Metal Oxide Semiconductor)", "DTL", "RTL", "TTL"], ans: 0 },
+                { q: "32. पॉवर MOSFET स्विचिंग परिपथामध्ये गेट आणि सोर्स यांमध्ये जोडलेल्या रेझिस्टरचे (Pull-down resistor, उदा. 10 kΩ) कार्य काय असते? (What is the function of a Gate-to-Source pull-down resistor in a MOSFET switching circuit?)", options: ["गेट सिग्नल नसताना गेटमधील साठलेला प्रभार डिस्चार्ज करून MOSFET सुरक्षितपणे OFF ठेवणे (Discharges gate capacitance to prevent accidental turn-on when floating)", "MOSFET कायम चालू ठेवणे", "सप्लाय शॉर्ट करणे", "उष्णता वाढवणे"], ans: 0 },
+                { q: "33. पॉवर MOSFET च्या ड्रेन (D) आणि सोर्स (S) यांमध्ये अंतर्गतपणे कोणता डायोड तयार झालेला असतो? (Which parasitic/built-in diode is internally present between Drain and Source of a Power MOSFET?)", options: ["बॉडी डायोड (Body Diode / Freewheeling Diode)", "झेनर डायोड", "टनेल डायोड", "व्हॅरॅक्टर डायोड"], ans: 0 },
+                { q: "34. डिजिटल मल्टीमीटरने (डायोड मोडवर) चांगल्या N-चॅनेल पॉवर MOSFET चा बॉडी डायोड तपासल्यास काय रीडिंग दिसते? (When testing a healthy N-channel MOSFET in Diode mode, what reading appears when Red probe is on Source and Black probe is on Drain?)", options: ["सुमारे 0.45 V ते 0.65 V (अंतर्गत बॉडी डायोडमुळे फॉरवर्ड ड्रॉप दिसतो)", "0.00 V व बीप आवाज", "OL दोन्ही दिशांनी", "12 V"], ans: 0 },
+                { q: "35. जर मल्टीमीटरने MOSFET तपासताना गेट (G) आणि सोर्स (S) यांमध्ये बीप आवाज व '0.00' दिसले तर दोष कोणता? (If a multimeter shows '0.00' and continuous beep between Gate and Source of a MOSFET, what is the fault?)", options: ["गेट ऑक्साईड थर फुटून गेट-सोर्स शॉर्ट (Gate Shorted) झाला आहे; MOSFET खराब आहे", "MOSFET उत्तम आहे", "बॅटरी संपली आहे", "बॉडी डायोड चांगला आहे"], ans: 0 },
+                { q: "36. E-MOSFET स्विचिंग सर्किटमध्ये लोड (उदा. लॅम्प किंवा मोटर) कोठे जोडला जातो? (Where is the load typically connected in an N-channel E-MOSFET low-side switching circuit?)", options: ["पॉझिटिव्ह सप्लाय (+VDD) आणि ड्रेन (Drain) यांमध्ये", "गेट आणि सोर्समध्ये", "गेट आणि ग्राउंडमध्ये", "कोठेही नाही"], ans: 0 },
+                { q: "37. उच्च वारंवारतेवर पॉवर MOSFET चालवताना गेटच्या सिरीजमध्ये छोटा रेझिस्टर (उदा. 10 Ω ते 47 Ω) का लावतात? (Why is a small series gate resistor 10 Ω - 47 Ω added in high-frequency MOSFET switching circuits?)", options: ["स्विचिंग रिंगिंग / ऑसिलेशन कमी करण्यासाठी आणि पीक गेट करंट मर्यादित ठेवण्यासाठी (Damps parasitic oscillations/ringing and limits peak gate drive current)", "MOSFET बंद करण्यासाठी", "व्होल्टेज दुप्पट करण्यासाठी", "काहीच कारण नाही"], ans: 0 },
+                { q: "38. JFET आणि MOSFET यांपैकी कोणाचा इनपुट इम्पिडन्स जास्त असतो? (Which device has the higher input impedance: JFET or MOSFET?)", options: ["MOSFET (10¹⁰ Ω ते 10¹⁵ Ω पर्यंत, कारण SiO2 इन्सुलेशन असते)", "JFET", "BJT", "दोन्ही समान असतात"], ans: 0 },
+                { q: "39. पॉवर MOSFET चालू स्थितीत (ON) असताना ड्रेन आणि सोर्समधील रोधाला काय म्हणतात? (What is the small resistance between Drain and Source when a Power MOSFET is fully turned ON called?)", options: ["RDS(on) (Drain-Source On-State Resistance)", "RBB", "XC", "XL"], ans: 0 },
+                { q: "40. मल्टीमीटरने N-चॅनेल MOSFET ट्रिगर करून तपासताना लाल प्रोब क्षणभर गेटवर लावून पुन्हा ड्रेनवर लावल्यास ड्रेन-सोर्समधील रीडिंग कमी होते, कारण काय? (Why does touching the Red probe briefly to the Gate of an N-channel MOSFET latch it ON during multimeter testing?)", options: ["गेट कॅपॅसिटन्स चार्ज झाल्यामुळे चॅनेल चालू राहते (Gate capacitance holds the positive charge, keeping the channel conductive)", "डायोड जळतो", "मीटर खराब होते", "फ्यूज उडतो"], ans: 0 }
+            ],
+                        "Set 5: SCR Basics & Construction": [
+                { q: "41. SCR चा पूर्ण अर्थ काय आहे? (What does SCR stand for?)", options: ["Silicon Controlled Rectifier", "Series Current Regulator", "Semiconductor Circuit Relay", "Silicon Capacitor Resistor"], ans: 0 },
+                { q: "42. SCR हा कोणत्या कुटुंबातील सर्वात प्रमुख घटक आहे? (To which semiconductor device family does an SCR belong?)", options: ["थायरिस्टर कुटुंब (Thyristor family)", "ट्रान्झिस्टर कुटुंब", "इंडक्टर कुटुंब", "रिले कुटुंब"], ans: 0 },
+                { q: "43. SCR मध्ये किती सेमीकंडक्टर थर (Layers) आणि किती जंक्शन्स असतात? (How many semiconductor layers and PN junctions are inside an SCR?)", options: ["४ थर (PNPN) आणि ३ जंक्शन्स (J1, J2, J3)", "३ थर आणि २ जंक्शन्स", "२ थर आणि १ जंक्शन", "५ थर आणि ४ जंक्शन्स"], ans: 0 },
+                { q: "44. SCR च्या तीन टर्मिनल्सना कोणती नावे आहेत? (What are the three terminals of an SCR?)", options: ["ॲनोड (Anode), कॅथोड (Cathode) आणि गेट (Gate)", "सोर्स, ड्रेन आणि गेट", "एमिटर, बेस आणि कलेक्टर", "MT1, MT2 आणि गेट"], ans: 0 },
+                { q: "45. SCR कोणत्या दिशेने विद्युत प्रवाह वाहू देतो? (In how many directions does an SCR conduct current?)", options: ["फक्त एका दिशेने - ॲनोडपासून कॅथोडकडे (Unidirectional - from Anode to Cathode when triggered)", "दोन्ही दिशांनी (Bidirectional)", "फक्त कॅथोडपासून ॲनोडकडे", "कधीच नाही"], ans: 0 },
+                { q: "46. SCR चालू (Trigger / Turn ON) करण्यासाठी गेट टर्मिनलवर कोणता सिग्नल दिला जातो? (What signal is applied to the Gate terminal with respect to Cathode to trigger an SCR ON?)", options: ["पॉझिटिव्ह गेट पल्स / करंट (Positive gate pulse/current when Anode is positive)", "निगेटिव्ह गेट व्होल्टेज", "१००० व्होल्ट AC", "काहीच नाही"], ans: 0 },
+                { q: "47. एकदा SCR चालू (ON / Latched) झाल्यानंतर गेट सिग्नल काढून घेतला तरी SCR बंद होतो का? (Once an SCR is triggered ON, does removing the gate signal turn it OFF?)", options: ["नाही, SCR चालूच (Latched ON) राहतो जोपर्यंत ॲनोड करंट 'होल्डिंग करंट'पेक्षा कमी होत नाही", "होय, लगेच बंद होतो", "ट्रान्सफॉर्मर जळतो", "आउटपुट दुप्पट होते"], ans: 0 },
+                { q: "48. SCR ला चालू स्थितीत (ON state) टिकवून ठेवण्यासाठी आवश्यक असलेल्या किमान ॲनोड करंटला काय म्हणतात? (What is the minimum anode current required to keep an SCR conducting in the ON state called?)", options: ["होल्डिंग करंट (Holding Current - IH)", "लॅचिंग करंट (Latching Current - IL)", "लीकेज करंट (Leakage Current)", "शॉर्ट करंट"], ans: 0 },
+                { q: "49. लॅचिंग करंट (IL) आणि होल्डिंग करंट (IH) यांत कोणता संबंध असतो? (What is the relationship between Latching Current IL and Holding Current IH in an SCR?)", options: ["लॅचिंग करंट नेहमी होल्डिंग करंटपेक्षा जास्त असतो (IL > IH, साधारण २ ते ३ पट)", "होल्डिंग करंट जास्त असतो", "दोन्ही शून्य असतात", "दोन्ही अनंत असतात"], ans: 0 },
+                { q: "50. चालू असलेला SCR बंद (Turn OFF / Commutate) करण्याचा सर्वात सोपा मार्ग कोणता? (What is the basic method to turn OFF a conducting SCR in a DC circuit?)", options: ["ॲनोड करंट होल्डिंग करंटपेक्षा कमी करणे (किंवा ॲनोड-कॅथोड क्षणभर शॉर्ट/ओपन करणे)", "गेटला पॉझिटिव्ह देणे", "गेट तार कापून टाकणे", "उष्णता वाढवणे"], ans: 0 }
+            ],
+            "Set 6: SCR Application & Testing": [
+                { q: "51. SCR चा सर्वात महत्त्वाचा औद्योगिक व घरगुती उपयोग कोणता आहे? (What is a major application of SCR in power electronics?)", options: ["नियंत्रित रेक्टिफायर (Controlled Rectifier), डीसी मोटर स्पीड कंट्रोल आणि ओव्हरव्होल्टेज प्रोटेक्शन (Crowbar circuit)", "ऑडिओ सिग्नल ॲम्प्लिफिकेशन", "रेडिओ ट्यूनिंग", "व्होल्टेज मोजमाप"], ans: 0 },
+                { q: "52. AC पुरवठ्यावर चालणाऱ्या SCR ला प्रत्येक निगेटिव्ह अर्ध्या सायकलमध्ये आपोआप बंद होण्याच्या प्रक्रियेस काय म्हणतात? (What is the automatic turn-OFF of an SCR during the negative half-cycle of an AC supply called?)", options: ["नॅचरल कम्युटेशन / लाईन कम्युटेशन (Natural / Line Commutation)", "फोर्स्ड कम्युटेशन (Forced Commutation)", "थर्मल रनअवे", "एव्हलँच ब्रेकडाऊन"], ans: 0 },
+                { q: "53. ट्रिगर पल्स देण्याचा कोन (Firing Angle - α) बदलून लोडला मिळणारी सरासरी पॉवर नियंत्रित करण्याच्या पद्धतीस काय म्हणतात? (What is the method of controlling output power by varying the trigger point within each AC half-cycle called?)", options: ["फेज कंट्रोल (Phase Control)", "फ्रिक्वेन्सी कंट्रोल", "व्होल्टेज डबलिंग", "इंडक्टिव्ह फिल्टरिंग"], ans: 0 },
+                { q: "54. पॉवर सप्लायमध्ये अचानक अतिउच्च व्होल्टेज (Overvoltage) आल्यास सप्लाय शॉर्ट करून फ्यूज उडवून लोडचे संरक्षण करणाऱ्या SCR सर्किटला काय म्हणतात? (What is the SCR overvoltage protection circuit that shorts the supply to blow a fuse when voltage exceeds a safe limit called?)", options: ["क्रोबार प्रोटेक्शन सर्किट (Crowbar Protection Circuit)", "क्लॅम्पर सर्किट", "व्होल्टेज डिव्हायडर", "ऑसिलेटर"], ans: 0 },
+                { q: "55. खालीलपैकी कोणता लोकप्रिय मध्यम पॉवर SCR नंबर प्रयोगशाळेत वापरला जातो? (Which of the following is a popular SCR part number used in lab experiments?)", options: ["BT151 / TYN612 / 2N5060 / C106D", "BC547", "1N4007", "LM317"], ans: 0 },
+                { q: "56. BT151 (TO-220 पॅकेज) SCR ची छापील बाजू समोर धरल्यास डावीकडून उजवीकडे टर्मिनल्सचा क्रम कोणता असतो? (Looking at the front marked face of a BT151 TO-220 SCR with leads down, what is the pinout from left to right?)", options: ["Cathode - Anode - Gate (K - A - G)", "Gate - Drain - Source", "Base - Collector - Emitter", "Anode - Gate - Cathode"], ans: 0 },
+                { q: "57. डिजिटल मल्टीमीटरच्या डायोड मोडवर चांगल्या SCR चा गेट (G) आणि कॅथोड (K) यांमध्ये फॉरवर्ड रीडिंग कसे दिसते? (What does a digital multimeter in diode mode show between Gate (Red probe) and Cathode (Black probe) of a healthy SCR?)", options: ["एका PN जंक्शनप्रमाणे फॉरवर्ड ड्रॉप (सुमारे 0.5V ते 0.8V किंवा काही ओहम) दिसतो", "अनंत रोध (OL) दोन्ही दिशांनी", "शून्य ओहम दोन्ही दिशांनी", "230 V"], ans: 0 },
+                { q: "58. चांगल्या SCR मध्ये ॲनोड (A) आणि कॅथोड (K) यांमध्ये दोन्ही दिशांनी मल्टीमीटर लावल्यास काय रीडिंग दिसते? (What should a multimeter show between Anode and Cathode in both directions when Gate is open on a healthy SCR?)", options: ["दोन्ही दिशांनी 'OL' (Open - अनंत रोध)", "दोन्ही दिशांनी 0.00 V", "एका दिशेने 0.7 V", "बीप आवाज"], ans: 0 },
+                { q: "59. मल्टीमीटरने SCR चे ट्रिगरिंग व लॅचिंग तपासताना लाल प्रोब ॲनोडवर आणि काळी प्रोब कॅथोडवर ठेवून ॲनोड व गेट क्षणभर शॉर्ट केल्यास काय होते? (During DMM testing with Red on Anode and Black on Cathode, what happens when Gate is momentarily touched to Anode?)", options: ["SCR ट्रिगर होऊन चालू होतो आणि गेट सोडल्यानंतरही कमी रोध दाखवत चालूच (Latched) राहतो", "मीटर जळून जाते", "SCR कायमचा ओपन होतो", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "60. जर SCR ची ॲनोड व कॅथोड टर्मिनल्स गेट सिग्नल नसतानाही कायम शॉर्ट (0 Ω) दाखवत असतील, तर SCR कसा आहे? (If Anode and Cathode show 0 Ω continuity even without any gate trigger, what is the condition of the SCR?)", options: ["SCR आतून शॉर्ट (Shorted / Faulty) झाला आहे", "SCR उत्तम आहे", "बॅटरी संपली आहे", "SCR ओपन आहे"], ans: 0 }
+            ],
+                        "Set 7: TRIAC & DIAC Basics": [
+                { q: "61. TRIAC चा पूर्ण अर्थ काय आहे? (What does TRIAC stand for?)", options: ["Triode for Alternating Current", "Transistor Integrated AC Circuit", "Triple Input Amplifier Control", "Transformer Isolated AC Control"], ans: 0 },
+                { q: "62. TRIAC कोणत्या प्रकारच्या विद्युत प्रवाहाचे नियंत्रण करू शकतो? (How does a TRIAC conduct electric current?)", options: ["दोन्ही दिशांनी - AC च्या पॉझिटिव्ह आणि निगेटिव्ह दोन्ही अर्ध्या सायकलमध्ये (Bidirectional AC switch)", "फक्त एका दिशेने (Unidirectional)", "फक्त शुद्ध DC मध्ये", "कधीच नाही"], ans: 0 },
+                { q: "63. रचनात्मकदृष्ट्या TRIAC म्हणजे काय असते? (Structurally, a TRIAC is equivalent to what arrangement of SCRs?)", options: ["उलट्या समांतर जोडलेले दोन SCR (Two SCRs connected in inverse-parallel / anti-parallel with a common gate)", "एकसर जोडलेले दोन डायोड", "दोन ट्रान्झिस्टर", "दोन कॅपॅसिटर"], ans: 0 },
+                { q: "64. TRIAC च्या तीन टर्मिनल्सना कोणती नावे आहेत? (What are the three terminals of a TRIAC?)", options: ["मेन टर्मिनल 1 (MT1), मेन टर्मिनल 2 (MT2) आणि गेट (Gate)", "ॲनोड, कॅथोड आणि बेस", "एमिटर, बेस आणि कलेक्टर", "सोर्स, ड्रेन आणि सबस्ट्रेट"], ans: 0 },
+                { q: "65. TRIAC चालू करण्यासाठी गेट टर्मिनलवर कोणता पल्स दिला जातो? (What polarity of gate signal can trigger a TRIAC into conduction?)", options: ["पॉझिटिव्ह किंवा निगेटिव्ह दोन्ही प्रकारचे गेट पल्स (Either positive or negative gate pulse with respect to MT1)", "फक्त पॉझिटिव्ह पल्स", "फक्त निगेटिव्ह पल्स", "गेटची गरज नसते"], ans: 0 },
+                { q: "66. छताच्या पंख्याचा वेग नियंत्रक (Electronic Fan Regulator) आणि लॅम्प डिमर (Lamp Dimmer) मध्ये कोणता घटक वापरला जातो? (Which semiconductor device is the core component in domestic electronic fan regulators and AC light dimmers?)", options: ["ट्रायॲक (TRIAC - सोबत DIAC)", "झेनर डायोड", "JFET", "7805 IC"], ans: 0 },
+                { q: "67. TRIAC ला दोन्ही अर्ध्या सायकलमध्ये अचूक व सममितीय (Symmetrical) ट्रिगर पल्स देण्यासाठी गेटसोबत कोणता दोन-टर्मिनलचा घटक जोडतात? (Which two-terminal bidirectional trigger diode is connected in series with the TRIAC gate for symmetrical firing?)", options: ["डायॲक (DIAC - e.g., DB3)", "झेनर डायोड", "एलईडी", "फ्यूज"], ans: 0 },
+                { q: "68. DB3 या लोकप्रिय DIAC चे ब्रेक्ओव्हर व्होल्टेज (Breakover Voltage - VBO) किती असते? (What is the typical breakover voltage of a DB3 DIAC?)", options: ["सुमारे 30 V ते 32 V (दोन्ही दिशांनी ±32 V)", "0.7 V", "230 V", "5 V"], ans: 0 },
+                { q: "69. खालीलपैकी कोणता लोकप्रिय TRIAC नंबर प्रयोगशाळेत वापरला जातो? (Which of the following is a widely used TRIAC part number?)", options: ["BT136 / BTA12 / BTA16", "BC547", "1N4007", "IRF540"], ans: 0 },
+                { q: "70. BT136 (TO-220 पॅकेज) TRIAC ची छापील बाजू समोर धरल्यास डावीकडून उजवीकडे पिनआउट कोणता असतो? (Looking at the front marked face of a BT136 TO-220 TRIAC with leads down, what is the pinout from left to right?)", options: ["MT1 - MT2 - Gate", "Gate - MT1 - MT2", "MT2 - Gate - MT1", "Base - Collector - Emitter"], ans: 0 }
+            ],
+            "Set 8: TRIAC Circuit & Troubleshooting": [
+                { q: "71. TRIAC लॅम्प डिमर किंवा फॅन रेग्युलेटर परिपथात पोटेन्शियोमीटर (Variable Resistor) आणि कॅपॅसिटरचे मुख्य कार्य काय असते? (What is the function of the potentiometer and capacitor RC network in a TRIAC dimmer circuit?)", options: ["कॅपॅसिटर चार्ज होण्याचा वेळ बदलून TRIAC चा फायरिंग अँगल (Firing angle) नियंत्रित करणे (Controls the phase shift/charging time to vary the TRIAC firing angle)", "DC व्होल्टेज तयार करणे", "पंखा उलटा फिरवणे", "आवाज कमी करणे"], ans: 0 },
+                { q: "72. इंडक्टिव्ह लोड (उदा. फॅन मोटर) नियंत्रित करताना TRIAC अचानक चुकून चालू होऊ नये (dv/dt triggering टाळण्यासाठी) MT1 आणि MT2 च्या समांतर कोणते सर्किट जोडतात? (What network is connected across MT1 and MT2 of a TRIAC to prevent false dv/dt triggering with inductive loads like fans?)", options: ["आरसी स्नबर सर्किट (RC Snubber Circuit - रेझिस्टर व कॅपॅसिटर एकसर जोडणीत)", "झेनर डायोड", "बॅटरी", "इंडक्टर कॉइल"], ans: 0 },
+                { q: "73. जर फॅन रेग्युलेटरमध्ये पोटेन्शियोमीटर फिरवूनही पंखा नेहमी पूर्ण वेगानेच (Full Speed) फिरत असेल आणि कमी होत नसेल, तर कोणता दोष असू शकतो? (If an AC lamp or fan stays continuously at full brightness/speed regardless of knob position in a TRIAC circuit, what is the likely fault?)", options: ["TRIAC चे MT1 आणि MT2 टर्मिनल्स आतून शॉर्ट (Shorted) झाले आहेत", "TRIAC ओपन झाला आहे", "फ्यूज उडाला आहे", "DIAC ओपन झाला आहे"], ans: 0 },
+                { q: "74. जर TRIAC लॅम्प डिमरमध्ये दिवा अजिबात लागत नसेल (0% output), तर कोणता घटक खराब असण्याची शक्यता असते? (If a lamp connected to a TRIAC dimmer does not glow at all despite valid 230V AC input, what could be faulty?)", options: ["DIAC किंवा TRIAC आतून ओपन (Open) झाला आहे किंवा पोटेन्शियोमीटर तुटला आहे", "TRIAC शॉर्ट झाला आहे", "व्होल्टेज जास्त आहे", "स्नबर कॅपॅसिटर चांगला आहे"], ans: 0 },
+                { q: "75. डिजिटल मल्टीमीटरच्या (ओहम/डायोड मोडवर) चांगल्या TRIAC चे MT1 आणि MT2 टर्मिनल्स तपासल्यास काय रीडिंग दिसते? (What should a multimeter show between MT1 and MT2 of a healthy TRIAC when Gate is unconnected?)", options: ["दोन्ही दिशांनी 'OL' (Open - अनंत रोध)", "दोन्ही दिशांनी 0 Ω", "एका दिशेने 0.6 V", "बीप आवाज"], ans: 0 },
+                { q: "76. चांगल्या TRIAC चे MT1 आणि Gate यांमध्ये मल्टीमीटर लावल्यास काय दिसते? (What does a multimeter show between MT1 and Gate of a healthy TRIAC?)", options: ["दोन्ही दिशांनी कमी रोध (सुमारे 50 Ω ते 300 Ω - गेट जंक्शनमुळे)", "अनंत रोध (OL) दोन्ही दिशांनी", "230 V", "शून्य व्होल्ट"], ans: 0 },
+                { q: "77. मायक्रोकंट्रोलर (उदा. Arduino) वापरून 230V AC बल्ब सुरक्षितपणे नियंत्रित करण्यासाठी कोणता ऑप्टो-आयसोलेटर IC TRIAC सोबत वापरतात? (Which zero-cross opto-triac driver IC is used to safely isolate a microcontroller from a 230V AC TRIAC circuit?)", options: ["MOC3021 / MOC3041", "LM7805", "NE555", "LM741"], ans: 0 },
+                { q: "78. 'झिरो क्रॉसिंग डिटेक्शन' (Zero-Crossing Detection) चा मुख्य फायदा कोणता? (What is the main advantage of switching a TRIAC at the zero-crossing point of AC voltage?)", options: ["स्विचिंग सर्ज करंट आणि इलेक्ट्रोमॅग्नेटिक नॉईज (EMI/RFI) कमी होतात", "व्होल्टेज दुप्पट होते", "फ्यूज उडतो", "दिवा बंद राहतो"], ans: 0 },
+                { q: "79. UJT (Unijunction Transistor) चा मुख्य उपयोग कशासाठी केला जातो? (What is the primary application of a Unijunction Transistor - UJT like 2N2646?)", options: ["रिलॅक्सेशन ऑसिलेटर (Relaxation Oscillator) बनवून SCR व TRIAC ला ट्रिगर पल्स देण्यासाठी", "ऑडिओ ॲम्प्लिफायरसाठी", "ब्रिज रेक्टिफायरसाठी", "व्होल्टेज रेग्युलेटरसाठी"], ans: 0 },
+                { q: "80. BTA16 आणि BT136 या TRIAC मध्ये 'BTA' मालिकेचे विशेष वैशिष्ट्य कोणते? (What is the special feature of the 'BTA' series TRIACs like BTA16 compared to 'BTB' series?)", options: ["BTA मध्ये धातूचा माउंटिंग टॅब आतून पूर्णपणे इन्सुलेटेड (Insulated tab) असतो, त्यामुळे वेगळा मायका वॉशर लागत नाही", "BTA फक्त DC वर चालतो", "BTA मध्ये गेट नसतो", "BTA प्लास्टिकचा नसतो"], ans: 0 }
+            ],
+                        "Set 9: Safety Precautions": [
+                { q: "81. MOSFET हाताळताना (Handling) सर्वात मोठी कोणती सुरक्षा काळजी घेणे अत्यावश्यक आहे? (What is the single most important safety precaution when handling MOSFETs?)", options: ["स्थिर विद्युत प्रभार (ESD - Electrostatic Discharge) पासून रक्षण करण्यासाठी अँटी-स्टॅटिक रिस्ट स्ट्रॅप वापरावा; उघड्या हाताने पिनला स्पर्श टाळावा", "पॉलिथिन पिशवीत ठेवावे", "लोकरीच्या स्वेटरवर घासावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "82. MOSFET चे गेट (Gate) टर्मिनल कधीही उघडे (Floating / Unconnected) का सोडू नये? (Why should the Gate terminal of a MOSFET NEVER be left floating/unconnected in a circuit?)", options: ["बाहेरील स्टॅटिक चार्जमुळे MOSFET अनपेक्षितरीत्या चालू होऊन अतिगरम होऊन जळू शकतो", "आउटपुट व्होल्टेज स्थिर राहते", "बॅटरी चार्ज होते", "काहीच होत नाही"], ans: 0 },
+                { q: "83. 230V AC लाईनवर चालणाऱ्या TRIAC किंवा SCR परिपथाची जोडणी करताना आणि तपासताना कोणती सुरक्षा पाळावी? (What safety rules must be followed when wiring and testing 230V AC TRIAC/SCR circuits?)", options: ["सप्लाय पूर्ण बंद (OFF) करून जोडणी करावी, इन्सुलेटेड मॅटवर उभे राहावे आणि चालू सर्किटला कधीही स्पर्श करू नये", "चालू 230V AC लाईनवर सोल्डरिंग करावे", "ओल्या हातांनी पोटेन्शियोमीटर फिरवावा", "उघड्या तारा टेबलावर ठेवाव्यात"], ans: 0 },
+                { q: "84. 230V AC वर चालणाऱ्या TRIAC सर्किटमध्ये हीट सिंकला (Heat Sink) स्पर्श करणे का धोकादायक ठरू शकते? (Why can touching the heat sink of a live 230V AC TRIAC circuit be lethal?)", options: ["जर नॉन-इन्सुलेटेड टॅब (BT136/BTB) असेल तर हीट सिंकवर थेट 230V AC व्होल्टेज (Live) उतरलेले असते", "हीट सिंक बर्फासारखा थंड असतो", "हीट सिंक फिरत असतो", "काहीच धोका नाही"], ans: 0 },
+                { q: "85. 230V AC TRIAC सर्किटचे वेव्हफॉर्म ऑसिलोस्कोपवर (CRO/DSO) पाहताना कोणती अत्यंत महत्त्वाची काळजी घ्यावी? (What critical precaution must be taken before connecting a grounded CRO probe to a 230V AC mains TRIAC circuit?)", options: ["1:1 आयसोलेशन ट्रान्सफॉर्मर (Isolation Transformer) वापरावा, अन्यथा CRO चे ग्राउंड लीड न्यूट्रल/फेजला जोडून मोठा शॉर्ट सर्किट होईल", "थेट CRO ग्राउंड क्लिप फेज वायरला लावावी", "फ्यूज काढून टाकावा", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "86. पॉवर MOSFET, SCR आणि TRIAC यांना जास्त लोडवर चालवताना काय बसवणे अनिवार्य असते? (What is mandatory to mount on high-current MOSFETs, SCRs, and TRIACs during load testing?)", options: ["योग्य आकाराचा ॲल्युमिनियम हीट सिंक (Aluminum Heat Sink)", "लाकडी पट्टी", "कागदाचे आवरण", "प्लॅस्टिक पिशवी"], ans: 0 },
+                { q: "87. MOSFET चे सोल्डरिंग करताना सोल्डरिंग आयर्न कसा असावा? (What type of soldering iron should be used when soldering ESD-sensitive MOSFETs?)", options: ["अर्थिंग केलेला / ESD-सेफ सोल्डरिंग स्टेशन (Grounded / ESD-safe soldering station)", "लीकेज करंट असलेला जुना आयर्न", "गॅस बर्नर", "वेल्डिंग मशीन"], ans: 0 },
+                { q: "88. उच्च पॉवर SCR आणि TRIAC सर्किटमध्ये इनपुट लाईनमध्ये कोणते संरक्षक उपकरण लावले जाते? (Which protective device must be connected in series with the AC mains input of an SCR/TRIAC power control circuit?)", options: ["जलद उडणारा योग्य रेटिंगचा फ्यूज किंवा MCB (Fast-acting fuse or MCB)", "जाड लोखंडी सळी", "कॅपॅसिटर", "झेनर डायोड"], ans: 0 },
+                { q: "89. इंडक्टिव्ह लोड (मोटर/रिले) चालवताना पॉवर MOSFET च्या ड्रेन-सोर्सच्या समांतर काय जोडणे गरजेचे आहे? (What protection component is required when switching inductive loads like DC motors or relays with a MOSFET?)", options: ["फ्रीव्हीलिंग डायोड (Freewheeling / Flyback Diode)", "LED", "फ्यूज", "थर्मिस्टर"], ans: 0 },
+                { q: "90. प्रयोगशाळेत सर्किट बांधणी व चाचणी करताना कोणती वैयक्तिक सुरक्षा साधने (PPE) वापरावीत? (Which PPE should be worn while assembling and testing semiconductor application circuits?)", options: ["सेफ्टी गॉगल्स आणि रबर सोलचे इन्सुलेटेड बूट (Safety goggles and insulated footwear)", "ओले कपडे व चप्पल", "धातूचे ब्रेसलेट व घड्याळ", "काहीही नाही"], ans: 0 }
+            ],
+            "Set 10: Revision & Device Comparison": [
+                { q: "91. खालीलपैकी कोणते घटक 'युनिडायरेक्शनल' (फक्त एका दिशेने करंट वाहू देणारे) आहेत? (Which of the following devices are unidirectional in current conduction?)", options: ["PN डायोड आणि SCR (PN Diode and SCR)", "TRIAC आणि DIAC", "रेझिस्टर आणि इंडक्टर", "कॅपॅसिटर"], ans: 0 },
+                { q: "92. खालीलपैकी कोणते घटक 'बायडायरेक्शनल' (दोन्ही दिशांनी करंट वाहू देणारे) आहेत? (Which of the following devices conduct bidirectionally?)", options: ["TRIAC आणि DIAC", "SCR आणि 1N4007 डायोड", "झेनर डायोड फक्त", "LED"], ans: 0 },
+                { q: "93. उच्च वारंवारता (High Frequency > 100 kHz) स्विचिंगसाठी कोणता घटक सर्वोत्तम आहे? (Which semiconductor switch is best suited for very high-frequency switching above 100 kHz?)", options: ["MOSFET (कारण यात मायनॉरिटी कॅरियर स्टोरेज टाईम नसतो)", "SCR (कमी वारंवारता 50/60 Hz साठी उत्तम)", "TRIAC", "यांत्रिक रिले (Mechanical Relay)"], ans: 0 },
+                { q: "94. चार-थरांच्या (PNPN) रचना असलेल्या घटकांना एकत्रितपणे काय म्हणतात? (What is the collective term for 4-layer PNPN semiconductor switching devices like SCR, DIAC, and TRIAC?)", options: ["थायरिस्टर्स (Thyristors)", "ट्रान्झिस्टर्स (Transistors)", "व्हॅरिस्टर्स (Varistors)", "थर्मिस्टर्स (Thermistors)"], ans: 0 },
+                { q: "95. BJT, JFET आणि MOSFET यांपैकी कोणत्या घटकाचा इनपुट इम्पिडन्स सर्वात कमी असतो? (Among BJT, JFET, and MOSFET, which device has the lowest input impedance?)", options: ["BJT (Bipolar Junction Transistor)", "JFET", "MOSFET", "सर्व समान असतात"], ans: 0 },
+                { q: "96. पोटेन्शियोमीटरशिवाय फॅनचा वेग नियंत्रित करण्यासाठी मायक्रोकंट्रोलर कोणते तंत्र वापरून MOSFET किंवा TRIAC चालवतो? (Which digital pulse technique is used with a MOSFET to smoothly vary the speed of a DC motor?)", options: ["पल्स विड्थ मॉड्युलेशन (PWM - Pulse Width Modulation)", "AM मॉड्युलेशन", "FM मॉड्युलेशन", "ब्रिज रेक्टिफिकेशन"], ans: 0 },
+                { q: "97. सर्किट आकृतीमध्ये SCR आणि TRIAC दर्शवण्यासाठी कोणती अक्षरे वापरली जातात? (Which reference designator letters are commonly used for SCRs and TRIACs in circuit diagrams?)", options: ["SCR किंवा Q / TR (उदा. SCR1, Q1, TR1)", "R1", "C1", "L1"], ans: 0 },
+                { q: "98. IGBT चा पूर्ण अर्थ काय आहे (जो MOSFET आणि BJT या दोन्हींचे गुणधर्म एकत्र करतो)? (What does IGBT stand for, combining MOSFET gate drive with BJT high-current capability?)", options: ["Insulated Gate Bipolar Transistor", "Integrated Gate Bridge Terminal", "Internal Ground Base Transistor", "Inductive Gate Binary Tube"], ans: 0 },
+                { q: "99. नॉन-इन्व्हर्टिंग व्होल्टेज बफर म्हणून कोणता JFET परिपथ वापरला जातो? (Which JFET configuration acts as a non-inverting unity-gain voltage buffer?)", options: ["कॉमन ड्रेन / सोर्स फॉलोअर (Common Drain / Source Follower)", "कॉमन सोर्स (Common Source)", "कॉमन गेट (Common Gate)", "टँक सर्किट"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 7) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 7?)", options: ["SSC/N9414", "SSC/N9413", "SSC/N9412", "MIN/N3101"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+    

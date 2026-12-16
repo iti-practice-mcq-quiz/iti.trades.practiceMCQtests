@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 4 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 4</h1>
+        <p>Measure Capacitance and find resonance value of a circuit (NOS: MIN/N3101)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Capacitor Basics & Types": [
+                { q: "1. विद्युत प्रभाराच्या (Electric Charge) स्वरूपात ऊर्जा साठवून ठेवणाऱ्या इलेक्ट्रॉनिक घटकास काय म्हणतात? (Which passive electronic component stores electrical energy in an electrostatic field?)", options: ["कॅपॅसिटर / कंडेन्सर (Capacitor / Condenser)", "इंडक्टर (Inductor)", "रेझिस्टर (Resistor)", "ट्रान्सफॉर्मर (Transformer)"], ans: 0 },
+                { q: "2. कॅपॅसिटन्स (Capacitance - C) मोजण्याचे एसआय (SI) एकक कोणते आहे? (What is the SI unit of Capacitance?)", options: ["फॅरड (Farad - F)", "हेन्री (Henry - H)", "ओहम (Ohm - Ω)", "वॅट (Watt - W)"], ans: 0 },
+                { q: "3. कॅपॅसिटर कोणत्या विद्युत प्रवाहास अडवतो (Blocks) आणि कोणत्या प्रवाहास पुढे जाऊ देतो (Passes)? (Which current does a capacitor block and which does it allow to pass?)", options: ["DC अडवतो आणि AC पुढे जाऊ देतो (Blocks DC and passes AC)", "AC अडवतो आणि DC पुढे जाऊ देतो (Blocks AC and passes DC)", "दोन्ही अडवतो (Blocks both)", "दोन्ही पास करतो (Passes both)"], ans: 0 },
+                { q: "4. कॅपॅसिटरच्या दोन धातूच्या प्लेट्समध्ये ठेवलेल्या विद्युत रोधक पदार्थास काय म्हणतात? (What is the insulating material placed between the two conducting plates of a capacitor called?)", options: ["डायइलेक्ट्रिक मटेरियल (Dielectric material)", "सेमीकंडक्टर (Semiconductor)", "सुपरकंडक्टर (Superconductor)", "इलेक्ट्रोड (Electrode)"], ans: 0 },
+                { q: "5. कोणत्या प्रकारच्या कॅपॅसिटरला पॉझिटिव्ह (+) आणि निगेटिव्ह (-) अशी पोलॅरिटी (Polarity) असते? (Which type of capacitor is polarized and must be connected with correct + and - polarity?)", options: ["इलेक्ट्रोलाइटिक आणि टँटॅलम कॅपॅसिटर (Electrolytic and Tantalum capacitors)", "सिरॅमिक कॅपॅसिटर (Ceramic capacitor)", "मायका कॅपॅसिटर (Mica capacitor)", "पेपर कॅपॅसिटर (Paper capacitor)"], ans: 0 },
+                { q: "6. १ मायक्रोफॅरड (1 µF) म्हणजे किती फॅरड (F)? (1 microfarad is equal to how many farads?)", options: ["10⁻⁶ F", "10⁻³ F", "10⁻⁹ F", "10⁻¹² F"], ans: 0 },
+                { q: "7. १ पिकोफॅरड (1 pF) म्हणजे किती फॅरड (F)? (1 picofarad is equal to how many farads?)", options: ["10⁻¹² F", "10⁻⁶ F", "10⁻⁹ F", "10⁻³ F"], ans: 0 },
+                { q: "8. रेडिओ ट्यूनिंग सर्किटमध्ये वारंवारता बदलण्यासाठी कोणता व्हेरिएबल कॅपॅसिटर वापरला जातो? (Which variable capacitor is commonly used for tuning frequency in radio receivers?)", options: ["गँग कॅपॅसिटर / ट्रिमर (Gang capacitor / Trimmer)", "इलेक्ट्रोलाइटिक कॅपॅसिटर (Electrolytic capacitor)", "ऑईल फिल्ड कॅपॅसिटर (Oil-filled capacitor)", "सुपर कॅपॅसिटर (Supercapacitor)"], ans: 0 },
+                { q: "9. सिरॅमिक डिस्क कॅपॅसिटरवर '104' असा कोड छापलेला असल्यास त्याचे मूल्य किती असेल? (What is the capacitance value of a ceramic capacitor marked with code '104'?)", options: ["100,000 pF = 0.1 µF (100 nF)", "104 pF", "10 µF", "104 µF"], ans: 0 },
+                { q: "10. जर इलेक्ट्रोलाइटिक कॅपॅसिटर उलट्या पोलॅरिटीने (Reverse polarity) जोडला तर काय होते? (What happens if a polarized electrolytic capacitor is connected in reverse polarity to a DC supply?)", options: ["कॅपॅसिटर अतिगरम होऊन फुटू (Explode) शकतो", "कॅपॅसिटन्स दुप्पट होतो", "व्होल्टेज वाढते", "काहीच होत नाही"], ans: 0 }
+            ],
+            "Set 2: Testing Capacitor & RLC Meter": [
+                { q: "11. कॅपॅसिटरचे अचूक कॅपॅसिटन्स मूल्य मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to accurately measure the capacitance value of a capacitor?)", options: ["आरएलसी मीटर / एलसीआर मीटर (RLC Meter / LCR Meter)", "बॅरोमीटर (Barometer)", "लॅक्टोमीटर (Lactometer)", "हायग्रोमीटर (Hygrometer)"], ans: 0 },
+                { q: "12. कॅपॅसिटर तपासण्यापूर्वी कोणती सर्वात महत्त्वाची सुरक्षा कृती करणे आवश्यक आहे? (What is the most important safety step before testing a capacitor with an RLC meter or multimeter?)", options: ["कॅपॅसिटर पूर्णपणे डिस्चार्ज (Discharge) करणे (Completely discharge the capacitor across its leads)", "कॅपॅसिटर चार्ज करणे (Charge the capacitor)", "पाण्यात बुडवणे (Dip in water)", "गरम करणे (Heat it)"], ans: 0 },
+                { q: "13. जर ॲनालॉग मल्टीमीटर (ओहम रेंजवर) चांगल्या कॅपॅसिटरच्या दोन टोकांना जोडला तर काटा कशी हालचाल करतो? (How does the pointer of an analog multimeter in Ohm mode behave when connected across a good capacitor?)", options: ["काटा वेगाने शून्याकडे (Low resistance) जातो आणि हळूहळू परत अनंताकडे (∞) येतो (Deflects rapidly toward zero and slowly returns to infinity as it charges)", "काटा ० वरच कायम अडकून राहतो (Stays permanently at zero)", "काटा अजिबात हालत नाही (Does not move at all)", "काटा उलटा जातो (Moves backward)"], ans: 0 },
+                { q: "14. जर मल्टीमीटरने कॅपॅसिटर तपासताना कायम '0 Ω' रीडिंग दिसले व बीप आवाज आला, तर कॅपॅसिटरमध्ये कोणता दोष आहे? (If a multimeter shows '0 Ω' and continuous beep across a capacitor, what is its fault condition?)", options: ["कॅपॅसिटर आतून शॉर्ट (Shorted) झाला आहे", "कॅपॅसिटर ओपन (Open) आहे", "कॅपॅसिटर उत्तम आहे", "डायइलेक्ट्रिक सुकले आहे"], ans: 0 },
+                { q: "15. इलेक्ट्रोलाइटिक कॅपॅसिटरचा वरचा भाग फुगलेला (Bulged top) किंवा त्यातून द्रव गळत असल्यास काय समजावे? (What does a bulged top or leaking electrolyte on an electrolytic capacitor indicate?)", options: ["कॅपॅसिटर खराब (Faulty / Damaged) झाला असून तो त्वरित बदलणे आवश्यक आहे", "कॅपॅसिटर नवीन आहे", "कॅपॅसिटर पूर्ण चार्ज आहे", "काहीच समस्या नाही"], ans: 0 },
+                { q: "16. जर ॲनालॉग मल्टीमीटरचा काटा कॅपॅसिटर तपासताना अजिबात हलला नाही (कायम ∞ वर राहिला), तर दोष कोणता? (If an analog ohmmeter needle does not move at all and stays at infinity when testing a large capacitor, what is the fault?)", options: ["कॅपॅसिटर आतून ओपन (Open) झाला आहे", "कॅपॅसिटर शॉर्ट आहे", "बॅटरी जास्त आहे", "कॅपॅसिटर चांगला आहे"], ans: 0 },
+                { q: "17. जर कॅपॅसिटर तपासताना रोध पूर्ण अनंतावर न जाता काही किलो-ओहमवर स्थिर राहिला, तर कोणता दोष असतो? (If a capacitor's resistance settles at a finite low/medium value instead of infinity during testing, what is the defect?)", options: ["लिकी कॅपॅसिटर (Leaky Capacitor)", "ओपन कॅपॅसिटर (Open Capacitor)", "परफेक्ट कॅपॅसिटर (Healthy Capacitor)", "इंडक्टिव्ह कॅपॅसिटर"], ans: 0 },
+                { q: "18. कॅपॅसिटरची अंतर्गत सममूल्य मालिका प्रतिरोधकता तपासण्यासाठी कोणते मीटर वापरतात? (Which specialized meter checks the internal series resistance of a capacitor without removing it from PCB?)", options: ["ईएसआर मीटर (ESR Meter - Equivalent Series Resistance Meter)", "बॅरोमीटर (Barometer)", "हायड्रोमीटर (Hydrometer)", "स्पीडोमीटर (Speedometer)"], ans: 0 },
+                { q: "19. सर्किट बोर्डवरील (PCB) कॅपॅसिटरचे अचूक कॅपॅसिटन्स RLC मीटरने मोजण्यासाठी काय करावे? (How should a capacitor on a PCB be measured accurately with an RLC meter?)", options: ["किमान एक लीड डी-सोल्डर करून सर्किटपासून वेगळी करावी (Lift/de-solder at least one lead from the circuit)", "चालू सप्लायवर मोजावे", "दोन्ही लीड्स शॉर्ट कराव्यात", "काहीही करण्याची गरज नाही"], ans: 0 },
+                { q: "20. कॅपॅसिटरवरील व्होल्टेज रेटिंग (उदा. 25V, 50V) काय दर्शवते? (What does the voltage rating printed on a capacitor indicate?)", options: ["कॅपॅसिटर सुरक्षितपणे सहन करू शकणारे कमाल कार्यरत व्होल्टेज (Maximum safe working voltage before dielectric breakdown)", "किमान व्होल्टेज", "फक्त AC व्होल्टेज", "कॅपॅसिटरची किंमत"], ans: 0 }
+            ],
+            "Set 3: Capacitive Reactance (XC)": [
+                { q: "21. AC विद्युत प्रवाहास कॅपॅसिटरने केलेल्या विरोधास काय म्हणतात? (What is the opposition offered by a capacitor to the flow of alternating current called?)", options: ["कॅपॅसिटिव्ह रिॲक्टन्स (Capacitive Reactance - XC)", "इंडक्टिव्ह रिॲक्टन्स (XL)", "रेझिस्टन्स (R)", "इम्पिडन्स (Z)"], ans: 0 },
+                { q: "22. कॅपॅसिटिव्ह रिॲक्टन्स (XC) मोजण्याचे एसआय (SI) एकक कोणते आहे? (What is the SI unit of Capacitive Reactance?)", options: ["ओहम (Ohm - Ω)", "फॅरड (Farad - F)", "हेन्री (Henry - H)", "व्होल्ट (Volt - V)"], ans: 0 },
+                { q: "23. कॅपॅसिटिव्ह रिॲक्टन्स (XC) काढण्याचे अचूक सूत्र कोणते आहे? (What is the exact formula for calculating Capacitive Reactance?)", options: ["XC = 1 / (2πfC)", "XC = 2πfC", "XC = 2πfL", "XC = f / (2πC)"], ans: 0 },
+                { q: "24. जर इनपुट सिग्नलची वारंवारता (Frequency - f) वाढवली, तर कॅपॅसिटिव्ह रिॲक्टन्स (XC) वर काय परिणाम होतो? (If the frequency of the input signal increases, what happens to the capacitive reactance XC?)", options: ["XC व्यस्त प्रमाणात कमी होतो (Decreases inversely with frequency)", "XC वाढतो (Increases)", "XC अनंत होतो (Becomes infinite)", "काहीच बदल होत नाही (Remains unchanged)"], ans: 0 },
+                { q: "25. शुद्ध DC पुरवठ्यासाठी (f = 0 Hz) कॅपॅसिटिव्ह रिॲक्टन्स (XC) किती असतो? (What is the value of Capacitive Reactance for a pure DC supply where f = 0 Hz?)", options: ["अनंत (∞ Ω - ओपन सर्किटप्रमाणे)", "शून्य ओहम (0 Ω)", "50 Ω", "100 Ω"], ans: 0 },
+                { q: "26. जर 50 Hz वारंवारतेवर एका कॅपॅसिटरचा XC = 200 Ω असेल, तर 100 Hz वारंवारतेवर त्याचा XC किती होईल? (If a capacitor has XC = 200 Ω at 50 Hz, what will be its XC at 100 Hz?)", options: ["100 Ω (निम्मा होईल)", "400 Ω", "200 Ω", "50 Ω"], ans: 0 },
+                { q: "27. शुद्ध कॅपॅसिटिव्ह परिपथात (Pure Capacitive Circuit) करंट आणि व्होल्टेज यांत कोणता संबंध असतो? (What is the phase relationship between current and voltage in a pure capacitive circuit?)", options: ["करंट व्होल्टेजच्या 90° पुढे (Leads) जातो (Current leads voltage by 90°)", "करंट व्होल्टेजच्या 90° मागे (Lags) राहतो", "दोन्ही एकाच फेजमध्ये असतात", "करंट 180° मागे असतो"], ans: 0 },
+                { q: "28. उच्च वारंवारतेचे सिग्नल बायपास करण्यासाठी (Bypassing high frequency noise to ground) कोणता घटक वापरतात? (Which component is connected to ground to bypass high-frequency noise signals?)", options: ["बायपास कॅपॅसिटर (Bypass Capacitor)", "चोक कॉइल (Choke coil)", "वायर वाऊंड रेझिस्टर", "फ्यूज (Fuse)"], ans: 0 },
+                { q: "29. हाय-पास फिल्टर (High-Pass Filter) मध्ये कॅपॅसिटर एकसर (Series) जोडणीत का वापरतात? (Why is a capacitor connected in series in a High-Pass Filter?)", options: ["उच्च वारंवारतेच्या सिग्नलना कमी रिॲक्टन्स देऊन पुढे जाऊ देण्यासाठी आणि कमी वारंवारता अडवण्यासाठी (Passes high frequencies and blocks low frequencies/DC)", "सर्व सिग्नल अडवण्यासाठी", "फक्त DC पास करण्यासाठी", "व्होल्टेज कमी करण्यासाठी"], ans: 0 },
+                { q: "30. शुद्ध कॅपॅसिटरमध्ये सरासरी पॉवर व्यय (Average Power dissipation) किती असतो? (What is the average power dissipated in an ideal pure capacitor?)", options: ["शून्य वॅट (0 W, कारण cos 90° = 0)", "५० वॅट", "१०० वॅट", "अनंत"], ans: 0 }
+            ],
+            "Set 4: Capacitors in Series & Parallel": [
+                { q: "31. समांतर जोडणीमध्ये (Parallel Connection) दोन कॅपॅसिटर जोडले असतील, तर एकूण कॅपॅसिटन्स (CT) काढण्याचे सूत्र कोणते? (What is the formula for total capacitance when capacitors are connected in parallel?)", options: ["CT = C1 + C2 + C3", "1/CT = 1/C1 + 1/C2 + 1/C3", "CT = C1 × C2", "CT = C1 - C2"], ans: 0 },
+                { q: "32. एकसर जोडणीमध्ये (Series Connection) कॅपॅसिटर जोडले असतील, तर एकूण कॅपॅसिटन्स (CT) काढण्याचे सूत्र कोणते? (What is the formula for total capacitance when capacitors are connected in series?)", options: ["1/CT = 1/C1 + 1/C2 + 1/C3", "CT = C1 + C2 + C3", "CT = C1 × C2 × C3", "CT = C1 / C2"], ans: 0 },
+                { q: "33. जर 10 µF चे दोन कॅपॅसिटर समांतर (Parallel) जोडले तर एकूण कॅपॅसिटन्स किती होईल? (If two 10 µF capacitors are connected in parallel, what is their total capacitance?)", options: ["20 µF", "5 µF", "10 µF", "100 µF"], ans: 0 },
+                { q: "34. जर 10 µF चे दोन कॅपॅसिटर एकसर (Series) जोडले तर एकूण कॅपॅसिटन्स किती होईल? (If two 10 µF capacitors are connected in series, what is their equivalent capacitance?)", options: ["5 µF", "20 µF", "10 µF", "2 µF"], ans: 0 },
+                { q: "35. एकसर जोडणीत (Series Connection) एकूण कॅपॅसिटिव्ह रिॲक्टन्स (XCT) कसा मोजला जातो? (How is total capacitive reactance calculated when capacitors are in series?)", options: ["XCT = XC1 + XC2 + XC3", "1/XCT = 1/XC1 + 1/XC2", "XCT = XC1 × XC2", "XCT = 0"], ans: 0 },
+                { q: "36. समांतर जोडणीत (Parallel Connection) एकूण कॅपॅसिटिव्ह रिॲक्टन्स (XCT) काढण्याचे सूत्र कोणते? (What is the formula for total capacitive reactance in a parallel connection?)", options: ["1/XCT = 1/XC1 + 1/XC2 + 1/XC3", "XCT = XC1 + XC2 + XC3", "XCT = XC1 - XC2", "XCT = XC1 × XC2"], ans: 0 },
+                { q: "37. सर्किटमध्ये जास्त कॅपॅसिटन्स मिळवण्यासाठी कॅपॅसिटर कसे जोडले जातात? (How should capacitors be connected to obtain a higher total capacitance value?)", options: ["समांतर जोडणीत (In Parallel)", "एकसर जोडणीत (In Series)", "शॉर्ट करून (Shorted)", "ओपन ठेवून (Open)"], ans: 0 },
+                { q: "38. जास्त व्होल्टेज रेटिंग (Higher voltage rating) मिळवण्यासाठी समान कॅपॅसिटर कसे जोडले जातात? (How are identical capacitors connected to withstand a higher working voltage rating?)", options: ["एकसर जोडणीत (In Series)", "समांतर जोडणीत (In Parallel)", "फक्त एकच वापरतात", "जोडले जात नाहीत"], ans: 0 },
+                { q: "39. जर 6 µF आणि 3 µF चे दोन कॅपॅसिटर एकसर (Series) जोडले तर एकूण कॅपॅसिटन्स किती असेल? (What is the total capacitance of 6 µF and 3 µF connected in series?)", options: ["2 µF", "9 µF", "3 µF", "18 µF"], ans: 0 },
+                { q: "40. समांतर जोडणीतील (Parallel) सर्व कॅपॅसिटरवर कोणती राशी समान असते? (Which electrical quantity is identical across all capacitors connected in parallel?)", options: ["व्होल्टेज (Voltage - V)", "विद्युत प्रभार (Charge - Q)", "करंट (Current)", "काहीच नाही"], ans: 0 }
+            ],
+            "Set 5: Series Resonance Circuit": [
+                { q: "41. RLC परिपथात जेव्हा इंडक्टिव्ह रिॲक्टन्स (XL) आणि कॅपॅसिटिव्ह रिॲक्टन्स (XC) समान होतात (XL = XC), तेव्हा त्या स्थितीस काय म्हणतात? (What is the circuit condition called when Inductive Reactance equals Capacitive Reactance XL = XC?)", options: ["रेझोनन्स / अनुनाद (Resonance)", "शॉर्ट सर्किट (Short Circuit)", "ओपन सर्किट (Open Circuit)", "ओव्हरलोड (Overload)"], ans: 0 },
+                { q: "42. रेझोनन्स वारंवारता (Resonant Frequency - fr) काढण्याचे मानक सूत्र कोणते आहे? (What is the standard formula for calculating Resonant Frequency fr?)", options: ["fr = 1 / (2π√LC)", "fr = 2π√LC", "fr = 1 / (2πLC)", "fr = √LC"], ans: 0 },
+                { q: "43. एकसर रेझोनन्स परिपथात (Series Resonance Circuit) रेझोनन्स वारंवारतेला एकूण इम्पिडन्स (Z) किती असतो? (In a Series Resonance circuit, what is the value of total circuit impedance Z at resonance?)", options: ["किमान (Minimum) आणि शुद्ध रोधासमान (Z = R)", "कमाल / अनंत (Maximum / Infinite)", "शून्य (Zero)", "दुप्पट (Double)"], ans: 0 },
+                { q: "44. एकसर रेझोनन्स परिपथात रेझोनन्सच्या वेळी परिपथातून वाहणारा करंट (Current - I) कसा असतो? (How is the circuit current at resonance in a Series RLC circuit?)", options: ["कमाल (Maximum, कारण Z किमान असतो)", "किमान / शून्य (Minimum / Zero)", "बदलत राहतो", "निम्मा होतो"], ans: 0 },
+                { q: "45. एकसर रेझोनन्स परिपथास दुसरे कोणते नाव दिले जाते? (By what other name is a Series Resonance circuit known because it accepts maximum current at fr?)", options: ["ॲक्सेप्टर सर्किट (Acceptor Circuit)", "रिजेक्टर सर्किट (Rejector Circuit)", "टँक सर्किट (Tank Circuit)", "बफर सर्किट (Buffer Circuit)"], ans: 0 },
+                { q: "46. रेझोनन्स वारंवारतेवर परिपथाचा पॉवर फॅक्टर (Power Factor - cos φ) किती असतो? (What is the power factor of an RLC circuit at resonance?)", options: ["1 (Unity - कारण परिपथ शुद्ध रोधक बनतो)", "0", "0.5", "-1"], ans: 0 },
+                { q: "47. एकसर रेझोनन्समध्ये इंडक्टर (VL) आणि कॅपॅसिटर (VC) यांच्यावरील व्होल्टेज पुरवठा व्होल्टेजपेक्षा खूप जास्त वाढू शकते, यास काय म्हणतात? (In series resonance, voltage across L or C can be Q times higher than supply voltage; this phenomenon is called?)", options: ["व्होल्टेज मॅग्निफिकेशन (Voltage Magnification)", "करंट मॅग्निफिकेशन (Current Magnification)", "पॉवर लॉस (Power Loss)", "व्होल्टेज ड्रॉप (Voltage Drop)"], ans: 0 },
+                { q: "48. जर एकसर RLC परिपथात L = 1 mH आणि C = 1 µF असेल, तर रेझोनन्स वारंवारता अंदाजे किती असेल? (Find approximate fr if L = 1 mH and C = 1 µF.)", options: ["सुमारे 5.03 kHz", "50 Hz", "100 MHz", "1 Hz"], ans: 0 },
+                { q: "49. एकसर RLC परिपथाचा क्वालिटी फॅक्टर (Q) काढण्याचे सूत्र कोणते आहे? (What is the formula for Quality Factor Q of a series resonant circuit?)", options: ["Q = XL / R", "Q = R × XL", "Q = R / XL", "Q = L × C"], ans: 0 },
+                { q: "50. जर परिपथाचा क्वालिटी फॅक्टर (Q) जास्त असेल, तर बँडविड्थ (Bandwidth - BW = fr / Q) कशी असते? (If the Quality Factor Q of a resonant circuit is high, how is its Bandwidth?)", options: ["अरुंद / कमी (Narrow / Sharp selectivity)", "खूप रुंद (Very wide)", "अनंत (Infinite)", "काहीच बदल नाही"], ans: 0 }
+            ],
+            "Set 6: Parallel Resonance Circuit": [
+                { q: "51. समांतर रेझोनन्स परिपथास (Parallel LC Circuit) प्रचलित भाषेत काय म्हणतात? (What is a parallel LC resonant circuit commonly called?)", options: ["टँक सर्किट किंवा रिजेक्टर सर्किट (Tank Circuit or Rejector Circuit)", "ॲक्सेप्टर सर्किट (Acceptor Circuit)", "रेक्टिफायर सर्किट (Rectifier Circuit)", "क्लिपर सर्किट (Clipper Circuit)"], ans: 0 },
+                { q: "52. समांतर रेझोनन्स परिपथात रेझोनन्स वारंवारतेला (fr) एकूण इम्पिडन्स (Z) कसा असतो? (In a Parallel Resonance circuit, what is the total line impedance Z at resonant frequency?)", options: ["कमाल / अत्यंत जास्त (Maximum / Very High)", "किमान / शून्य (Minimum / Zero)", "१ ओहम", "नकारात्मक"], ans: 0 },
+                { q: "53. समांतर रेझोनन्स परिपथात रेझोनन्स वारंवारतेला मुख्य लाईन करंट (Line Current) कसा असतो? (In a Parallel Resonance circuit, how is the main line current drawn from the source at resonance?)", options: ["किमान (Minimum, कारण इम्पिडन्स कमाल असतो)", "कमाल (Maximum)", "अनंत (Infinite)", "शॉर्ट सर्किट करंट"], ans: 0 },
+                { q: "54. समांतर रेझोनन्स परिपथ कोणत्या गोष्टीचे वर्धन करतो? (What does a Parallel Resonance circuit magnify inside its LC loop?)", options: ["करंट मॅग्निफिकेशन (Current Magnification - टँक करंट लाईन करंटच्या Q पट जास्त असतो)", "व्होल्टेज मॅग्निफिकेशन (Voltage Magnification)", "पॉवर मॅग्निफिकेशन", "रोध मॅग्निफिकेशन"], ans: 0 },
+                { q: "55. आदर्श समांतर रेझोनन्स परिपथाचा डायनॅमिक इम्पिडन्स (ZD) काढण्याचे सूत्र कोणते आहे? (What is the formula for Dynamic Impedance ZD of a parallel resonant circuit?)", options: ["ZD = L / (C × R)", "ZD = L × C × R", "ZD = R / (L × C)", "ZD = √LC"], ans: 0 },
+                { q: "56. ऑसिलेटर (Oscillator) आणि रेडिओ ट्रान्समीटरमध्ये विशिष्ट वारंवारता निर्माण करण्यासाठी कोणता परिपथ वापरला जातो? (Which resonant circuit is used in oscillators and RF amplifiers to generate or select a specific frequency?)", options: ["समांतर रेझोनन्स टँक सर्किट (Parallel Resonance Tank Circuit)", "फक्त डीसी सप्लाय", "ब्रिज रेक्टिफायर", "स्टेप-डाउन ट्रान्सफॉर्मर"], ans: 0 },
+                { q: "57. जर समांतर LC सर्किटमध्ये कॅपॅसिटन्स (C) चार पट वाढवला तर रेझोनन्स वारंवारता (fr) किती होईल? (If capacitance C is quadrupled 4× in a resonant circuit, what happens to the resonant frequency fr?)", options: ["निम्मी (1/2) होईल (Halved, since fr ∝ 1/√C)", "दुप्पट होईल", "चार पट होईल", "बदलणार नाही"], ans: 0 },
+                { q: "58. कोणत्या वारंवारतेवर एकसर आणि समांतर दोन्ही रेझोनन्स परिपथ शुद्ध रोधक (Purely Resistive) म्हणून कार्य करतात? (At which frequency do both series and parallel RLC circuits behave as purely resistive?)", options: ["रेझोनन्स वारंवारतेवर (fr)", "शून्य वारंवारतेवर (0 Hz)", "अनंत वारंवारतेवर", "कोणत्याही वारंवारतेवर"], ans: 0 },
+                { q: "59. समांतर रेझोनन्समध्ये इंडक्टिव्ह करंट (IL) आणि कॅपॅसिटिव्ह करंट (IC) यांत किती अंश फेज अंतर असते? (What is the phase difference between branch currents IL and IC in an ideal parallel resonant circuit?)", options: ["180° (एकमेकांच्या विरुद्ध दिशेने असल्याने ते एकमेकांना रद्द करतात)", "0°", "90°", "45°"], ans: 0 },
+                { q: "60. जर समांतर LC टँक सर्किटमधील रोध (R) खूप कमी असेल, तर टँक सर्किटचा डायनॅमिक इम्पिडन्स (ZD) कसा असेल? (If the coil resistance R is very small in a parallel resonant circuit, how is its dynamic impedance ZD?)", options: ["खूप जास्त (Very High)", "खूप कमी (Very Low)", "शून्य (Zero)", "नकारात्मक"], ans: 0 }
+            ],
+            "Set 7: Capacitance Factors & Dielectric": [
+                { q: "61. समांतर प्लेट कॅपॅसिटरचा कॅपॅसिटन्स (C) कोणत्या तीन मुख्य गोष्टींवर अवलंबून असतो? (On which three physical factors does the capacitance of a parallel-plate capacitor depend?)", options: ["प्लेट्सचे क्षेत्रफळ (A), प्लेट्समधील अंतर (d) आणि डायइलेक्ट्रिक कॉन्स्टंट (ε)", "फक्त वायरचा रंग", "खोलीचे तापमान फक्त", "कॅपॅसिटरचे वजन"], ans: 0 },
+                { q: "62. जर कॅपॅसिटरच्या दोन प्लेट्समधील अंतर (d) कमी केले, तर कॅपॅसिटन्स (C) वर काय परिणाम होतो? (If the distance d between the two plates of a capacitor is decreased, what happens to capacitance C?)", options: ["कॅपॅसिटन्स वाढतो (Increases, since C ∝ 1/d)", "कॅपॅसिटन्स कमी होतो", "शून्य होतो", "बदलत नाही"], ans: 0 },
+                { q: "63. जर कॅपॅसिटरच्या प्लेट्सचे क्षेत्रफळ (A) दुप्पट केले, तर कॅपॅसिटन्स किती होईल? (If the plate area A of a capacitor is doubled, what happens to its capacitance?)", options: ["दुप्पट (2×) होईल (Doubles, since C ∝ A)", "निम्मा होईल", "चार पट होईल", "बदलणार नाही"], ans: 0 },
+                { q: "64. हवा किंवा निर्वात पोकळीचा (Air / Vacuum) डायइलेक्ट्रिक कॉन्स्टंट (K) किती मानला जातो? (What is the relative permittivity / dielectric constant of air or vacuum?)", options: ["1 (युनिटी)", "10", "100", "0"], ans: 0 },
+                { q: "65. अत्यंत उच्च स्थिरता (High stability) आणि कमी तोटा आवश्यक असलेल्या रेडिओ/RF परिपथात कोणता कॅपॅसिटर वापरला जातो? (Which capacitor offers very high stability and low loss for precision RF applications?)", options: ["सिल्व्हर मायका कॅपॅसिटर (Silver Mica Capacitor)", "ओला पेपर कॅपॅसिटर", "जुना इलेक्ट्रोलाइटिक कॅपॅसिटर", "कोळसा कॅपॅसिटर"], ans: 0 },
+                { q: "66. कॅपॅसिटरमधील चार्जिंग आणि डिस्चार्जिंग वेळेचा स्थिरांक (RC Time Constant - τ) काढण्याचे सूत्र कोणते? (What is the formula for the RC Time Constant τ?)", options: ["τ = R × C (सेकंदामध्ये)", "τ = R / C", "τ = C / R", "τ = R + C"], ans: 0 },
+                { q: "67. कॅपॅसिटर पूर्णपणे (सुमारे ९९.३%) चार्ज होण्यासाठी किती टाईम कॉन्स्टंट (RC) वेळ लागतो? (How many RC time constants are required for a capacitor to become virtually fully charged to ~99.3%?)", options: ["5τ (5 Time Constants)", "1τ", "2τ", "100τ"], ans: 0 },
+                { q: "68. १ टाईम कॉन्स्टंट (1τ = RC) वेळेत कॅपॅसिटर पुरवठा व्होल्टेजच्या किती टक्के चार्ज होतो? (To what percentage of supply voltage does a capacitor charge in one time constant 1τ?)", options: ["63.2%", "50%", "100%", "10%"], ans: 0 },
+                { q: "69. अत्यंत लहान आकारात खूप जास्त कॅपॅसिटन्स (उदा. 10 µF ते 10000 µF) कोणता कॅपॅसिटर देतो? (Which capacitor provides very large capacitance values in a compact size?)", options: ["ॲल्युमिनियम इलेक्ट्रोलाइटिक कॅपॅसिटर (Aluminum Electrolytic Capacitor)", "एअर गँग कॅपॅसिटर (Air gang capacitor)", "मायका कॅपॅसिटर (Mica capacitor)", "सिरॅमिक डिस्क कॅपॅसिटर"], ans: 0 },
+                { q: "70. कॅपॅसिटरमध्ये साठवलेली ऊर्जा (E) काढण्याचे सूत्र कोणते आहे? (What is the formula for electrical energy stored in a charged capacitor?)", options: ["E = ½ C V²", "E = ½ L I²", "E = V × I", "E = I² R"], ans: 0 }
+            ],
+            "Set 8: Applications of Capacitors": [
+                { q: "71. पॉवर सप्लाय रेक्टिफायर सर्किटमध्ये AC रिपल्स (Ripples) काढून शुद्ध DC मिळवण्यासाठी कॅपॅसिटर कशासाठी वापरतात? (What is the role of a large electrolytic capacitor connected across the output of a rectifier?)", options: ["फिल्टर कॅपॅसिटर म्हणून (As a Filter Capacitor to smooth pulsating DC into steady DC)", "रेझिस्टर म्हणून", "स्विच म्हणून", "फ्यूज म्हणून"], ans: 0 },
+                { q: "72. ॲम्प्लिफायरच्या दोन स्टेजमध्ये फक्त AC सिग्नल पुढे पाठवण्यासाठी आणि DC व्होल्टेज अडवण्यासाठी कोणता कॅपॅसिटर वापरतात? (Which capacitor couples AC signals from one amplifier stage to the next while blocking DC bias?)", options: ["कपलिंग कॅपॅसिटर / ब्लॉकिंग कॅपॅसिटर (Coupling / DC Blocking Capacitor)", "स्टार्टिंग कॅपॅसिटर", "ट्यूनिंग कॅपॅसिटर", "पॉवर फॅक्टर कॅपॅसिटर"], ans: 0 },
+                { q: "73. छताच्या पंख्यामध्ये (Ceiling Fan) किंवा सिंगल-फेज इंडक्शन मोटरमध्ये कोणता कॅपॅसिटर वापरला जातो? (Which type of capacitor is commonly used in ceiling fans and single-phase motors?)", options: ["नॉन-पोलराईज्ड AC रन कॅपॅसिटर / पॉलिस्टर फिल्म कॅपॅसिटर (Non-polarized AC Motor Run Capacitor)", "पोलराईज्ड इलेक्ट्रोलाइटिक कॅपॅसिटर", "टँटॅलम कॅपॅसिटर", "व्हेरिएबल गँग कॅपॅसिटर"], ans: 0 },
+                { q: "74. औद्योगिक वीज प्रणालीमध्ये पॉवर फॅक्टर सुधारण्यासाठी (Power Factor Correction) कोणता घटक समांतर जोडला जातो? (Which component is connected in parallel across inductive industrial loads to improve Power Factor?)", options: ["पॉवर कॅपॅसिटर बँक (Power Capacitor Bank)", "इंडक्टर कॉइल", "हीटर", "फ्यूज"], ans: 0 },
+                { q: "75. स्विच उघडताना किंवा बंद करताना कॉन्टॅक्ट्सवर होणारे स्पार्किंग (Arcing) कमी करण्यासाठी कोणता कॅपॅसिटर वापरतात? (Which capacitor is used across switch contacts or relays to suppress arcing/sparking?)", options: ["स्नबर कॅपॅसिटर / स्पार्क क्वेंचिंग कॅपॅसिटर (Snubber / Spark-quenching Capacitor)", "ट्यूनिंग कॅपॅसिटर", "कपलिंग कॅपॅसिटर", "ट्रिमर कॅपॅसिटर"], ans: 0 },
+                { q: "76. डिजिटल आयसी (IC) च्या पॉवर सप्लाय पिनजवळ उच्च वारंवारतेचा गोंगाट रोखण्यासाठी कोणता कॅपॅसिटर लावतात? (Which small ceramic capacitor (typically 0.1 µF) is placed close to IC power pins to suppress switching noise?)", options: ["डिकपलिंग कॅपॅसिटर (Decoupling Capacitor)", "मोटर स्टार्ट कॅपॅसिटर", "ऑईल कॅपॅसिटर", "गँग कॅपॅसिटर"], ans: 0 },
+                { q: "77. कॅमेऱ्याच्या फ्लॅश युनिटमध्ये एका क्षणात खूप मोठा विद्युत प्रवाह देण्यासाठी कोणता घटक ऊर्जा साठवतो? (Which component stores energy and discharges rapidly to fire a camera flash tube?)", options: ["फोटो-फ्लॅश इलेक्ट्रोलाइटिक कॅपॅसिटर (High-voltage Electrolytic Capacitor)", "साधा रेझिस्टर", "डायोड", "चोक"], ans: 0 },
+                { q: "78. टायमर सर्किटमध्ये (उदा. 555 Timer IC) वेळेचा कालावधी (Time delay) ठरवण्यासाठी कॅपॅसिटर कोणासोबत कार्य करतो? (With which component does a capacitor work in a 555 timer circuit to set the time delay?)", options: ["रेझिस्टर (Resistor - RC network)", "ट्रान्सफॉर्मर", "फ्यूज", "लाऊडस्पीकर"], ans: 0 },
+                { q: "79. कॉम्प्युटर कीबोर्ड किंवा टचस्क्रीनमध्ये बोटाच्या स्पर्शाने कॅपॅसिटन्स बदलून काम करणाऱ्या तंत्रज्ञानास काय म्हणतात? (What is the touch technology that senses changes in capacitance caused by a human finger called?)", options: ["कॅपॅसिटिव्ह टच सेन्सिंग (Capacitive Touch Sensing)", "रेझिस्टिव्ह हिटिंग", "इंडक्टिव्ह वेल्डिंग", "मॅग्नेटिक लॉकिंग"], ans: 0 },
+                { q: "80. टँक सर्किटमध्ये (LC Circuit) सतत दोलने (Oscillations) कशामुळे निर्माण होतात? (How are oscillations produced in an LC tank circuit?)", options: ["इंडक्टरचे चुंबकीय क्षेत्र आणि कॅपॅसिटरचे विद्युत क्षेत्र यांत ऊर्जेची सतत देवाणघेवाण झाल्यामुळे (Continuous exchange of energy between magnetic field of L and electric field of C)", "बॅटरी गरम झाल्यामुळे", "फ्यूज उडाल्यामुळे", "हवा गेल्यामुळे"], ans: 0 }
+            ],
+            "Set 9: Safety Precautions & Resonance Lab": [
+                { q: "81. उच्च व्होल्टेज पॉवर सप्लाय किंवा टीव्ही/मॉनिटरमधील मोठ्या कॅपॅसिटरला स्पर्श करण्यापूर्वी काय करावे? (What MUST be done before touching or servicing circuits containing high-voltage electrolytic capacitors?)", options: ["सप्लाय बंद करून कॅपॅसिटर सुरक्षितपणे डिस्चार्ज (Discharge) करावा (Turn off power and safely discharge the capacitor)", "उघड्या हाताने दोन्ही टोकांना स्पर्श करावा", "सप्लाय चालू ठेवावा", "कॅपॅसिटर पाण्यात टाकावा"], ans: 0 },
+                { q: "82. उच्च व्होल्टेजचा मोठा कॅपॅसिटर थेट स्क्रू ड्रायव्हरने शॉर्ट करून डिस्चार्ज का करू नये? (Why should a large high-voltage capacitor NOT be discharged by directly shorting its terminals with a screwdriver?)", options: ["मोठा स्फोटासारखा स्पार्क होऊन कॅपॅसिटरचे टर्मिनल्स व स्क्रू ड्रायव्हर वितळू शकतात (Causes violent arcing/sparking that can melt terminals, damage the capacitor, and injure eyes)", "कॅपॅसिटर थंड होतो", "व्होल्टेज वाढते", "काहीच होत नाही"], ans: 0 },
+                { q: "83. उच्च व्होल्टेज कॅपॅसिटर सुरक्षितपणे डिस्चार्ज करण्याची योग्य पद्धत कोणती? (What is the safe recommended method for discharging a high-voltage capacitor?)", options: ["उच्च वॅटेजच्या ब्लीडर रेझिस्टरद्वारे (उदा. 1 kΩ ते 10 kΩ, 5W रेझिस्टर) दोन्ही टोके जोडून (Through a high-wattage bleed resistor connected across the terminals)", "बोटाने स्पर्श करून", "तोंडाने फुंकर मारून", "तेलात बुडवून"], ans: 0 },
+                { q: "84. इलेक्ट्रोलाइटिक कॅपॅसिटर बसवताना त्याच्या लांब आणि आखूड पायांवरून (Leads) पोलॅरिटी कशी ओळखली जाते? (How is polarity identified from the lead lengths of a new radial electrolytic capacitor?)", options: ["लांब पाय पॉझिटिव्ह (+) आणि आखूड पाय निगेटिव्ह (-) असतो (Longer lead is Positive +, shorter lead with stripe is Negative -)", "आखूड पाय पॉझिटिव्ह असतो", "दोन्ही पाय समान असतात", "पोलॅरिटी नसते"], ans: 0 },
+                { q: "85. चार्ज असलेल्या कॅपॅसिटरला RLC मीटर जोडल्यास काय नुकसान होऊ शकते? (What happens if a charged capacitor is connected directly to an RLC meter?)", options: ["मीटरचे अंतर्गत संवेदनशील इनपुट सर्किट जळून खराब होऊ शकते (Can permanently damage the sensitive input circuitry of the RLC meter)", "मीटरची बॅटरी चार्ज होते", "अचूक रीडिंग येते", "काहीच होत नाही"], ans: 0 },
+                { q: "86. कॅपॅसिटरच्या बॉडीवर छापलेल्या व्होल्टेज रेटिंगपेक्षा जास्त व्होल्टेज दिल्यास कोणता धोका असतो? (What hazard occurs if applied voltage exceeds the rated working voltage of a capacitor?)", options: ["डायइलेक्ट्रिक ब्रेकडाऊन होऊन कॅपॅसिटर शॉर्ट होतो आणि फुटू शकतो (Dielectric breakdown occurs, causing short circuit and potential explosion)", "कॅपॅसिटन्स दुप्पट होतो", "करंट शून्य होतो", "काहीच धोका नाही"], ans: 0 },
+                { q: "87. फुटलेल्या इलेक्ट्रोलाइटिक कॅपॅसिटरमधील रासायनिक द्रव (Electrolyte) त्वचेला किंवा डोळ्याला लागल्यास काय करावे? (What should be done if leaking electrolyte from a damaged capacitor contacts skin or eyes?)", options: ["ताबडतोब भरपूर स्वच्छ वाहत्या पाण्याने धुवावे (Immediately wash thoroughly with plenty of clean running water)", "कापडाने चोळावे", "तेल लावावे", "तसेच ठेवावे"], ans: 0 },
+                { q: "88. रेझोनन्स प्रयोग करताना फंक्शन जनरेटर (Function Generator) आणि ऑसिलोस्कोप (CRO/DSO) वापरताना कोणती काळजी घ्यावी? (What precaution should be taken when using a Function Generator and CRO in a resonance experiment?)", options: ["दोन्ही उपकरणांचे ग्राउंड (Ground / Black lead) एकाच कॉमन पॉईंटला जोडावेत आणि इनपुट सिग्नल मर्यादित ठेवावा", "ग्राउंड आणि सिग्नल वायर शॉर्ट कराव्यात", "230V AC थेट जनरेटरच्या आउटपुटला जोडावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "89. एकसर रेझोनन्स प्रयोग करताना उच्च Q परिपथात L किंवा C च्या टोकांवर निर्माण होणाऱ्या उच्च व्होल्टेजबद्दल कोणती काळजी घ्यावी? (Why should caution be exercised across L or C in a high-Q series resonant circuit?)", options: ["व्होल्टेज मॅग्निफिकेशनमुळे L आणि C वर पुरवठा व्होल्टेजपेक्षा अनेक पटींनी जास्त धोकादायक व्होल्टेज निर्माण होऊ शकते", "तेथे व्होल्टेज शून्य असते", "घटक बर्फासारखे थंड होतात", "काहीच होत नाही"], ans: 0 },
+                { q: "90. प्रयोगशाळेत काम करताना कॅपॅसिटरचे सोल्डरिंग व कटिंग करताना डोळ्यांच्या संरक्षणासाठी काय वापरावे? (What PPE should be worn while soldering and trimming capacitor leads?)", options: ["सेफ्टी गॉगल्स (Safety Goggles)", "साधे कागदी चष्मे", "काहीही नाही", "फक्त हातमोजे"], ans: 0 }
+            ],
+            "Set 10: Revision & Formula Practice": [
+                { q: "91. १ नॅनोफॅरड (1 nF) म्हणजे किती पिकोफॅरड (pF) असतात? (1 nanofarad is equal to how many picofarads?)", options: ["1000 pF", "100 pF", "10 pF", "1,000,000 pF"], ans: 0 },
+                { q: "92. 0.01 µF कॅपॅसिटरवर कोणता ३-अंकी कोड छापलेला असतो? (What 3-digit code is printed on a 0.01 µF (10,000 pF) ceramic capacitor?)", options: ["103", "104", "102", "101"], ans: 0 },
+                { q: "93. 1000 pF कॅपॅसिटरवर कोणता ३-अंकी कोड छापलेला असतो? (What 3-digit code is printed on a 1000 pF (1 nF) capacitor?)", options: ["102", "103", "104", "105"], ans: 0 },
+                { q: "94. कोणत्या वारंवारतेच्या खाली एकसर RLC परिपथ कॅपॅसिटिव्ह (Capacitive) गुणधर्म दाखवतो? (Below which frequency does a series RLC circuit behave predominantly capacitive, where XC > XL?)", options: ["रेझोनन्स वारंवारतेच्या खाली (f < fr)", "रेझोनन्स वारंवारतेच्या वर (f > fr)", "फक्त रेझोनन्सवर (f = fr)", "अनंत वारंवारतेवर"], ans: 0 },
+                { q: "95. कोणत्या वारंवारतेच्या वर एकसर RLC परिपथ इंडक्टिव्ह (Inductive) गुणधर्म दाखवतो? (Above which frequency does a series RLC circuit behave predominantly inductive, where XL > XC?)", options: ["रेझोनन्स वारंवारतेच्या वर (f > fr)", "रेझोनन्स वारंवारतेच्या खाली (f < fr)", "शून्य वारंवारतेवर", "कधीच नाही"], ans: 0 },
+                { q: "96. कॅपॅसिटरमध्ये व्होल्टेज आणि प्रभार (Charge - Q) यांतील अचूक सूत्र कोणते? (What is the fundamental relationship between charge Q, capacitance C, and voltage V?)", options: ["Q = C × V", "Q = C / V", "Q = V / C", "Q = C + V"], ans: 0 },
+                { q: "97. सर्किट आकृतीमध्ये कॅपॅसिटर दर्शवण्यासाठी कोणते इंग्रजी अक्षर वापरले जाते? (Which reference designator letter is used to denote Capacitors in circuit diagrams?)", options: ["C (उदा. C1, C2)", "L", "R", "Q"], ans: 0 },
+                { q: "98. टँटॅलम कॅपॅसिटरच्या बॉडीवर छापलेली रेषा किंवा '+' चिन्ह कोणते टर्मिनल दर्शवते? (On a Tantalum capacitor, what does the '+' sign or marked stripe indicate?)", options: ["पॉझिटिव्ह टर्मिनल (+)", "निगेटिव्ह टर्मिनल (-)", "अर्थ टर्मिनल", "काहीच नाही"], ans: 0 },
+                { q: "99. पॅरॅलल रेझोनन्स परिपथात रेझोनन्सच्या वेळी कोणत्या शाखा करंट्सचा सदिश बेरीज (Vector sum) किमान असतो? (In a parallel resonant circuit, which two reactive currents cancel each other at resonance?)", options: ["इंडक्टिव्ह करंट (IL) आणि कॅपॅसिटिव्ह करंट (IC)", "फक्त रेझिस्टिव्ह करंट", "अर्थ करंट", "फ्यूज करंट"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 4) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 4?)", options: ["MIN/N3101", "MIN/N3102", "SSC/N9412", "FIC/N0204"], ans: 0 }
+            ]
+        };
+        let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+

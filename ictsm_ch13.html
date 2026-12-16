@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 13 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 13</h1>
+        <p>Perform all the functions of Word Processing and Spreadsheet Software (NOS: SSC/N9420)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const quizData = {
+            1: [
+                { q: "Which software is primarily used for creating, editing, and formatting text documents?<br>(मजकूर दस्तऐवज तयार करण्यासाठी, संपादित करण्यासाठी आणि फॉरमॅट करण्यासाठी प्रामुख्याने कोणते सॉफ्टवेअर वापरले जाते?)", options: ["Spreadsheet Software (स्प्रेडशीट सॉफ्टवेअर)", "Word Processing Software (वर्ड प्रोसेसिंग सॉफ्टवेअर)", "Presentation Software (प्रेझेंटेशन सॉफ्टवेअर)", "Database Software (डेटाबेस सॉफ्टवेअर)"], answer: 1 },
+                { q: "What is the shortcut key to create a new blank document in MS Word?<br>(MS Word मध्ये नवीन कोरा दस्तऐवज तयार करण्यासाठी शॉर्टकट की कोणती आहे?)", options: ["Ctrl + O", "Ctrl + S", "Ctrl + N", "Ctrl + P"], answer: 2 },
+                { q: "Which default file extension is used when saving a document in modern versions of MS Word?<br>(MS Word च्या आधुनिक आवृत्त्यांमध्ये दस्तऐवज सेव्ह करताना कोणते डिफॉल्ट फाइल एक्स्टेंशन वापरले जाते?)", options: [".xlsx", ".pptx", ".docx", ".txt"], answer: 2 },
+                { q: "Which function key opens the 'Save As' dialog box in MS Word?<br>(MS Word मध्ये 'Save As' डायलॉग बॉक्स उघडण्यासाठी कोणती फंक्शन की वापरली जाते?)", options: ["F1", "F5", "F7", "F12"], answer: 3 },
+                { q: "What is the difference between 'Save' and 'Save As'?<br>('Save' आणि 'Save As' मध्ये काय फरक आहे?)", options: ["Save deletes the file (Save फाइल हटवते)", "Save As lets you save a copy with a new name or location (Save As नवीन नावाने किंवा ठिकाणी प्रत सेव्ह करू देते)", "Save closes the program (Save प्रोग्राम बंद करते)", "There is no difference (काहीही फरक नाही)"], answer: 1 },
+                { q: "Which shortcut key is used to save an existing document quickly?<br>(अस्तित्वात असलेला दस्तऐवज पटकन सेव्ह करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + S", "Ctrl + W", "Ctrl + C", "Ctrl + Z"], answer: 0 },
+                { q: "Where is the 'Save' option located in the MS Word interface?<br>(MS Word इंटरफेसमध्ये 'Save' पर्याय कोठे असतो?)", options: ["View Tab (व्ह्यू टॅब)", "File Menu / Quick Access Toolbar (फाइल मेनू / क्विक ॲक्सेस टूलबार)", "Review Tab (रिव्ह्यू टॅब)", "Mailings Tab (मेलिंग्स टॅब)"], answer: 1 },
+                { q: "Which file format is best for saving a Word document so that its layout cannot be easily altered by others?<br>(इतरांकडून लेआउट सहज बदलला जाऊ नये म्हणून वर्ड दस्तऐवज सेव्ह करण्यासाठी कोणता फाइल फॉरमॅट सर्वोत्तम आहे?)", options: [".txt", ".pdf", ".rtf", ".html"], answer: 1 },
+                { q: "What is a pre-designed document layout in Word processing software called?<br>(वर्ड प्रोसेसिंग सॉफ्टवेअरमधील पूर्व-डिझाइन केलेल्या दस्तऐवज लेआउटला काय म्हणतात?)", options: ["Macro (मॅक्रो)", "Template (टेम्पलेट)", "Clipboard (क्लिपबोर्ड)", "Margin (मार्जिन)"], answer: 1 },
+                { q: "Which shortcut key closes the currently active document without exiting Word?<br>(Word मधून बाहेर न पडता सध्या सक्रिय असलेला दस्तऐवज बंद करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + W", "Alt + F4", "Ctrl + Q", "Esc"], answer: 0 }
+            ],
+            2: [
+                { q: "Which bar at the top of a Word window displays the name of the currently saved document?<br>(वर्ड विंडोच्या शीर्षस्थानी कोणता बार सध्या सेव्ह केलेल्या दस्तऐवजाचे नाव दर्शवितो?)", options: ["Status Bar (स्टेटस बार)", "Title Bar (टायटल बार)", "Scroll Bar (स्क्रोल बार)", "Formula Bar (फॉर्म्युला बार)"], answer: 1 },
+                { q: "Which file extension represents a Rich Text Format document?<br>(कोणते फाइल एक्स्टेंशन रिच टेक्स्ट फॉरमॅट (Rich Text Format) दस्तऐवज दर्शवते?)", options: [".doc", ".rtf", ".pdf", ".csv"], answer: 1 },
+                { q: "What happens when you press Ctrl + S on a brand-new, unsaved document?<br>(नवीन, सेव्ह न केलेल्या दस्तऐवजावर Ctrl + S दाबल्यास काय होते?)", options: ["It prints the document (दस्तऐवज प्रिंट होतो)", "It opens the Save / Save As screen to name the file (फाइलला नाव देण्यासाठी Save / Save As स्क्रीन उघडते)", "It closes Word (Word बंद होते)", "It deletes all text (सर्व मजकूर हटवला जातो)"], answer: 1 },
+                { q: "Which feature automatically saves a backup copy of your document at set time intervals?<br>(कोणते वैशिष्ट्य ठराविक वेळेच्या अंतराने तुमच्या दस्तऐवजाची बॅकअप प्रत आपोआप सेव्ह करते?)", options: ["AutoCorrect (ऑटोकरेक्ट)", "AutoRecover / AutoSave (ऑटोरिकव्हर / ऑटोसेव्ह)", "WordArt (वर्डआर्ट)", "Track Changes (ट्रॅक चेंजेस)"], answer: 1 },
+                { q: "Which shortcut key is used to open an already saved document?<br>(आधीच सेव्ह केलेला दस्तऐवज उघडण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + N", "Ctrl + O", "Ctrl + M", "Ctrl + D"], answer: 1 },
+                { q: "Which open-source software is a popular alternative to Microsoft Word?<br>(मायक्रोसॉफ्ट वर्डला लोकप्रिय पर्याय असलेले ओपन-सोर्स सॉफ्टवेअर कोणते आहे?)", options: ["LibreOffice Calc", "LibreOffice Writer", "LibreOffice Impress", "MS Paint"], answer: 1 },
+                { q: "When saving a Word file as 'Plain Text', which extension is applied?<br>(वर्ड फाइल 'Plain Text' म्हणून सेव्ह केल्यावर कोणते एक्स्टेंशन लागू होते?)", options: [".docx", ".txt", ".xlsx", ".exe"], answer: 1 },
+                { q: "Which option protects a saved Word document from unauthorized opening?<br>(सेव्ह केलेल्या वर्ड दस्तऐवजाचे अनधिकृत उघडण्यापासून संरक्षण कोणता पर्याय करतो?)", options: ["Encrypt with Password (पासवर्डसह एन्क्रिप्ट करा)", "Spelling Check (स्पेलिंग चेक)", "Page Border (पेज बॉर्डर)", "Watermark (वॉटरमार्क)"], answer: 0 },
+                { q: "Which area shows the total page count and word count of a document?<br>(दस्तऐवजाची एकूण पृष्ठ संख्या आणि शब्द संख्या कोणता भाग दर्शवितो?)", options: ["Ribbon (रिबन)", "Status Bar (स्टेटस बार)", "Ruler (रूलर)", "Navigation Pane (नेव्हिगेशन पेन)"], answer: 1 },
+                { q: "Which characters are NOT allowed in a Windows document file name?<br>(विंडोज दस्तऐवज फाइलच्या नावात कोणती चिन्हे वापरण्यास परवानगी नाही?)", options: ["Letters and numbers (अक्षरे आणि अंक)", "Underscore and hyphen (अंडरस्कोर आणि हायफन)", "Question mark and asterisk (? *) (प्रश्नचिन्ह आणि तारांकित चिन्ह)", "Spaces (मोकळी जागा)"], answer: 2 }
+            ],
+                        3: [
+                { q: "What are page margins in a Word document?<br>(वर्ड दस्तऐवजातील पेज मार्जिन म्हणजे काय?)", options: ["The lines between paragraphs (परिच्छेदांमधील ओळी)", "The blank white space around the edges of a page (पृष्ठाच्या कडांभोवतीची रिकामी पांढरी जागा)", "The header text only (फक्त हेडर मजकूर)", "The space between two words (दोन शब्दांमधील जागा)"], answer: 1 },
+                { q: "Under which tab in MS Word do you find Page Setup options like Margins, Orientation, and Size?<br>(MS Word मधील कोणत्या टॅबखाली Margins, Orientation आणि Size यांसारखे Page Setup पर्याय आढळतात?)", options: ["Insert (इन्सर्ट)", "Layout / Page Layout (लेआउट / पेज लेआउट)", "Review (रिव्ह्यू)", "References (रेफरन्सेस)"], answer: 1 },
+                { q: "What are the two types of page orientation in Word processing?<br>(वर्ड प्रोसेसिंगमधील पेज ओरिएंटेशनचे दोन प्रकार कोणते आहेत?)", options: ["Top and Bottom (टॉप आणि बॉटम)", "Portrait and Landscape (पोर्ट्रेट आणि लँडस्केप)", "Left and Right (लेफ्ट आणि राईट)", "Narrow and Wide (नॅरो आणि वाइड)"], answer: 1 },
+                { q: "In which page orientation is the page taller than it is wide?<br>(कोणत्या पेज ओरिएंटेशनमध्ये पृष्ठ रुंदीपेक्षा उंच असते?)", options: ["Landscape (लँडस्केप)", "Portrait (पोर्ट्रेट)", "Gutter (गटर)", "Mirror (मिरर)"], answer: 1 },
+                { q: "What is a 'Gutter Margin' used for?<br>('गटर मार्जिन' कशासाठी वापरले जाते?)", options: ["Adding extra space for document binding (दस्तऐवज बाइंडिंगसाठी अतिरिक्त जागा जोडण्यासाठी)", "Adding page numbers (पृष्ठ क्रमांक जोडण्यासाठी)", "Inserting pictures (चित्रे समाविष्ट करण्यासाठी)", "Changing font color (फॉन्टचा रंग बदलण्यासाठी)"], answer: 0 },
+                { q: "What are the standard 'Normal' margin measurements on all four sides in MS Word?<br>(MS Word मध्ये चारही बाजूंना मानक 'Normal' मार्जिनचे माप किती असते?)", options: ["0.5 inch", "1 inch (2.54 cm)", "2 inches", "0.25 inch"], answer: 1 },
+                { q: "Which standard paper size has dimensions of 210 mm × 297 mm?<br>(कोणत्या मानक कागदाच्या आकाराचे परिमाण २१० मिमी × २९७ मिमी असते?)", options: ["Letter (लेटर)", "Legal (लीगल)", "A4", "A3"], answer: 2 },
+                { q: "Which margin preset provides the maximum printable area on a page?<br>(कोणता मार्जिन प्रीसेट पृष्ठावर जास्तीत जास्त प्रिंट करण्यायोग्य क्षेत्र प्रदान करतो?)", options: ["Wide (वाइड)", "Normal (नॉर्मल)", "Narrow (नॅरो)", "Mirrored (मिरर्ड)"], answer: 2 },
+                { q: "What happens when you set a page orientation to 'Landscape'?<br>(जेव्हा तुम्ही पेज ओरिएंटेशन 'Landscape' वर सेट करता तेव्हा काय होते?)", options: ["The page becomes wider than it is tall (पृष्ठ उंचीपेक्षा रुंद होते)", "Margins are removed (मार्जिन काढले जातात)", "Text becomes bold (मजकूर ठळक होतो)", "Page size becomes A5 (पृष्ठाचा आकार A5 होतो)"], answer: 0 },
+                { q: "Which feature allows you to have different margins or orientations on different pages of the same document?<br>(एकाच दस्तऐवजाच्या वेगवेगळ्या पृष्ठांवर वेगवेगळे मार्जिन किंवा ओरिएंटेशन ठेवण्याची सुविधा कोणते वैशिष्ट्य देते?)", options: ["Line Break (लाइन ब्रेक)", "Section Break (सेक्शन ब्रेक)", "Word Wrap (वर्ड रॅप)", "Drop Cap (ड्रॉप कॅप)"], answer: 1 }
+            ],
+            4: [
+                { q: "What is an 'Indent' in Word processing?<br>(वर्ड प्रोसेसिंगमध्ये 'इंडेंट' (Indent) म्हणजे काय?)", options: ["The distance between a paragraph and the page margin (परिच्छेद आणि पेज मार्जिनमधील अंतर)", "The space between two pages (दोन पृष्ठांमधील जागा)", "The thickness of a border (बॉर्डरची जाडी)", "The size of a table (टेबलचा आकार)"], answer: 0 },
+                { q: "Which type of indent indents only the first line of a paragraph while keeping other lines at the left margin?<br>(कोणत्या प्रकारचा इंडेंट परिच्छेदाची फक्त पहिली ओळ आत सरकवतो आणि इतर ओळी डाव्या मार्जिनवर ठेवतो?)", options: ["Hanging Indent (हँगिंग इंडेंट)", "First Line Indent (फर्स्ट लाइन इंडेंट)", "Right Indent (राईट इंडेंट)", "Negative Indent (निगेटिव्ह इंडेंट)"], answer: 1 },
+                { q: "Which indent keeps the first line at the left margin and indents all subsequent lines of the paragraph?<br>(कोणता इंडेंट पहिली ओळ डाव्या मार्जिनवर ठेवतो आणि परिच्छेदाच्या त्यानंतरच्या सर्व ओळी आत सरकवतो?)", options: ["First Line Indent (फर्स्ट लाइन इंडेंट)", "Hanging Indent (हँगिंग इंडेंट)", "Top Indent (टॉप इंडेंट)", "Center Indent (सेंटर इंडेंट)"], answer: 1 },
+                { q: "Which key on the keyboard moves the cursor to the next tab stop?<br>(कीबोर्डवरील कोणती की कर्सरला पुढील टॅब स्टॉपवर नेते?)", options: ["Shift", "Tab", "Ctrl", "Alt"], answer: 1 },
+                { q: "What is the default tab stop interval in MS Word?<br>(MS Word मध्ये डिफॉल्ट टॅब स्टॉप अंतर किती असते?)", options: ["0.25 inch", "0.5 inch", "1.5 inches", "2 inches"], answer: 1 },
+                { q: "Which shortcut key increases the left indent of a paragraph in MS Word?<br>(MS Word मध्ये परिच्छेदाचा डावा इंडेंट वाढवण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + M", "Ctrl + I", "Ctrl + T", "Ctrl + L"], answer: 0 },
+                { q: "Which shortcut key decreases the left indent of a paragraph?<br>(परिच्छेदाचा डावा इंडेंट कमी करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + Shift + M", "Ctrl + Z", "Ctrl + U", "Ctrl + R"], answer: 0 },
+                { q: "Which tab alignment aligns decimal points in a column of numbers?<br>(अंकांच्या स्तंभातील दशांश बिंदू (decimal points) सरळ रेषेत आणण्यासाठी कोणते टॅब अलाइनमेंट वापरले जाते?)", options: ["Left Tab (लेफ्ट टॅब)", "Center Tab (सेंटर टॅब)", "Decimal Tab (डेसिमल टॅब)", "Bar Tab (बार टॅब)"], answer: 2 },
+                { q: "Where can you visually drag markers to set tabs and indents quickly?<br>(टॅब आणि इंडेंट पटकन सेट करण्यासाठी तुम्ही कोठे मार्कर दृश्यमानपणे ड्रॅग करू शकता?)", options: ["Status Bar (स्टेटस बार)", "Horizontal Ruler (हॉरिझॉन्टल रूलर)", "Scroll Bar (स्क्रोल बार)", "Title Bar (टायटल बार)"], answer: 1 },
+                { q: "Which shortcut key creates a Hanging Indent in MS Word?<br>(MS Word मध्ये हँगिंग इंडेंट तयार करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + T", "Ctrl + H", "Ctrl + G", "Ctrl + E"], answer: 0 }
+            ],
+                        5: [
+                { q: "What does a 'Bar Tab' do in MS Word?<br>(MS Word मध्ये 'बार टॅब' (Bar Tab) काय करतो?)", options: ["Aligns text to the right (मजकूर उजवीकडे संरेखित करतो)", "Inserts a vertical line at the tab position (टॅबच्या जागी उभी रेषा घालतो)", "Deletes the paragraph (परिच्छेद हटवतो)", "Centers the text (मजकूर मध्यभागी आणतो)"], answer: 1 },
+                { q: "Which option in the Margins menu is used when printing on both sides of the paper like a book?<br>(पुस्तकाप्रमाणे कागदाच्या दोन्ही बाजूंना प्रिंट करताना Margins मेनूमधील कोणता पर्याय वापरला जातो?)", options: ["Narrow (नॅरो)", "Moderate (मॉडरेट)", "Mirrored (मिरर्ड)", "Wide (वाइड)"], answer: 2 },
+                { q: "Which dialog box allows you to set exact numeric values for Top, Bottom, Left, and Right margins?<br>(वरच्या, खालच्या, डाव्या आणि उजव्या मार्जिनसाठी अचूक संख्यात्मक मूल्ये सेट करण्याची परवानगी कोणता डायलॉग बॉक्स देतो?)", options: ["Font Dialog Box (फॉन्ट डायलॉग बॉक्स)", "Page Setup Dialog Box (पेज सेटअप डायलॉग बॉक्स)", "Find and Replace Dialog Box (फाइंड अँड रिप्लेस डायलॉग बॉक्स)", "Styles Pane (स्टाइल्स पेन)"], answer: 1 },
+                { q: "What are 'Tab Leaders' in Word processing?<br>(वर्ड प्रोसेसिंगमध्ये 'टॅब लीडर्स' (Tab Leaders) म्हणजे काय?)", options: ["Dotted, dashed, or solid lines filling the space before a tab stop (टॅब स्टॉपपूर्वीची जागा भरणारे ठिपकेदार, डॅश किंवा सलग रेषा)", "The first letter of a chapter (प्रकरणाचे पहिले अक्षर)", "Page numbers in the footer (फूटरमधील पृष्ठ क्रमांक)", "Bold headings (ठळक शीर्षके)"], answer: 0 },
+                { q: "Which orientation is commonly used for printing wide tables or certificates?<br>(रुंद तक्ते किंवा प्रमाणपत्रे प्रिंट करण्यासाठी कोणते ओरिएंटेशन सामान्यतः वापरले जाते?)", options: ["Portrait (पोर्ट्रेट)", "Landscape (लँडस्केप)", "Vertical (व्हर्टिकल)", "Gutter (गटर)"], answer: 1 },
+                { q: "In Word, which button on the Paragraph group opens the Tabs dialog box?<br>(Word मध्ये, Paragraph गटातील कोणते बटण Tabs डायलॉग बॉक्स उघडते?)", options: ["Paragraph Dialog Box Launcher -> Tabs...", "Bullets (बुलेट्स)", "Shading (शेडिंग)", "Borders (बॉर्डर्स)"], answer: 0 },
+                { q: "Which feature prevents a single line of a paragraph from appearing alone at the top or bottom of a page?<br>(पृष्ठाच्या वरच्या किंवा खालच्या बाजूला परिच्छेदाची एकच ओळ एकटी दिसण्यापासून कोणते वैशिष्ट्य रोखते?)", options: ["Widow/Orphan Control (विडो/ऑर्फन कंट्रोल)", "Page Margin (पेज मार्जिन)", "Tab Stop (टॅब स्टॉप)", "Gutter Position (गटर पोझिशन)"], answer: 0 },
+                { q: "What happens if you set the 'Gutter Position' to 'Top'?<br>(जर तुम्ही 'Gutter Position' 'Top' वर सेट केले तर काय होते?)", options: ["Extra binding space is added at the top edge of the page (पृष्ठाच्या वरच्या कडेला बाइंडिंगसाठी अतिरिक्त जागा जोडली जाते)", "Extra space is added at the bottom (तळाशी अतिरिक्त जागा जोडली जाते)", "The page turns upside down (पृष्ठ उलटे होते)", "Header is deleted (हेडर हटवले जाते)"], answer: 0 },
+                { q: "Which of the following is NOT a valid tab stop alignment in MS Word?<br>(खालीलपैकी कोणते MS Word मध्ये वैध टॅब स्टॉप अलाइनमेंट नाही?)", options: ["Left (लेफ्ट)", "Center (सेंटर)", "Decimal (डेसिमल)", "Diagonal (डायगोनल)"], answer: 3 },
+                { q: "Which file menu option lets you check how margins and page breaks will look before printing?<br>(प्रिंट करण्यापूर्वी मार्जिन आणि पेज ब्रेक कसे दिसतील हे तपासण्यासाठी फाइल मेनूमधील कोणता पर्याय उपयुक्त ठरतो?)", options: ["Info (माहिती)", "Print / Print Preview (प्रिंट / प्रिंट प्रिव्ह्यू)", "Share (शेअर)", "Account (अकाउंट)"], answer: 1 }
+            ],
+            6: [
+                { q: "Which software is primarily used for organizing data in rows and columns and performing calculations?<br>(ओळी आणि स्तंभांमध्ये डेटा व्यवस्थित करण्यासाठी आणि गणना करण्यासाठी प्रामुख्याने कोणते सॉफ्टवेअर वापरले जाते?)", options: ["Word Processing Software (वर्ड प्रोसेसिंग सॉफ्टवेअर)", "Spreadsheet Software (स्प्रेडशीट सॉफ्टवेअर)", "Web Browser (वेब ब्राउझर)", "Media Player (मीडिया प्लेअर)"], answer: 1 },
+                { q: "What is an Excel file called, which contains one or more worksheets?<br>(एकापेक्षा जास्त वर्कशीट्स असणाऱ्या एक्सेल फाइलला काय म्हणतात?)", options: ["Document (दस्तऐवज)", "Presentation (प्रेझेंटेशन)", "Workbook (वर्कबुक)", "Database (डेटाबेस)"], answer: 2 },
+                { q: "What is the intersection of a row and a column in a worksheet called?<br>(वर्कशीटमधील रो (row) आणि कॉलम (column) यांच्या छेदनबिंदूला काय म्हणतात?)", options: ["Box (बॉक्स)", "Cell (सेल)", "Grid (ग्रिड)", "Range (रेंज)"], answer: 1 },
+                { q: "How are columns identified in a spreadsheet worksheet?<br>(स्प्रेडशीट वर्कशीटमध्ये कॉलम कसे ओळखले जातात?)", options: ["By numbers like 1, 2, 3 (१, २, ३ यांसारख्या अंकांनी)", "By letters like A, B, C (A, B, C यांसारख्या अक्षरांनी)", "By symbols like @, #, $ (@, #, $ यांसारख्या चिन्हांनी)", "By Roman numerals (रोमन अंकांनी)"], answer: 1 },
+                { q: "How are rows identified in a spreadsheet worksheet?<br>(स्प्रेडशीट वर्कशीटमध्ये रो (rows) कसे ओळखले जातात?)", options: ["By letters like A, B, C (A, B, C यांसारख्या अक्षरांनी)", "By numbers like 1, 2, 3 (१, २, ३ यांसारख्या अंकांनी)", "By colors (रंगांनी)", "By dates (तारखांनी)"], answer: 1 },
+                { q: "Which default file extension is used in modern versions of MS Excel?<br>(MS Excel च्या आधुनिक आवृत्त्यांमध्ये कोणते डिफॉल्ट फाइल एक्स्टेंशन वापरले जाते?)", options: [".docx", ".xlsx", ".pptx", ".accdb"], answer: 1 },
+                { q: "Which shortcut key inserts a new worksheet in MS Excel?<br>(MS Excel मध्ये नवीन वर्कशीट समाविष्ट करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Shift + F11", "Ctrl + F11", "Alt + F11", "Ctrl + N"], answer: 0 },
+                { q: "What is the cell address of the very first cell at the top-left corner of a worksheet?<br>(वर्कशीटच्या वरच्या डाव्या कोपऱ्यातील पहिल्या सेलचा पत्ता काय असतो?)", options: ["1A", "A1", "0A", "A0"], answer: 1 },
+                { q: "Which bar displays the contents or formula of the currently active cell?<br>(सध्या सक्रिय असलेल्या सेलमधील मजकूर किंवा फॉर्म्युला कोणता बार दर्शवितो?)", options: ["Status Bar (स्टेटस बार)", "Formula Bar (फॉर्म्युला बार)", "Title Bar (टायटल बार)", "Taskbar (टास्कबार)"], answer: 1 },
+                { q: "Which box to the left of the Formula Bar displays the address of the active cell?<br>(फॉर्म्युला बारच्या डावीकडील कोणता बॉक्स सक्रिय सेलचा पत्ता दर्शवितो?)", options: ["Name Box (नेम बॉक्स)", "Search Box (सर्च बॉक्स)", "Text Box (टेक्स्ट बॉक्स)", "Check Box (चेक बॉक्स)"], answer: 0 }
+            ],
+                        7: [
+                { q: "Which key moves the active cell selection one cell to the right?<br>(सक्रिय सेल निवड एक सेल उजवीकडे नेण्यासाठी कोणती की वापरली जाते?)", options: ["Enter", "Tab", "Esc", "Home"], answer: 1 },
+                { q: "Which key moves the active cell selection one cell down after entering data?<br>(डेटा एंटर केल्यानंतर सक्रिय सेल निवड एक सेल खाली नेण्यासाठी कोणती की वापरली जाते?)", options: ["Enter", "Tab", "Shift", "Backspace"], answer: 0 },
+                { q: "How is a range of cells from A1 to B5 written in a spreadsheet?<br>(स्प्रेडशीटमध्ये A1 ते B5 पर्यंतच्या सेल्सची रेंज कशी लिहिली जाते?)", options: ["A1-B5", "A1:B5", "A1;B5", "A1/B5"], answer: 1 },
+                { q: "Which feature allows you to quickly fill a series of numbers, days, or months by dragging the corner of a cell?<br>(सेलचा कोपरा ड्रॅग करून अंक, दिवस किंवा महिन्यांची मालिका पटकन भरण्याची सुविधा कोणते वैशिष्ट्य देते?)", options: ["AutoSum (ऑटोसम)", "AutoFill / Fill Handle (ऑटोफिल / फिल हँडल)", "Wrap Text (रॅप टेक्स्ट)", "Merge & Center (मर्ज अँड सेंटर)"], answer: 1 },
+                { q: "What does the 'Wrap Text' feature do in a worksheet cell?<br>(वर्कशीट सेलमध्ये 'Wrap Text' वैशिष्ट्य काय करते?)", options: ["Deletes extra text (अतिरिक्त मजकूर हटवते)", "Displays long text on multiple lines within the same cell (एकाच सेलमध्ये अनेक ओळींवर लांब मजकूर दर्शवते)", "Combines two cells into one (दोन सेल्स एकत्र करते)", "Changes text to uppercase (मजकूर कॅपिटल अक्षरात बदलते)"], answer: 1 },
+                { q: "What happens when a number entered into a cell is too wide to fit in the column?<br>(जेव्हा सेलमध्ये एंटर केलेली संख्या कॉलममध्ये बसण्याइतकी रुंद नसते तेव्हा काय होते?)", options: ["The cell shows ### symbols (सेलमध्ये ### चिन्हे दिसतात)", "The computer restarts (संगणक रीस्टार्ट होतो)", "The number is deleted (संख्या हटवली जाते)", "The cell turns red (सेल लाल होतो)"], answer: 0 },
+                { q: "By default, how are numbers aligned inside a spreadsheet cell?<br>(डिफॉल्टनुसार, स्प्रेडशीट सेलमध्ये संख्या कशा संरेखित (aligned) केल्या जातात?)", options: ["Left-aligned (डावीकडे)", "Right-aligned (उजवीकडे)", "Center-aligned (मध्यभागी)", "Justified (जस्टिफाइड)"], answer: 1 },
+                { q: "By default, how is plain text aligned inside a spreadsheet cell?<br>(डिफॉल्टनुसार, स्प्रेडशीट सेलमध्ये साधा मजकूर कसा संरेखित केला जातो?)", options: ["Left-aligned (डावीकडे)", "Right-aligned (उजवीकडे)", "Center-aligned (मध्यभागी)", "Top-aligned (वरच्या बाजूला)"], answer: 0 },
+                { q: "Which feature combines two or more selected adjacent cells into a single larger cell?<br>(दोन किंवा अधिक निवडलेले शेजारील सेल्स एकत्र करून एक मोठा सेल कोणते वैशिष्ट्य तयार करते?)", options: ["Split Cells (स्प्लिट सेल्स)", "Merge & Center (मर्ज अँड सेंटर)", "Freeze Panes (फ्रीझ पेन्स)", "Conditional Formatting (कंडिशनल फॉरमॅटिंग)"], answer: 1 },
+                { q: "Which feature keeps specific rows or columns visible while you scroll through the rest of the worksheet?<br>(बाकीच्या वर्कशीटमधून स्क्रोल करताना विशिष्ट रो किंवा कॉलम दृश्यमान ठेवण्याचे काम कोणते वैशिष्ट्य करते?)", options: ["Hide Rows (हाइड रोज)", "Freeze Panes (फ्रीझ पेन्स)", "Page Break (पेज ब्रेक)", "Data Validation (डेटा व्हॅलिडेशन)"], answer: 1 }
+            ],
+            8: [
+                { q: "Every formula in a spreadsheet must begin with which symbol?<br>(स्प्रेडशीटमधील प्रत्येक फॉर्म्युला कोणत्या चिन्हाने सुरू होणे आवश्यक आहे?)", options: ["+ (Plus)", "= (Equals sign)", "@ (At symbol)", "# (Hash)"], answer: 1 },
+                { q: "Which symbol is used for multiplication in Excel formulas?<br>(एक्सेल फॉर्म्युल्यामध्ये गुणाकारासाठी कोणते चिन्ह वापरले जाते?)", options: ["x", "* (Asterisk)", "#", "%"], answer: 1 },
+                { q: "Which symbol is used for division in Excel formulas?<br>(एक्सेल फॉर्म्युल्यामध्ये भागाकारासाठी कोणते चिन्ह वापरले जाते?)", options: ["\\", "/ (Forward slash)", "÷", "%"], answer: 1 },
+                { q: "What will be the output of the formula =10 + 5 * 2 in a spreadsheet?<br>(स्प्रेडशीटमध्ये =10 + 5 * 2 या फॉर्म्युल्याचे उत्तर काय येईल?)", options: ["30", "20", "25", "17"], answer: 1 },
+                { q: "Which symbol is used for exponentiation (power) in spreadsheet formulas?<br>(स्प्रेडशीट फॉर्म्युल्यामध्ये घातांकासाठी (power) कोणते चिन्ह वापरले जाते?)", options: ["^ (Caret)", "& (Ampersand)", "$ (Dollar)", "~ (Tilde)"], answer: 0 },
+                { q: "Which operator is used to join (concatenate) two text strings in a formula?<br>(फॉर्म्युल्यामध्ये दोन मजकूर (text strings) जोडण्यासाठी कोणता ऑपरेटर वापरला जातो?)", options: ["+", "& (Ampersand)", "*", "/"], answer: 1 },
+                { q: "What is a cell reference like $A$1 called?<br>($A$1 यांसारख्या सेल रेफरन्सला काय म्हणतात?)", options: ["Relative Reference (रिलेटिव्ह रेफरन्स)", "Absolute Reference (ॲब्सोल्यूट रेफरन्स)", "Mixed Reference (मिक्स्ड रेफरन्स)", "Circular Reference (सर्क्युलर रेफरन्स)"], answer: 1 },
+                { q: "Which function key toggles between relative, absolute, and mixed cell references in a formula?<br>(फॉर्म्युल्यामध्ये रिलेटिव्ह, ॲब्सोल्यूट आणि मिक्स्ड सेल रेफरन्स बदलण्यासाठी कोणती फंक्शन की वापरली जाते?)", options: ["F2", "F4", "F7", "F9"], answer: 1 },
+                { q: "Which error occurs when a formula attempts to divide a number by zero?<br>(जेव्हा फॉर्म्युला एखाद्या संख्येला शून्याने भागण्याचा प्रयत्न करतो तेव्हा कोणती त्रुटी (error) येते?)", options: ["#NAME?", "#DIV/0!", "#VALUE!", "#REF!"], answer: 1 },
+                { q: "Which error appears when Excel does not recognize text in a formula (such as a misspelled function name)?<br>(जेव्हा एक्सेल फॉर्म्युल्यातील मजकूर ओळखत नाही (जसे की फंक्शनचे चुकीचे स्पेलिंग), तेव्हा कोणती त्रुटी दिसते?)", options: ["#NAME?", "#NUM!", "#N/A", "#NULL!"], answer: 0 }
+            ],
+                        9: [
+                { q: "Which function adds all the numbers in a specified range of cells?<br>(विशिष्ट सेल रेंजमधील सर्व संख्यांची बेरीज कोणते फंक्शन करते?)", options: ["=ADD()", "=SUM()", "=TOTAL()", "=PLUS()"], answer: 1 },
+                { q: "Which shortcut key quickly inserts the =SUM() function in Excel?<br>(एक्सेलमध्ये =SUM() फंक्शन पटकन घालण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Alt + =", "Ctrl + =", "Shift + =", "Alt + S"], answer: 0 },
+                { q: "Which function calculates the arithmetic mean of a group of numbers?<br>(संख्यांच्या समूहाची सरासरी (arithmetic mean) कोणते फंक्शन काढते?)", options: ["=MEAN()", "=AVERAGE()", "=MEDIAN()", "=AVG()"], answer: 1 },
+                { q: "Which function returns the largest numerical value in a range of cells?<br>(सेल्सच्या रेंजमधील सर्वात मोठे संख्यात्मक मूल्य कोणते फंक्शन परत करते?)", options: ["=LARGE()", "=MAX()", "=HIGH()", "=TOP()"], answer: 1 },
+                { q: "Which function returns the smallest numerical value in a range of cells?<br>(सेल्सच्या रेंजमधील सर्वात लहान संख्यात्मक मूल्य कोणते फंक्शन परत करते?)", options: ["=MIN()", "=LOW()", "=SMALLEST()", "=BOTTOM()"], answer: 0 },
+                { q: "Which function counts how many cells in a range contain numbers?<br>(रेंजमधील किती सेल्समध्ये संख्या आहेत याची मोजणी कोणते फंक्शन करते?)", options: ["=COUNT()", "=COUNTA()", "=SUM()", "=LEN()"], answer: 0 },
+                { q: "Which function counts all non-empty cells (both text and numbers) in a range?<br>(रेंजमधील सर्व रिकामे नसलेले सेल्स (मजकूर आणि संख्या दोन्ही) कोणते फंक्शन मोजते?)", options: ["=COUNT()", "=COUNTA()", "=COUNTBLANK()", "=ISBLANK()"], answer: 1 },
+                { q: "Which logical function checks whether a condition is met and returns one value if TRUE and another if FALSE?<br>(अट पूर्ण झाली आहे की नाही हे तपासून, सत्य असल्यास एक मूल्य आणि असत्य असल्यास दुसरे मूल्य कोणते लॉजिकल फंक्शन देते?)", options: ["=CHECK()", "=IF()", "=AND()", "=OR()"], answer: 1 },
+                { q: "Which function returns the current system date in a spreadsheet cell?<br>(स्प्रेडशीट सेलमध्ये सध्याची सिस्टम तारीख कोणते फंक्शन दर्शवते?)", options: ["=DATE()", "=TODAY()", "=TIME()", "=DAY()"], answer: 1 },
+                { q: "Which function returns both the current date and current time in a cell?<br>(सेलमध्ये सध्याची तारीख आणि सध्याची वेळ दोन्ही कोणते फंक्शन दर्शवते?)", options: ["=TODAY()", "=NOW()", "=CLOCK()", "=CURRENT()"], answer: 1 }
+            ],
+            10: [
+                { q: "What will =SUM(10, 20, 30) return?<br>(=SUM(10, 20, 30) चे उत्तर काय येईल?)", options: ["20", "60", "30", "10"], answer: 1 },
+                { q: "What will =AVERAGE(10, 20, 30) return?<br>(=AVERAGE(10, 20, 30) चे उत्तर काय येईल?)", options: ["60", "20", "15", "30"], answer: 1 },
+                { q: "What will =MAX(12, 45, 8, 29) return?<br>(=MAX(12, 45, 8, 29) चे उत्तर काय येईल?)", options: ["8", "45", "29", "12"], answer: 1 },
+                { q: "What will =MIN(12, 45, 8, 29) return?<br>(=MIN(12, 45, 8, 29) चे उत्तर काय येईल?)", options: ["8", "45", "12", "29"], answer: 0 },
+                { q: "Which error occurs when a formula references a cell that has been deleted?<br>(हटवलेल्या (deleted) सेलचा संदर्भ फॉर्म्युल्यामध्ये आल्यास कोणती त्रुटी येते?)", options: ["#DIV/0!", "#REF!", "#NAME?", "#VALUE!"], answer: 1 },
+                { q: "Which shortcut key edits the active cell directly instead of overwriting its content?<br>(सक्रिय सेलमधील मजकूर पुसून न टाकता थेट संपादित करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["F1", "F2", "F5", "F12"], answer: 1 },
+                { q: "What happens if you type =5+5 in a cell WITHOUT the equals sign (just 5+5)?<br>(जर तुम्ही सेलमध्ये बरोबरच्या चिन्हाशिवाय फक्त 5+5 टाईप केले तर काय होते?)", options: ["It calculates 10 (ते १० मोजते)", "It treats 5+5 as plain text (ते 5+5 ला साधा मजकूर मानते)", "It shows an error (ते त्रुटी दाखवते)", "It deletes the cell (ते सेल हटवते)"], answer: 1 },
+                { q: "Which open-source software is the spreadsheet equivalent of MS Excel?<br>(MS Excel च्या समकक्ष असलेले ओपन-सोर्स स्प्रेडशीट सॉफ्टवेअर कोणते आहे?)", options: ["LibreOffice Writer", "LibreOffice Calc", "LibreOffice Base", "LibreOffice Draw"], answer: 1 },
+                { q: "In a cell reference B$5, which part of the reference is locked (absolute)?<br>(B$5 या सेल रेफरन्समध्ये कोणता भाग लॉक (ॲब्सोल्यूट) केलेला आहे?)", options: ["Column B (कॉलम B)", "Row 5 (रो ५)", "Both Column B and Row 5 (दोन्ही)", "Neither (कोणताही नाही)"], answer: 1 },
+                { q: "Which tab in MS Excel contains the 'Insert Function' (fx) and 'AutoSum' commands?<br>(MS Excel मधील कोणत्या टॅबमध्ये 'Insert Function' (fx) आणि 'AutoSum' कमांड्स असतात?)", options: ["View Tab (व्ह्यू टॅब)", "Formulas Tab (फॉर्म्युलाज टॅब)", "Review Tab (रिव्ह्यू टॅब)", "Developer Tab (डेव्हलपर टॅब)"], answer: 1 }
+            ]
+        };
+                   let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setTitles = {
+            "1": "Set 1: Word Processing – Creating & Saving Documents",
+            "2": "Set 2: Word Processing – File Operations & Basics",
+            "3": "Set 3: Setting Page & Margins",
+            "4": "Set 4: Tabs and Indents",
+            "5": "Set 5: Mixed Revision – Word Processing & Layout",
+            "6": "Set 6: Spreadsheet Software – Creating Worksheets",
+            "7": "Set 7: Worksheet Navigation & Data Entry",
+            "8": "Set 8: Using Formula in Cells – Basics & Operators",
+            "9": "Set 9: Using Built-in Functions in Cells",
+            "10": "Set 10: Mixed Revision – Worksheets & Formulas"
+        };
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setTitles[setName] || ("Practice Set " + setName);
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerHTML = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.answer;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.answer]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 12 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 12</h1>
+        <p>Work with Mechanical, Electrical & Electronics Accessories used in ICT systems (NOS: SSC/N9419)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Gears & Belts": [
+                { q: "1. प्रिंटर, स्कॅनर आणि डिस्क ड्राईव्हमध्ये यांत्रिक गती आणि टॉर्क (Torque) एका शाफ्टवरून दुसऱ्या शाफ्टवर विना-घसरण (Non-slip) हस्तांतरित करण्यासाठी कोणते दातेरी चाक वापरले जाते? (Which toothed mechanical wheel transmits rotational motion and torque without slipping in printers and scanners?)", options: ["गिअर (Gear)", "बेअरिंग (Bearing)", "स्प्रिंग (Spring)", "वॉशर (Washer)"], ans: 0 },
+                { q: "2. ज्या गिअरचे दात शाफ्टच्या अक्षाला समांतर असतात व जे सर्वसाधारणपणे प्रिंटर व सीडी ड्राईव्हमध्ये वापरले जातात, त्यांना काय म्हणतात? (Which simplest type of gear has straight teeth parallel to the axis of rotation?)", options: ["स्पर गिअर (Spur Gear)", "बेव्हल गिअर (Bevel Gear)", "वर्म गिअर (Worm Gear)", "रॅक आणि पिनियन (Rack and Pinion)"], ans: 0 },
+                { q: "3. गोलाकार फिरणाऱ्या गतीचे (Rotational Motion) रूपांतर सरळ रेषेतील गतीमध्ये (Linear Motion - उदा. स्कॅनर हेड किंवा लेझर कॅरेज हलवण्यासाठी) करण्यासाठी कोणती गिअर प्रणाली वापरतात? (Which gear mechanism converts rotational motion into linear motion in scanners and optical drives?)", options: ["रॅक आणि पिनियन (Rack and Pinion)", "बेव्हल गिअर (Bevel Gear)", "फ्लॅट बेल्ट (Flat Belt)", "पुली (Pulley)"], ans: 0 },
+                { q: "4. ९० अंश कोनात (Right Angle - 90°) गती हस्तांतरित करण्यासाठी कोणता गिअर वापरला जातो? (Which cone-shaped gear transmits power between intersecting shafts at a 90° angle?)", options: ["बेव्हल गिअर (Bevel Gear)", "स्पर गिअर (Spur Gear)", "टाइमिंग बेल्ट (Timing Belt)", "चेन ड्राईव्ह (Chain Drive)"], ans: 0 },
+                { q: "5. खूप जास्त गती कमी करण्यासाठी (High Gear Reduction) आणि उलट फिरणे रोखण्यासाठी (Self-locking) कोणती गिअर जोडी वापरली जाते? (Which gear arrangement provides a very high speed reduction ratio and self-locking capability?)", options: ["वर्म आणि वर्म व्हील (Worm and Worm Wheel)", "स्पर गिअर", "फ्लॅट बेल्ट", "पुली"], ans: 0 },
+                { q: "6. इंकजेट प्रिंटरच्या प्रिंट हेडला अचूक स्थितीत पुढे-मागे सरकवण्यासाठी आतून दात असलेला कोणता रबरी बेल्ट वापरतात? (Which toothed belt prevents slippage and maintains exact positioning of the print head carriage in inkjet printers?)", options: ["टाइमिंग बेल्ट / टूथेड बेल्ट (Timing Belt / Toothed Belt)", "साधा गोल बेल्ट (Round Belt)", "लोखंडी साखळी", "दोरी"], ans: 0 },
+                { q: "7. जर दोन गिअर्समध्ये लहान गिअर (Driver) आणि मोठा गिअर (Driven) जोडला, तर आउटपुट गती (Speed) आणि टॉर्कवर (Torque) काय परिणाम होतो? (When a small driving gear turns a larger driven gear, what happens to output speed and torque?)", options: ["गती (Speed) कमी होते आणि टॉर्क (Torque) वाढतो", "गती वाढते आणि टॉर्क कमी होतो", "दोन्ही समान राहतात", "गती शून्य होते"], ans: 0 },
+                { q: "8. प्रिंटर आणि स्कॅनरमधील गिअर्सचे घर्षण व आवाज कमी करण्यासाठी कोणते वंगण (Lubricant) वापरले जाते? (Which lubricant is commonly applied on plastic gears in printers and scanners to reduce friction and wear?)", options: ["सिलिकॉन ग्रीस किंवा पातळ मशीन ऑइल (Silicon Grease / Light Synthetic Grease)", "काळे डांबर", "मीठ पाणी", "सल्फ्युरिक ॲसिड"], ans: 0 },
+                { q: "9. जर सीडी/डीव्हीडी ड्राईव्हचा ट्रे (Tray) बाहेर येत नसेल पण आतून मोटर फिरण्याचा आवाज येत असेल, तर कोणता यांत्रिक भाग सैल किंवा तुटलेला असण्याची शक्यता असते? (If a DVD drive motor spins inside, but the disc tray fails to eject, which mechanical part is most likely worn or slipped?)", options: ["ट्रे लोडिंग रबर बेल्ट (Loading Rubber Belt)", "लेझर लेन्स", "पॉवर केबल", "मदरबोर्ड बॅटरी"], ans: 0 },
+                { q: "10. फिरणाऱ्या शाफ्टला आधार देण्यासाठी आणि घर्षण कमी करण्यासाठी कोणता यांत्रिक घटक वापरला जातो? (Which mechanical component supports a rotating shaft and minimizes rotational friction?)", options: ["बॉल बेअरिंग / बुश बेअरिंग (Ball Bearing / Bush Bearing)", "फ्यूज", "कॅपॅसिटर", "रेझिस्टर"], ans: 0 }
+            ],
+            "Set 2: Stepper Motor & Drive Circuits": [
+                { q: "11. डिजिटल पल्सेसनुसार अचूक कोनात (Discrete Steps) फिरणाऱ्या ब्रशलेस डीसी मोटरला काय म्हणतात? (Which brushless DC motor rotates in precise, discrete angular steps in response to digital input pulses?)", options: ["स्टेपर मोटर (Stepper Motor)", "सिंगल फेज इंडक्शन मोटर", "युनिव्हर्सल मोटर", "सिंक्रोनस जनरेटर"], ans: 0 },
+                { q: "12. कॉम्प्युटर पेरिफेरल्समध्ये स्टेपर मोटरचा सर्वात प्रमुख उपयोग कोठे केला जातो? (Where are stepper motors widely used in computer and office equipment?)", options: ["प्रिंटर पेपर फीड, स्कॅनर हेड मूव्हमेंट, फ्लॉपी/ऑप्टिकल ड्राईव्ह हेड पोझिशनिंग आणि 3D प्रिंटर", "पाण्याचा पंप चालवण्यासाठी", "छताचा पंखा फिरवण्यासाठी", "घरगुती मिक्सरमध्ये"], ans: 0 },
+                { q: "13. 'स्टेप अँगल' (Step Angle) म्हणजे काय? (What is the 'Step Angle' of a stepper motor?)", options: ["एका इनपुट क्लॉक पल्ससाठी मोटरचा शाफ्ट जितक्या अंशातून फिरतो तो कोन (Angle rotated by the shaft for each input pulse)", "मोटरचा एकूण व्यास", "मोटरचे वजन", "सप्लाय व्होल्टेज"], ans: 0 },
+                { q: "14. जर स्टेपर मोटरचा स्टेप अँगल 1.8° असेल, तर एक पूर्ण फेरी (360°) पूर्ण करण्यासाठी तिला किती पल्सेस द्यावे लागतील? (How many pulses are needed for one complete 360° revolution of a 1.8° stepper motor?)", options: ["200 पल्सेस (360 / 1.8 = 200 steps)", "100 पल्सेस", "360 पल्सेस", "50 पल्सेस"], ans: 0 },
+                { q: "15. वाइंडिंगच्या रचनेनुसार स्टेपर मोटरचे मुख्य दोन प्रकार कोणते आहेत? (What are the two main winding configurations of stepper motors?)", options: ["युनिपोलर (Unipolar - 5 किंवा 6 वायर्स) आणि बायपोलर (Bipolar - 4 वायर्स)", "स्टार आणि डेल्टा", "एसी आणि हायड्रोलिक", "सिरियल आणि पॅरॅलल"], ans: 0 },
+                { q: "16. मायक्रोकंट्रोलरवरून युनिपोलर स्टेपर मोटर चालवण्यासाठी कोणता लोकप्रिय डार्लिंग्टन ट्रान्झिस्टर ॲरे IC वापरला जातो? (Which popular 7-channel Darlington transistor array IC is used to drive small unipolar stepper motors?)", options: ["ULN2003 (किंवा ULN2803)", "LM7805", "NE555", "LM741"], ans: 0 },
+                { q: "17. बायपोलर स्टेपर मोटर (4 वायर्स) चालवण्यासाठी कोणते ड्राईव्ह सर्किट किंवा IC वापरतात ज्यामुळे कॉइलमधील करंटची दिशा उलटता येते? (Which dual H-bridge motor driver IC is commonly used to drive a 4-wire bipolar stepper motor?)", options: ["L293D किंवा L298N (Dual H-Bridge Driver IC)", "7400", "7912", "DB3"], ans: 0 },
+                { q: "18. स्टेपर मोटरचा फिरण्याचा वेग (Speed - RPM) कशावर अवलंबून असतो? (What determines the rotational speed of a stepper motor?)", options: ["इनपुट क्लॉक पल्सची वारंवारता (Pulse Frequency - pps)", "फक्त मोटरचा रंग", "वायरची लांबी", "खोलीचे तापमान"], ans: 0 },
+                { q: "19. स्टेपर मोटरच्या फिरण्याची दिशा (Clockwise किंवा Counter-Clockwise) कशी बदलली जाते? (How is the direction of rotation of a stepper motor reversed?)", options: ["कॉइल्सना दिल्या जाणाऱ्या पल्सेसचा क्रम (Phase Sequence) उलट करून", "सप्लाय व्होल्टेज वाढवून", "फ्यूज बदलून", "मोटर उलटी बसवून"], ans: 0 },
+                { q: "20. 'होल्डिंग टॉर्क' (Holding Torque) म्हणजे काय? (What is 'Holding Torque' in a stepper motor?)", options: ["मोटर फिरत नसतानाही वाइंडिंग्जना वीज पुरवठा चालू असताना शाफ्टला जागेवर घट्ट धरून ठेवण्याची ताकद", "कमाल वेग", "रिकामी फिरण्याची गती", "वजन उचलण्याची क्षमता फक्त"], ans: 0 }
+            ],
+                        "Set 3: Identification of Sensors": [
+                { q: "21. भौतिक राशी (उदा. तापमान, प्रकाश, दाब, गती) मोजून तिचे रूपांतर विद्युत सिग्नलमध्ये करणाऱ्या उपकरणास काय म्हणतात? (Which device detects physical quantities like temperature, light, or pressure and converts them into an electrical signal?)", options: ["सेन्सर / ट्रान्सड्यूसर (Sensor / Transducer)", "ॲक्च्युएटर (Actuator)", "रेक्टिफायर (Rectifier)", "फ्यूज (Fuse)"], ans: 0 },
+                { q: "22. खालीलपैकी कोणता घटक तापमानानुसार आपला विद्युत रोध बदलणारा तापमान सेन्सर आहे? (Which temperature sensor changes its electrical resistance sharply with changes in temperature?)", options: ["थर्मिस्टर (Thermistor - NTC किंवा PTC)", "एलडीआर (LDR)", "पीआयआर सेन्सर (PIR Sensor)", "हॉल इफेक्ट सेन्सर"], ans: 0 },
+                { q: "23. कॉम्प्युटरच्या CPU आणि SMPS हीट सिंकवर तापमान मोजण्यासाठी कोणता थर्मिस्टर वापरतात ज्याचे तापमान वाढल्यावर रोध कमी होतो? (Which type of thermistor is used on CPU/SMPS heat sinks whose resistance decreases as temperature increases?)", options: ["एनटीसी थर्मिस्टर (NTC - Negative Temperature Coefficient Thermistor)", "पीटीसी थर्मिस्टर (PTC)", "एलडीआर (LDR)", "स्ट्रेन गेज"], ans: 0 },
+                { q: "24. अचूक अंश सेल्सिअस (°C) तापमान मोजण्यासाठी वापरला जाणारा लोकप्रिय ३-पिन IC सेन्सर कोणता आहे (जो 10 mV/°C आउटपुट देतो)? (Which popular 3-pin precision analog temperature sensor IC outputs 10 mV per degree Celsius?)", options: ["LM35", "LM7805", "IRF540", "BC547"], ans: 0 },
+                { q: "25. प्रकाशाची तीव्रता वाढल्यावर ज्या सेन्सरचा विद्युत रोध कमी होतो त्याला काय म्हणतात? (Which light-dependent resistor decreases its resistance when light intensity increases?)", options: ["एलडीआर / फोटोरेझिस्टर (LDR - Light Dependent Resistor)", "थर्मिस्टर (Thermistor)", "पायझो सेन्सर (Piezo Sensor)", "अल्ट्रासोनिक सेन्सर"], ans: 0 },
+                { q: "26. प्रिंटरमध्ये कागद (Paper) आला आहे की नाही किंवा ट्रे उघडा आहे का हे ओळखण्यासाठी कोणता सेन्सर वापरला जातो? (Which optical sensor containing an IR LED and phototransistor in a U-shaped slot detects paper presence or home position in printers?)", options: ["ऑप्टिकल स्लॉटेड सेन्सर / ऑप्टो-इंटरप्टर (Optical Slotted Sensor / Photo-interrupter)", "दाब सेन्सर (Pressure Sensor)", "गॅस सेन्सर", "आर्द्रता सेन्सर"], ans: 0 },
+                { q: "27. चुंबकीय क्षेत्राची उपस्थिती ओळखण्यासाठी आणि ब्रशलेस डीसी फॅन (CPU Cooling Fan) चा वेग (RPM) मोजण्यासाठी कोणता सेन्सर वापरतात? (Which magnetic sensor is used inside brushless CPU cooling fans and smartphones to detect magnetic fields and rotational speed?)", options: ["हॉल इफेक्ट सेन्सर (Hall Effect Sensor)", "थर्मिस्टर", "अल्ट्रासोनिक सेन्सर", "एलडीआर"], ans: 0 },
+                { q: "28. स्पर्श न करता समोरील वस्तूचे अंतर (Distance) मोजण्यासाठी ध्वनी लहरींचा वापर करणारा सेन्सर कोणता आहे? (Which sensor measures distance to an object using high-frequency sound waves?)", options: ["अल्ट्रासोनिक सेन्सर (Ultrasonic Sensor - उदा. HC-SR04)", "थर्मोकपल", "हॉल सेन्सर", "स्ट्रेन गेज"], ans: 0 },
+                { q: "29. मानवी शरीराची हालचाल (Motion Detection) ओळखण्यासाठी ऑटोमॅटिक लाईट्स व सुरक्षा प्रणालीमध्ये कोणता सेन्सर वापरला जातो? (Which sensor detects infrared radiation emitted by moving human bodies in security alarms?)", options: ["पीआयआर सेन्सर (PIR - Passive Infrared Sensor)", "हायड्रोमीटर", "पीएच सेन्सर", "करंट सेन्सर"], ans: 0 },
+                { q: "30. दाब (Pressure), वजन (Load Cell) किंवा यांत्रिक ताण मोजण्यासाठी कोणता सेन्सर वापरतात? (Which sensor changes resistance when stretched or compressed to measure force or weight?)", options: ["स्ट्रेन गेज (Strain Gauge)", "एलडीआर (LDR)", "IR LED", "बझर"], ans: 0 }
+            ],
+            "Set 4: Testing of Sensors": [
+                { q: "31. डिजिटल मल्टीमीटरने LDR (Light Dependent Resistor) तपासताना त्यावर तीव्र प्रकाश टाकल्यास आणि अंधार केल्यास रोध कसा बदलतो? (When testing a healthy LDR with an ohmmeter, how does its resistance change from bright light to complete darkness?)", options: ["तीव्र प्रकाशात खूप कमी रोध (काही शे ओहम) आणि पूर्ण अंधारात खूप जास्त रोध (मेगा-ओहममध्ये) दिसतो", "नेहमी शून्य ओहम दिसतो", "प्रकाशात रोध वाढतो", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "32. मल्टीमीटरने NTC थर्मिस्टर तपासताना त्याजवळ सोल्डरिंग आयर्न किंवा गरम बोट नेल्यास रोधामध्ये काय बदल दिसतो? (When testing an NTC thermistor with an ohmmeter, what happens to its resistance when gently heated?)", options: ["तापमान वाढताच रोध वेगाने कमी होतो (Resistance decreases smoothly as temperature rises)", "रोध खूप वाढतो", "रोध अनंत (OL) होतो", "बीप आवाज येतो"], ans: 0 },
+                { q: "33. जर LM35 तापमान सेन्सरला +5V सप्लाय दिला आणि खोलीचे तापमान 25°C असेल, तर आउटपुट पिनवर मल्टीमीटरने किती व्होल्टेज दिसेल? (What DC output voltage will a healthy LM35 sensor give at 25°C ambient temperature?)", options: ["250 mV (0.25 V) (25 × 10 mV = 250 mV)", "2.5 V", "5.0 V", "25 V"], ans: 0 },
+                { q: "34. ऑप्टिकल स्लॉटेड सेन्सर (Opto-interrupter) तपासताना खाचेमध्ये (Slot) अपारदर्शक कागद घातल्यास फोटोट्रान्झिस्टर आउटपुटवर काय बदल होतो? (When testing a slotted optical sensor, what happens when an opaque card blocks the IR light path in the slot?)", options: ["फोटोट्रान्झिस्टर बंद (OFF) होतो आणि आउटपुट लॉजिक पातळी बदलते", "IR LED फुटतो", "सप्लाय शॉर्ट होतो", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "35. टीव्ही रिमोटमधील IR LED काम करत आहे की नाही हे साध्या पद्धतीने कसे तपासता येते? (How can you quickly check if an invisible Infrared LED in a remote is emitting IR light?)", options: ["स्मार्टफोनचा कॅमेरा चालू करून IR LED कडे धरल्यास स्क्रीनवर जांभळा/पांढरा प्रकाश चमकताना दिसतो", "थेट डोळ्यांनी लाल दिवा दिसतो", "थर्मामीटर लावून", "चुंबक जवळ नेऊन"], ans: 0 },
+                { q: "36. हॉल इफेक्ट सेन्सरची (Hall Effect Sensor) कार्यक्षमता तपासण्यासाठी सेन्सरजवळ कोणती वस्तू नेली जाते? (Which object is brought near a Hall Effect sensor to test its switching/output response?)", options: ["लहान कायमचा चुंबक (Small Permanent Magnet)", "गरम पाणी", "टॉर्चचा प्रकाश", "रबर पट्टी"], ans: 0 },
+                { q: "37. HC-SR04 अल्ट्रासोनिक सेन्सरच्या चार पिन्सची नावे कोणती आहेत? (What are the four pin names on an HC-SR04 ultrasonic distance sensor?)", options: ["VCC, Trig (Trigger), Echo आणि GND", "Input, Output, Adjust, GND", "Base, Collector, Emitter, Shield", "A, B, C, D"], ans: 0 },
+                { q: "38. थर्मोकपल (Thermocouple - उदा. K-Type) सेन्सर कोणत्या तत्त्वावर कार्य करतो आणि त्याचा मुख्य उपयोग कोठे होतो? (On which physical effect does a Thermocouple operate, and where is it used?)", options: ["सीबेक इफेक्ट (Seebeck Effect) - सोल्डरिंग स्टेशन व औद्योगिक भट्टीतील अतिउच्च तापमान मोजण्यासाठी", "फोटोइलेक्ट्रिक इफेक्ट", "हॉल इफेक्ट", "कॅपॅसिटिव्ह इफेक्ट"], ans: 0 },
+                { q: "39. सेन्सरच्या आउटपुट सिग्नलला मायक्रोकंट्रोलर किंवा कॉम्प्युटरला वाचता येण्यायोग्य बनवण्यासाठी कोणता परिपथ वापरतात? (Which circuit amplifies, filters, and converts raw sensor signals into clean readable form for microcontrollers?)", options: ["सिग्नल कंडिशनिंग सर्किट (Signal Conditioning Circuit - Op-Amp व ADC सह)", "ब्रिज रेक्टिफायर", "ट्रायॲक डिमर", "व्होल्टेज ट्रिपलर"], ans: 0 },
+                { q: "40. जर मल्टीमीटरने थर्मिस्टर तपासताना 'OL' (Open) किंवा '0.00 Ω' (Short) रीडिंग आले, तर थर्मिस्टर कसा आहे? (If an ohmmeter shows 'OL' or '0.00 Ω' across a thermistor at room temperature, what is its condition?)", options: ["थर्मिस्टर खराब (ओपन किंवा शॉर्ट) झाला असून तो बदलणे आवश्यक आहे", "थर्मिस्टर उत्तम आहे", "बॅटरी चार्ज आहे", "नवीन आहे"], ans: 0 }
+            ],
+                        "Set 5: Intel Microprocessor Architecture": [
+                { q: "41. कॉम्प्युटरचा मुख्य मेंदू (Brain of the Computer) मानला जाणारा सेमीकंडक्टर चिप कोणता आहे? (Which VLSI semiconductor chip acts as the central processing brain of a computer?)", options: ["मायक्रोप्रोसेसर / सीपीयू (Microprocessor / CPU)", "रॅम (RAM)", "हार्ड डिस्क (HDD)", "एसएमपीएस (SMPS)"], ans: 0 },
+                { q: "42. जगातील पहिला व्यावसायिक मायक्रोप्रोसेसर चिप इंटेलने १९७१ मध्ये कोणता बनवला होता? (Which 4-bit chip released in 1971 was Intel's first commercial microprocessor?)", options: ["Intel 4004", "Intel 8086", "Intel Pentium 4", "Intel Core i7"], ans: 0 },
+                { q: "43. १६-बिट (16-bit) आर्किटेक्चर असलेला आणि आधुनिक x86 कॉम्प्युटर युगाची सुरुवात करणारा इंटेल प्रोसेसर कोणता? (Which 16-bit Intel processor launched the famous x86 architecture?)", options: ["Intel 8086", "Intel 4004", "Intel 8085 (हा 8-bit होता)", "Intel 8051 (हा मायक्रोकंट्रोलर आहे)"], ans: 0 },
+                { q: "44. प्रगत इंटेल कोर (Intel Core) मालिकेतील प्रोसेसर्सची क्षमता चढत्या क्रमाने कशी असते? (What is the increasing performance hierarchy of modern Intel Core consumer processors?)", options: ["Core i3 < Core i5 < Core i7 < Core i9", "Core i9 < Core i7 < Core i5 < Core i3", "Core i5 < Core i3 < Core i9 < Core i7", "सर्व समान असतात"], ans: 0 },
+                { q: "45. सर्व्हर आणि हेवी वर्कस्टेशन कॉम्प्युटरसाठी इंटेलने बनवलेली विशेष उच्च-क्षमतेची प्रोसेसर मालिका कोणती? (Which high-reliability Intel processor family is specifically designed for enterprise servers and workstations?)", options: ["Intel Xeon (झीऑन)", "Intel Celeron", "Intel Atom", "Intel 8085"], ans: 0 },
+                { q: "46. आधुनिक इंटेल मायक्रोप्रोसेसर चिपमध्ये मदरबोर्डशी जोडण्यासाठी कोणता सॉकेट प्रकार वापरला जातो ज्यात पिन मदरबोर्डवर असतात व प्रोसेसरखाली फक्त सोनेरी पॅड्स असतात? (Which socket technology has spring pins on the motherboard socket and flat gold contact pads on the bottom of the Intel CPU?)", options: ["एलजीए (LGA - Land Grid Array - उदा. LGA 1151, LGA 1200, LGA 1700)", "पीजीए (PGA - Pin Grid Array)", "डीआयपी (DIP)", "बीएनसी (BNC)"], ans: 0 },
+                { q: "47. एकाच प्रोसेसर चिपमध्ये अनेक स्वतंत्र प्रोसेसिंग युनिट्स (उदा. Quad-Core, Octa-Core) असण्याला काय म्हणतात? (What is the technology of integrating multiple independent processing units inside a single CPU chip called?)", options: ["मल्टि-कोर आर्किटेक्चर (Multi-Core Architecture)", "सिंगल थ्रेडिंग", "ओव्हरक्लॉकिंग", "डायोड मॅट्रिक्स"], ans: 0 },
+                { q: "48. एका भौतिक CPU कोरला दोन आभासी (Logical) प्रोसेसरप्रमाणे काम करायला लावणाऱ्या इंटेलच्या तंत्रज्ञानास काय म्हणतात? (What is Intel's proprietary simultaneous multithreading technology that allows one physical core to handle two threads at once?)", options: ["हायपर-थ्रेडिंग (Hyper-Threading Technology - HTT)", "टर्बो बूस्ट (Turbo Boost)", "ब्लूटूथ (Bluetooth)", "वाय-फाय (Wi-Fi)"], ans: 0 },
+                { q: "49. जड कामाच्या वेळी (Heavy Load) प्रोसेसरची क्लॉक स्पीड सुरक्षित मर्यादेत आपोआप वाढवणाऱ्या इंटेलच्या वैशिष्ट्यास काय म्हणतात? (Which Intel technology dynamically increases the processor's operating frequency above base clock during demanding tasks?)", options: ["इंटेल टर्बो बूस्ट (Intel Turbo Boost Technology)", "सेफ मोड (Safe Mode)", "हायबरनेशन (Hibernation)", "डिफ्रॅगमेंटेशन"], ans: 0 },
+                { q: "50. प्रोसेसर चिपच्या आतच असलेली अत्यंत वेगवान स्टॅटिक मेमरी (L1, L2, L3) कोणती असते जी RAM पेक्षा खूप वेगाने डेटा पुरवते? (What is the ultra-fast SRAM built directly inside the microprocessor chip called?)", options: ["कॅश मेमरी (Cache Memory - L1, L2, L3 Cache)", "हार्ड डिस्क", "पेन ड्राईव्ह", "डीव्हीडी रॉम"], ans: 0 }
+            ],
+            "Set 6: Intel Chip Identification & Generations": [
+                { q: "51. 'Intel Core i7-12700K' या प्रोसेसर मॉडेल नंबरमधील '12' हा अंक काय दर्शवतो? (In the processor name 'Intel Core i7-12700K', what does the number '12' indicate?)", options: ["प्रोसेसरची पिढी - १२ वी पिढी (12th Generation Intel Core Processor)", "१२ जीबी रॅम", "१२ व्होल्ट सप्लाय", "१२ वर्षे वॉरंटी"], ans: 0 },
+                { q: "52. इंटेल प्रोसेसर नंबरच्या शेवटी 'K' हे अक्षर (उदा. Core i9-13900K) काय दर्शवते? (What does the suffix letter 'K' at the end of an Intel desktop processor model indicate?)", options: ["अनलॉक्ड प्रोसेसर - ओव्हरक्लॉकिंगसाठी खुला (Unlocked for Overclocking)", "खूप कमी पॉवर (Ultra low power)", "लॅपटॉप प्रोसेसर", "ग्राफिक्स नसलेला प्रोसेसर"], ans: 0 },
+                { q: "53. इंटेल प्रोसेसर नंबरच्या शेवटी 'F' हे अक्षर (उदा. Core i5-12400F) काय दर्शवते? (What does the suffix 'F' in an Intel processor model mean?)", options: ["यात इनबिल्ट इंटिग्रेटेड ग्राफिक्स (iGPU) नसतात; वेगळे ग्राफिक्स कार्ड (Discrete GPU) लावणे आवश्यक असते", "फ्री वाय-फाय आहे", "फॅन सोबत नाही", "फक्त मोबाईलसाठी आहे"], ans: 0 },
+                { q: "54. इंटेल प्रोसेसर नंबरच्या शेवटी 'U' किंवा 'H' हे अक्षर प्रामुख्याने कोणत्या उपकरणांसाठी असते? (For which devices are Intel processors ending with 'U' (Ultra-low power) or 'H' (High-performance mobile) designed?)", options: ["लॅपटॉप आणि पोर्टेबल मोबाईल कॉम्प्युटर (Laptops & Mobile Computers)", "मोठे मेनफ्रेम सर्व्हर", "कॅल्क्युलेटर", "वॉशिंग मशीन"], ans: 0 },
+                { q: "55. मायक्रोप्रोसेसर चिप बनवण्यासाठी वापरले जाणारे 'ट्रान्झिस्टरचे आकारमान' (Lithography / Process Node) कशात मोजले जाते? (In which tiny unit is the semiconductor fabrication process node of modern Intel chips measured?)", options: ["नॅनोमीटर (Nanometer - nm, उदा. 14nm, 10nm / Intel 7)", "सेंटीमीटर (cm)", "किलोमीटर (km)", "मिलिमीटर (mm)"], ans: 0 },
+                { q: "56. १२ व्या व १३ व्या पिढीतील प्रगत इंटेल प्रोसेसर्समध्ये दोन प्रकारचे कोअर्स (Hybrid Architecture) असतात, ते कोणते? (What are the two types of cores combined in Intel's Performance Hybrid Architecture?)", options: ["परफॉर्मन्स कोअर्स (P-Cores) आणि एफिशियंट कोअर्स (E-Cores)", "एसी कोअर्स आणि डीसी कोअर्स", "इनपुट आणि आउटपुट कोअर्स", "हार्ड आणि सॉफ्ट कोअर्स"], ans: 0 },
+                { q: "57. प्रोसेसरची क्लॉक फ्रिक्वेन्सी (Clock Speed) कोणत्या एककात मोजली जाते? (In which unit is the clock speed of modern microprocessors measured?)", options: ["गिगाहर्ट्झ (Gigahertz - GHz)", "हर्ट्झ (Hz)", "वॅट (Watt)", "अँपिअर (Ampere)"], ans: 0 },
+                { q: "58. प्रोसेसरची उष्णता निर्माण करण्याची कमाल मर्यादा ज्यावरून कूलर निवडला जातो, त्या रेटिंगला काय म्हणतात? (What thermal rating indicates the maximum heat in Watts a CPU cooler must dissipate under load?)", options: ["टीडीपी - थर्मल डिझाईन पॉवर (TDP - Thermal Design Power in Watts)", "आरपीएम (RPM)", "एमबीपीएस (Mbps)", "डीपीआय (DPI)"], ans: 0 },
+                { q: "59. कॉम्प्युटर चालू असताना सध्या बसवलेला इंटेल प्रोसेसर कोणता आहे हे Windows मध्ये तपासण्याचा सर्वात सोपा मार्ग कोणता? (How can you quickly identify the exact installed Intel processor model inside Windows?)", options: ["System Information (msinfo32) किंवा Task Manager -> Performance -> CPU तपासावे", "पेंट (MS Paint) उघडावे", "कॅल्क्युलेटर उघडावे", "फक्त माउस हलवावा"], ans: 0 },
+                { q: "60. बजेट आणि सामान्य ऑफिस कामासाठी वापरल्या जाणाऱ्या इंटेलच्या एन्ट्री-लेव्हल प्रोसेसर मालिका कोणत्या आहेत? (Which Intel processor series are designed for basic entry-level and budget computing tasks?)", options: ["Intel Pentium आणि Intel Celeron", "Intel Xeon Platinum", "Intel Core i9 Extreme", "Intel Itanium"], ans: 0 }
+            ],
+                        "Set 7: Electrical & Electronic Accessories": [
+                { q: "61. माहिती व संप्रेषण प्रणालीमध्ये (ICT System) कमी व्होल्टेजच्या सिग्नलद्वारे उच्च व्होल्टेज लोड स्विच करण्यासाठी कोणता इलेक्ट्रोमॅग्नेटिक घटक वापरतात? (Which electromechanical switch uses a low-power coil to control a high-power electrical circuit?)", options: ["इलेक्ट्रोमॅग्नेटिक रिले (Electromagnetic Relay)", "फ्यूज", "रेझिस्टर", "कॅपॅसिटर"], ans: 0 },
+                { q: "62. रिलेच्या तीन कॉन्टॅक्ट टर्मिनल्सना कोणती नावे असतात? (What are the three switch contact terminals on a standard SPDT relay?)", options: ["कॉमन (COM), नॉर्मली ओपन (NO) आणि नॉर्मली क्लोज्ड (NC)", "एमिटर, बेस आणि कलेक्टर", "सोर्स, ड्रेन आणि गेट", "फेज, न्यूट्रल आणि अर्थ"], ans: 0 },
+                { q: "63. विद्युत ऊर्जेचे रूपांतर यांत्रिक गतीमध्ये करणाऱ्या घटकांना (उदा. स्टेपर मोटर, सोलोनॉइड, सर्वो मोटर) एकत्रितपणे काय म्हणतात? (What is the general term for components like motors, relays, and solenoids that convert electrical control signals into physical action?)", options: ["ॲक्च्युएटर्स (Actuators)", "सेन्सर्स (Sensors)", "रेक्टिफायर्स (Rectifiers)", "फिल्टर्स (Filters)"], ans: 0 },
+                { q: "64. प्रिंटरमध्ये कागद उचलण्यासाठी किंवा लॉक सोडण्यासाठी सरळ रेषेत ओढ देणाऱ्या इलेक्ट्रोमॅग्नेटिक घटकाला काय म्हणतात? (Which electromagnetic actuator produces linear push/pull motion to engage paper-pick rollers in printers?)", options: ["सोलोनॉइड (Solenoid)", "थर्मिस्टर", "क्रिस्टल ऑसिलेटर", "झेनर डायोड"], ans: 0 },
+                { q: "65. नेटवर्क स्विच, राउटर आणि सर्व्हर रॅकमध्ये बाह्य विद्युत व्यत्ययापासून (EMI) रक्षण करण्यासाठी कोणती केबल वापरतात? (Which type of network cable has metallic foil/braid shielding to protect data signals from electromagnetic interference?)", options: ["शील्डेड ट्विस्टेड पेअर केबल (STP - Shielded Twisted Pair)", "उघडी तांब्याची तार", "साधी दोरी", "स्पीकर वायर"], ans: 0 },
+                { q: "66. मदरबोर्ड आणि पेरिफेरल उपकरणांना अचूक वेळेचे क्लॉक पल्स देण्यासाठी कोणता घटक वापरला जातो? (Which piezoelectric frequency-determining component provides stable clock pulses to microprocessors?)", options: ["क्वार्ट्झ क्रिस्टल ऑसिलेटर (Quartz Crystal Oscillator)", "कार्बन रेझिस्टर", "इलेक्ट्रोलाइटिक कॅपॅसिटर", "बझर"], ans: 0 },
+                { q: "67. सर्किटमधील अतिप्रवाहापासून (Overcurrent) उपकरणे वाचवण्यासाठी कोणता संरक्षक घटक वापरला जातो? (Which sacrificial safety device melts and opens the circuit when current exceeds a safe limit?)", options: ["फ्यूज (Fuse - कार्ट्रिज किंवा रिसेटेबल पॉलीफ्यूज PTC)", "कॅपॅसिटर", "इंडक्टर", "डायोड"], ans: 0 },
+                { q: "68. कॉम्प्युटर केसिंगमधून गरम हवा बाहेर फेकण्यासाठी व प्रोसेसर थंड ठेवण्यासाठी वापरला जाणारा पंखा कोणत्या प्रकारचा असतो? (What type of motor is used in standard 12V DC computer cooling fans?)", options: ["ब्रशलेस डीसी मोटर (BLDC - Brushless DC Motor)", "थ्री-फेज इंडक्शन मोटर", "युनिव्हर्सल एसी मोटर", "स्टेपर मोटर"], ans: 0 },
+                { q: "69. सर्वो मोटर (Servo Motor) आणि सामान्य डीसी मोटर यांत मुख्य फरक कोणता? (What is the key feature of a Servo Motor compared to an ordinary DC motor?)", options: ["सर्वो मोटरमध्ये पोझिशन फीडबॅक सेन्सर (पोटेन्शियोमीटर/एनकोडर) आणि कंट्रोल सर्किट असल्याने ती अचूक कोनात फिरून थांबते", "सर्वो मोटर फक्त 230V AC वर चालते", "सर्वो मोटरला शाफ्ट नसतो", "काहीच फरक नाही"], ans: 0 },
+                { q: "70. लेझर प्रिंटर आणि फोटोकॉपी मशीनमध्ये कागदावर टोनर पावडर चिकटवण्यासाठी (Fusing) कोणता घटक उष्णता निर्माण करतो? (Which heating component inside a laser printer fuser unit melts toner onto paper?)", options: ["हॅलोजन हीटर लॅम्प किंवा सिरॅमिक हीटिंग एलिमेंट (सोबत थर्मिस्टर तापमान नियंत्रणासाठी)", "कूलिंग फॅन", "स्टेपर मोटर", "बझर"], ans: 0 }
+            ],
+            "Set 8: Safety Precautions": [
+                { q: "71. प्रिंटर, स्कॅनर किंवा इतर यांत्रिक उपकरणे उघडून गिअर्स आणि बेल्ट्सची दुरुस्ती करण्यापूर्वी कोणती सर्वात महत्त्वाची कृती करावी? (What is the first mandatory step before opening any printer or electromechanical device for gear/belt maintenance?)", options: ["मुख्य वीज पुरवठा बंद करून पॉवर कॉर्ड सॉकेटमधून बाहेर काढावी (Switch OFF and unplug mains power cord)", "मशीन चालू ठेवून गिअर्समध्ये बोट घालावे", "फक्त पेपर ट्रे काढावा", "काहीही करण्याची गरज नाही"], ans: 0 },
+                { q: "72. फिरणाऱ्या गिअर्स, बेल्ट्स आणि पुलीजवळ काम करताना कोणती वैयक्तिक काळजी घेणे अत्यावश्यक आहे? (What personal safety rule must be observed near moving gears, belts, and pulleys?)", options: ["सैल कपडे, टाय, लांब केस आणि हातातील दागिने/घड्याळ फिरणाऱ्या भागांपासून दूर ठेवावेत (Avoid loose clothing, jewelry, and long hair near moving parts)", "फिरणारा बेल्ट हाताने पकडून थांबवावा", "सैल स्कार्फ घालून वाकून पहावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "73. प्रगत इंटेल मायक्रोप्रोसेसर चिप (Intel CPU) हाताळताना कोणती अत्यंत महत्त्वाची काळजी घ्यावी? (What critical precautions must be taken when handling an Intel LGA processor chip?)", options: ["चिपला फक्त कडांवरून (Edges) पकडावे; खालच्या सोनेरी पॅड्सना बोट लावू नये, मदरबोर्ड सॉकेटच्या नाजूक पिन्सना स्पर्श करू नये आणि ESD रिस्ट स्ट्रॅप वापरावा", "खालच्या सोनेरी भागावर बोटे घासावीत", "सॉकेट पिन्स स्क्रू ड्रायव्हरने दाबाव्यात", "खिशात ठेवावे"], ans: 0 },
+                { q: "74. स्टेपर मोटर चालवताना ड्राईव्ह सर्किटमध्ये (ULN2003 किंवा L298N) फ्रीव्हीलिंग डायोड्स का आवश्यक असतात? (Why are freewheeling/flyback diodes necessary when driving stepper motor coils or relays?)", options: ["मोटर कॉइल बंद होताना निर्माण होणाऱ्या उच्च इंडक्टिव्ह व्होल्टेज स्पाईकपासून (Back EMF) ड्राईव्हर IC जळू नये म्हणून", "मोटर उलटी फिरवण्यासाठी", "व्होल्टेज दुप्पट करण्यासाठी", "काहीच उपयोग नाही"], ans: 0 },
+                { q: "75. लेझर प्रिंटरच्या आतील भागाची दुरुस्ती करताना 'फ्युजर युनिट' (Fuser Unit) ला लगेच स्पर्श का करू नये? (Why should you never touch the fuser assembly inside a laser printer immediately after printing?)", options: ["फ्युजर युनिटचे तापमान 180°C ते 200°C पर्यंत अत्यंत गरम असल्याने हात भाजू शकतो", "ते बर्फासारखे थंड असते", "त्यात पाणी असते", "काहीच धोका नाही"], ans: 0 },
+                { q: "76. टाइमिंग बेल्ट (Timing Belt) बसवताना त्याच्या ताणाबाबत (Tension) कोणती काळजी घ्यावी? (What precaution applies when installing a toothed belt on pulleys?)", options: ["बेल्ट खूप सैलही नसावा (दात घसरतील) आणि खूप जास्त घट्टही नसावा (मोटर बेअरिंगवर ताण येईल)", "बेल्ट कात्रीने कापून लहान करावा", "बेल्टला ग्रीस फासावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "77. LM35 किंवा हॉल इफेक्ट सेन्सरला वीज पुरवठा जोडताना कोणती काळजी घेणे अत्यावश्यक आहे? (What happens if VCC and GND pins are accidentally reversed on an LM35 or Hall sensor IC?)", options: ["सेन्सर चिप त्वरित अतिगरम होऊन कायमची जळून खराब होते; जोडण्यापूर्वी पिनआउट तपासावा", "सेन्सर उलटे रीडिंग देतो", "काहीच होत नाही", "आउटपुट दुप्पट होते"], ans: 0 },
+                { q: "78. प्लॅस्टिक गिअर्स साफ करण्यासाठी तीव्र केमिकल सॉल्व्हेंट्स (उदा. थिनर किंवा पेट्रोल) का वापरू नयेत? (Why should harsh solvents like thinner or petrol NOT be used to clean plastic gears?)", options: ["सॉल्व्हेंट्समुळे प्लॅस्टिक वितळू शकते किंवा ठिसूळ होऊन दात तुटू शकतात; आयसोप्रोपाइल अल्कोहोल (IPA) किंवा मऊ ब्रश वापरावा", "गिअर्स लोखंडी बनतात", "रंग बदलतो फक्त", "काहीच होत नाही"], ans: 0 },
+                { q: "79. मदरबोर्डवरून CPU काढल्यानंतर रिकामा LGA सॉकेट उघडा न ठेवता त्यावर काय बसवावे? (What must be placed over an empty LGA CPU socket on a motherboard to protect the delicate pins?)", options: ["प्लॅस्टिक सॉकेट प्रोटेक्टर कव्हर (Plastic Socket Protective Cover)", "कापडाचा तुकडा", "धातूची प्लेट", "काहीही नाही"], ans: 0 },
+                { q: "80. प्रयोगशाळेत मोटर ड्राईव्ह आणि सेन्सर्सची चाचणी करताना कोणती मूलभूत सुरक्षा साधने वापरावीत? (Which safety practices and PPE should be followed in an electromechanical lab?)", options: ["सेफ्टी गॉगल्स, अँटी-स्टॅटिक रिस्ट स्ट्रॅप आणि इन्सुलेटेड टूल्स वापरावेत", "ओले हातमोजे व सैल कपडे", "अनवाणी पाय", "काहीही नाही"], ans: 0 }
+            ],
+            
+                        "Set 9: Practical Applications & Calculations": [
+                { q: "81. जर ड्रायव्हर गिअरला २० दात (20 Teeth) असतील आणि ड्रिव्हन गिअरला ६० दात (60 Teeth) असतील, तर गिअर रेशो (Gear Ratio) किती असेल? (Calculate the Gear Ratio if Driver gear = 20 teeth and Driven gear = 60 teeth.)", options: ["3 : 1 (म्हणजे वेग १/३ होईल आणि टॉर्क ३ पट वाढेल)", "1 : 3", "2 : 1", "60 : 1"], ans: 0 },
+                { q: "82. जर ड्रायव्हर गिअर 600 RPM ने फिरत असेल आणि गिअर रेशो 3 : 1 (स्पीड रिडक्शन) असेल, तर आउटपुट गिअरचा वेग किती RPM असेल? (If input gear speed is 600 RPM with a 3:1 reduction gear ratio, what is the output speed?)", options: ["200 RPM (600 / 3 = 200 RPM)", "1800 RPM", "600 RPM", "300 RPM"], ans: 0 },
+                { q: "83. जर स्टेपर मोटरचा स्टेप अँगल 7.5° असेल, तर एक पूर्ण फेरी (360°) मारण्यासाठी तिला किती स्टेप्स लागतील? (How many steps per revolution does a 7.5° step-angle motor have?)", options: ["48 स्टेप्स (360 / 7.5 = 48)", "200 स्टेप्स", "90 स्टेप्स", "36 स्टेप्स"], ans: 0 },
+                { q: "84. जर 200 steps/rev असलेल्या स्टेपर मोटरला प्रति सेकंद 400 पल्सेस (400 pps) दिले, तर तिचा वेग किती फेऱ्या प्रति सेकंद (RPS) आणि प्रति मिनिट (RPM) असेल? (Calculate speed in RPS and RPM if a 200-step/rev motor receives 400 pulses/sec.)", options: ["2 RPS किंवा 120 RPM (400/200 = 2 RPS, 2 × 60 = 120 RPM)", "60 RPM", "400 RPM", "200 RPM"], ans: 0 },
+                { q: "85. जर LM35 सेन्सरचा आउटपुट व्होल्टेज 420 mV (0.42 V) असेल, तर तापमान किती अंश सेल्सिअस आहे? (What temperature is indicated when an LM35 outputs 420 mV?)", options: ["42°C (420 mV / 10 mV = 42°C)", "4.2°C", "420°C", "24°C"], ans: 0 },
+                { q: "86. ६-वायर युनिपोलर स्टेपर मोटरमधील दोन कॉमन वायर्स (Common Wires) मल्टीमीटरने कशा ओळखल्या जातात? (How are the two center-tap common wires identified on a 6-wire unipolar stepper motor using an ohmmeter?)", options: ["कॉमन वायर आणि त्या कॉइलच्या दोन्ही टोकांमध्ये सारखाच अर्धा रोध (उदा. 25 Ω) दिसतो, तर दोन्ही टोकांमध्ये दुप्पट रोध (50 Ω) दिसतो", "कॉमन वायर अनंत रोध दाखवते", "सर्व वायर्स शून्य ओहम दाखवतात", "ओळखता येत नाही"], ans: 0 },
+                { q: "87. जर CPU हीट सिंकवर थर्मल पेस्ट सुकली असेल किंवा पंखा अडकला असेल, तर मदरबोर्डवरील थर्मिस्टर सेन्सर कोणती सुरक्षा कृती करतो? (What protective action happens if the CPU thermal sensor detects critical overheating?)", options: ["प्रोसेसर स्वतःचा वेग कमी करतो (Thermal Throttling) आणि तापमान मर्यादेबाहेर गेल्यास कॉम्प्युटर आपोआप बंद (Thermal Shutdown) होतो", "पंखा बंद होतो", "व्होल्टेज दुप्पट होते", "काहीच होत नाही"], ans: 0 },
+                { q: "88. 'फुल-स्टेप मोड' (Full-Step Mode) च्या तुलनेत स्टेपर मोटरच्या 'हाफ-स्टेप मोड' (Half-Step Mode) चा मुख्य फायदा कोणता? (What is the advantage of driving a stepper motor in Half-Step mode instead of Full-Step mode?)", options: ["स्टेप अँगल निम्मा होऊन दुप्पट अचूकता (Double Resolution) आणि अधिक गुळगुळीत हालचाल मिळते", "मोटर अर्धीच फिरते", "वीज लागत नाही", "टॉर्क शून्य होतो"], ans: 0 },
+                { q: "89. ऑप्टिकल माउसच्या (Optical Mouse) तळाशी कोणता सेन्सर वापरला जातो जो पृष्ठभागावरील हालचाल ओळखतो? (Which sensor at the bottom of a modern computer mouse tracks movement across a surface?)", options: ["ऑप्टिकल इमेज सेन्सर आणि LED / लेझर (Optical CMOS Sensor + LED/Laser)", "अल्ट्रासोनिक सेन्सर", "थर्मोकपल", "हायड्रोमीटर"], ans: 0 },
+                { q: "90. प्रोसेसर आणि हीट सिंक यांमधील सूक्ष्म हवेची पोकळी भरून उष्णता वेगाने हीट सिंककडे नेण्यासाठी कोणता पदार्थ वापरतात? (Which compound is applied between the Intel CPU lid and the heatsink to maximize heat transfer?)", options: ["थर्मल पेस्ट / हीट सिंक कंपाऊंड (Thermal Paste / Thermal Grease)", "डिंक (Glue)", "साधे पाणी", "इन्सुलेशन टेप"], ans: 0 }
+            ],
+            "Set 10: Revision & Quick Recap": [
+                { q: "91. खालीलपैकी कोणता घटक 'सेन्सर' (Sensor) नसून 'ॲक्च्युएटर' (Actuator) आहे? (Which of the following is an Actuator rather than a Sensor?)", options: ["स्टेपर मोटर (Stepper Motor)", "थर्मिस्टर (Thermistor)", "एलडीआर (LDR)", "LM35"], ans: 0 },
+                { q: "92. खालीलपैकी कोणता प्रगत इंटेल प्रोसेसर नाही? (Which of the following is NOT an Intel processor brand?)", options: ["AMD Ryzen (हा AMD कंपनीचा प्रोसेसर आहे)", "Intel Core i7", "Intel Xeon", "Intel Pentium"], ans: 0 },
+                { q: "93. मायक्रोप्रोसेसर चिपमधील गणितीय आणि तार्किक क्रिया करणारा मुख्य विभाग कोणता? (Which internal unit of a microprocessor performs all arithmetic and logical operations?)", options: ["एएलयू - अरिथमॅटिक लॉजिक युनिट (ALU - Arithmetic Logic Unit)", "कॅपॅसिटर बँक", "व्हेंट प्लग", "टँक कॉइल"], ans: 0 },
+                { q: "94. कोणत्या प्रकारच्या बेल्ट ड्राईव्हमध्ये घसरण (Slip) अजिबात होत नाही? (Which type of belt drive provides positive non-slip transmission?)", options: ["टूथेड / टाइमिंग बेल्ट (Toothed / Timing Belt)", "सपाट बेल्ट (Flat Belt)", "गोल रबर बँड", "सुती दोरी"], ans: 0 },
+                { q: "95. 'प्रॉक्सिमिटी सेन्सर' (Proximity Sensor) चे मुख्य कार्य काय असते? (What is the primary function of a Proximity Sensor?)", options: ["प्रत्यक्ष स्पर्श न करता (Non-contact) जवळ आलेली वस्तू ओळखणे (उदा. स्मार्टफोन कॉल दरम्यान स्क्रीन बंद करणे)", "फक्त व्होल्टेज मोजणे", "बॅटरी चार्ज करणे", "हवा थंड करणे"], ans: 0 },
+                { q: "96. कॅपॅसिटिव्ह टचस्क्रीन (Capacitive Touchscreen) कोणत्या तत्त्वावर कार्य करते? (On which principle does a modern smartphone capacitive touchscreen work?)", options: ["मानवी बोटाच्या स्पर्शाने स्क्रीनच्या इलेक्ट्रोस्टॅटिक क्षेत्रात होणारा कॅपॅसिटन्स बदल ओळखून", "फक्त उष्णतेवर", "चुंबकावर", "आवाजावर"], ans: 0 },
+                { q: "97. स्टेपर मोटरच्या शाफ्टला कोणतीही खूण नसेल तर तिची वायरिंग कोडिंग तपासण्यासाठी कोणते मीटर वापरतात? (Which multimeter function is used to identify coil pairs and common leads of an unknown stepper motor?)", options: ["ओहममीटर / रेझिस्टन्स मोड (Resistance / Continuity Mode)", "एसी व्होल्टेज मोड", "फ्रिक्वेन्सी मोड", "हायड्रोमीटर"], ans: 0 },
+                { q: "98. इंटेल प्रोसेसरच्या 'x64' आर्किटेक्चरचा अर्थ काय आहे? (What does '64-bit / x64' processor architecture indicate?)", options: ["प्रोसेसर एकाच वेळी ६४-बिट डेटा हाताळू शकतो आणि ४ जीबीपेक्षा जास्त (टेराबाइट्सपर्यंत) रॅम सपोर्ट करतो", "प्रोसेसरला ६४ पंखे लागतात", "प्रोसेसर ६४ व्होल्टवर चालतो", "काहीच अर्थ नाही"], ans: 0 },
+                { q: "99. पॅसिव्ह सेन्सर आणि ॲक्टिव्ह सेन्सर यांतील मुख्य फरक कोणता? (What is the difference between a Passive Sensor and an Active Sensor?)", options: ["ॲक्टिव्ह सेन्सर स्वतः सिग्नल उत्सर्जित करून प्रतिसाद मोजतो (उदा. अल्ट्रासोनिक), तर पॅसिव्ह सेन्सर बाह्य ऊर्जा शोषून मोजतो (उदा. PIR, LDR)", "दोन्ही अगदी एकच असतात", "पॅसिव्ह सेन्सरला वायर नसते", "ॲक्टिव्ह सेन्सर वीज तयार करतो"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 12) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 12?)", options: ["SSC/N9419", "SSC/N9418", "SSC/N9420", "SSC/N9417"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

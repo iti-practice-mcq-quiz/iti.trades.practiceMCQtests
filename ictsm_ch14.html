@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 14 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 14</h1>
+        <p>Assemble and replace hardware components of Desktop Computer (NOS: SSC/N9421)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const quizData = {
+            "Set 1: ESD Safety & Removing RAM": [
+                { q: "What is the full form of RAM in a desktop computer?<br>(डेस्कटॉप संगणकामध्ये RAM चे पूर्ण रूप काय आहे?)", options: ["Read Access Memory (रीड ॲक्सेस मेमरी)", "Random Access Memory (रँडम ॲक्सेस मेमरी)", "Run Application Memory (रन ॲप्लिकेशन मेमरी)", "Ready Active Memory (रेडी ॲक्टिव्ह मेमरी)"], answer: 1 },
+                { q: "What should you do first before opening the desktop computer cabinet to remove any hardware?<br>(कोणतेही हार्डवेअर काढण्यासाठी डेस्कटॉप संगणकाचे कॅबिनेट उघडण्यापूर्वी तुम्ही सर्वात आधी काय करावे?)", options: ["Press the reset button (रीसेट बटण दाबावे)", "Unplug the main power cord and press the power button to drain residual power (मुख्य पॉवर कॉर्ड काढावी आणि उर्वरित वीज काढण्यासाठी पॉवर बटण दाबावे)", "Remove the monitor screen (मॉनिटर स्क्रीन काढावी)", "Open the BIOS menu (BIOS मेनू उघडावा)"], answer: 1 },
+                { q: "Which safety device protects computer components from Electrostatic Discharge (ESD) during hardware replacement?<br>(हार्डवेअर बदलताना कोणते सुरक्षा साधन संगणकाच्या भागांचे इलेक्ट्रोस्टॅटिक डिस्चार्ज (ESD) पासून संरक्षण करते?)", options: ["Anti-static wrist strap (अँटी-स्टॅटिक रिस्ट स्ट्रॅप)", "Rubber hammer (रबर हॅमर)", "Plastic zip tie (प्लास्टिक झिप टाय)", "Digital multimeter (डिजिटल मल्टीमीटर)"], answer: 0 },
+                { q: "Which type of slot on the motherboard holds desktop RAM modules?<br>(मदरबोर्डवरील कोणत्या प्रकारच्या स्लॉटमध्ये डेस्कटॉप RAM मॉड्यूल बसवले जातात?)", options: ["PCIe x16 Slot (PCIe x16 स्लॉट)", "DIMM Slot (DIMM स्लॉट)", "SATA Port (SATA पोर्ट)", "LGA Socket (LGA सॉकेट)"], answer: 1 },
+                { q: "How do you release a RAM stick from its motherboard slot?<br>(मदरबोर्ड स्लॉटमधून RAM स्टिक कशी मोकळी केली जाते?)", options: ["Pull it directly upward with pliers (पकडीने थेट वर ओढून)", "Push down the retaining clips (latches) at both ends of the slot (स्लॉटच्या दोन्ही टोकांचे रिटेनिंग क्लिप्स खाली दाबून)", "Unscrew the center bolt (मधला बोल्ट उघडून)", "Slide it sideways (बाजूला सरकवून)"], answer: 1 },
+                { q: "What prevents a DDR4 RAM module from being inserted into a DDR3 slot?<br>(DDR4 RAM मॉड्यूलला DDR3 स्लॉटमध्ये बसण्यापासून काय रोखते?)", options: ["Different wire colors (वेगवेगळे वायर्सचे रंग)", "The position of the notch (key) on the gold contacts (गोल्ड कॉन्टॅक्ट्सवरील खाचेची (notch) जागा)", "Extra screws on the RAM (RAM वरील अतिरिक्त स्क्रू)", "Software lock in Windows (विंडोजमधील सॉफ्टवेअर लॉक)"], answer: 1 },
+                { q: "Where should you hold a RAM module when removing or installing it?<br>(RAM मॉड्यूल काढताना किंवा बसवताना ते कोठे धरावे?)", options: ["By its top corners and side edges (त्याच्या वरच्या कोपऱ्यांवर आणि बाजूच्या कडांवर)", "Directly on the gold connector pins (थेट गोल्ड कनेक्टर पिन्सवर)", "On the black memory chips in the center (मधल्या काळ्या मेमरी चिप्सवर)", "Using a magnetic screwdriver (मॅग्नेटिक स्क्रू ड्रायव्हर वापरून)"], answer: 0 },
+                { q: "What is the most common symptom of loose or improperly seated RAM?<br>(सैल किंवा चुकीच्या पद्धतीने बसवलेल्या RAM चे सर्वात सामान्य लक्षण कोणते आहे?)", options: ["Printer stops working (प्रिंटर काम करणे बंद करतो)", "Computer powers on with fans spinning, no display, and beeping sounds (संगणक सुरू होतो, पंखे फिरतात, पण डिस्प्ले दिसत नाही आणि बीप आवाज येतो)", "Keyboard lights stay green (कीबोर्डचे दिवे हिरवे राहतात)", "Mouse cursor moves too fast (माउस कर्सर खूप वेगाने फिरतो)"], answer: 1 },
+                { q: "Which type of memory is volatile and loses its data when the computer is turned off?<br>(कोणत्या प्रकारची मेमरी अस्थिर (volatile) असते आणि संगणक बंद केल्यावर त्यातील डेटा नष्ट होतो?)", options: ["Hard Disk Drive (हार्ड डिस्क ड्राइव्ह)", "RAM", "ROM Drive (रॉम ड्राइव्ह)", "Solid State Drive (सॉलिड स्टेट ड्राइव्ह)"], answer: 1 },
+                { q: "What happens if a single retaining clip on a RAM slot is not fully locked?<br>(जर RAM स्लॉटची एकच रिटेनिंग क्लिप पूर्णपणे लॉक झाली नसेल तर काय होते?)", options: ["The RAM will not make full contact and the system may fail to boot (RAM चा पूर्ण संपर्क होणार नाही आणि सिस्टम बूट होणार नाही)", "The hard drive will format automatically (हार्ड ड्राइव्ह आपोआप फॉरमॅट होईल)", "Monitor brightness increases (मॉनिटरचा प्रकाश वाढेल)", "Processor speed doubles (प्रोसेसरचा वेग दुप्पट होईल)"], answer: 0 }
+            ],
+            "Set 2: Removing a ROM Drive (Optical Drive)": [
+                { q: "What is a ROM drive (CD/DVD/Blu-ray drive) in a desktop computer also known as?<br>(डेस्कटॉप संगणकातील ROM ड्राइव्ह (CD/DVD/Blu-ray ड्राइव्ह) ला दुसरे काय म्हणतात?)", options: ["Floppy Drive (फ्लॉपी ड्राइव्ह)", "Optical Disc Drive (ODD) (ऑप्टिकल डिस्क ड्राइव्ह)", "Solid State Drive (सॉलिड स्टेट ड्राइव्ह)", "Tape Drive (टेप ड्राइव्ह)"], answer: 1 },
+                { q: "Which two cables are connected to the back of a modern SATA ROM drive?<br>(आधुनिक SATA ROM ड्राइव्हच्या मागील बाजूस कोणत्या दोन केबल्स जोडलेल्या असतात?)", options: ["VGA cable and USB cable (VGA केबल आणि USB केबल)", "SATA data cable and SATA power cable (SATA डेटा केबल आणि SATA पॉवर केबल)", "HDMI cable and LAN cable (HDMI केबल आणि LAN केबल)", "PS/2 cable and Audio cable (PS/2 केबल आणि ऑडिओ केबल)"], answer: 1 },
+                { q: "Which wider ribbon cable was used in older desktop ROM drives before SATA?<br>(SATA पूर्वी जुन्या डेस्कटॉप ROM ड्राइव्हमध्ये कोणती रुंद रिबन केबल वापरली जात असे?)", options: ["PATA / IDE 40-pin or 80-pin cable (PATA / IDE केबल)", "Coaxial cable (कोॲक्सियल केबल)", "Fiber optic cable (फायबर ऑप्टिक केबल)", "DisplayPort cable (डिस्प्लेपोर्ट केबल)"], answer: 0 },
+                { q: "What is the standard physical width of a desktop internal optical (ROM) drive?<br>(डेस्कटॉपच्या अंतर्गत ऑप्टिकल (ROM) ड्राइव्हची मानक भौतिक रुंदी किती असते?)", options: ["2.5 inches", "3.5 inches", "5.25 inches", "1.8 inches"], answer: 2 },
+                { q: "In which direction is a 5.25-inch ROM drive usually slid out after removing its side screws?<br>(बाजूचे स्क्रू काढल्यानंतर ५.२५-इंचाचा ROM ड्राइव्ह साधारणपणे कोणत्या दिशेने बाहेर काढला जातो?)", options: ["Through the back of the cabinet (कॅबिनेटच्या मागील बाजूने)", "Through the front bezel/panel of the cabinet (कॅबिनेटच्या पुढील बाजूने)", "Through the bottom vent (खालच्या व्हेंटमधून)", "Through the power supply bay (पॉवर सप्लाय बे मधून)"], answer: 1 },
+                { q: "How many pins does a standard SATA data connector have?<br>(मानक SATA डेटा कनेक्टरला किती पिन्स असतात?)", options: ["7 pins", "15 pins", "24 pins", "40 pins"], answer: 0 },
+                { q: "How many pins does a standard SATA power connector from the SMPS have?<br>(SMPS मधून येणाऱ्या मानक SATA पॉवर कनेक्टरला किती पिन्स असतात?)", options: ["4 pins", "7 pins", "15 pins", "20 pins"], answer: 2 },
+                { q: "What shape is keyed on both SATA data and SATA power connectors to prevent reverse insertion?<br>(उलट दिशेने जोडले जाऊ नये म्हणून SATA डेटा आणि पॉवर कनेक्टरवर कोणता आकार असतो?)", options: ["L-shaped key (L-आकाराची खाच)", "Round key (गोल खाच)", "Star-shaped key (ताऱ्याच्या आकाराची खाच)", "Triangle key (त्रिकोणी खाच)"], answer: 0 },
+                { q: "What should you check inside the ROM drive before removing it from the desktop?<br>(डेस्कटॉपमधून ROM ड्राइव्ह काढण्यापूर्वी त्यामध्ये काय तपासले पाहिजे?)", options: ["Ensure no CD or DVD disc is left inside the tray (ट्रेमध्ये कोणतीही CD किंवा DVD डिस्क राहिलेली नाही याची खात्री करावी)", "Check the internet speed (इंटरनेटचा वेग तपासावा)", "Format the C: drive (C: ड्राइव्ह फॉरमॅट करावा)", "Remove the CPU fan (CPU फॅन काढावा)"], answer: 0 },
+                { q: "How can you manually open a stuck ROM drive tray when the computer has no power?<br>(संगणकाला वीज पुरवठा नसताना अडकलेला ROM ड्राइव्ह ट्रे मॅन्युअली कसा उघडता येतो?)", options: ["Pry it open with a hammer (हातोडीने उघडून)", "Insert a straightened paperclip into the emergency pinhole on the front bezel (पुढील पॅनेलवरील इमर्जन्सी पिनहोलमध्ये सरळ केलेली पेपरक्लिप घालून)", "Shake the cabinet (कॅबिनेट हलवून)", "Heat the drive with a hairdryer (हेअरड्रायरने ड्राइव्ह गरम करून)"], answer: 1 }
+            ],
+                        "Set 3: Removing a Video Card (Graphics Card)": [
+                { q: "What is the primary function of a Video Card (Graphics Card / GPU) in a desktop computer?<br>(डेस्कटॉप संगणकामध्ये व्हिडिओ कार्ड (ग्राफिक्स कार्ड / GPU) चे मुख्य कार्य काय आहे?)", options: ["Storing permanent user files (कायमस्वरूपी फाइल्स साठवणे)", "Rendering images, videos, and graphics to display on the monitor (मॉनिटरवर दाखवण्यासाठी प्रतिमा, व्हिडिओ आणि ग्राफिक्स तयार करणे)", "Supplying AC voltage to the motherboard (मदरबोर्डला AC व्होल्टेज पुरवणे)", "Cooling the hard disk (हार्ड डिस्क थंड करणे)"], answer: 1 },
+                { q: "Which expansion slot on modern motherboards is used for installing a dedicated Video Card?<br>(आधुनिक मदरबोर्डवर डेडिकेटेड व्हिडिओ कार्ड बसवण्यासाठी कोणता एक्सपांशन स्लॉट वापरला जातो?)", options: ["PCIe x16 Slot (PCIe x16 स्लॉट)", "DIMM Slot (DIMM स्लॉट)", "M.2 Key-E Slot (M.2 Key-E स्लॉट)", "AMR Slot (AMR स्लॉट)"], answer: 0 },
+                { q: "Which two things must be released before pulling a Video Card out of its PCIe x16 slot?<br>(PCIe x16 स्लॉटमधून व्हिडिओ कार्ड बाहेर काढण्यापूर्वी कोणत्या दोन गोष्टी मोकळ्या करणे आवश्यक आहे?)", options: ["RAM clips and CMOS battery (RAM क्लिप्स आणि CMOS बॅटरी)", "Case bracket screw(s) and the PCIe slot retention latch (कॅबिनेट ब्रॅकेटचे स्क्रू आणि PCIe स्लॉटचा रिटेंशन लॅच)", "CPU heatsink and SATA cable (CPU हीटसिंक आणि SATA केबल)", "Front panel LED wires (फ्रंट पॅनेल LED वायर्स)"], answer: 1 },
+                { q: "Which auxiliary power connectors from the SMPS are commonly plugged into high-performance Video Cards?<br>(उच्च-कार्यक्षमतेच्या व्हिडिओ कार्ड्समध्ये SMPS कडून येणारे कोणते अतिरिक्त पॉवर कनेक्टर्स जोडलेले असतात?)", options: ["6-pin or 8-pin PCIe power connectors (६-पिन किंवा ८-पिन PCIe पॉवर कनेक्टर्स)", "4-pin Molex audio connector (४-पिन मोलेक्स ऑडिओ कनेक्टर)", "24-pin ATX main connector (२४-पिन ATX मुख्य कनेक्टर)", "RJ-45 Ethernet connector (RJ-45 इथरनेट कनेक्टर)"], answer: 0 },
+                { q: "Which older slot was used specifically for Video Cards before PCI Express (PCIe)?<br>(PCI एक्सप्रेस (PCIe) पूर्वी विशेषतः व्हिडिओ कार्डसाठी कोणता जुना स्लॉट वापरला जात असे?)", options: ["AGP (Accelerated Graphics Port)", "ISA (Industry Standard Architecture)", "IDE", "PS/2"], answer: 0 },
+                { q: "What happens if you pull a Video Card upward without unlocking the PCIe retention latch at the end of the slot?<br>(स्लॉटच्या टोकावरील PCIe रिटेंशन लॅच अनलॉक न करता तुम्ही व्हिडिओ कार्ड वर ओढल्यास काय होऊ शकते?)", options: ["It can break the slot latch or damage the motherboard traces (स्लॉटचा लॅच तुटू शकतो किंवा मदरबोर्ड खराब होऊ शकतो)", "Windows updates automatically (विंडोज आपोआप अपडेट होते)", "The SMPS fan stops permanently (SMPS फॅन कायमचा बंद पडतो)", "The monitor switches to portrait mode (मॉनिटर पोर्ट्रेट मोडवर जातो)"], answer: 0 },
+                { q: "Which display output ports are commonly found on the rear bracket of a Video Card?<br>(व्हिडिओ कार्डच्या मागील ब्रॅकेटवर सामान्यतः कोणते डिस्प्ले आउटपुट पोर्ट्स आढळतात?)", options: ["HDMI, DisplayPort, and DVI (HDMI, DisplayPort आणि DVI)", "RJ-45 and RJ-11 (RJ-45 आणि RJ-11)", "PS/2 Mouse and Keyboard ports (PS/2 माउस आणि कीबोर्ड पोर्ट्स)", "Parallel LPT port (पॅरलल LPT पोर्ट)"], answer: 0 },
+                { q: "Where must the monitor cable be connected if you remove a dedicated Video Card and want to use onboard graphics?<br>(जर तुम्ही डेडिकेटेड व्हिडिओ कार्ड काढले आणि ऑनबोर्ड ग्राफिक्स वापरायचे असतील, तर मॉनिटर केबल कोठे जोडली पाहिजे?)", options: ["To the motherboard's rear I/O display port (मदरबोर्डच्या मागील I/O डिस्प्ले पोर्टला)", "To the SMPS power socket (SMPS पॉवर सॉकेटला)", "To the USB 2.0 port (USB 2.0 पोर्टला)", "To the audio microphone jack (ऑडिओ मायक्रोफोन जॅकला)"], answer: 0 },
+                { q: "What is the function of the built-in fan and heatsink mounted on a Video Card?<br>(व्हिडिओ कार्डवर बसवलेल्या इन-बिल्ट फॅन आणि हीटसिंकचे कार्य काय आहे?)", options: ["To dissipate heat generated by the GPU chip (GPU चिपमुळे निर्माण होणारी उष्णता बाहेर टाकणे)", "To store video games (व्हिडिओ गेम्स साठवणे)", "To increase Wi-Fi range (वाय-फाय रेंज वाढवणे)", "To amplify speaker sound (स्पीकरचा आवाज वाढवणे)"], answer: 0 },
+                { q: "Which type of high-speed memory is soldered directly onto a Video Card?<br>(व्हिडिओ कार्डवर थेट सोल्डर केलेली उच्च-वेगाची मेमरी कोणत्या प्रकारची असते?)", options: ["GDDR (Graphics Double Data Rate) VRAM", "EPROM", "Cache L1", "Magnetic Core Memory"], answer: 0 }
+            ],
+            "Set 4: Removing the Motherboard": [
+                { q: "What is the Motherboard in a desktop computer?<br>(डेस्कटॉप संगणकामध्ये मदरबोर्ड म्हणजे काय?)", options: ["The main Printed Circuit Board (PCB) that connects all computer components together (सर्व संगणक भागांना एकत्र जोडणारे मुख्य प्रिंटेड सर्किट बोर्ड (PCB))", "The outer metal box of the PC (संगणकाचा बाहेरील धातूचा बॉक्स)", "An external storage device (बाह्य स्टोरेज डिव्हाइस)", "The cooling liquid inside the PC (संगणकातील शीतलक द्रव)"], answer: 0 },
+                { q: "Which two main power cables from the SMPS must be disconnected before removing the motherboard?<br>(मदरबोर्ड काढण्यापूर्वी SMPS मधील कोणत्या दोन मुख्य पॉवर केबल्स वेगळ्या केल्या पाहिजेत?)", options: ["24-pin ATX main power connector and 4/8-pin CPU power connector (२४-पिन ATX मुख्य पॉवर कनेक्टर आणि ४/८-पिन CPU पॉवर कनेक्टर)", "VGA cable and HDMI cable (VGA केबल आणि HDMI केबल)", "LAN cable and Power cord (LAN केबल आणि पॉवर कॉर्ड)", "Audio jack and USB cable (ऑडिओ जॅक आणि USB केबल)"], answer: 0 },
+                { q: "What are the small brass or metal spacers placed between the cabinet tray and the motherboard called?<br>(कॅबिनेट ट्रे आणि मदरबोर्ड यांच्यामध्ये ठेवलेल्या लहान पितळी किंवा धातूच्या स्पेसरना काय म्हणतात?)", options: ["Stand-offs (स्टँड-ऑफ्स)", "Jumpers (जम्पर्स)", "Rivets (रिव्हेट्स)", "Washers (वॉशर्स)"], answer: 0 },
+                { q: "Why are stand-offs essential when mounting a motherboard inside a metal cabinet?<br>(धातूच्या कॅबिनेटमध्ये मदरबोर्ड बसवताना स्टँड-ऑफ्स का आवश्यक असतात?)", options: ["They prevent the solder points under the motherboard from short-circuiting against the metal case (ते मदरबोर्डच्या खालील सोल्डर पॉईंट्सना धातूच्या केसला लागून शॉर्ट-सर्किट होण्यापासून वाचवतात)", "They increase internet speed (ते इंटरनेटचा वेग वाढवतात)", "They store BIOS settings (ते BIOS सेटिंग्ज साठवतात)", "They power the cooling fans (ते कूलिंग फॅन्सना वीज देतात)"], answer: 0 },
+                { q: "Which group of tiny wires connects the cabinet's Power button, Reset button, and HDD LED to the motherboard?<br>(कॅबिनेटचे पॉवर बटण, रीसेट बटण आणि HDD LED मदरबोर्डला जोडणाऱ्या लहान वायर्सच्या समूहाला काय म्हणतात?)", options: ["Front Panel Connectors (F_PANEL) (फ्रंट पॅनेल कनेक्टर्स)", "SATA Data Bus (SATA डेटा बस)", "PCIe Riser Cable (PCIe रायझर केबल)", "CMOS Jumper (CMOS जम्पर)"], answer: 0 },
+                { q: "What is the metal plate snapped into the back of the cabinet around the motherboard's external ports called?<br>(मदरबोर्डच्या बाहेरील पोर्ट्सभोवती कॅबिनेटच्या मागील बाजूस बसवलेल्या धातूच्या प्लेटला काय म्हणतात?)", options: ["I/O Shield (I/O शील्ड)", "Heatsink Plate (हीटसिंक प्लेट)", "PCI Slot Cover (PCI स्लॉट कव्हर)", "Hard Drive Caddy (हार्ड ड्राइव्ह कॅडी)"], answer: 0 },
+                { q: "Which components are usually removed first to make lifting the motherboard out of the cabinet easier and safer?<br>(कॅबिनेटमधून मदरबोर्ड बाहेर काढणे सोपे आणि सुरक्षित व्हावे म्हणून कोणते भाग साधारणपणे आधी काढले जातात?)", options: ["Video Card, RAM, and bulky CPU air cooler (व्हिडिओ कार्ड, RAM आणि मोठा CPU एअर कूलर)", "Monitor stand and mouse pad (मॉनिटर स्टँड आणि माउस पॅड)", "Keyboard keycaps (कीबोर्ड कीकॅप्स)", "Printer ink cartridges (प्रिंटर इंक कार्ट्रिजेस)"], answer: 0 },
+                { q: "Which common form factors describe desktop motherboard sizes?<br>(डेस्कटॉप मदरबोर्डचे आकार कोणते सामान्य फॉर्म फॅक्टर्स दर्शवतात?)", options: ["ATX, Micro-ATX, and Mini-ITX", "A4, A3, and Legal", "FAT32, NTFS, and exFAT", "HTTP, FTP, and SMTP"], answer: 0 },
+                { q: "Where should you place a removed motherboard to protect it from static electricity?<br>(स्थिर विजेपासून (static electricity) संरक्षण करण्यासाठी काढलेला मदरबोर्ड कोठे ठेवावा?)", options: ["On an anti-static mat or anti-static bag (अँटी-स्टॅटिक मॅटवर किंवा अँटी-स्टॅटिक बॅगवर)", "On a wool carpet (लोकरीच्या गालिच्यावर)", "On top of a running microwave (चालू मायक्रोवेव्हच्या वर)", "On a wet cloth (ओल्या कापडावर)"], answer: 0 },
+                { q: "Which component soldered onto the motherboard manages communication between the CPU, RAM, and PCIe devices?<br>(मदरबोर्डवर सोल्डर केलेला कोणता घटक CPU, RAM आणि PCIe उपकरणांमधील संवाद व्यवस्थापित करतो?)", options: ["Chipset / Northbridge & PCH (चिपसेट)", "SMPS Transformer (SMPS ट्रान्सफॉर्मर)", "Optical Lens (ऑप्टिकल लेन्स)", "Speaker Magnet (स्पीकर मॅग्नेट)"], answer: 0 }
+            ],
+                        "Set 5: Removing the Processor (CPU)": [
+                { q: "What is the Processor (CPU) often called in a desktop computer?<br>(डेस्कटॉप संगणकामध्ये प्रोसेसर (CPU) ला अनेकदा काय म्हटले जाते?)", options: ["Brain of the Computer (संगणकाचा मेंदू)", "Power House of the Computer (संगणकाचे पॉवर हाऊस)", "Temporary Storage Box (तात्पुरता स्टोरेज बॉक्स)", "Display Adapter (डिस्प्ले ॲडॉप्टर)"], answer: 0 },
+                { q: "Which component must be removed immediately before you can access and unlock the Processor?<br>(प्रोसेसरपर्यंत पोहोचण्यापूर्वी आणि तो अनलॉक करण्यापूर्वी कोणता भाग तात्काळ काढणे आवश्यक आहे?)", options: ["CPU Heatsink and Cooling Fan assembly (CPU हीटसिंक आणि कूलिंग फॅन असेंब्ली)", "Hard Disk Drive (हार्ड डिस्क ड्राइव्ह)", "Power Supply Unit (पॉवर सप्लाय युनिट)", "Front USB Ports (फ्रंट USB पोर्ट्स)"], answer: 0 },
+                { q: "What substance is applied between the top of the CPU and the bottom of the heatsink to improve heat transfer?<br>(उष्णता हस्तांतरण सुधारण्यासाठी CPU च्या वरच्या बाजूला आणि हीटसिंकच्या तळाशी कोणता पदार्थ लावला जातो?)", options: ["Thermal Paste / Thermal Grease (थर्मल पेस्ट / थर्मल ग्रीस)", "Super Glue (सुपर ग्लू)", "Lubricating Engine Oil (इंजिन ऑईल)", "Silicone Sealant (सिलिकॉन सीलंट)"], answer: 0 },
+                { q: "Which socket mechanism allows a processor to be inserted or removed without applying downward force?<br>(कोणती सॉकेट यंत्रणा खाली दाब न देता प्रोसेसर बसवण्याची किंवा काढण्याची परवानगी देते?)", options: ["ZIF (Zero Insertion Force) Socket", "DIMM Slot", "Molex Socket", "RJ-45 Jack"], answer: 0 },
+                { q: "What is the difference between LGA (Intel) and PGA (older AMD) processor sockets?<br>(LGA (Intel) आणि PGA (जुने AMD) प्रोसेसर सॉकेट्समध्ये काय फरक आहे?)", options: ["LGA has pins on the motherboard socket; PGA has pins on the bottom of the processor (LGA मध्ये पिन्स मदरबोर्ड सॉकेटवर असतात; PGA मध्ये पिन्स प्रोसेसरच्या तळाशी असतात)", "LGA uses water; PGA uses oil (LGA पाणी वापरते; PGA तेल वापरते)", "LGA is for laptops only; PGA is for phones (LGA फक्त लॅपटॉपसाठी; PGA फोनसाठी)", "There is no difference (काहीही फरक नाही)"], answer: 0 },
+                { q: "How is a ZIF processor socket unlocked to remove the CPU?<br>(CPU काढण्यासाठी ZIF प्रोसेसर सॉकेट कसा अनलॉक केला जातो?)", options: ["Push the metal retention lever slightly sideways and lift it upward (धातूचा रिटेंशन लिव्हर थोडा बाजूला ढकलून वर उचलून)", "Twist the processor clockwise (प्रोसेसर घड्याळाच्या काट्याच्या दिशेने फिरवून)", "Pull the heatsink cord (हीटसिंक कॉर्ड ओढून)", "Remove the CMOS battery first (आधी CMOS बॅटरी काढून)"], answer: 0 },
+                { q: "What alignment mark on a corner of the processor helps match it properly with the motherboard socket?<br>(मदरबोर्ड सॉकेटशी योग्य प्रकारे जुळवण्यासाठी प्रोसेसरच्या एका कोपऱ्यावर कोणते अलाइनमेंट चिन्ह असते?)", options: ["A small golden triangle / dot (एक छोटा सोनेरी त्रिकोण / ठिपका)", "A serial barcode sticker (सीरियल बारकोड स्टिकर)", "A red warning light (लाल धोक्याचा दिवा)", "A screw hole (स्क्रूचे छिद्र)"], answer: 0 },
+                { q: "Which solvent is best used to clean old dried thermal paste off a processor and heatsink?<br>(प्रोसेसर आणि हीटसिंकवरील जुनी वाळलेली थर्मल पेस्ट स्वच्छ करण्यासाठी कोणते द्रावक सर्वोत्तम वापरले जाते?)", options: ["Isopropyl Alcohol (90% or higher) with a lint-free cloth (आयसोप्रोपाइल अल्कोहोल आणि लिंट-फ्री कापड)", "Tap water and soap (नळाचे पाणी आणि साबण)", "Cooking oil (खाण्याचे तेल)", "Acetone nail polish remover (नेल पॉलिश रिमूव्हर)"], answer: 0 },
+                { q: "Why should you NEVER touch the gold pins inside an LGA motherboard CPU socket?<br>(LGA मदरबोर्ड CPU सॉकेटमधील सोनेरी पिन्सना कधीही स्पर्श का करू नये?)", options: ["The tiny pins bend easily, which can permanently ruin the motherboard (लहान पिन्स सहज वाकतात, ज्यामुळे मदरबोर्ड कायमचा खराब होऊ शकतो)", "It causes an electric shock of 240V (त्यामुळे २४०V चा शॉक बसतो)", "It erases the hard disk (त्यामुळे हार्ड डिस्क पुसली जाते)", "The pins will melt (पिन्स वितळतील)"], answer: 0 },
+                { q: "What happens if you turn on a desktop computer after installing the processor WITHOUT attaching the heatsink and fan?<br>(हीटसिंक आणि फॅन न लावता प्रोसेसर बसवल्यानंतर डेस्कटॉप संगणक चालू केल्यास काय होते?)", options: ["The CPU will rapidly overheat within seconds and shut down to prevent thermal damage (CPU काही सेकंदांतच प्रचंड गरम होईल आणि नुकसान टाळण्यासाठी संगणक बंद पडेल)", "The PC runs twice as fast (संगणक दुप्पट वेगाने चालेल)", "Windows boots faster (विंडोज लवकर सुरू होईल)", "Nothing happens (काहीही होत नाही)"], answer: 0 }
+            ],
+            "Set 6: Removing the CMOS Battery": [
+                { q: "What is the full form of CMOS on a desktop motherboard?<br>(डेस्कटॉप मदरबोर्डवरील CMOS चे पूर्ण रूप काय आहे?)", options: ["Central Memory Operating System (सेंट्रल मेमरी ऑपरेटिंग सिस्टम)", "Complementary Metal-Oxide-Semiconductor (कॉम्प्लिमेंटरी मेटल-ऑक्साइड-सेमीकंडक्टर)", "Computer Motherboard Output System (कंप्युटर मदरबोर्ड आउटपुट सिस्टम)", "Current Mode Optical Sensor (करंट मोड ऑप्टिकल सेन्सर)"], answer: 1 },
+                { q: "Which model number is the most common coin-cell CMOS battery used in desktop computers?<br>(डेस्कटॉप संगणकांमध्ये वापरल्या जाणाऱ्या सर्वात सामान्य कॉइन-सेल CMOS बॅटरीचा मॉडेल नंबर कोणता आहे?)", options: ["AA 1.5V", "CR2032", "9V Alkaline", "AAA 1.2V"], answer: 1 },
+                { q: "What is the standard voltage rating of a healthy CR2032 CMOS battery?<br>(चांगल्या CR2032 CMOS बॅटरीचे मानक व्होल्टेज रेटिंग किती असते?)", options: ["1.5 Volts", "3.0 Volts (3V)", "5.0 Volts", "12.0 Volts"], answer: 1 },
+                { q: "What is the primary purpose of the CMOS battery on the motherboard?<br>(मदरबोर्डवरील CMOS बॅटरीचा मुख्य उद्देश काय आहे?)", options: ["To power the monitor when electricity goes out (वीज गेल्यावर मॉनिटर चालवणे)", "To retain BIOS/UEFI settings and keep the Real-Time Clock (RTC) running when the PC is unplugged (संगणक बंद असताना BIOS/UEFI सेटिंग्ज टिकवून ठेवणे आणि घड्याळ चालू ठेवणे)", "To spin the cooling fans faster (कूलिंग फॅन्स वेगाने फिरवणे)", "To store Windows operating system files (विंडोज ऑपरेटिंग सिस्टमच्या फाइल्स साठवणे)"], answer: 1 },
+                { q: "How is a CMOS battery removed from its motherboard holder?<br>(मदरबोर्ड होल्डरमधून CMOS बॅटरी कशी काढली जाते?)", options: ["Gently press the small metal retention tab/clip outward so the battery pops up (लहान धातूची क्लिप हळुवारपणे बाहेर ढकलून जेणेकरून बॅटरी वर येईल)", "Heat the holder with a soldering iron (सोल्डरिंग आयर्नने होल्डर गरम करून)", "Pull it straight out using heavy pliers (मोठ्या पकडीने सरळ बाहेर ओढून)", "Unscrew the motherboard first (आधी मदरबोर्डचे स्क्रू उघडून)"], answer: 0 },
+                { q: "Which symptom clearly indicates a dead or weak CMOS battery?<br>(कोणते लक्षण मृत किंवा कमकुवत CMOS बॅटरी स्पष्टपणे दर्शवते?)", options: ["System date and time reset to a past date every time the PC is unplugged (संगणक बंद केल्यावर प्रत्येक वेळी सिस्टमची तारीख आणि वेळ जुन्या तारखेवर रीसेट होणे)", "Keyboard keys stop typing letters (कीबोर्डची अक्षरे टाईप होणे बंद होणे)", "Speakers produce loud static noise (स्पीकरमधून मोठा आवाज येणे)", "Mouse cursor disappears in Windows (विंडोजमध्ये माउस कर्सर गायब होणे)"], answer: 0 },
+                { q: "What happens to custom BIOS settings (like boot order or overclocking) when you remove the CMOS battery for a few minutes?<br>(काही मिनिटांसाठी CMOS बॅटरी काढल्यास कस्टम BIOS सेटिंग्जचे (जसे की बूट ऑर्डर) काय होते?)", options: ["They reset back to factory default settings (ते फॅक्टरी डिफॉल्ट सेटिंग्जवर परत रीसेट होतात)", "They are permanently deleted from the hard disk (ते हार्ड डिस्कमधून कायमचे हटवले जातात)", "The processor stops working (प्रोसेसर काम करणे बंद करतो)", "Windows password is erased (विंडोज पासवर्ड पुसला जातो)"], answer: 0 },
+                { q: "Which side of the CR2032 CMOS battery faces upward when installed in a standard horizontal motherboard holder?<br>(मानक आडव्या मदरबोर्ड होल्डरमध्ये बसवताना CR2032 CMOS बॅटरीची कोणती बाजू वरच्या दिशेने असते?)", options: ["The flat positive (+) side with writing on it (ज्यावर लिहिलेले असते ती सपाट पॉझिटिव्ह (+) बाजू)", "The textured negative (-) side (निगेटिव्ह (-) बाजू)", "Either side can face up (कोणतीही बाजू वर चालते)", "The plastic insulating cover (प्लास्टिक कव्हर)"], answer: 0 },
+                { q: "Which jumper on the motherboard performs the same function as removing the CMOS battery?<br>(मदरबोर्डवरील कोणता जम्पर CMOS बॅटरी काढण्यासारखेच कार्य करतो?)", options: ["CLR_CMOS / JBAT1 jumper (क्लियर CMOS जम्पर)", "USB_PWR jumper (USB पॉवर जम्पर)", "AUD_FP jumper (ऑडिओ जम्पर)", "SYS_FAN header (सिस्टम फॅन हेडर)"], answer: 0 },
+                { q: "Why do technicians intentionally remove and reinstall the CMOS battery during troubleshooting?<br>(ट्रबलशूटिंग दरम्यान टेक्निशियन जाणूनबुजून CMOS बॅटरी का काढतात आणि पुन्हा का बसवतात?)", options: ["To clear corrupted BIOS settings or forget a forgotten BIOS password (खराब झालेली BIOS सेटिंग्ज क्लिअर करण्यासाठी किंवा विसरलेला BIOS पासवर्ड रीसेट करण्यासाठी)", "To increase RAM capacity (RAM क्षमता वाढवण्यासाठी)", "To format the SSD (SSD फॉरमॅट करण्यासाठी)", "To clean dust from the SMPS (SMPS मधील धूळ साफ करण्यासाठी)"], answer: 0 }
+            ],
+                       "Set 7: Desktop Assembly & Component Identification": [
+                { q: "Which tool is most commonly used to tighten and loosen screws during desktop computer assembly?<br>(डेस्कटॉप संगणक असेंब्ली दरम्यान स्क्रू घट्ट करण्यासाठी आणि सैल करण्यासाठी कोणते साधन सर्वाधिक वापरले जाते?)", options: ["Phillips-head screwdriver (#2) (फिलिप्स-हेड स्क्रू ड्रायव्हर)", "Pipe wrench (पाईप रेंच)", "Claw hammer (हातोडा)", "Hacksaw (करवत)"], answer: 0 },
+                { q: "What does SMPS stand for in a desktop computer?<br>(डेस्कटॉप संगणकामध्ये SMPS चे पूर्ण रूप काय आहे?)", options: ["Switched-Mode Power Supply (स्विच्ड-मोड पॉवर सप्लाय)", "Simple Memory Power System (सिम्पल मेमरी पॉवर सिस्टम)", "System Motherboard Power Socket (सिस्टम मदरबोर्ड पॉवर सॉकेट)", "Static Mode Protection Switch (स्टॅटिक मोड प्रोटेक्शन स्विच)"], answer: 0 },
+                { q: "What is the main function of the SMPS in a desktop PC?<br>(डेस्कटॉप संगणकामध्ये SMPS चे मुख्य कार्य काय आहे?)", options: ["Converts high-voltage AC mains power into low-voltage regulated DC power (+3.3V, +5V, +12V) (उच्च-व्होल्टेज AC मेन्स पॉवरचे कमी-व्होल्टेज DC पॉवरमध्ये रूपांतर करणे)", "Converts DC power into AC power (DC पॉवरचे AC पॉवरमध्ये रूपांतर करणे)", "Stores user documents (वापरकर्त्याचे दस्तऐवज साठवणे)", "Processes 3D graphics (3D ग्राफिक्स प्रोसेस करणे)"], answer: 0 },
+                { q: "Which motherboard power connector supplies +12V directly to the Processor (CPU)?<br>(कोणता मदरबोर्ड पॉवर कनेक्टर थेट प्रोसेसरला (CPU) +12V पुरवतो?)", options: ["4-pin or 8-pin EPS/ATX 12V CPU connector (४-पिन किंवा ८-पिन CPU पॉवर कनेक्टर)", "15-pin SATA power connector (१५-पिन SATA पॉवर कनेक्टर)", "3-pin fan connector (३-पिन फॅन कनेक्टर)", "Front audio connector (फ्रंट ऑडिओ कनेक्टर)"], answer: 0 },
+                { q: "Which step is recommended FIRST when assembling a desktop PC from scratch?<br>(नव्याने डेस्कटॉप संगणक असेंबल करताना कोणती पायरी सर्वात आधी करण्याची शिफारस केली जाते?)", options: ["Install the CPU, CPU cooler, and RAM onto the motherboard outside the case before mounting the motherboard (मदरबोर्ड केसमध्ये बसवण्यापूर्वीच बाहेर CPU, कूलर आणि RAM बसवणे)", "Close the cabinet side panels with screws (कॅबिनेटचे बाजूचे पॅनेल स्क्रूने बंद करणे)", "Plug the power cord into the wall outlet (पॉवर कॉर्ड भिंतीवरील सॉकेटमध्ये लावणे)", "Install Windows drivers (विंडोज ड्रायव्हर्स इन्स्टॉल करणे)"], answer: 0 },
+                { q: "What is the purpose of POST (Power-On Self-Test) when you boot an assembled computer?<br>(असेंबल केलेला संगणक सुरू केल्यावर POST (Power-On Self-Test) चा उद्देश काय असतो?)", options: ["It checks if essential hardware components (CPU, RAM, Video) are present and working properly (CPU, RAM, व्हिडिओ यांसारखे महत्त्वाचे हार्डवेअर योग्यरित्या काम करत आहेत की नाही हे तपासणे)", "It downloads movies from the internet (ते इंटरनेटवरून चित्रपट डाउनलोड करते)", "It formats the USB flash drive (ते USB फ्लॅश ड्राइव्ह फॉरमॅट करते)", "It cleans the monitor screen (ते मॉनिटर स्क्रीन स्वच्छ करते)"], answer: 0 },
+                { q: "Where do you plug in the CPU cooling fan power cable?<br>(CPU कूलिंग फॅनची पॉवर केबल तुम्ही कोठे जोडता?)", options: ["Into the 'CPU_FAN' 4-pin header on the motherboard (मदरबोर्डवरील 'CPU_FAN' ४-पिन हेडरमध्ये)", "Into a rear USB port (मागील USB पोर्टमध्ये)", "Into the CMOS battery slot (CMOS बॅटरी स्लॉटमध्ये)", "Into the optical drive (ऑप्टिकल ड्राइव्हमध्ये)"], answer: 0 },
+                { q: "Which modern storage drive plugs directly into a small horizontal slot on the motherboard without needing SATA cables?<br>(कोणता आधुनिक स्टोरेज ड्राइव्ह SATA केबल्सची गरज न पडता थेट मदरबोर्डवरील लहान आडव्या स्लॉटमध्ये बसतो?)", options: ["M.2 NVMe SSD", "3.5-inch HDD", "5.25-inch DVD-ROM", "Floppy Disk Drive"], answer: 0 },
+                { q: "What happens if the front panel Power Switch (PWR_SW) wire is connected to the wrong pins on the motherboard?<br>(जर फ्रंट पॅनेल पॉवर स्विच (PWR_SW) वायर मदरबोर्डवरील चुकीच्या पिन्सला जोडली गेली तर काय होते?)", options: ["Pressing the cabinet's power button will not turn on the computer (कॅबिनेटचे पॉवर बटण दाबल्यास संगणक सुरू होणार नाही)", "The monitor screen will crack (मॉनिटर स्क्रीनला तडा जाईल)", "The RAM will burn immediately (RAM लगेच जळेल)", "The CD tray will eject continuously (CD ट्रे सतत बाहेर येईल)"], answer: 0 },
+                { q: "Why is cable management important inside a desktop computer cabinet?<br>(डेस्कटॉप संगणकाच्या कॅबिनेटमध्ये केबल मॅनेजमेंट का महत्त्वाचे आहे?)", options: ["It improves internal airflow for better cooling and prevents wires from hitting fan blades (ते चांगल्या कूलिंगसाठी हवेचा प्रवाह सुधारते आणि वायर्सना फॅनच्या पात्यांना लागण्यापासून वाचवते)", "It increases hard disk storage size (ते हार्ड डिस्क स्टोरेजचा आकार वाढवते)", "It changes Windows language (ते विंडोजची भाषा बदलते)", "It boosts Wi-Fi password security (ते वाय-फाय पासवर्ड सुरक्षा वाढवते)"], answer: 0 }
+            ],
+                         "Set 8: Troubleshooting Hardware Replacement": [
+                { q: "After replacing RAM, your computer turns on and emits 3 short beeps with no display. What should you do?<br>(RAM बदलल्यानंतर संगणक सुरू होतो आणि डिस्प्लेशिवाय ३ लहान बीप आवाज येतात. तुम्ही काय करावे?)", options: ["Remove the RAM, clean the gold contacts gently, and firmly re-seat it until both latches click (RAM काढावी, गोल्ड कॉन्टॅक्ट्स हळुवारपणे स्वच्छ करावेत आणि दोन्ही लॅच क्लिक होईपर्यंत घट्ट बसवावी)", "Replace the power cord (पॉवर कॉर्ड बदलावी)", "Reinstall the DVD-ROM drive (DVD-ROM ड्राइव्ह पुन्हा बसवावा)", "Change the mouse (माउस बदलावा)"], answer: 0 },
+                { q: "You replaced the Video Card, turned on the PC, and fans spin, but the monitor says 'No Signal'. What is the most likely mistake?<br>(तुम्ही व्हिडिओ कार्ड बदलले, संगणक चालू केला आणि पंखे फिरतात, पण मॉनिटरवर 'No Signal' दिसते. सर्वात संभाव्य चूक कोणती आहे?)", options: ["The monitor cable is still plugged into the motherboard port instead of the Video Card, or the 6/8-pin PCIe power cable is unplugged (मॉनिटर केबल व्हिडिओ कार्डऐवजी मदरबोर्ड पोर्टला जोडलेली आहे किंवा ६/८-पिन PCIe पॉवर केबल जोडलेली नाही)", "The CMOS battery is upside down (CMOS बॅटरी उलटी आहे)", "The keyboard is unplugged (कीबोर्ड जोडलेला नाही)", "The optical drive tray is open (ऑप्टिकल ड्राइव्ह ट्रे उघडा आहे)"], answer: 0 },
+                { q: "After replacing the Processor, the computer boots up, runs for 2 minutes, and suddenly shuts down. What is the cause?<br>(प्रोसेसर बदलल्यानंतर संगणक सुरू होतो, २ मिनिटे चालतो आणि अचानक बंद पडतो. याचे कारण काय आहे?)", options: ["Thermal paste was forgotten or the CPU heatsink is not seated tightly against the processor (थर्मल पेस्ट लावायला विसरले आहे किंवा CPU हीटसिंक प्रोसेसरवर घट्ट बसलेला नाही)", "The DVD drive cable is loose (DVD ड्राइव्ह केबल सैल आहे)", "The network cable is disconnected (नेटवर्क केबल तुटलेली आहे)", "The monitor brightness is too high (मॉनिटरचा प्रकाश खूप जास्त आहे)"], answer: 0 },
+                { q: "After replacing the Motherboard, your newly installed ROM drive does not appear in Windows. What should you check?<br>(मदरबोर्ड बदलल्यानंतर तुमचा नवीन बसवलेला ROM ड्राइव्ह विंडोजमध्ये दिसत नाही. तुम्ही काय तपासावे?)", options: ["Check that both the SATA data cable and SATA power cable are firmly connected to the ROM drive and motherboard (SATA डेटा केबल आणि SATA पॉवर केबल दोन्ही ROM ड्राइव्ह आणि मदरबोर्डला घट्ट जोडलेले आहेत का ते तपासावे)", "Replace the CMOS battery (CMOS बॅटरी बदलावी)", "Clean the mouse sensor (माउस सेन्सर स्वच्छ करावा)", "Change the monitor resolution (मॉनिटर रिझोल्यूशन बदलावे)"], answer: 0 },
+                { q: "What does a single short beep during startup normally indicate on most desktop motherboards?<br>(बहुतेक डेस्कटॉप मदरबोर्डवर स्टार्टअप दरम्यान एकच लहान बीप आवाज साधारणपणे काय दर्शवतो?)", options: ["POST completed successfully with no hardware errors (कोणत्याही हार्डवेअर त्रुटीशिवाय POST यशस्वीरित्या पूर्ण झाले आहे)", "Processor is damaged (प्रोसेसर खराब झाला आहे)", "Hard disk is full (हार्ड डिस्क भरली आहे)", "CMOS battery is missing (CMOS बॅटरी नाही)"], answer: 0 },
+                { q: "Which motherboard component stores the firmware that initializes hardware during booting?<br>(मदरबोर्डवरील कोणता घटक बूटिंग दरम्यान हार्डवेअर सुरू करणारे फर्मवेअर साठवतो?)", options: ["BIOS / UEFI ROM Chip (BIOS / UEFI रॉम चिप)", "RAM Module (RAM मॉड्यूल)", "Heatpipe (हीटपाईप)", "Audio Capacitor (ऑडिओ कॅपॅसिटर)"], answer: 0 },
+                { q: "If you install two different RAM sticks (one 2400 MHz and one 3200 MHz), at what speed will both run?<br>(जर तुम्ही दोन वेगवेगळ्या RAM स्टिक्स (एक २४०० MHz आणि एक ३२०० MHz) बसवल्या, तर दोन्ही कोणत्या वेगाने चालतील?)", options: ["Both will run at the slower speed (2400 MHz) (दोन्ही कमी वेगाने (२४०० MHz) चालतील)", "Both will run at 5600 MHz (दोन्ही ५६०० MHz वेगाने चालतील)", "The computer will explode (संगणकाचा स्फोट होईल)", "Only the 3200 MHz stick will work (फक्त ३२०० MHz स्टिक काम करेल)"], answer: 0 },
+                { q: "What is 'Dual-Channel Memory' mode when installing two RAM sticks on a motherboard?<br>(मदरबोर्डवर दोन RAM स्टिक्स बसवताना 'ड्युअल-चॅनेल मेमरी' मोड म्हणजे काय?)", options: ["Placing two matching RAM sticks in same-colored slots (e.g., A2 and B2) to double memory bandwidth (मेमरी बँडविड्थ दुप्पट करण्यासाठी दोन समान RAM स्टिक्स एकाच रंगाच्या स्लॉटमध्ये (उदा. A2 आणि B2) बसवणे)", "Installing RAM in the PCIe slot (PCIe स्लॉटमध्ये RAM बसवणे)", "Using two CMOS batteries together (दोन CMOS बॅटरी एकत्र वापरणे)", "Connecting two monitors to one RAM stick (एका RAM स्टिकला दोन मॉनिटर जोडणे)"], answer: 0 },
+                { q: "Which port on the rear I/O panel of a motherboard is used for wired internet/network connection?<br>(मदरबोर्डच्या मागील I/O पॅनेलवरील कोणता पोर्ट वायर्ड इंटरनेट/नेटवर्क कनेक्शनसाठी वापरला जातो?)", options: ["RJ-45 Ethernet Port (RJ-45 इथरनेट पोर्ट)", "VGA Port (VGA पोर्ट)", "PS/2 Port (PS/2 पोर्ट)", "Line-In Audio Jack (लाइन-इन ऑडिओ जॅक)"], answer: 0 },
+                { q: "Why should you avoid using a magnetic screwdriver directly on delicate motherboard chips or old magnetic hard drives?<br>(मदरबोर्डच्या नाजूक चिप्सवर किंवा जुन्या मॅग्नेटिक हार्ड ड्राइव्हवर थेट मॅग्नेटिक स्क्रू ड्रायव्हर वापरणे का टाळावे?)", options: ["Strong magnetic fields can corrupt magnetic data or interfere with sensitive components (तीव्र चुंबकीय क्षेत्रामुळे डेटा खराब होऊ शकतो किंवा संवेदनशील घटकांमध्ये बिघाड होऊ शकतो)", "It makes screws rust instantly (त्यामुळे स्क्रू लगेच गंजतात)", "It drains the CMOS battery in 1 second (ते १ सेकंदात CMOS बॅटरी संपवते)", "It turns the screen black and white (ते स्क्रीन काळी-पांढरी करते)"], answer: 0 }
+            ],
+                        "Set 9: Practical Steps & Sequence Review": [
+                { q: "What is the correct order for removing a Desktop Processor?<br>(डेस्कटॉप प्रोसेसर काढण्याचा योग्य क्रम कोणता आहे?)", options: ["Unplug power -> Remove CPU cooler -> Unlock ZIF lever -> Lift CPU straight up by edges (पॉवर काढा -> CPU कूलर काढा -> ZIF लिव्हर अनलॉक करा -> कडांवर धरून CPU सरळ वर उचला)", "Unlock ZIF lever -> Remove CPU cooler -> Unplug power -> Pull CPU with pliers", "Remove CMOS battery -> Remove RAM -> Break heatsink -> Twist CPU", "Unplug monitor -> Lift CPU -> Remove fan -> Unplug power"], answer: 0 },
+                { q: "What is the correct order for removing a Video Card?<br>(व्हिडिओ कार्ड काढण्याचा योग्य क्रम कोणता आहे?)", options: ["Unplug monitor & PC power -> Disconnect PCIe power cable -> Unscrew bracket -> Push PCIe latch -> Pull card straight out (मॉनिटर आणि PC पॉवर काढा -> PCIe पॉवर केबल काढा -> ब्रॅकेटचा स्क्रू काढा -> PCIe लॅच दाबा -> कार्ड सरळ बाहेर काढा)", "Pull card straight out -> Unscrew bracket -> Unplug power -> Push latch", "Remove motherboard -> Unscrew bracket -> Unplug monitor -> Pull card", "Push latch -> Unplug power -> Cut cables -> Pull card"], answer: 0 },
+                { q: "What is the correct order for removing a Motherboard from a cabinet?<br>(कॅबिनेटमधून मदरबोर्ड काढण्याचा योग्य क्रम कोणता आहे?)", options: ["Unplug power -> Remove expansion cards/cooler -> Disconnect all power, SATA & front panel cables -> Unscrew motherboard mounting screws -> Lift board out (पॉवर काढा -> एक्सपांशन कार्ड्स/कूलर काढा -> सर्व पॉवर, SATA आणि फ्रंट पॅनेल केबल्स काढा -> मदरबोर्डचे स्क्रू उघडा -> बोर्ड बाहेर उचला)", "Unscrew motherboard -> Lift board out -> Cut all wires -> Unplug power", "Remove CMOS battery -> Unscrew SMPS -> Pull motherboard sideways", "Disconnect monitor -> Pull front panel wires -> Unscrew stand-offs"], answer: 0 },
+                { q: "What is the correct order for replacing a CMOS Battery?<br>(CMOS बॅटरी बदलण्याचा योग्य क्रम कोणता आहे?)", options: ["Unplug PC power -> Locate coin cell -> Press metal retaining clip to eject old battery -> Insert new CR2032 (+ side up) until it clicks (PC पॉवर काढा -> कॉइन सेल शोधा -> जुनी बॅटरी बाहेर काढण्यासाठी धातूची क्लिप दाबा -> नवीन CR2032 (+ बाजू वर) क्लिक होईपर्यंत बसवा)", "Keep PC running -> Pry out battery with knife -> Insert AA battery", "Remove CPU -> Remove RAM -> Take out battery -> Leave slot empty", "Unplug monitor -> Heat battery -> Glue new battery in place"], answer: 0 },
+                { q: "What is the correct order for removing a 5.25-inch ROM Drive?<br>(५.२५-इंचाचा ROM ड्राइव्ह काढण्याचा योग्य क्रम कोणता आहे?)", options: ["Eject any disc -> Power off & unplug PC -> Disconnect SATA data & power cables -> Remove mounting screws -> Slide drive out through front panel (डिस्क बाहेर काढा -> PC बंद करून पॉवर काढा -> SATA डेटा आणि पॉवर केबल्स काढा -> माउंटिंग स्क्रू काढा -> पुढील पॅनेलमधून ड्राइव्ह बाहेर सरकवा)", "Pull drive from front -> Cut SATA cables -> Unscrew cabinet -> Power off PC", "Unscrew motherboard -> Push drive out the back -> Unplug power", "Remove RAM -> Disconnect SATA cable -> Hammer drive out"], answer: 0 },
+                { q: "What is the correct order for removing a RAM stick?<br>(RAM स्टिक काढण्याचा योग्य क्रम कोणता आहे?)", options: ["Power off & unplug PC -> Ground yourself (ESD safety) -> Push both slot latches outward -> Lift RAM straight up by edges (PC बंद करून पॉवर काढा -> स्वतःला ग्राउंड करा -> स्लॉटचे दोन्ही लॅच बाहेर ढकला -> कडांवर धरून RAM सरळ वर उचला)", "Push latches -> Pull RAM while PC is running -> Unplug power", "Unscrew RAM -> Slide sideways -> Ground yourself", "Remove CPU fan -> Pull RAM by gold pins -> Unplug power"], answer: 0 },
+                { q: "Which part of a motherboard holds the Processor securely against the socket contacts?<br>(मदरबोर्डचा कोणता भाग प्रोसेसरला सॉकेट कॉन्टॅक्ट्सवर सुरक्षितपणे घट्ट धरून ठेवतो?)", options: ["Metal Load Plate and Retention Lever (मेटल लोड प्लेट आणि रिटेंशन लिव्हर)", "DIMM Clip (DIMM क्लिप)", "SATA Latch (SATA लॅच)", "I/O Shield (I/O शील्ड)"], answer: 0 },
+                { q: "How much thermal paste should be applied on the center of a desktop processor before installing the heatsink?<br>(हीटसिंक बसवण्यापूर्वी डेस्कटॉप प्रोसेसरच्या मध्यभागी किती थर्मल पेस्ट लावावी?)", options: ["A small pea-sized dot (वाटाण्याच्या दाण्याएवढा छोटा ठिपका)", "The entire tube squeezed out (संपूर्ण ट्यूब पिळून)", "None at all (अजिबात लावू नये)", "Only on the bottom gold pins (फक्त खालच्या सोनेरी पिन्सवर)"], answer: 0 },
+                { q: "What is the function of the small metal tabs on the inside of an I/O shield?<br>(I/O शील्डच्या आतील बाजूला असलेल्या लहान धातूच्या टॅब्सचे कार्य काय असते?)", options: ["They provide EMI shielding and grounding against the motherboard ports (ते मदरबोर्ड पोर्ट्ससाठी EMI शील्डिंग आणि ग्राउंडिंग प्रदान करतात)", "They hold the CMOS battery (ते CMOS बॅटरी धरून ठेवतात)", "They lock the RAM sticks (ते RAM स्टिक्स लॉक करतात)", "They cool the hard disk (ते हार्ड डिस्क थंड करतात)"], answer: 0 },
+                { q: "Which diagnostic card can be inserted into a motherboard slot to read 2-digit hexadecimal POST error codes?<br>(२-अंकी हेक्साडेसिमल POST एरर कोड वाचण्यासाठी मदरबोर्ड स्लॉटमध्ये कोणते डायग्नोस्टिक कार्ड बसवता येते?)", options: ["POST Debug Card / PCI Diagnostic Card (POST डीबग कार्ड)", "Sound Card (साउंड कार्ड)", "TV Tuner Card (टीव्ही ट्यूनर कार्ड)", "NIC LAN Card (NIC LAN कार्ड)"], answer: 0 }
+            ],
+                        "Set 10: Comprehensive Chapter 14 Revision": [
+                { q: "Which component is NOT located directly on the motherboard?<br>(कोणता घटक थेट मदरबोर्डवर बसवलेला नसतो?)", options: ["SMPS (Power Supply Unit)", "CMOS Battery", "RAM Slots", "CPU Socket"], answer: 0 },
+                { q: "Which connector on the motherboard is the longest and has 24 pins?<br>(मदरबोर्डवरील कोणता कनेक्टर सर्वात लांब असतो आणि त्याला २४ पिन्स असतात?)", options: ["ATX Main Power Connector (ATX मुख्य पॉवर कनेक्टर)", "PCIe x1 Slot", "SATA Port", "USB 2.0 Header"], answer: 0 },
+                { q: "What happens if a metal screw falls behind the motherboard during assembly and is not removed?<br>(असेंब्ली दरम्यान धातूचा स्क्रू मदरबोर्डच्या मागे पडला आणि काढला नाही तर काय होऊ शकते?)", options: ["It can cause a short circuit and damage the motherboard when powered on (वीज चालू केल्यावर शॉर्ट सर्किट होऊन मदरबोर्ड खराब होऊ शकतो)", "It improves grounding (त्यामुळे ग्राउंडिंग सुधारते)", "It increases CPU clock speed (त्यामुळे CPU क्लॉक स्पीड वाढतो)", "Nothing happens at all (काहीही होत नाही)"], answer: 0 },
+                { q: "Which type of RAM is smaller in length and designed for laptops rather than standard desktops?<br>(कोणत्या प्रकारची RAM लांबीने लहान असते आणि मानक डेस्कटॉपऐवजी लॅपटॉपसाठी तयार केलेली असते?)", options: ["SO-DIMM", "DIMM", "SIMM", "RIMM"], answer: 0 },
+                { q: "What does 'Hot-Swappable' mean in computer hardware?<br>(संगणक हार्डवेअरमध्ये 'हॉट-स्वॅपेबल' (Hot-Swappable) म्हणजे काय?)", options: ["Components like USB drives can be connected or disconnected while the PC is running (संगणक चालू असताना USB ड्राइव्हसारखे भाग जोडता किंवा काढता येतात)", "Components that run at 100°C (१००°C वर चालणारे भाग)", "RAM and CPU can be pulled out while gaming (गेम खेळताना RAM आणि CPU बाहेर काढता येतात)", "Batteries that charge wirelessly (वायरलेस चार्ज होणाऱ्या बॅटरी)"], answer: 0 },
+                { q: "Are desktop RAM, Processor, and Video Card hot-swappable?<br>(डेस्कटॉप RAM, प्रोसेसर आणि व्हिडिओ कार्ड हॉट-स्वॅपेबल आहेत का?)", options: ["No, the computer must be completely powered off and unplugged before removing them (नाही, ते काढण्यापूर्वी संगणक पूर्णपणे बंद करून पॉवर कॉर्ड काढणे आवश्यक आहे)", "Yes, always (होय, नेहमी)", "Only on Mondays (फक्त सोमवारी)", "Yes, if Windows is in Sleep mode (होय, जर विंडोज स्लीप मोडमध्ये असेल तर)"], answer: 0 },
+                { q: "Which cable connects a 5.25-inch SATA ROM drive to the motherboard's data port?<br>(५.२५-इंचाचा SATA ROM ड्राइव्ह मदरबोर्डच्या डेटा पोर्टला कोणती केबल जोडते?)", options: ["Thin flat SATA data cable (पातळ सपाट SATA डेटा केबल)", "Thick round VGA cable (जाड गोल VGA केबल)", "24-pin ATX cable (२४-पिन ATX केबल)", "3.5mm Aux cable (३.५ मिमी ऑक्स केबल)"], answer: 0 },
+                { q: "Which component converts digital signals from the computer into visual output for a monitor?<br>(संगणकातील डिजिटल सिग्नलचे मॉनिटरसाठी व्हिज्युअल आउटपुटमध्ये रूपांतर कोणता घटक करतो?)", options: ["Video Card / GPU (व्हिडिओ कार्ड / GPU)", "Sound Card (साउंड कार्ड)", "Optical Drive (ऑप्टिकल ड्राइव्ह)", "CMOS Battery (CMOS बॅटरी)"], answer: 0 },
+                { q: "If the system clock loses 10 minutes every day even when plugged in, or resets completely when unplugged, which component needs replacement?<br>(जर सिस्टमचे घड्याळ दररोज १० मिनिटे मागे पडत असेल किंवा प्लग काढल्यावर पूर्णपणे रीसेट होत असेल, तर कोणता भाग बदलणे आवश्यक आहे?)", options: ["CMOS Battery (CR2032)", "ROM Drive (रॉम ड्राइव्ह)", "Video Card (व्हिडिओ कार्ड)", "Cabinet Fan (कॅबिनेट फॅन)"], answer: 0 },
+                { q: "Which NOS code corresponds to Chapter 14 ('Assemble and replace hardware components of Desktop Computer') in the ICTSM syllabus?<br>(ICTSM अभ्यासक्रमातील Chapter 14 ('Assemble and replace hardware components of Desktop Computer') साठी कोणता NOS कोड आहे?)", options: ["NOS: SSC/N9421", "NOS: SSC/N9420", "NOS: SSC/N9422", "NOS: SSC/N9416"], answer: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerHTML = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.answer;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.answer]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+        

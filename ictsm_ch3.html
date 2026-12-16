@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 3 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 3</h1>
+        <p>Recognize different types of Inductors, measure Inductance and uses of Transformer (NOS: MIN/N3102)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Inductor Basics & Types": [
+                { q: "1. विद्युत प्रवाहातील अचानक होणाऱ्या बदलास विरोध करणाऱ्या इलेक्ट्रॉनिक घटकास काय म्हणतात? (Which passive electronic component opposes any sudden change in electric current flowing through it?)", options: ["इंडक्टर / कॉइल / चोक (Inductor / Coil / Choke)", "रेझिस्टर (Resistor)", "डायोड (Diode)", "फ्यूज (Fuse)"], ans: 0 },
+                { q: "2. इंडक्टर कोणत्या स्वरूपात ऊर्जा साठवून ठेवतो? (In which form does an inductor store energy?)", options: ["चुंबकीय क्षेत्राच्या स्वरूपात (In the form of a magnetic field)", "विद्युत क्षेत्राच्या स्वरूपात (In the form of an electric field)", "रासायनिक ऊर्जेच्या स्वरूपात (Chemical energy)", "उष्णतेच्या स्वरूपात (Heat energy)"], ans: 0 },
+                { q: "3. इंडक्टन्स (Inductance - L) मोजण्याचे एसआय (SI) एकक कोणते आहे? (What is the SI unit of Inductance?)", options: ["हेन्री (Henry - H)", "फॅरड (Farad - F)", "ओहम (Ohm - Ω)", "हर्ट्झ (Hz)"], ans: 0 },
+                { q: "4. शुद्ध DC विद्युत प्रवाहासाठी इंडक्टर कसे कार्य करतो? (How does an ideal inductor behave for a steady DC current?)", options: ["शॉर्ट सर्किटप्रमाणे (Acts as a short circuit / zero reactance)", "ओपन सर्किटप्रमाणे (Acts as an open circuit)", "कॅपॅसिटरप्रमाणे (Acts as a capacitor)", "बॅटरीप्रमाणे (Acts as a battery)"], ans: 0 },
+                { q: "5. उच्च वारंवारतेच्या (High Frequency) रेडिओ सिग्नल्ससाठी कोणता कोअर (Core) असलेला इंडक्टर वापरला जातो? (Which core material is most suitable for high-frequency inductors to minimize eddy current losses?)", options: ["फेराईट कोअर किंवा एअर कोअर (Ferrite core or Air core)", "जाड लोखंडी सळी (Solid iron bar)", "तांब्याचा कोअर (Copper core)", "शिस्याचा कोअर (Lead core)"], ans: 0 },
+                { q: "6. अत्यंत जास्त वारंवारतेसाठी (VHF/UHF) कोणता इंडक्टर सर्वोत्तम असतो? (Which type of inductor has zero core losses and is best for VHF/UHF circuits?)", options: ["एअर कोअर इंडक्टर (Air Core Inductor)", "आयर्न कोअर इंडक्टर (Iron Core Inductor)", "ऑडिओ चोक (Audio Choke)", "पॉवर ट्रान्सफॉर्मर (Power Transformer)"], ans: 0 },
+                { q: "7. कमी वारंवारतेच्या (Audio/Power) फिल्टर सर्किटसाठी कोणता कोअर असलेला इंडक्टर वापरतात? (Which inductor is commonly used in low-frequency power supply filter circuits?)", options: ["लॅमिनेटेड आयर्न कोअर इंडक्टर / फिल्टर चोक (Laminated Iron Core Inductor / Filter Choke)", "एअर कोअर इंडक्टर (Air core inductor)", "एलडीआर (LDR)", "थर्मिस्टर (Thermistor)"], ans: 0 },
+                { q: "8. डोनट (अंगठीच्या) आकाराच्या वर्तुळाकार कोअरवर तांब्याची तार गुंडाळून बनवलेल्या इंडक्टरला काय म्हणतात? (What is a donut-shaped ring core inductor called?)", options: ["टोरॉइडल इंडक्टर (Toroidal Inductor)", "सोलेनॉइड (Solenoid)", "रियोस्टॅट (Rheostat)", "ट्रिमर (Trimmer)"], ans: 0 },
+                { q: "9. जर कॉइलमधील तारेच्या वेटोळ्यांची संख्या (Number of turns) दुप्पट केली, तर इंडक्टन्स (Inductance) किती पट वाढतो? (If the number of turns in a coil is doubled, how does its inductance change, since L ∝ N²?)", options: ["चार पट (4×) वाढतो", "दुप्पट (2×) होतो", "निम्मा (1/2) होतो", "बदलत नाही"], ans: 0 },
+                { q: "10. १ मिलीहेन्री (1 mH) म्हणजे किती हेन्री (H)? (1 millihenry is equal to how many henries?)", options: ["0.001 H (10⁻³ H)", "0.000001 H (10⁻⁶ H)", "1000 H", "100 H"], ans: 0 }
+            ],
+            "Set 2: Measuring Inductance (LCR Meter)": [
+                { q: "11. इंडक्टन्स (L), कॅपॅसिटन्स (C) आणि रेझिस्टन्स (R) अचूक मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to accurately measure Inductance, Capacitance, and Resistance?)", options: ["एलसीआर मीटर (LCR Meter)", "बॅरोमीटर (Barometer)", "लॅक्टोमीटर (Lactometer)", "हायग्रोमीटर (Hygrometer)"], ans: 0 },
+                { q: "12. LCR मीटरमध्ये 'L' अक्षर कशाचे प्रतीक आहे? (What does the letter 'L' stand for in an LCR meter?)", options: ["इंडक्टन्स (Inductance)", "लांबी (Length)", "लोड (Load)", "लाईव्ह (Live)"], ans: 0 },
+                { q: "13. LCR मीटरने इंडक्टन्स मोजताना इंडक्टर परिपथात कसा असावा? (How should an inductor be tested when measuring its inductance with an LCR meter?)", options: ["परिपथातून बाहेर काढून (Isolated / Out of circuit) आणि वीज पुरवठा बंद असताना", "चालू परिपथात (Live powered circuit)", "व्होल्टेज पुरवठ्याला जोडून", "पाण्यात बुडवून"], ans: 0 },
+                { q: "14. LCR मीटरने अत्यंत लहान इंडक्टन्स मोजण्यापूर्वी कोणती सेटिंग करणे आवश्यक आहे? (Which calibration step is important on an LCR meter before measuring very small inductance values?)", options: ["ओपन/शॉर्ट झिरो कॅलिब्रेशन (Open/Short Zeroing to nullify lead inductance)", "व्होल्टेज वाढवणे", "बॅटरी काढणे", "काहीही नाही"], ans: 0 },
+                { q: "15. एकसर जोडणीत (Series) दोन इंडक्टर जोडले असतील (म्युच्युअल इंडक्टन्स नगण्य मानल्यास) तर एकूण इंडक्टन्स (LT) किती असतो? (What is the total inductance of two inductors connected in series without mutual coupling?)", options: ["LT = L1 + L2", "1/LT = 1/L1 + 1/L2", "LT = L1 × L2", "LT = L1 - L2"], ans: 0 },
+                { q: "16. समांतर जोडणीत (Parallel) दोन इंडक्टर जोडले असतील तर एकूण इंडक्टन्स (LT) काढण्याचे सूत्र कोणते? (What is the formula for total inductance when two uncoupled inductors are connected in parallel?)", options: ["1/LT = 1/L1 + 1/L2", "LT = L1 + L2", "LT = L1 × L2", "LT = L1 / L2"], ans: 0 },
+                { q: "17. जर मल्टीमीटरने इंडक्टरची कंटिन्युइटी तपासली आणि स्क्रीनवर 'OL' (Open) दिसले तर इंडक्टर कसा आहे? (If a multimeter in continuity mode shows 'OL' across an inductor coil, what is its condition?)", options: ["कॉइल आतून तुटलेली / ओपन आहे (Coil winding is open/broken)", "कॉइल उत्तम आहे (Coil is good)", "कॉइल शॉर्ट आहे (Coil is shorted)", "इंडक्टन्स खूप जास्त आहे"], ans: 0 },
+                { q: "18. चांगल्या इंडक्टर कॉइलचा डीसी रोध (DC Resistance) मल्टीमीटरवर कसा दिसतो? (How does the DC resistance of a healthy small inductor coil appear on a multimeter?)", options: ["खूप कमी (काही ओहम - Low resistance, a few ohms) आणि कंटिन्युइटी बीप येते", "अनंत (Infinite / OL)", "१० मेगाव्होल्ट", "शून्य व्होल्ट"], ans: 0 },
+                { q: "19. इंडक्टरच्या गुणवत्ता घटकास (Quality Factor) कोणत्या अक्षराने दर्शवतात? (Which symbol denotes the Quality Factor of an inductor coil?)", options: ["Q (क्यू फॅक्टर)", "P", "V", "R"], ans: 0 },
+                { q: "20. १ मायक्रोहेन्री (1 µH) म्हणजे किती हेन्री (H)? (1 microhenry is equal to how many henries?)", options: ["10⁻⁶ H", "10⁻³ H", "10⁻⁹ H", "10⁻¹² H"], ans: 0 }
+            ],
+                        "Set 3: Inductive Reactance (XL)": [
+                { q: "21. AC विद्युत प्रवाहास इंडक्टरने केलेल्या विरोधास काय म्हणतात? (What is the opposition offered by an inductor to the flow of alternating current called?)", options: ["इंडक्टिव्ह रिॲक्टन्स (Inductive Reactance - XL)", "कॅपॅसिटिव्ह रिॲक्टन्स (XC)", "कंडक्टन्स (G)", "ससेप्टन्स (B)"], ans: 0 },
+                { q: "22. इंडक्टिव्ह रिॲक्टन्स (XL) मोजण्याचे एकक कोणते आहे? (What is the unit of Inductive Reactance?)", options: ["ओहम (Ohm - Ω)", "हेन्री (Henry - H)", "फॅरड (Farad - F)", "वॅट (Watt - W)"], ans: 0 },
+                { q: "23. इंडक्टिव्ह रिॲक्टन्स (XL) काढण्याचे अचूक सूत्र कोणते आहे? (What is the correct formula for calculating Inductive Reactance?)", options: ["XL = 2πfL", "XL = 1 / (2πfL)", "XL = f / (2πL)", "XL = 2πfC"], ans: 0 },
+                { q: "24. जर इनपुट सिग्नलची वारंवारता (Frequency - f) वाढवली तर इंडक्टिव्ह रिॲक्टन्स (XL) वर काय परिणाम होतो? (If the frequency of the input AC signal increases, what happens to the inductive reactance XL?)", options: ["XL समप्रमाणात वाढतो (Increases proportionally)", "XL कमी होतो (Decreases)", "XL शून्य होतो (Becomes zero)", "काहीच बदल होत नाही (Remains unchanged)"], ans: 0 },
+                { q: "25. DC पुरवठ्यासाठी (f = 0 Hz) इंडक्टिव्ह रिॲक्टन्स (XL) किती असतो? (What is the value of Inductive Reactance for a pure DC supply where f = 0 Hz?)", options: ["शून्य ओहम (0 Ω)", "अनंत (∞)", "50 Ω", "100 Ω"], ans: 0 },
+                { q: "26. जर 50 Hz वारंवारतेवर एका इंडक्टरचा XL = 100 Ω असेल, तर 100 Hz वारंवारतेवर त्याचा XL किती होईल? (If an inductor has XL = 100 Ω at 50 Hz, what will be its XL at 100 Hz?)", options: ["200 Ω", "50 Ω", "100 Ω", "25 Ω"], ans: 0 },
+                { q: "27. शुद्ध इंडक्टिव्ह परिपथात (Pure Inductive Circuit) करंट आणि व्होल्टेज यांत कोणता संबंध असतो? (What is the phase relationship between current and voltage in a pure inductive circuit?)", options: ["करंट व्होल्टेजच्या 90° मागे (Lags) राहतो (Current lags voltage by 90°)", "करंट व्होल्टेजच्या 90° पुढे (Leads) जातो", "दोन्ही एकाच फेजमध्ये असतात", "करंट 180° मागे असतो"], ans: 0 },
+                { q: "28. 50 Hz वारंवारतेला 0.1 H इंडक्टन्स असलेल्या कॉइलचा XL अंदाजे किती असेल? (Calculate approximate XL for L = 0.1 H at f = 50 Hz.)", options: ["31.4 Ω", "314 Ω", "3.14 Ω", "50 Ω"], ans: 0 },
+                { q: "29. लो-पास फिल्टर (Low-Pass Filter) मध्ये इंडक्टर कशासाठी वापरतात? (Why is an inductor used in series in a Low-Pass Filter circuit?)", options: ["कमी वारंवारतेचे सिग्नल पुढे जाऊ देण्यासाठी आणि उच्च वारंवारतेचे सिग्नल अडवण्यासाठी (Passes low frequencies and blocks high frequencies)", "सर्व सिग्नल अडवण्यासाठी", "फक्त उच्च वारंवारता पास करण्यासाठी", "व्होल्टेज वाढवण्यासाठी"], ans: 0 },
+                { q: "30. शुद्ध इंडक्टरमध्ये सरासरी पॉवर व्यय (Average Power dissipation) किती असतो? (What is the average power dissipated in an ideal pure inductor?)", options: ["शून्य वॅट (0 W, कारण cos 90° = 0)", "१०० वॅट", "५० वॅट", "अनंत"], ans: 0 }
+            ],
+            "Set 4: Self & Mutual Induction": [
+                { q: "31. कॉइलमधील बदलत्या विद्युत प्रवाहामुळे त्याच कॉइलमध्ये विद्युत दाब (EMF) निर्माण होण्याच्या गुणधर्मास काय म्हणतात? (What is the property of a coil whereby an EMF is induced in itself due to changing current in the same coil called?)", options: ["सेल्फ इंडक्शन (Self-Induction)", "म्युच्युअल इंडक्शन (Mutual Induction)", "स्टॅटिक इलेक्ट्रिसिटी (Static Electricity)", "थर्मोइलेक्ट्रिक इफेक्ट (Thermoelectric Effect)"], ans: 0 },
+                { q: "32. एका कॉइलमधील बदलत्या करंटमुळे जवळ ठेवलेल्या दुसऱ्या कॉइलमध्ये EMF निर्माण होण्याच्या क्रियेस काय म्हणतात? (What is the phenomenon where changing current in one coil induces an EMF in a neighboring coil called?)", options: ["म्युच्युअल इंडक्शन (Mutual Induction)", "सेल्फ इंडक्शन (Self-Induction)", "रेझिस्टन्स (Resistance)", "कॅपॅसिटन्स (Capacitance)"], ans: 0 },
+                { q: "33. ट्रान्सफॉर्मर (Transformer) कोणत्या तत्त्वावर कार्य करतो? (On which electromagnetic principle does a transformer operate?)", options: ["म्युच्युअल इंडक्शन (Mutual Induction - फॅरेडेचा विद्युतचुंबकीय प्रवर्तनाचा नियम)", "ओहमचा नियम (Ohm's Law)", "फोटोइलेक्ट्रिक परिणाम (Photoelectric Effect)", "रासायनिक अभिक्रिया (Chemical Reaction)"], ans: 0 },
+                { q: "34. कॉइलमध्ये निर्माण होणारा प्रेरित EMF नेहमी त्याला निर्माण करणाऱ्या कारणास विरोध करतो, हा कोणाचा नियम आहे? (Which law states that the direction of induced EMF always opposes the change in current that produces it?)", options: ["लेन्झचा नियम (Lenz's Law)", "ओहमचा नियम (Ohm's Law)", "ज्यूलचा नियम (Joule's Law)", "बॉयलचा नियम (Boyle's Law)"], ans: 0 },
+                { q: "35. म्युच्युअल इंडक्टन्स (M) मोजण्याचे एकक कोणते आहे? (What is the SI unit of Mutual Inductance?)", options: ["हेन्री (Henry - H)", "ओहम (Ohm)", "फॅरड (Farad)", "टेस्ला (Tesla)"], ans: 0 },
+                { q: "36. दोन कॉइल्समधील चुंबकीय संलग्नता दर्शवणाऱ्या 'कोइफिशियंट ऑफ कपलिंग' (k) चे कमाल मूल्य किती असू शकते? (What is the maximum possible value of the coefficient of coupling k between two coils?)", options: ["1 (युनिटी - जेव्हा १००% फ्लक्स दुसऱ्या कॉइलला जोडला जातो)", "10", "100", "0.5"], ans: 0 },
+                { q: "37. दोन्हीं कॉइल्स एकाच लोखंडी किंवा फेराईट कोअरवर गुंडाळल्यास म्युच्युअल इंडक्टन्स (M) वर काय परिणाम होतो? (What happens to mutual inductance when two coils are wound on a common magnetic core?)", options: ["म्युच्युअल इंडक्टन्स खूप वाढतो (Increases significantly due to tight magnetic coupling)", "म्युच्युअल इंडक्टन्स शून्य होतो", "म्युच्युअल इंडक्टन्स कमी होतो", "काहीच परिणाम होत नाही"], ans: 0 },
+                { q: "38. एकसर जोडणीतील दोन कॉइल्सचे चुंबकीय क्षेत्र एकमेकांना मदत (Series Aiding) करत असतील, तर एकूण इंडक्टन्स (LT) किती असतो? (What is the total inductance of two series-aiding coupled coils?)", options: ["LT = L1 + L2 + 2M", "LT = L1 + L2 - 2M", "LT = L1 × L2", "LT = L1 - L2"], ans: 0 },
+                { q: "39. एकसर जोडणीतील दोन कॉइल्सचे चुंबकीय क्षेत्र एकमेकांना विरोध (Series Opposing) करत असतील, तर एकूण इंडक्टन्स (LT) किती असतो? (What is the total inductance of two series-opposing coupled coils?)", options: ["LT = L1 + L2 - 2M", "LT = L1 + L2 + 2M", "LT = L1 + L2", "LT = 2M"], ans: 0 },
+                { q: "40. ऑटोट्रान्सफॉर्मर (Auto-transformer) कोणत्या तत्त्वावर कार्य करतो? (On which principle does a single-winding Auto-transformer work?)", options: ["सेल्फ इंडक्शन (Self-Induction)", "थर्मोइलेक्ट्रिक इफेक्ट", "पिझोइलेक्ट्रिक इफेक्ट", "कॅपॅसिटन्स"], ans: 0 }
+            ],
+                        "Set 5: Transformer Basics & Types": [
+                { q: "41. वारंवारता (Frequency) न बदलता AC व्होल्टेज कमी किंवा जास्त करणाऱ्या स्थिर उपकरणास काय म्हणतात? (Which static electrical device steps up or steps down AC voltage without changing its frequency?)", options: ["ट्रान्सफॉर्मर (Transformer)", "रेक्टिफायर (Rectifier)", "इन्व्हर्टर (Inverter)", "मोटर (Motor)"], ans: 0 },
+                { q: "42. ट्रान्सफॉर्मर DC वीज पुरवठ्यावर का कार्य करू शकत नाही? (Why does a transformer NOT work on a DC supply?)", options: ["DC मध्ये स्थिर प्रवाह असल्याने बदलते चुंबकीय क्षेत्र निर्माण होत नाही व म्युच्युअल इंडक्शन होत नाही (Steady DC does not produce changing magnetic flux required for mutual induction)", "DC व्होल्टेज खूप जास्त असते", "DC तांब्यातून वाहत नाही", "ट्रान्सफॉर्मर थंड होतो"], ans: 0 },
+                { q: "43. ज्या वाइंडिंगला इनपुट AC वीज पुरवठा जोडला जातो, तिला काय म्हणतात? (What is the transformer winding connected to the input AC power source called?)", options: ["प्रायमरी वाइंडिंग (Primary Winding)", "सेकंडरी वाइंडिंग (Secondary Winding)", "अर्थ वाइंडिंग (Earth Winding)", "डमी वाइंडिंग (Dummy Winding)"], ans: 0 },
+                { q: "44. ज्या वाइंडिंगकडून लोडला आउटपुट व्होल्टेज घेतले जाते, तिला काय म्हणतात? (What is the transformer winding from which output voltage is delivered to the load called?)", options: ["सेकंडरी वाइंडिंग (Secondary Winding)", "प्रायमरी वाइंडिंग (Primary Winding)", "ऑक्झिलरी वाइंडिंग (Auxiliary Winding)", "न्यूट्रल वाइंडिंग (Neutral Winding)"], ans: 0 },
+                { q: "45. स्टेप-डाउन (Step-Down) ट्रान्सफॉर्मरमध्ये वेटोळ्यांची संख्या (Turns) कशी असते? (How do primary and secondary turns compare in a Step-Down transformer?)", options: ["प्रायमरी वेटोळे जास्त आणि सेकंडरी वेटोळे कमी (NP > NS)", "प्रायमरी वेटोळे कमी आणि सेकंडरी वेटोळे जास्त (NP < NS)", "दोन्ही समान (NP = NS)", "सेकंडरी वाइंडिंग नसते"], ans: 0 },
+                { q: "46. स्टेप-अप (Step-Up) ट्रान्सफॉर्मरमध्ये आउटपुट व्होल्टेज आणि करंट कसे बदलतात? (What happens to output voltage and current in a Step-Up transformer?)", options: ["व्होल्टेज वाढते आणि करंट कमी होतो (Voltage increases, Current decreases)", "व्होल्टेज आणि करंट दोन्ही वाढतात", "व्होल्टेज कमी होते आणि करंट वाढतो", "दोन्ही कमी होतात"], ans: 0 },
+                { q: "47. ट्रान्सफॉर्मरचा कोअर (Core) कोणत्या धातूच्या पातळ पट्ट्यांपासून बनवलेला असतो? (Of which material are thin laminated sheets made for a power transformer core?)", options: ["सिलिकॉन स्टील (Silicon Steel - CRGO)", "शुद्ध तांबे (Pure Copper)", "ॲल्युमिनियम (Aluminum)", "पितळ (Brass)"], ans: 0 },
+                { q: "48. ट्रान्सफॉर्मर कोअरमध्ये 'लॅमिनेशन' (Laminated sheets) का वापरले जातात? (Why is the transformer core constructed using thin insulated laminations instead of a solid block?)", options: ["एडी करंट लॉस (Eddy Current Loss) कमी करण्यासाठी", "वजन वाढवण्यासाठी", "आवाज वाढवण्यासाठी", "हिस्टेरेसिस लॉस वाढवण्यासाठी"], ans: 0 },
+                { q: "49. कोअर मटेरियलमध्ये 'सिलिकॉन' (Silicon) मिसळण्याचा मुख्य उद्देश कोणता आहे? (What is the main purpose of adding silicon to the steel core of a transformer?)", options: ["हिस्टेरेसिस लॉस (Hysteresis Loss) कमी करण्यासाठी आणि चुंबकीय पारगम्यता वाढवण्यासाठी", "कोअर गंजण्यासाठी", "कोअर मऊ करण्यासाठी", "रंग बदलण्यासाठी"], ans: 0 },
+                { q: "50. ट्रान्सफॉर्मरची क्षमता (Rating) कोणत्या एककात व्यक्त केली जाते? (In which unit is the power rating of a transformer expressed?)", options: ["VA किंवा kVA (व्होल्ट-अँपिअर / किलोव्होल्ट-अँपिअर)", "kW (किलोवॅट)", "kWh (युनिट)", "HP (अश्वशक्ती)"], ans: 0 }
+            ],
+            "Set 6: Transformer Rewinding & Winding Machine": [
+                { q: "51. ट्रान्सफॉर्मरची वाइंडिंग करण्यासाठी कोणती इन्सुलेटेड तार वापरली जाते? (Which type of wire is used to wind transformer coils?)", options: ["सुपर इनॅमल्ड कॉपर वायर (Super Enameled Copper Wire)", "उघडी लोखंडी तार (Bare iron wire)", "पीव्हीसी जाड केबल (Thick PVC cable)", "निक्रोम तार (Nichrome wire)"], ans: 0 },
+                { q: "52. कॉपर वायरचा गेज / जाडी (Thickness) मोजण्यासाठी कोणते साधन वापरले जाते? (Which instrument is used to measure the diameter/gauge of winding wire?)", options: ["स्टँडर्ड वायर गेज (SWG) किंवा मायक्रोमीटर (Standard Wire Gauge or Micrometer)", "रिफ्रॅक्टोमीटर (Refractometer)", "हायड्रोमीटर (Hydrometer)", "थर्मामीटर (Thermometer)"], ans: 0 },
+                { q: "53. SWG (Standard Wire Gauge) मध्ये जर गेज नंबर मोठा असेल (उदा. 36 SWG विरुद्ध 20 SWG), तर तार कशी असते? (In Standard Wire Gauge, if the SWG number is larger, what is true about the wire thickness?)", options: ["तार जास्त बारीक/पातळ असते (Wire is thinner)", "तार जास्त जाड असते (Wire is thicker)", "लांबी जास्त असते", "काहीच फरक नाही"], ans: 0 },
+                { q: "54. ज्या प्लॅस्टिक किंवा फायबरच्या साच्यावर वाइंडिंग गुंडाळली जाते, त्यास काय म्हणतात? (What is the insulating spool/frame on which transformer coils are wound called?)", options: ["बॉबिन / फॉर्मर (Bobbin / Former)", "कॅपॅसिटर (Capacitor)", "ब्रश (Brush)", "कम्युटेटर (Commutator)"], ans: 0 },
+                { q: "55. कॉइल वाइंडिंग मशीनमध्ये (Coil Winding Machine) वेटोळ्यांची अचूक संख्या मोजण्यासाठी कोणते उपकरण बसवलेले असते? (Which device is mounted on a coil winding machine to count the exact number of turns?)", options: ["टर्न्स काउंटर मीटर (Turns Counter Meter - Mechanical or Digital)", "व्होल्टमीटर (Voltmeter)", "बॅरोमीटर (Barometer)", "पीएच मीटर (pH meter)"], ans: 0 },
+                { q: "56. स्टेप-डाउन ट्रान्सफॉर्मर रिवाइंडिंग करताना कोणत्या वाइंडिंगसाठी जाड तार (कमी SWG नंबर) वापरतात? (In a step-down transformer, which winding uses thicker gauge copper wire?)", options: ["सेकंडरी वाइंडिंग (कारण सेकंडरीमध्ये करंट जास्त असतो)", "प्रायमरी वाइंडिंग (कारण प्रायमरीमध्ये व्होल्टेज जास्त व करंट कमी असतो)", "दोन्हीसाठी अत्यंत बारीक तार", "कोणासाठीही नाही"], ans: 0 },
+                { q: "57. वाइंडिंगच्या प्रत्येक थरामध्ये (Layer) इन्सुलेशन म्हणून काय वापरले जाते? (What is placed between winding layers to provide electrical insulation?)", options: ["लेदरॉइड पेपर, मेलिनेक्स फिल्म किंवा एम्पायर क्लॉथ (Leatheroid paper, Mylar/Melinex film, or Empire cloth)", "ओला कागद (Wet paper)", "ॲल्युमिनियम फॉईल (Aluminum foil)", "तांब्याची पट्टी (Copper strip)"], ans: 0 },
+                { q: "58. रिवाइंडिंग पूर्ण झाल्यानंतर वाइंडिंगला मजबुती आणि ओलावा-प्रतिरोधक बनवण्यासाठी कशात बुडवून सुकवले जाते? (What is applied to completed transformer windings to provide mechanical strength and moisture resistance?)", options: ["इन्सुलेटिंग वार्निश (Insulating Varnish)", "मशीन ऑईल (Machine oil)", "मीठ पाणी (Brine)", "पेट्रोल (Petrol)"], ans: 0 },
+                { q: "59. लहान ट्रान्सफॉर्मरच्या कोअरमध्ये कोणत्या आकाराच्या (Shapes) लॅमिनेशन पट्ट्या वापरतात? (Which standard lamination shapes are commonly interleaved in small power transformers?)", options: ["E आणि I आकार (E and I laminations)", "X आणि Y आकार", "O आणि Z आकार", "त्रिकोणी आकार"], ans: 0 },
+                { q: "60. जर ट्रान्सफॉर्मरमध्ये प्रायमरी वेटोळे 1000 आणि सेकंडरी वेटोळे 100 असतील व इनपुट 230V AC दिले, तर आउटपुट व्होल्टेज किती मिळेल? (If Primary turns = 1000, Secondary turns = 100, and Input = 230V AC, what is the Secondary output voltage?)", options: ["23 V AC", "2300 V AC", "230 V AC", "2.3 V AC"], ans: 0 }
+            ],
+                        "Set 7: High-Frequency Transformers": [
+                { q: "61. SMPS (Switched Mode Power Supply) मध्ये वापरल्या जाणाऱ्या उच्च वारंवारतेच्या ट्रान्सफॉर्मरला काय म्हणतात? (What is the high-frequency transformer used inside an SMPS called?)", options: ["चॉपर ट्रान्सफॉर्मर / फेराईट कोअर ट्रान्सफॉर्मर (Chopper / Ferrite Core SMPS Transformer)", "जड आयर्न कोअर ट्रान्सफॉर्मर (Heavy 50Hz iron transformer)", "करंट ट्रान्सफॉर्मर (CT)", "ऑटोट्रान्सफॉर्मर (Autotransformer)"], ans: 0 },
+                { q: "62. उच्च वारंवारतेवर (उदा. 50 kHz - 100 kHz) चालणाऱ्या SMPS ट्रान्सफॉर्मरचा आकार खूप लहान का असतो? (Why is a high-frequency SMPS transformer much smaller and lighter than a 50 Hz transformer of the same power?)", options: ["वारंवारता (Frequency) जास्त असल्याने कमी वेटोळे आणि लहान फेराईट कोअर पुरेसा असतो (Higher operating frequency allows much smaller core size and fewer turns)", "त्यात तांबे नसते", "तो पोकळ असतो", "तो फक्त DC वर चालतो"], ans: 0 },
+                { q: "63. रेडिओ रिसीव्हरमध्ये विशिष्ट वारंवारतेचे सिग्नल निवडण्यासाठी कोणता ट्रान्सफॉर्मर वापरला जातो? (Which transformer is used in radio receivers to tune and pass a specific intermediate frequency?)", options: ["IFT - इंटरमिजिएट फ्रिक्वेन्सी ट्रान्सफॉर्मर (IFT - Intermediate Frequency Transformer)", "पॉवर ट्रान्सफॉर्मर (Power Transformer)", "वेल्डिंग ट्रान्सफॉर्मर (Welding Transformer)", "स्टेप-अप सबस्टेशन ट्रान्सफॉर्मर"], ans: 0 },
+                { q: "64. IFT (Intermediate Frequency Transformer) ट्यून करण्यासाठी त्यामध्ये काय बसवलेले असते? (What is built inside an IFT to allow frequency tuning/alignment?)", options: ["ॲडजस्टेबल फेराईट स्लग / कोअर आणि समांतर कॅपॅसिटर (Adjustable ferrite slug/core and parallel capacitor)", "मोठा पंखा (Large fan)", "फ्यूज वायर (Fuse wire)", "एलईडी दिवा (LED bulb)"], ans: 0 },
+                { q: "65. दोन्हीं सर्किटमध्ये इम्पिडन्स जुळवण्यासाठी (Impedance Matching उदा. अँप्लिफायर आणि स्पीकरमध्ये) कोणता ट्रान्सफॉर्मर वापरतात? (Which transformer is used to match impedance between an amplifier stage and a loudspeaker?)", options: ["ऑडिओ आउटपुट ट्रान्सफॉर्मर / इम्पिडन्स मॅचिंग ट्रान्सफॉर्मर (Audio Output / Impedance Matching Transformer)", "वेल्डिंग ट्रान्सफॉर्मर", "पोटेंशियल ट्रान्सफॉर्मर (PT)", "रोटरी ट्रान्सफॉर्मर"], ans: 0 },
+                { q: "66. पल्स सिग्नल एका सर्किटमधून दुसऱ्या सर्किटमध्ये इलेक्ट्रिकल आयसोलेशनसह (Electrical Isolation) पाठवण्यासाठी कोणता ट्रान्सफॉर्मर वापरतात? (Which transformer is used to couple rectangular digital/trigger pulses while providing electrical isolation?)", options: ["पल्स ट्रान्सफॉर्मर (Pulse Transformer)", "व्हॅरिएक (Variac)", "चोक कॉइल (Choke coil)", "बेल ट्रान्सफॉर्मर (Bell transformer)"], ans: 0 },
+                { q: "67. आयसोलेशन ट्रान्सफॉर्मरमध्ये (Isolation Transformer) प्रायमरी आणि सेकंडरी व्होल्टेजचे प्रमाण (Turns Ratio) किती असते? (What is the turns ratio of a standard 1:1 Isolation Transformer?)", options: ["1 : 1 (इनपुट आणि आउटपुट व्होल्टेज समान असते)", "10 : 1", "1 : 10", "100 : 1"], ans: 0 },
+                { q: "68. उच्च वारंवारतेच्या ट्रान्सफॉर्मरमध्ये 'स्किन इफेक्ट' (Skin Effect) कमी करण्यासाठी कोणती विशेष तार वापरतात? (Which special multi-strand insulated wire is used in high-frequency transformers to reduce Skin Effect losses?)", options: ["लिट्झ वायर (Litz Wire)", "जाड लोखंडी तार (Thick iron wire)", "शिस्याची तार (Lead wire)", "निक्रोम तार (Nichrome wire)"], ans: 0 },
+                { q: "69. सेंटर-टॅप (Center-Tap) ट्रान्सफॉर्मर कोठे सर्वाधिक वापरला जातो? (Where is a center-tapped transformer most commonly used?)", options: ["फुल-वेव्ह रेक्टिफायर आणि ड्युअल (+ / 0 / -) पॉवर सप्लाय सर्किटमध्ये (Full-wave rectifier and dual polarity power supplies)", "फक्त बॅटरी चार्जिंग नाही", "डीसी मोटरमध्ये", "एलईडी टॉर्चमध्ये"], ans: 0 },
+                { q: "70. बाहेरील इलेक्ट्रोमॅग्नेटिक व्यत्यय (EMI) रोखण्यासाठी IFT ट्रान्सफॉर्मरवर कशाचे आवरण असते? (What encloses an IFT to shield it from external electromagnetic interference?)", options: ["ॲल्युमिनियम धातूचे कॅन / शील्ड (Aluminum metallic shield can)", "लाकडी डबा (Wooden box)", "कापडी पिशवी (Cloth bag)", "कागदी आवरण (Paper cover)"], ans: 0 }
+            ],
+            "Set 8: Testing Transformers & Faults": [
+                { q: "71. ट्रान्सफॉर्मरची प्रायमरी आणि सेकंडरी वाइंडिंग सुस्थितीत आहे की तुटलेली आहे हे कशाने तपासले जाते? (How is continuity of primary and secondary transformer windings checked?)", options: ["मल्टीमीटरच्या ओहम / कंटिन्युइटी मोडने (Using a multimeter in Ohm/Continuity mode with power OFF)", "थर्मामीटरने (Thermometer)", "हायड्रोमीटरने (Hydrometer)", "लॅक्टोमीटरने (Lactometer)"], ans: 0 },
+                { q: "72. जर ट्रान्सफॉर्मरची प्रायमरी वाइंडिंग आतून तुटलेली (Open) असेल, तर आउटपुट व्होल्टेज किती मिळेल? (If the primary winding of a transformer is open, what will be the secondary output voltage?)", options: ["शून्य व्होल्ट (0 V)", "दुप्पट व्होल्टेज", "230 V", "12 V"], ans: 0 },
+                { q: "73. स्टेप-डाउन ट्रान्सफॉर्मरमध्ये प्रायमरी आणि सेकंडरी वाइंडिंगचा रोध (Resistance) तपासल्यास कोणाचा रोध जास्त दिसेल? (In a step-down transformer, which winding shows higher DC resistance on a multimeter?)", options: ["प्रायमरी वाइंडिंगचा (कारण प्रायमरीमध्ये बारीक तारेचे जास्त वेटोळे असतात)", "सेकंडरी वाइंडिंगचा", "दोन्हीचा शून्य ओहम असतो", "दोन्हीचा अनंत असतो"], ans: 0 },
+                { q: "74. ट्रान्सफॉर्मर वाइंडिंग आणि धातूच्या कोअर (Core) यांमधील इन्सुलेशन तपासण्यासाठी कोणते उपकरण वापरतात? (Which instrument is used to test insulation resistance between transformer windings and the metal core?)", options: ["मेगर / इन्सुलेशन टेस्टर (Megger / Insulation Tester)", "अँमीटर (Ammeter)", "फ्रिक्वेन्सी मीटर (Frequency meter)", "बॅरोमीटर (Barometer)"], ans: 0 },
+                { q: "75. चांगल्या ट्रान्सफॉर्मरमध्ये प्रायमरी वाइंडिंग आणि सेकंडरी वाइंडिंग यांमधील रोध (Insulation Resistance) किती असावा? (What should be the resistance reading between primary and secondary windings of a healthy isolation/step-down transformer?)", options: ["अनंत / मेगाव्होल्टमध्ये (Infinite / OL - दोन्ही वाइंडिंग्ज एकमेकांपासून पूर्णपणे इन्सुलेटेड असतात)", "शून्य ओहम (0 Ω)", "१० ओहम (10 Ω)", "१ ओहम (1 Ω)"], ans: 0 },
+                { q: "76. जर ट्रान्सफॉर्मरची वाइंडिंग कोअरला शॉर्ट (Body Short / Ground Fault) झाली असेल, तर काय धोका निर्माण होतो? (What happens if a transformer winding is shorted to its metal core?)", options: ["कोअरला स्पर्श केल्यास तीव्र विजेचा शॉक लागू शकतो आणि फ्यूज उडतो", "ट्रान्सफॉर्मर थंड राहतो", "आउटपुट वाढते", "काहीच धोका नाही"], ans: 0 },
+                { q: "77. जर ट्रान्सफॉर्मरमध्ये काही वेटोळे एकमेकांना शॉर्ट झाले (Inter-turn short circuit) असतील, तर काय लक्षण दिसते? (What is a common symptom of shorted turns inside a transformer winding?)", options: ["ट्रान्सफॉर्मर खूप गरम होतो, जळका वास येतो आणि आउटपुट व्होल्टेज कमी होते (Overheating, burning smell, and drop in output voltage)", "ट्रान्सफॉर्मर बर्फासारखा थंड होतो", "व्होल्टेज दहापट वाढते", "काहीच लक्षण दिसत नाही"], ans: 0 },
+                { q: "78. ट्रान्सफॉर्मरमधून येणारा 'हमिंग' आवाज (Humming noise) कशामुळे निर्माण होतो? (What causes the humming sound in an operating AC transformer?)", options: ["मॅग्नेटोस्ट्रिक्शन (Magnetostriction) आणि सैल झालेल्या कोअर लॅमिनेशनच्या कंपनांमुळे (Magnetostriction and vibration of loose core laminations)", "आत हवा गेल्यामुळे", "डीसी सप्लायमुळे", "तेल कमी असल्यामुळे फक्त"], ans: 0 },
+                { q: "79. सेंटर-टॅप (12V - 0 - 12V) ट्रान्सफॉर्मरच्या दोन बाहेरील टोकांमध्ये (End-to-End) व्होल्टेज मोजल्यास किती दिसेल? (What AC voltage will be measured between the two outer ends of a healthy 12V - 0 - 12V center-tapped transformer?)", options: ["24 V AC", "12 V AC", "0 V AC", "6 V AC"], ans: 0 },
+                { q: "80. ट्रान्सफॉर्मरची कार्यक्षमता (Efficiency) काढण्याचे सूत्र कोणते आहे? (What is the formula for calculating the efficiency of a transformer?)", options: ["(Output Power ÷ Input Power) × 100", "(Input Power ÷ Output Power) × 100", "Output + Input", "Output - Input"], ans: 0 }
+            ],
+                        "Set 9: Safety Precautions in Winding & Testing": [
+                { q: "81. ट्रान्सफॉर्मर रिवाइंडिंग करताना कोअरच्या तीक्ष्ण कडांपासून हातांचे संरक्षण करण्यासाठी काय वापरावे? (What should be worn to protect hands from sharp metal edges of transformer laminations during dismantling/assembly?)", options: ["संरक्षक हातमोजे (Protective work gloves)", "ओले कापड (Wet cloth)", "काहीही नाही (Nothing)", "प्लास्टिक पिशवी (Plastic bag)"], ans: 0 },
+                { q: "82. कॉइल वाइंडिंग मशीन चालवताना कोणती सुरक्षा काळजी घेणे आवश्यक आहे? (What safety precaution must be followed while operating a coil winding machine?)", options: ["सैल कपडे, स्कार्फ किंवा लांब केस फिरणाऱ्या भागांपासून दूर ठेवावेत आणि सेफ्टी गॉगल्स वापरावेत", "फिरणाऱ्या बॉबिनला हाताने पकडून थांबवावे", "तोंडाने तार धरावी", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "83. सुपर इनॅमल्ड कॉपर वायरचे टोक सोल्डरिंग करण्यापूर्वी त्यावरील इन्सुलेशन कसे काढावे? (How should the enamel insulation be removed from the ends of winding wire before soldering?)", options: ["बारीक सँडपेपरने हलके घासून किंवा थर्मल वायर स्ट्रिपरने (Gently scraping with fine sandpaper/blade or thermal stripper)", "हातोडीने ठेचून (Smashing with hammer)", "पाण्यात भिजवून (Soaking in water)", "तशीच न सोलता सोल्डर करावी (Solder without stripping)"], ans: 0 },
+                { q: "84. इन्सुलेटिंग वार्निश (Varnish) वापरताना कोणती सुरक्षा काळजी घेणे अत्यावश्यक आहे? (What safety precaution must be taken when applying insulating varnish to coils?)", options: ["वार्निश ज्वलनशील (Flammable) असल्याने उघड्या ज्योतीपासून दूर ठेवावे आणि हवेशीर जागेत मास्क वापरून काम करावे", "गॅस शेगडीजवळ वार्निश गरम करावे", "बंद हवाबंद खोलीत काम करावे", "हाताने चोळावे"], ans: 0 },
+                { q: "85. उच्च दाबाच्या (High Voltage) स्टेप-अप ट्रान्सफॉर्मरची चाचणी करताना कोणती काळजी घ्यावी? (What precaution is critical when testing a high-voltage step-up transformer?)", options: ["सेकंडरी टर्मिनल्सना कधीही स्पर्श करू नये, इन्सुलेटेड मॅटवर उभे राहून योग्य प्रोब्स वापराव्यात", "उघड्या हाताने टर्मिनल्स तपासावेत", "ओल्या फरशीवर उभे राहावे", "फक्त एलईडी बल्ब लावावा"], ans: 0 },
+                { q: "86. ट्रान्सफॉर्मरच्या मेटल फ्रेम किंवा कोअरला अर्थिंग (Earthing) का जोडली जाते? (Why is earthing connected to the metal frame/core of a power transformer?)", options: ["इन्सुलेशन फेल झाल्यास विजेचा शॉक लागण्यापासून संरक्षण होण्यासाठी", "व्होल्टेज वाढवण्यासाठी", "वजन कमी करण्यासाठी", "काहीच कारण नाही"], ans: 0 },
+                { q: "87. इंडक्टरचा इंडक्टन्स मोजताना इंडक्टर आधी पूर्णपणे डिस्चार्ज असल्याची खात्री का करावी? (Why should circuits with large inductors be de-energized and discharged before connecting an LCR meter?)", options: ["इंडक्टरमधील साठवलेली चुंबकीय ऊर्जा अचानक उच्च व्होल्टेज स्पाईक (Inductive kickback) निर्माण करून मीटर खराब करू शकते", "मीटर थंड होते", "बॅटरी चार्ज होते", "काहीच होत नाही"], ans: 0 },
+                { q: "88. ट्रान्सफॉर्मर रिवाइंडिंग करताना जुनी वाइंडिंग उघडताना काय नोंदवून ठेवणे गरजेचे असते? (What must be carefully noted while dismantling an old burnt transformer before rewinding?)", options: ["प्रायमरी व सेकंडरी वेटोळ्यांची संख्या (Turns), तारेचा SWG गेज आणि वाइंडिंगची दिशा", "फक्त ट्रान्सफॉर्मरचा रंग", "फक्त स्क्रूची लांबी", "काहीही नोंदवण्याची गरज नाही"], ans: 0 },
+                { q: "89. तांब्याची तार वाइंडिंग करताना ती खूप जास्त ओढली (Over-stretching) तर काय नुकसान होते? (What happens if copper winding wire is stretched too tightly during winding?)", options: ["तारेचा व्यास कमी होऊन रोध वाढतो किंवा तारेवरील इनॅमल इन्सुलेशन तडकून शॉर्ट सर्किट होऊ शकते", "तार मजबूत होते", "इंडक्टन्स दुप्पट होतो", "काहीच नुकसान होत नाही"], ans: 0 },
+                { q: "90. काम संपल्यानंतर उरलेले तांब्याच्या तारेचे तुकडे व कोअर पट्ट्या कोठे टाकाव्यात? (Where should leftover copper wire scraps and lamination pieces be disposed of after work?)", options: ["ठराविक स्क्रॅप / कचरा डब्यात (In designated metal scrap bins to keep the workbench safe and clean)", "जमिनीवर फेकून द्यावेत", "चालू मशीनमध्ये टाकावेत", "सॉकेटमध्ये घालावेत"], ans: 0 }
+            ],
+            "Set 10: Revision & Applications": [
+                { q: "91. आदर्श ट्रान्सफॉर्मरमध्ये (Ideal Transformer) कोणता संबंध बरोबर असतो? (Which turns/voltage/current ratio holds true for an ideal transformer?)", options: ["VP / VS = NP / NS = IS / IP", "VP / VS = IP / IS", "VP × NP = VS × NS", "VP = VS नेहमी"], ans: 0 },
+                { q: "92. ट्रान्सफॉर्मरमधील मुख्य दोन तोटे (Losses) कोणते आहेत? (What are the two major power losses in a practical transformer?)", options: ["कोअर / आयर्न लॉस (Core/Iron loss) आणि कॉपर लॉस (Copper loss - I²R)", "विंड लॉस आणि वॉटर लॉस", "फ्रिक्शन लॉस (Friction loss)", "साउंड लॉस फक्त"], ans: 0 },
+                { q: "93. ट्रान्सफॉर्मरमध्ये फिरणारा भाग (Moving part) नसल्यामुळे घर्षण तोटा (Friction & Windage Loss) किती असतो? (Since a transformer has no moving parts, what is its friction and windage loss?)", options: ["शून्य (Zero - त्यामुळे ट्रान्सफॉर्मरची कार्यक्षमता 95% ते 99% पर्यंत असते)", "५०%", "२५%", "१०%"], ans: 0 },
+                { q: "94. कॉपर लॉस (Copper Loss) ट्रान्सफॉर्मरच्या कोणत्या भागात होतो? (Where does Copper Loss occur in a transformer?)", options: ["प्रायमरी आणि सेकंडरी वाइंडिंगच्या तांब्याच्या तारांमध्ये (I²R मुळे)", "लोखंडी कोअरमध्ये", "बॉबिनमध्ये", "बाहेरच्या बॉक्समध्ये"], ans: 0 },
+                { q: "95. ट्यूबलाईटच्या जुन्या परिपथात वापरल्या जाणाऱ्या 'चोक' (Choke / Ballast) चे मुख्य कार्य काय असते? (What is the function of an inductive choke/ballast in a fluorescent tube light circuit?)", options: ["ट्यूब चालू करण्यासाठी सुरुवातीला उच्च व्होल्टेज किक देणे आणि नंतर करंट मर्यादित ठेवणे", "ट्यूब थंड करणे", "डीसी सप्लाय देणे", "आवाज करणे"], ans: 0 },
+                { q: "96. 'व्हॅरिएक' (Variac) म्हणजे काय? (What is a 'Variac' used in electronics labs?)", options: ["सतत बदलणारे AC आउटपुट व्होल्टेज देणारा व्हेरिएबल ऑटोट्रान्सफॉर्मर (Variable Auto-transformer providing continuously adjustable AC voltage)", "डीसी बॅटरी", "फिक्स रेझिस्टर", "डिजिटल घड्याळ"], ans: 0 },
+                { q: "97. जर रेडिओ किंवा टीव्हीमध्ये उच्च वारंवारतेचा गोंगाट (RF Interference) कमी करायचा असेल तर केबलवर कोणता घटक बसवला जातो? (Which inductive component is clamped around computer/monitor cables to suppress high-frequency EMI/RFI noise?)", options: ["फेराईट बीड / फेराईट चोक (Ferrite Bead / Ferrite Choke)", "फ्यूज वायर", "कॅपॅसिटर", "डायोड"], ans: 0 },
+                { q: "98. इंडक्टरच्या संख्येसाठी सर्किट आकृतीमध्ये कोणते इंग्रजी अक्षर वापरले जाते? (Which reference designator letter is used for Inductors in circuit diagrams?)", options: ["L (उदा. L1, L2)", "R", "C", "T"], ans: 0 },
+                { q: "99. ट्रान्सफॉर्मरसाठी सर्किट आकृतीमध्ये कोणते इंग्रजी अक्षर वापरले जाते? (Which reference designator letter is used for Transformers in circuit diagrams?)", options: ["T (उदा. T1, T2)", "R", "D", "Q"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 3) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 3?)", options: ["MIN/N3102", "MIN/N3101", "SSC/N9412", "FIC/N0204"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>

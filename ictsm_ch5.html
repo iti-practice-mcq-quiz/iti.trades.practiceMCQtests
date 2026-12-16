@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 5 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 5</h1>
+        <p>Test and use Diode to construct basic Electronic components (NOS: SSC/N9412)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: PN Junction Diode Basics": [
+                { q: "1. विद्युत प्रवाह एकाच दिशेने वाहू देणाऱ्या दोन टर्मिनलच्या सेमीकंडक्टर घटकास काय म्हणतात? (Which two-terminal semiconductor device allows electric current to flow easily in only one direction?)", options: ["पी-एन जंक्शन डायोड (PN Junction Diode)", "रेझिस्टर (Resistor)", "कॅपॅसिटर (Capacitor)", "इंडक्टर (Inductor)"], ans: 0 },
+                { q: "2. डायोडच्या दोन टर्मिनल्सना काय म्हणतात? (What are the two terminals of a PN junction diode called?)", options: ["ॲनोड (Anode +) आणि कॅथोड (Cathode -)", "कलेक्टर आणि एमिटर", "सोर्स आणि ड्रेन", "फेज आणि न्यूट्रल"], ans: 0 },
+                { q: "3. डायोडच्या बॉडीवर छापलेली चंदेरी किंवा पांढरी पट्टी (Silver/White band) कोणते टर्मिनल दर्शवते? (What does the silver or white band marked on one end of a diode body indicate?)", options: ["कॅथोड टर्मिनल (Cathode -)", "ॲनोड टर्मिनल (Anode +)", "ग्राउंड टर्मिनल (Ground)", "गेट टर्मिनल (Gate)"], ans: 0 },
+                { q: "4. डायोड बनवण्यासाठी प्रामुख्याने कोणते सेमीकंडक्टर पदार्थ वापरले जातात? (Which semiconductor materials are most commonly used to manufacture diodes?)", options: ["सिलिकॉन (Silicon - Si) आणि जर्मेनियम (Germanium - Ge)", "तांबे आणि लोखंड (Copper and Iron)", "सोने आणि चांदी (Gold and Silver)", "रबर आणि प्लास्टिक (Rubber and Plastic)"], ans: 0 },
+                { q: "5. सिलिकॉन (Silicon) डायोडचा बॅरियर पोटेन्शियल / नी व्होल्टेज (Knee Voltage) किती असतो? (What is the barrier potential / knee voltage of a Silicon PN junction diode?)", options: ["0.7 V", "0.3 V", "1.5 V", "5.0 V"], ans: 0 },
+                { q: "6. जर्मेनियम (Germanium) डायोडचा नी व्होल्टेज (Knee Voltage) किती असतो? (What is the knee voltage of a Germanium diode?)", options: ["0.3 V", "0.7 V", "2.0 V", "12 V"], ans: 0 },
+                { q: "7. जेव्हा डायोडच्या ॲनोडला (+) बॅटरीचा पॉझिटिव्ह आणि कॅथोडला (-) बॅटरीचा निगेटिव्ह जोडला जातो, तेव्हा त्या जोडणीस काय म्हणतात? (What is the biasing condition called when the Anode is connected to positive and Cathode to negative of a DC supply?)", options: ["फॉरवर्ड बायसिंग (Forward Biasing)", "रिव्हर्स बायसिंग (Reverse Biasing)", "झिरो बायसिंग (Zero Biasing)", "शॉर्ट बायसिंग (Short Biasing)"], ans: 0 },
+                { q: "8. फॉरवर्ड बायसमध्ये (Forward Bias) डायोडमधील डिप्लीशन लेयरच्या (Depletion Layer) रुंदीवर काय परिणाम होतो? (What happens to the width of the depletion layer when a PN junction diode is forward biased?)", options: ["डिप्लीशन लेयरची रुंदी कमी होते आणि करंट वाहू लागतो (Depletion layer narrows and current flows easily)", "डिप्लीशन लेयर खूप रुंद होते", "करंट पूर्णपणे बंद होतो", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "9. रिव्हर्स बायसमध्ये (Reverse Bias) आदर्श डायोड कसे कार्य करतो? (How does an ideal diode behave under Reverse Bias condition?)", options: ["ओपन स्विचप्रमाणे - करंट वाहू देत नाही (Acts like an open switch / blocks current)", "क्लोज्ड स्विचप्रमाणे (Closed switch)", "शॉर्ट सर्किटप्रमाणे (Short circuit)", "बॅटरीप्रमाणे (Battery)"], ans: 0 },
+                { q: "10. रिव्हर्स बायसमध्ये वाहणाऱ्या अत्यंत सूक्ष्म करंटला काय म्हणतात? (What is the tiny current that flows through a diode under reverse bias condition called?)", options: ["रिव्हर्स सॅच्युरेशन / लीकेज करंट (Reverse Saturation / Leakage Current)", "फॉरवर्ड करंट (Forward Current)", "शॉर्ट सर्किट करंट (Short Circuit Current)", "एडी करंट (Eddy Current)"], ans: 0 }
+            ],
+            "Set 2: V-I Characteristics & Testing": [
+                { q: "11. डायोडचा फॉरवर्ड आणि रिव्हर्स गुणधर्म आलेख (V-I Characteristics) कोणत्या दोन राशींमध्ये काढला जातो? (Between which two electrical quantities is the V-I characteristic curve of a diode plotted?)", options: ["डायोड व्होल्टेज (VD) आणि डायोड करंट (ID)", "तापमान आणि वजन", "वारंवारता आणि रोध", "पॉवर आणि वेळ"], ans: 0 },
+                { q: "12. फॉरवर्ड बायसमध्ये ज्या व्होल्टेजनंतर डायोडमधून करंट वेगाने वाढण्यास सुरुवात होते, त्या व्होल्टेजला काय म्हणतात? (What is the forward voltage at which diode current starts increasing rapidly called?)", options: ["नी व्होल्टेज / कट-इन व्होल्टेज (Knee Voltage / Cut-in Voltage)", "ब्रेकडाऊन व्होल्टेज (Breakdown Voltage)", "पीक इन्व्हर्स व्होल्टेज (PIV)", "रिपल व्होल्टेज (Ripple Voltage)"], ans: 0 },
+                { q: "13. रिव्हर्स बायसमध्ये अतिउच्च व्होल्टेज दिल्यास जंक्शन फुटून अचानक मोठा करंट वाहतो, या व्होल्टेजला काय म्हणतात? (What is the reverse voltage at which the PN junction breaks down and conducts heavy reverse current called?)", options: ["रिव्हर्स ब्रेकडाऊन व्होल्टेज (Reverse Breakdown Voltage)", "नी व्होल्टेज (Knee Voltage)", "फॉरवर्ड व्होल्टेज (Forward Voltage)", "झिरो व्होल्टेज (Zero Voltage)"], ans: 0 },
+                { q: "14. डिजिटल मल्टीमीटरच्या 'डायोड टेस्ट' (Diode Test) मोडवर चांगल्या सिलिकॉन डायोडच्या फॉरवर्ड बायसमध्ये किती व्होल्टेज ड्रॉप दिसतो? (What forward voltage drop does a healthy Silicon diode show in Digital Multimeter Diode Test mode?)", options: ["0.50 V ते 0.75 V (सुमारे 500 ते 750 mV)", "0.00 V", "OL (Open)", "12.0 V"], ans: 0 },
+                { q: "15. डिजिटल मल्टीमीटरच्या डायोड टेस्ट मोडवर चांगल्या डायोडच्या रिव्हर्स बायसमध्ये (लाल प्रोब कॅथोडला आणि काळी ॲनोडला) काय दिसते? (What does a good diode display in reverse bias on a Digital Multimeter in Diode mode?)", options: ["OL किंवा 1 (ओपन / अनंत रोध)", "0.00 V", "0.7 V", "बीप आवाज येतो"], ans: 0 },
+                { q: "16. जर मल्टीमीटरने डायोड तपासताना दोन्ही दिशांनी (Forward आणि Reverse) '0.00' व्होल्टेज व बीप आवाज येत असेल, तर डायोड कसा आहे? (If a diode shows '0.00' and continuous beep in both directions during testing, what is its condition?)", options: ["डायोड शॉर्ट (Shorted) झाला आहे", "डायोड ओपन (Open) आहे", "डायोड उत्तम आहे", "डायोड झेनर आहे"], ans: 0 },
+                { q: "17. जर मल्टीमीटरने डायोड तपासताना दोन्ही दिशांनी 'OL' (Open) दिसत असेल तर डायोडमध्ये कोणता दोष आहे? (If a diode shows 'OL' in both forward and reverse directions, what is the fault?)", options: ["डायोड आतून ओपन / तुटलेला आहे (Diode is internally Open)", "डायोड शॉर्ट आहे", "डायोड नवीन आहे", "डायोड लिकी आहे"], ans: 0 },
+                { q: "18. फॉरवर्ड व्होल्टेज मोजताना डायोडला सुरक्षित ठेवण्यासाठी एकसर जोडणीत कोणता घटक जोडणे आवश्यक असते? (Which component must be connected in series with a diode while plotting forward V-I characteristics to prevent overheating/burnout?)", options: ["करंट लिमिटिंग रेझिस्टर (Current Limiting Resistor)", "फ्यूज ऐवजी शॉर्ट वायर", "ट्रान्सफॉर्मर", "दुसरा रिव्हर्स डायोड"], ans: 0 },
+                { q: "19. 1N4007 हा कोणत्या प्रकारचा लोकप्रिय डायोड आहे? (What type of popular diode is 1N4007?)", options: ["जनरल पर्पज रेक्टिफायर डायोड (1A, 1000V PIV Silicon Rectifier Diode)", "झेनर डायोड (Zener Diode)", "एलईडी (LED)", "टनेल डायोड (Tunnel Diode)"], ans: 0 },
+                { q: "20. 'PIV' (Peak Inverse Voltage) म्हणजे काय? (What does 'PIV' stand for in diode specifications?)", options: ["डायोड नष्ट न होता रिव्हर्स बायसमध्ये सहन करू शकणारे कमाल व्होल्टेज (Maximum reverse voltage a diode can withstand safely without breakdown)", "किमान फॉरवर्ड करंट", "पॉवर इनपुट व्होल्टेज", "पॉझिटिव्ह इनपुट व्हॅल्यू"], ans: 0 }
+            ],
+                        "Set 3: Half-Wave & Full-Wave Rectifiers": [
+                { q: "21. AC (अल्टरनेटिंग करंट) चे रूपांतर पल्सेटिंग DC (डायरेक्ट करंट) मध्ये करणाऱ्या परिपथास काय म्हणतात? (Which electronic circuit converts Alternating Current into pulsating Direct Current?)", options: ["रेक्टिफायर (Rectifier)", "इन्व्हर्टर (Inverter)", "ॲम्प्लिफायर (Amplifier)", "ऑसिलेटर (Oscillator)"], ans: 0 },
+                { q: "22. हाफ-वेव्ह रेक्टिफायर (Half-Wave Rectifier) बनवण्यासाठी किती डायोड वापरले जातात? (How many diodes are required to construct a Half-Wave Rectifier circuit?)", options: ["१ डायोड (1 Diode)", "२ डायोड (2 Diodes)", "४ डायोड (4 Diodes)", "६ डायोड (6 Diodes)"], ans: 0 },
+                { q: "23. हाफ-वेव्ह रेक्टिफायरची कमाल कार्यक्षमता (Maximum Rectification Efficiency) किती टक्के असते? (What is the maximum theoretical rectification efficiency of a Half-Wave Rectifier?)", options: ["40.6%", "81.2%", "100%", "50%"], ans: 0 },
+                { q: "24. जर इनपुट AC वारंवारता 50 Hz असेल, तर हाफ-वेव्ह रेक्टिफायरच्या आउटपुटची रिपल फ्रिक्वेन्सी (Ripple Frequency) किती असते? (If the input AC frequency is 50 Hz, what is the output ripple frequency of a Half-Wave Rectifier?)", options: ["50 Hz (fout = fin)", "100 Hz", "25 Hz", "0 Hz"], ans: 0 },
+                { q: "25. सेंटर-टॅप फुल-वेव्ह रेक्टिफायर (Center-Tap Full-Wave Rectifier) बनवण्यासाठी किती डायोड वापरले जातात? (How many diodes are used in a Center-Tapped Full-Wave Rectifier?)", options: ["२ डायोड (2 Diodes - सेंटर-टॅप ट्रान्सफॉर्मरसह)", "१ डायोड (1 Diode)", "४ डायोड (4 Diodes)", "३ डायोड (3 Diodes)"], ans: 0 },
+                { q: "26. फुल-वेव्ह रेक्टिफायरची कमाल कार्यक्षमता (Maximum Efficiency) किती टक्के असते? (What is the maximum rectification efficiency of a Full-Wave Rectifier?)", options: ["81.2% (हाफ-वेव्हच्या दुप्पट)", "40.6%", "25%", "99%"], ans: 0 },
+                { q: "27. जर इनपुट AC वारंवारता 50 Hz असेल, तर फुल-वेव्ह रेक्टिफायरच्या आउटपुटची रिपल फ्रिक्वेन्सी किती असते? (If the input AC frequency is 50 Hz, what is the output ripple frequency of a Full-Wave Rectifier?)", options: ["100 Hz (fout = 2 × fin)", "50 Hz", "25 Hz", "200 Hz"], ans: 0 },
+                { q: "28. हाफ-वेव्ह रेक्टिफायरमधील डायोडचा PIV (Peak Inverse Voltage) किती असतो? (What is the Peak Inverse Voltage rating required for a diode in a Half-Wave Rectifier with peak secondary voltage Vm?)", options: ["Vm", "2 Vm", "Vm / 2", "4 Vm"], ans: 0 },
+                { q: "29. सेंटर-टॅप फुल-वेव्ह रेक्टिफायरमधील प्रत्येक डायोडचा PIV किती असतो? (What is the Peak Inverse Voltage across each non-conducting diode in a Center-Tap Full-Wave Rectifier?)", options: ["2 Vm", "Vm", "Vm / 2", "0 V"], ans: 0 },
+                { q: "30. हाफ-वेव्ह रेक्टिफायरचा रिपल फॅक्टर (Ripple Factor) किती असतो? (What is the ripple factor value for a Half-Wave Rectifier?)", options: ["1.21", "0.48", "0.01", "2.50"], ans: 0 }
+            ],
+            "Set 4: Bridge Rectifier & Filter": [
+                { q: "31. ब्रिज रेक्टिफायर (Bridge Rectifier) बनवण्यासाठी किती डायोड वापरले जातात? (How many diodes are connected in a closed bridge configuration to form a Bridge Rectifier?)", options: ["४ डायोड (4 Diodes)", "२ डायोड (2 Diodes)", "१ डायोड (1 Diode)", "३ डायोड (3 Diodes)"], ans: 0 },
+                { q: "32. सेंटर-टॅप फुल-वेव्ह रेक्टिफायरपेक्षा ब्रिज रेक्टिफायरचा मुख्य फायदा कोणता? (What is the major advantage of a Bridge Rectifier over a Center-Tapped Full-Wave Rectifier?)", options: ["सेंटर-टॅप ट्रान्सफॉर्मरची गरज नसते आणि डायोडचा PIV निम्मा (Vm) लागतो (No center-tap transformer needed and PIV per diode is only Vm)", "फक्त १ डायोड लागतो", "कार्यक्षमता कमी असते", "आउटपुट निम्मे मिळते"], ans: 0 },
+                { q: "33. ब्रिज रेक्टिफायरमध्ये प्रत्येक अर्ध्या सायकलमध्ये (Half cycle) एका वेळी किती डायोड कंडक्ट (Conduct) करतात? (How many diodes conduct simultaneously during each half-cycle of AC input in a Bridge Rectifier?)", options: ["२ डायोड (2 Diodes in series with the load)", "सर्व ४ डायोड (All 4 diodes)", "१ डायोड (1 Diode)", "एकही नाही (None)"], ans: 0 },
+                { q: "34. ब्रिज रेक्टिफायरचा रिपल फॅक्टर (Ripple Factor) किती असतो? (What is the ripple factor of a Full-Wave Bridge Rectifier without filter?)", options: ["0.48 (0.482)", "1.21", "0.10", "3.14"], ans: 0 },
+                { q: "35. रेक्टिफायरच्या आउटपुटमधील पल्सेटिंग DC मधील AC घटक (Ripples) काढून शुद्ध DC मिळवण्यासाठी कोणता घटक समांतर जोडतात? (Which component is connected in parallel across the rectifier output to filter out AC ripples?)", options: ["इलेक्ट्रोलाइटिक फिल्टर कॅपॅसिटर (Electrolytic Filter Capacitor)", "झेनर डायोड", "फ्यूज", "एलडीआर"], ans: 0 },
+                { q: "36. कॅपॅसिटन्स इनपुट फिल्टर (Capacitor Input Filter) लावल्यानंतर आउटपुट DC व्होल्टेजमध्ये काय बदल होतो? (What happens to the average DC output voltage after connecting a shunt filter capacitor across a rectifier?)", options: ["आउटपुट DC व्होल्टेज वाढून पीक व्होल्टेजच्या (Vm) जवळ जाते आणि रिपल्स खूप कमी होतात", "व्होल्टेज शून्य होते", "रिपल्स वाढतात", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "37. π-फिल्टर (Pi-Filter) मध्ये कोणते तीन घटक वापरले जातात? (Which three components form a Pi-section filter circuit?)", options: ["दोन कॅपॅसिटर आणि एक इंडक्टर / रेझिस्टर (Two parallel capacitors and one series inductor/resistor in π shape)", "तीन ट्रान्सफॉर्मर", "तीन फ्यूज", "दोन बॅटरी आणि एक स्विच"], ans: 0 },
+                { q: "38. ब्रिज रेक्टिफायर आउटपुटवर फिल्टर कॅपॅसिटर जोडताना कोणती काळजी घेणे अत्यावश्यक आहे? (What critical precaution must be taken when connecting an electrolytic filter capacitor at the output of a bridge rectifier?)", options: ["कॅपॅसिटरचा पॉझिटिव्ह (+) टर्मिनल रेक्टिफायरच्या पॉझिटिव्ह आउटपुटलाच जोडावा (Connect with exact correct + and - polarity)", "कॅपॅसिटर उलटा जोडावा", "कॅपॅसिटर AC इनपुटला जोडावा", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "39. जर ब्रिज रेक्टिफायरमधील चारपैकी एक डायोड आतून ओपन (Open) झाला तर आउटपुटवर काय परिणाम होईल? (What happens to the output of a Bridge Rectifier if one of the four diodes becomes open?)", options: ["ब्रिज रेक्टिफायर हाफ-वेव्ह रेक्टिफायरसारखा काम करेल आणि आउटपुट व्होल्टेज कमी होऊन रिपल्स वाढतील", "ट्रान्सफॉर्मर जळून जाईल", "आउटपुट व्होल्टेज दुप्पट होईल", "काहीच परिणाम होणार नाही"], ans: 0 },
+                { q: "40. लोड बंद केल्यानंतर फिल्टर कॅपॅसिटर सुरक्षितपणे डिस्चार्ज करण्यासाठी समांतर जोडलेल्या रेझिस्टरला काय म्हणतात? (What is the resistor connected across the filter capacitor to safely discharge it when power is switched OFF called?)", options: ["ब्लीडर रेझिस्टर (Bleeder Resistor)", "शंट रेझिस्टर (Shunt Resistor)", "थर्मिस्टर (Thermistor)", "व्हेरिस्टर (Varistor)"], ans: 0 }
+            ],
+                        "Set 5: Zener Diode & Voltage Regulator": [
+                { q: "41. रिव्हर्स ब्रेकडाऊन क्षेत्रात (Reverse Breakdown Region) सुरक्षितपणे कार्य करण्यासाठी बनवलेल्या विशेष डायोडला काय म्हणतात? (Which special PN junction diode is heavily doped to operate safely in the reverse breakdown region?)", options: ["झेनर डायोड (Zener Diode)", "रेक्टिफायर डायोड (Rectifier Diode)", "फोटो डायोड (Photodiode)", "एलईडी (LED)"], ans: 0 },
+                { q: "42. झेनर डायोडचा सर्वात मुख्य उपयोग कशासाठी केला जातो? (What is the primary application of a Zener diode in electronic circuits?)", options: ["व्होल्टेज रेग्युलेटर / स्थिर व्होल्टेज देण्यासाठी (As a Voltage Regulator to maintain constant output voltage)", "AC चे DC मध्ये रूपांतर करण्यासाठी", "आवाज वाढवण्यासाठी", "करंट मोजण्यासाठी"], ans: 0 },
+                { q: "43. व्होल्टेज रेग्युलेटर परिपथामध्ये झेनर डायोड नेहमी कोणत्या बायसिंगमध्ये जोडला जातो? (In which biasing mode is a Zener diode connected in a voltage regulator circuit?)", options: ["रिव्हर्स बायसमध्ये (In Reverse Bias - कॅथोड पॉझिटिव्हला आणि ॲनोड ग्राउंडला)", "फॉरवर्ड बायसमध्ये (In Forward Bias)", "झिरो बायसमध्ये", "AC इनपुटला थेट"], ans: 0 },
+                { q: "44. झेनर डायोडच्या प्रतीक चिन्हामध्ये (Symbol) कॅथोडची रेषा कशी असते? (How is the cathode bar shaped in the schematic symbol of a Zener diode?)", options: ["इंग्रजी 'Z' अक्षरासारखी वाकलेली (Bent like the letter 'Z' at the ends)", "पूर्ण सरळ रेषा (Straight line)", "बाणासारखी (Arrow)", "वर्तुळाकार (Circular)"], ans: 0 },
+                { q: "45. झेनर व्होल्टेज रेग्युलेटर सर्किटमध्ये इनपुट पुरवठा आणि झेनर डायोड यांमध्ये कोणता घटक एकसर (Series) जोडला जातो? (Which component is connected in series between the unregulated input supply and the Zener diode?)", options: ["करंट लिमिटिंग सिरीज रेझिस्टर (RS)", "कॅपॅसिटर", "इंडक्टर", "फ्यूज फक्त"], ans: 0 },
+                { q: "46. झेनर डायोडमध्ये सामान्य डायोडपेक्षा डोपिंगचे (Doping) प्रमाण कसे असते? (How is the doping concentration in a Zener diode compared to an ordinary rectifier diode?)", options: ["खूप जास्त डोपिंग (Heavily doped - त्यामुळे डिप्लीशन लेयर खूप पातळ असते)", "अत्यंत कमी डोपिंग (Lightly doped)", "डोपिंग नसतेच (Intrinsic)", "समान असते"], ans: 0 },
+                { q: "47. जर इनपुट व्होल्टेज 12 V असेल आणि लोडच्या समांतर 5.1 V चा झेनर डायोड योग्य सिरीज रेझिस्टरसह लावला असेल, तर लोडवर किती स्थिर व्होल्टेज मिळेल? (If input is 12V and a 5.1V Zener regulator is connected across the load, what is the regulated output voltage?)", options: ["5.1 V", "12 V", "17.1 V", "6.9 V"], ans: 0 },
+                { q: "48. फॉरवर्ड बायसमध्ये झेनर डायोड कसा कार्य करतो? (How does a Zener diode behave when forward biased?)", options: ["सामान्य सिलिकॉन डायोडप्रमाणे (जवळपास 0.7 V ड्रॉपसह करंट वाहू देतो)", "ओपन सर्किटप्रमाणे", "बॅटरीप्रमाणे", "जळून जातो"], ans: 0 },
+                { q: "49. शंट व्होल्टेज रेग्युलेटरमध्ये झेनर डायोड लोडच्या (Load) कसा जोडलेला असतो? (How is the Zener diode connected with respect to the Load in a shunt regulator?)", options: ["लोडच्या समांतर जोडणीत (In Parallel across the load)", "लोडच्या एकसर जोडणीत (In Series with the load)", "लोडपासून वेगळा", "ग्राउंड न करता"], ans: 0 },
+                { q: "50. झेनर डायोडचे महत्त्वाचे रेटिंग कोणते असतात? (What are the two main ratings specified for selecting a Zener diode?)", options: ["झेनर व्होल्टेज (VZ) आणि कमाल पॉवर डिसिपेशन (PZ in Watts)", "फक्त लांबी आणि रंग", "फक्त वजन", "वारंवारता फक्त"], ans: 0 }
+            ],
+            "Set 6: Special Purpose Diodes": [
+                { q: "51. विद्युत ऊर्जेचे रूपांतर प्रकाश ऊर्जेत करणाऱ्या डायोडला काय म्हणतात? (Which diode emits visible or infrared light when forward biased?)", options: ["एलईडी - लाईट एमिटिंग डायोड (LED - Light Emitting Diode)", "झेनर डायोड (Zener Diode)", "शॉटकी डायोड (Schottky Diode)", "व्हॅरॅक्टर डायोड (Varactor Diode)"], ans: 0 },
+                { q: "52. LED नेहमी कोणत्या बायसिंगमध्ये चालवला जातो? (In which bias condition is an LED always operated to emit light?)", options: ["फॉरवर्ड बायसमध्ये (Forward Bias - सिरीज रेझिस्टरसह)", "रिव्हर्स बायसमध्ये (Reverse Bias)", "शॉर्ट करून", "AC डायरेक्ट जोडून"], ans: 0 },
+                { q: "53. प्रकाश ऊर्जेचे रूपांतर विद्युत प्रवाहात करणाऱ्या आणि रिव्हर्स बायसमध्ये चालणाऱ्या डायोडला काय म्हणतात? (Which light-sensitive diode operates in reverse bias to detect light signals?)", options: ["फोटोडायोड (Photodiode)", "एलईडी (LED)", "टनेल डायोड (Tunnel Diode)", "रेक्टिफायर डायोड (Rectifier Diode)"], ans: 0 },
+                { q: "54. टीव्ही रिमोट कंट्रोलमध्ये सिग्नल पाठवण्यासाठी कोणता डायोड वापरला जातो? (Which type of LED is used in TV remote controls to transmit invisible signals?)", options: ["इन्फ्रारेड एलईडी (Infrared LED - IR LED)", "पांढरा एलईडी (White LED)", "झेनर डायोड (Zener Diode)", "लेझर वेल्डिंग डायोड"], ans: 0 },
+                { q: "55. SMPS मध्ये उच्च वारंवारतेच्या स्विचिंगसाठी कोणता अत्यंत जलद व कमी व्होल्टेज ड्रॉप (0.2V - 0.3V) असलेला डायोड वापरतात? (Which fast-switching metal-semiconductor diode with low forward voltage drop is widely used in SMPS?)", options: ["शॉटकी डायोड (Schottky Diode)", "झेनर डायोड (Zener Diode)", "1N4007 डायोड", "फोटोडायोड"], ans: 0 },
+                { q: "56. व्होल्टेज-कंट्रोल्ड कॅपॅसिटर (Voltage-Variable Capacitor) म्हणून कोणता डायोड कार्य करतो? (Which diode acts as a voltage-variable capacitor in RF tuning circuits when reverse biased?)", options: ["व्हॅरॅक्टर डायोड / व्हॅरिकॅप (Varactor Diode / Varicap)", "एलईडी (LED)", "शॉटकी डायोड", "पिन डायोड"], ans: 0 },
+                { q: "57. LED बनवण्यासाठी सिलिकॉन ऐवजी कोणते कंपाऊंड सेमीकंडक्टर वापरले जातात? (Which compound semiconductors are used to manufacture LEDs instead of pure Silicon?)", options: ["गॅलियम आर्सेनाइड (GaAs), गॅलियम फॉस्फाइड (GaP) किंवा GaN", "शुद्ध तांबे (Pure Copper)", "जस्त आणि शिसे", "लोखंड"], ans: 0 },
+                { q: "58. नवीन LED चा पॉझिटिव्ह (Anode) आणि निगेटिव्ह (Cathode) पाय कसा ओळखला जातो? (How are the Anode and Cathode leads identified on a new LED?)", options: ["लांब पाय ॲनोड (+) आणि आखूड पाय (ज्याच्या बाजूला चपटी कड असते) कॅथोड (-) असतो", "दोन्ही पाय समान असतात", "आखूड पाय पॉझिटिव्ह असतो", "LED ला पोलॅरिटी नसते"], ans: 0 },
+                { q: "59. 5V पुरवठ्यावर एक सामान्य लाल LED चालवताना सुरक्षित करंटसाठी किती ओहमचा सिरीज रेझिस्टर वापरला जातो? (What value of current-limiting series resistor is typically used to run a standard red LED from a 5V DC supply?)", options: ["सुमारे 220 Ω ते 330 Ω", "0 Ω (थेट जोडावे)", "1 MΩ", "10 MΩ"], ans: 0 },
+                { q: "60. सोलर सेल (Solar Cell) हा मूळात कोणत्या प्रकारचा PN जंक्शन घटक आहे? (A Solar Cell / Photovoltaic cell is essentially a large-area version of which component?)", options: ["फोटोडायोड (Photodiode operating in photovoltaic mode)", "झेनर डायोड", "व्हॅरॅक्टर डायोड", "टनेल डायोड"], ans: 0 }
+            ],
+                        "Set 7: Diode Clippers & Clampers": [
+                { q: "61. इनपुट AC तरंगाचा (Waveform) वरील किंवा खालील काही भाग कापून टाकणाऱ्या डायोड परिपथास काय म्हणतात? (Which diode circuit removes or clips off a portion of an input AC signal waveform without distorting the remaining part?)", options: ["क्लिपर / लिमिटर सर्किट (Clipper / Limiter Circuit)", "क्लॅम्पर सर्किट (Clamper Circuit)", "फिल्टर सर्किट (Filter Circuit)", "ऑसिलेटर सर्किट (Oscillator Circuit)"], ans: 0 },
+                { q: "62. इनपुट AC सिग्नलचा आकार न बदलता त्यात DC पातळी (DC Level Shift) जोडणाऱ्या परिपथास काय म्हणतात? (Which circuit shifts the entire AC waveform upward or downward by adding a DC level?)", options: ["क्लॅम्पर / डीसी रिस्टोरर सर्किट (Clamper / DC Restorer Circuit)", "क्लिपर सर्किट (Clipper Circuit)", "व्होल्टेज डिव्हायडर", "रेक्टिफायर"], ans: 0 },
+                { q: "63. क्लॅम्पर परिपथ बनवण्यासाठी कोणते तीन मुख्य घटक आवश्यक असतात? (Which three basic components are required to construct a Clamper circuit?)", options: ["एक डायोड, एक कॅपॅसिटर आणि एक रेझिस्टर (Diode, Capacitor, and Resistor)", "फक्त तीन ट्रान्सफॉर्मर", "फक्त दोन फ्यूज", "दोन इंडक्टर आणि एक बॅटरी"], ans: 0 },
+                { q: "64. सिग्नलच्या पॉझिटिव्ह आणि निगेटिव्ह दोन्ही शिखरांना मर्यादित ठेवण्यासाठी कोणता क्लिपर वापरतात? (Which clipper circuit limits both positive and negative peaks of an input waveform?)", options: ["कॉम्बिनेशन / ड्युअल क्लिपर (Combination / Dual Diode Clipper)", "सिरीज निगेटिव्ह क्लिपर", "हाफ-वेव्ह रेक्टिफायर", "ब्रिज रेक्टिफायर"], ans: 0 },
+                { q: "65. रिले कॉइल (Relay Coil) बंद करताना निर्माण होणाऱ्या उच्च रिव्हर्स व्होल्टेज स्पाईकपासून ट्रान्झिस्टरचे रक्षण करण्यासाठी समांतर जोडलेल्या डायोडला काय म्हणतात? (What is the diode connected across a relay coil to protect switching transistors from inductive voltage spikes called?)", options: ["फ्रीव्हीलिंग डायोड / फ्लायबॅक डायोड (Freewheeling / Flyback Diode)", "झेनर डायोड", "व्हॅरॅक्टर डायोड", "फोटोडायोड"], ans: 0 },
+                { q: "66. बॅटरी उलटी जोडल्यास इलेक्ट्रॉनिक परिपथ खराब होऊ नये म्हणून संरक्षण देणाऱ्या डायोडला काय म्हणतात? (Which diode prevents damage to a DC circuit if the battery is accidentally connected in reverse polarity?)", options: ["रिव्हर्स पोलॅरिटी प्रोटेक्शन डायोड (Reverse Polarity Protection Diode)", "टनेल डायोड", "लेझर डायोड", "फोटोडायोड"], ans: 0 },
+                { q: "67. डायोड वापरून कोणते मूलभूत लॉजिक गेट्स (Digital Logic Gates) बनवता येतात? (Which basic digital logic gates can be constructed using diodes and resistors - DRL?)", options: ["AND आणि OR गेट (AND and OR gates)", "NOT आणि XOR गेट", "फक्त NAND गेट", "कोणतेही गेट बनवता येत नाही"], ans: 0 },
+                { q: "68. व्होल्टेज डबलर (Voltage Doubler) परिपथ कशापासून बनवला जातो? (Which components are used to build a basic Voltage Doubler circuit?)", options: ["डायोड्स आणि कॅपॅसिटर्स (Diodes and Capacitors)", "फक्त रेझिस्टर्स", "फक्त इंडक्टर्स", "फक्त फ्यूज"], ans: 0 },
+                { q: "69. एएम (AM) रेडिओ रिसीव्हरमध्ये ऑडिओ सिग्नल वेगळा करण्यासाठी (Demodulation/Detection) कोणता घटक वापरतात? (Which component is used as an envelope detector/demodulator in an AM radio receiver?)", options: ["जर्मेनियम सिग्नल डायोड (उदा. 1N34A / OA79)", "मोठा पॉवर ट्रान्सफॉर्मर", "फ्यूज वायर", "हीटर कॉइल"], ans: 0 },
+                { q: "70. उच्च करंट हाताळणाऱ्या पॉवर डायोडला थंड ठेवण्यासाठी कशावर बसवले जाते? (On what are high-power rectifier diodes mounted to dissipate heat?)", options: ["ॲल्युमिनियम हीट सिंक (Aluminum Heat Sink)", "लाकडी पट्टी (Wooden block)", "प्लास्टिक शीट (Plastic sheet)", "कागद (Paper)"], ans: 0 }
+            ],
+            "Set 8: Troubleshooting Rectifier & Regulator": [
+                { q: "71. जर पॉवर सप्लाय रेक्टिफायरचा आउटपुट DC व्होल्टेज अचानक खूप कमी झाले आणि त्यात जास्त 'हमिंग' (AC Ripples) आवाज येऊ लागला, तर कोणता घटक खराब असण्याची शक्यता जास्त असते? (If a DC power supply shows low output voltage with heavy AC hum/ripples, which component is most likely faulty?)", options: ["मुख्य फिल्टर इलेक्ट्रोलाइटिक कॅपॅसिटर सुकलेला किंवा ओपन झाला आहे (Main filter capacitor is dried out or open)", "पॉवर कॉर्ड तुटली आहे", "फ्यूज उडाला आहे", "स्विच बंद आहे"], ans: 0 },
+                { q: "72. जर ब्रिज रेक्टिफायरमधील डायोड शॉर्ट (Short) झाला, तर सप्लाय चालू करताच काय होईल? (What happens immediately when power is turned ON if a diode in a bridge rectifier is shorted?)", options: ["इनपुट फ्यूज उडेल किंवा ट्रान्सफॉर्मर अतिगरम होईल (Input fuse blows or transformer overheats due to short circuit)", "आउटपुट व्होल्टेज दुप्पट होईल", "एलईडी अधिक तेजस्वी लागेल", "काहीच होणार नाही"], ans: 0 },
+                { q: "73. झेनर व्होल्टेज रेग्युलेटरमध्ये जर झेनर डायोड आतून ओपन (Open) झाला तर लोडवरील व्होल्टेज किती होईल? (If the Zener diode becomes open in a Zener regulator circuit, what happens to the voltage across the load?)", options: ["लोडवरील व्होल्टेज झेनर व्होल्टेजपेक्षा जास्त वाढून अनियंत्रित (Unregulated) होईल", "व्होल्टेज शून्य होईल", "व्होल्टेज स्थिर राहील", "व्होल्टेज निम्मे होईल"], ans: 0 },
+                { q: "74. झेनर रेग्युलेटरमधील सिरीज रेझिस्टर (RS) आतून जळून ओपन झाल्यास आउटपुट व्होल्टेज किती दिसेल? (What is the output voltage if the series resistor RS burns open in a Zener regulator?)", options: ["शून्य व्होल्ट (0 V)", "इनपुट व्होल्टेजएवढे", "दुप्पट व्होल्टेज", "झेनर व्होल्टेजएवढे"], ans: 0 },
+                { q: "75. रेक्टिफायरच्या आउटपुट तरंगाचा आकार (Waveform) व रिपल्स प्रत्यक्ष पाहण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to visually inspect the rectified waveform and ripple voltage?)", options: ["सीआरओ / डीएसओ ऑसिलोस्कोप (CRO / DSO Oscilloscope)", "अँमीटर (Ammeter)", "थर्मामीटर (Thermometer)", "लॅक्टोमीटर (Lactometer)"], ans: 0 },
+                { q: "76. ब्रिज रेक्टिफायरमध्ये चार डायोड एकत्र एकाच पॅकेजमध्ये असलेल्या घटकाला काय म्हणतात? (What is a single 4-pin integrated package containing four bridge rectifier diodes called?)", options: ["ब्रिज रेक्टिफायर मॉड्यूल / आयसी (Bridge Rectifier Module / IC - e.g., DB107, KBP206)", "झेनर पॅक", "व्होल्टेज ट्रिपलर", "ऑप्टोकपलर"], ans: 0 },
+                { q: "77. ब्रिज रेक्टिफायर मॉड्यूलवर (IC) कोणती चार चिन्हे छापलेली असतात? (What are the four terminal markings printed on a single-package Bridge Rectifier IC?)", options: ["दोन '~' (AC इनपुटसाठी) आणि '+' व '-' (DC आउटपुटसाठी)", "B, C, E, G", "1, 2, 3, 4 फक्त", "R, Y, B, N"], ans: 0 },
+                { q: "78. जर डायोडचे तापमान खूप वाढले तर त्याच्या बॅरियर पोटेन्शियलवर (0.7V) काय परिणाम होतो? (How does an increase in temperature affect the barrier potential of a Silicon diode?)", options: ["बॅरियर पोटेन्शियल थोडे कमी होते (सुमारे -2 mV/°C ने कमी होते)", "खूप वाढते", "दुप्पट होते", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "79. सर्किटमध्ये डायोड जोडताना पोलॅरिटी चुकल्यास काय होते? (What happens if a rectifier diode is soldered backward in a half-wave rectifier?)", options: ["आउटपुटला पॉझिटिव्ह ऐवजी निगेटिव्ह पल्सेटिंग DC मिळेल", "ट्रान्सफॉर्मर जळून जाईल", "फ्रिक्वेन्सी दुप्पट होईल", "काहीच बदल होणार नाही"], ans: 0 },
+                { q: "80. रेक्टिफायरचा 'लाइन रेग्युलेशन' (Line Regulation) म्हणजे काय? (What does 'Line Regulation' of a voltage regulator mean?)", options: ["इनपुट AC व्होल्टेज बदलल्यानंतरही आउटपुट DC व्होल्टेज स्थिर ठेवण्याची क्षमता (Ability to maintain constant output voltage despite variations in input supply voltage)", "लोड बदलण्याची क्षमता", "तापमान वाढवण्याची क्षमता", "फ्यूज उडवण्याची क्षमता"], ans: 0 }
+            ],
+                        "Set 9: Safety Precautions": [
+                { q: "81. डायोड व रेक्टिफायर परिपथाची जोडणी (Assembly/Soldering) करताना कोणती काळजी घेणे अत्यावश्यक आहे? (What must be verified before soldering diodes and electrolytic capacitors into a rectifier circuit?)", options: ["डायोडची कॅथोड पट्टी (Stripe) आणि कॅपॅसिटरची पोलॅरिटी (+ / -) सर्किट आकृतीप्रमाणे बरोबर आहे की नाही ते तपासावे", "कोणताही घटक कसाही जोडावा", "वीज पुरवठा चालू ठेवून सोल्डरिंग करावे", "कॅथोड पट्टी खरवडून काढावी"], ans: 0 },
+                { q: "82. पॉवर सप्लाय ट्रान्सफॉर्मरच्या प्रायमरी बाजूला 230V AC सप्लाय जोडताना कोणती सुरक्षा पाळावी? (What safety precaution is mandatory when connecting 230V AC mains to the primary side of a rectifier transformer?)", options: ["सर्व उघडे सांधे इन्सुलेशन टेप किंवा हीट-श्रिंक ट्यूबने झाकावेत आणि प्रायमरी सर्किटमध्ये योग्य फ्यूज लावावा", "उघड्या तारा टेबलावर तशाच सोडाव्यात", "फ्यूज काढून टाकावा", "ओल्या हातांनी स्विच चालू करावा"], ans: 0 },
+                { q: "83. रेक्टिफायर पॉवर सप्लाय बंद केल्यानंतरही फिल्टर कॅपॅसिटरला स्पर्श का करू नये? (Why should you avoid touching rectifier circuit tracks immediately after switching OFF power?)", options: ["फिल्टर कॅपॅसिटरमध्ये उच्च DC व्होल्टेज साठलेले असल्याने शॉक लागू शकतो; आधी तो डिस्चार्ज करावा", "कॅपॅसिटर बर्फासारखा थंड असतो", "डायोड फिरत असतो", "काहीच धोका नसतो"], ans: 0 },
+                { q: "84. काचेच्या बॉडीचे डायोड (उदा. 1N4148 किंवा लहान झेनर डायोड) वाकवताना कोणती काळजी घ्यावी? (What precaution should be taken when bending the leads of glass-encapsulated diodes like 1N4148?)", options: ["लीड्स प्लायरने धरून काचेच्या बॉडीपासून किमान 2-3 मिमी अंतरावर हलके वाकवावेत जेणेकरून काच फुटणार नाही", "काचेच्या बॉडीजवळच जोरात पिळावे", "हातोडीने वाकवावे", "गरम करून वाकवावे"], ans: 0 },
+                { q: "85. उष्णतेला संवेदनशील असलेल्या जर्मेनियम डायोडचे सोल्डरिंग करताना कोणते साधन वापरावे? (What tool should be clipped onto leads when soldering heat-sensitive Germanium diodes?)", options: ["हीट सिंक क्लिप / क्रोकोडाईल क्लिप (Heat sink clip)", "प्लास्टिक पिशवी", "कागदाची पट्टी", "काहीही नाही"], ans: 0 },
+                { q: "86. LED तपासताना थेट 9V किंवा 12V बॅटरीला सिरीज रेझिस्टरशिवाय का जोडू नये? (Why should an LED NEVER be connected directly across a 9V or 12V battery without a series resistor?)", options: ["जास्त करंट वाहून LED ताबडतोब जळून खराब होतो (Excessive current immediately burns out the LED)", "LED निळा होतो", "बॅटरी फुटते", "काहीच होत नाही"], ans: 0 },
+                { q: "87. झेनर रेग्युलेटर सर्किटमध्ये करंट लिमिटिंग सिरीज रेझिस्टर (RS) न लावता थेट झेनर डायोड पुरवठ्याला जोडल्यास काय होईल? (What happens if a Zener diode is connected directly across a higher voltage DC source without a series limiting resistor?)", options: ["अमर्यादित करंट वाहून झेनर डायोड जळून शॉर्ट किंवा नष्ट होईल (Excessive reverse current destroys the Zener diode)", "आउटपुट स्थिर राहील", "व्होल्टेज दुप्पट होईल", "काहीच होणार नाही"], ans: 0 },
+                { q: "88. उच्च पॉवरच्या लेझर डायोड (Laser Diode) किंवा तेजस्वी LED कडे थेट डोळ्यांनी का पाहू नये? (Why should one never look directly into a high-intensity LED or Laser diode beam?)", options: ["डोळ्यांच्या रेटिनाला कायमस्वरूपी इजा होऊ शकते (Can cause permanent eye/retinal damage)", "रंग अंधत्व येते फक्त", "चष्मा फुटतो", "काहीच होत नाही"], ans: 0 },
+                { q: "89. मल्टीमीटरने सर्किट बोर्डवरील डायोड तपासण्यापूर्वी कोणती खात्री करावी? (What must be ensured before testing diodes on a PCB with a multimeter?)", options: ["सर्किटचा वीज पुरवठा बंद (OFF) असावा आणि मोठे कॅपॅसिटर्स डिस्चार्ज केलेले असावेत", "वीज पुरवठा चालू असावा", "मीटर 10A रेंजवर असावे", "काहीही तपासण्याची गरज नाही"], ans: 0 },
+                { q: "90. प्रयोगशाळेत काम करताना सोल्डरिंग आयर्न आणि कटिंग टूल्स वापरताना कोणते PPE वापरावे? (Which personal protective equipment should be worn during circuit assembly and soldering?)", options: ["सेफ्टी गॉगल्स आणि इन्सुलेटेड बूट (Safety goggles and insulated footwear)", "ओले हातमोजे", "सैल स्कार्फ", "काहीही नाही"], ans: 0 }
+            ],
+            "Set 10: Revision & Formula Practice": [
+                { q: "91. सर्किट आकृतीमध्ये डायोड दर्शवण्यासाठी कोणते इंग्रजी अक्षर वापरले जाते? (Which reference designator letter is used to denote Diodes in circuit diagrams?)", options: ["D (उदा. D1, D2)", "R", "C", "L"], ans: 0 },
+                { q: "92. झेनर डायोड दर्शवण्यासाठी सर्किट आकृतीमध्ये कोणती अक्षरे वापरली जातात? (Which reference designator letters are commonly used for Zener diodes in schematics?)", options: ["ZD किंवा DZ (उदा. ZD1)", "TR1", "SW1", "F1"], ans: 0 },
+                { q: "93. हाफ-वेव्ह रेक्टिफायरचे सरासरी DC आउटपुट व्होल्टेज (Vdc) काढण्याचे सूत्र कोणते? (What is the formula for average DC output voltage of a Half-Wave Rectifier with peak voltage Vm?)", options: ["Vdc = Vm / π ≈ 0.318 Vm", "Vdc = 2 Vm / π ≈ 0.636 Vm", "Vdc = 2 Vm", "Vdc = 0"], ans: 0 },
+                { q: "94. फुल-वेव्ह आणि ब्रिज रेक्टिफायरचे सरासरी DC आउटपुट व्होल्टेज (Vdc) काढण्याचे सूत्र कोणते? (What is the formula for average DC output voltage of a Full-Wave / Bridge Rectifier?)", options: ["Vdc = 2 Vm / π ≈ 0.636 Vm", "Vdc = Vm / π ≈ 0.318 Vm", "Vdc = Vm / 2", "Vdc = 1.414 Vm"], ans: 0 },
+                { q: "95. पीक व्होल्टेज (Vm) आणि आरएमएस व्होल्टेज (Vrms) यांतील अचूक संबंध कोणता आहे? (What is the relationship between Peak AC voltage Vm and RMS AC voltage Vrms?)", options: ["Vm = √2 × Vrms ≈ 1.414 × Vrms", "Vm = 0.5 × Vrms", "Vm = Vrms / 2", "Vm = 2 × Vrms"], ans: 0 },
+                { q: "96. जर ट्रान्सफॉर्मर सेकंडरीचे व्होल्टेज 10 Vrms असेल, तर ब्रिज रेक्टिफायर आणि कॅपॅसिटर फिल्टर लावल्यानंतर नो-लोड DC व्होल्टेज अंदाजे किती मिळेल? (If secondary voltage is 10 Vrms, what is the approximate no-load DC output across a filter capacitor in a bridge rectifier?)", options: ["सुमारे 12.7 V ते 14.1 V", "5 V", "100 V", "1 V"], ans: 0 },
+                { q: "97. रेक्टिफायरमध्ये रिपल फॅक्टर (Ripple Factor) कमी असणे काय दर्शवते? (What does a lower Ripple Factor indicate in a DC power supply?)", options: ["आउटपुट DC अधिक शुद्ध व गुळगुळीत आहे (Better filtering and purer DC output with less AC component)", "AC गोंगाट जास्त आहे", "रेक्टिफायर खराब आहे", "व्होल्टेज शून्य आहे"], ans: 0 },
+                { q: "98. P-प्रकारचा सेमीकंडक्टर तयार करण्यासाठी शुद्ध सिलिकॉनमध्ये कोणती अशुद्धी (Impurity) मिसळली जाते? (Which type of impurity is added to pure Silicon to form a P-type semiconductor?)", options: ["त्रिसंयुजी अशुद्धी - बोरॉन, ॲल्युमिनियम, गॅलियम (Trivalent impurity - Boron, Aluminum, Gallium)", "पंचसंयुजी अशुद्धी - फॉस्फरस, आर्सेनिक (Pentavalent impurity)", "सोने (Gold)", "तांबे (Copper)"], ans: 0 },
+                { q: "99. N-प्रकारच्या सेमीकंडक्टरमध्ये बहुसंख्य प्रभार वाहक (Majority Carriers) कोणते असतात? (What are the majority charge carriers in an N-type semiconductor?)", options: ["इलेक्ट्रॉन्स (Electrons)", "होल्स (Holes)", "प्रोटॉन्स (Protons)", "न्यूट्रॉन्स (Neutrons)"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 5) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 5?)", options: ["SSC/N9412", "MIN/N3101", "MIN/N3102", "SSC/N9413"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+        

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 15 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 15</h1>
+        <p>Install Operating System and all other application software (NOS: SSC/N9422)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const quizData = {
+            "Set 1: A Walkthrough of Installing Windows": [
+                { q: "What is the first step required to install Windows on a brand-new desktop computer using a USB flash drive?<br>(USB फ्लॅश ड्राइव्ह वापरून नवीन डेस्कटॉप संगणकावर विंडोज इन्स्टॉल करण्यासाठी कोणती पहिली पायरी आवश्यक आहे?)", options: ["Open MS Paint (MS Paint उघडावे)", "Create a bootable USB installation media and set USB as the first boot device in BIOS/UEFI (बूटेबल USB इन्स्टॉलेशन मीडिया तयार करावा आणि BIOS/UEFI मध्ये USB ला पहिले बूट डिव्हाइस म्हणून सेट करावे)", "Format the monitor (मॉनिटर फॉरमॅट करावा)", "Remove the CMOS battery (CMOS बॅटरी काढावी)"], answer: 1 },
+                { q: "Which official Microsoft tool is commonly used to create a bootable Windows installation USB drive?<br>(बूटेबल विंडोज इन्स्टॉलेशन USB ड्राइव्ह तयार करण्यासाठी कोणते अधिकृत मायक्रोसॉफ्ट टूल सामान्यतः वापरले जाते?)", options: ["Windows Media Creation Tool (विंडोज मीडिया क्रिएशन टूल)", "Disk Cleanup (डिस्क क्लीनअप)", "Windows Defender (विंडोज डिफेंडर)", "Snipping Tool (स्निपिंग टूल)"], answer: 0 },
+                { q: "Which third-party utility is widely used by technicians to burn an ISO file onto a bootable USB drive?<br>(बूटेबल USB ड्राइव्हवर ISO फाइल बर्न करण्यासाठी टेक्निशियनद्वारे कोणते थर्ड-पार्टी टूल मोठ्या प्रमाणावर वापरले जाते?)", options: ["Rufus", "VLC Media Player", "WinRAR", "Notepad++"], answer: 0 },
+                { q: "Which file system is required on the primary partition to install modern versions of Windows (Windows 10/11)?<br>(विंडोजच्या आधुनिक आवृत्त्या (Windows 10/11) इन्स्टॉल करण्यासाठी प्राथमिक पार्टीशनवर कोणती फाइल सिस्टम आवश्यक असते?)", options: ["FAT16", "NTFS (New Technology File System)", "ext4", "HFS+"], answer: 1 },
+                { q: "Which two installation types appear during Windows setup?<br>(विंडोज सेटअप दरम्यान कोणते दोन इन्स्टॉलेशन प्रकार दिसतात?)", options: ["Upgrade and Custom (Install Windows only) (अपग्रेड आणि कस्टम)", "Copy and Paste (कॉपी आणि पेस्ट)", "Safe Mode and Sleep Mode (सेफ मोड आणि स्लीप मोड)", "Backup and Restore (बॅकअप आणि रिस्टोअर)"], answer: 0 },
+                { q: "Which Windows setup option should you choose for a completely fresh (clean) installation on a formatted drive?<br>(फॉरमॅट केलेल्या ड्राइव्हवर पूर्णपणे नवीन (क्लीन) इन्स्टॉलेशनसाठी तुम्ही कोणता विंडोज सेटअप पर्याय निवडावा?)", options: ["Upgrade (अपग्रेड)", "Custom: Install Windows only (advanced) (कस्टम: फक्त विंडोज इन्स्टॉल करा)", "Repair your computer (संगणक दुरुस्त करा)", "System Image Recovery (सिस्टम इमेज रिकव्हरी)"], answer: 1 },
+                { q: "Which partition style is paired with modern UEFI firmware for disks larger than 2 TB?<br>(२ TB पेक्षा मोठ्या डिस्कसाठी आधुनिक UEFI फर्मवेअरसह कोणती पार्टीशन स्टाईल वापरली जाते?)", options: ["MBR (Master Boot Record)", "GPT (GUID Partition Table)", "FAT32", "ISO9660"], answer: 1 },
+                { q: "What is a 'Product Key' during Windows installation?<br>(विंडोज इन्स्टॉलेशन दरम्यान 'प्रॉडक्ट की' (Product Key) म्हणजे काय?)", options: ["A 25-character alphanumeric code used to activate Windows (विंडोज सक्रिय करण्यासाठी वापरला जाणारा २५-अक्षरी अल्फान्यूमेरिक कोड)", "The password to open the cabinet (कॅबिनेट उघडण्याचा पासवर्ड)", "The Wi-Fi router PIN (वाय-फाय राउटर पिन)", "The BIOS administrator password (BIOS ॲडमिनिस्ट्रेटर पासवर्ड)"], answer: 0 },
+                { q: "What happens during the 'OOBE' (Out-Of-Box Experience) phase at the end of Windows installation?<br>(विंडोज इन्स्टॉलेशनच्या शेवटी 'OOBE' (Out-Of-Box Experience) टप्प्यात काय होते?)", options: ["You configure region, keyboard layout, network, user account, and privacy settings (तुम्ही प्रदेश, कीबोर्ड लेआउट, नेटवर्क, यूजर अकाउंट आणि गोपनीयता सेटिंग्ज कॉन्फिगर करता)", "The hard drive is physically formatted (हार्ड ड्राइव्ह भौतिकरित्या फॉरमॅट केला जातो)", "The PC shuts down permanently (संगणक कायमचा बंद पडतो)", "BIOS firmware is erased (BIOS फर्मवेअर पुसले जाते)"], answer: 0 },
+                { q: "Which command-line tool inside Windows Setup can convert a disk between MBR and GPT?<br>(विंडोज सेटअपमधील कोणते कमांड-लाइन टूल MBR आणि GPT दरम्यान डिस्क रूपांतरित करू शकते?)", options: ["DiskPart", "MSConfig", "Regedit", "Taskmgr"], answer: 0 }
+            ],
+            "Set 2: Multi-Boot System & Boot Managers": [
+                { q: "What is a 'Multi-Boot' (or Dual-Boot) system?<br>('मल्टी-बूट' (किंवा ड्युअल-बूट) सिस्टम म्हणजे काय?)", options: ["Having two or more operating systems installed on the same computer and choosing one at startup (एकाच संगणकावर दोन किंवा अधिक ऑपरेटिंग सिस्टम इन्स्टॉल असणे आणि स्टार्टअपला एक निवडणे)", "Connecting two monitors to one PC (एका PC ला दोन मॉनिटर जोडणे)", "Having two keyboards attached (दोन कीबोर्ड जोडलेले असणे)", "Restarting the PC twice (संगणक दोनदा रीस्टार्ट करणे)"], answer: 0 },
+                { q: "What is the name of the built-in boot manager in modern Windows versions?<br>(आधुनिक विंडोज आवृत्त्यांमधील इन-बिल्ट बूट मॅनेजरचे नाव काय आहे?)", options: ["Windows Boot Manager (BOOTMGR)", "Finder", "Task Scheduler", "Control Panel"], answer: 0 },
+                { q: "Which popular open-source boot loader is commonly used in Linux and dual-boot Windows/Linux systems?<br>(लिनक्स आणि ड्युअल-बूट विंडोज/लिनक्स सिस्टममध्ये कोणता लोकप्रिय ओपन-सोर्स बूट लोडर सामान्यतः वापरला जातो?)", options: ["GRUB (GRand Unified Bootloader)", "DirectX", "BitLocker", "WinZip"], answer: 0 },
+                { q: "What is the recommended installation sequence when setting up a Windows and Linux dual-boot PC?<br>(विंडोज आणि लिनक्स ड्युअल-बूट PC सेट करताना कोणता इन्स्टॉलेशन क्रम शिफारस केला जातो?)", options: ["Install Windows first, then install Linux (आधी विंडोज इन्स्टॉल करावे, नंतर लिनक्स इन्स्टॉल करावे)", "Install Linux first, then overwrite with Windows (आधी लिनक्स इन्स्टॉल करावे, नंतर विंडोजने ओव्हरराईट करावे)", "Install both on the exact same partition (दोन्ही एकाच पार्टीशनवर इन्स्टॉल करावेत)", "Format the drive after installing both (दोन्ही इन्स्टॉल केल्यानंतर ड्राइव्ह फॉरमॅट करावा)"], answer: 0 },
+                { q: "Why is installing Windows after Linux often problematic for booting?<br>(लिनक्सनंतर विंडोज इन्स्टॉल केल्यास बूटिंगसाठी अनेकदा समस्या का निर्माण होतात?)", options: ["Windows overwrites the boot sector/EFI entry with its own bootloader, hiding Linux from the boot menu (विंडोज स्वतःच्या बूटलोडरने बूट सेक्टर ओव्हरराईट करते, ज्यामुळे बूट मेनूमधून लिनक्स लपवले जाते)", "Windows deletes the CPU driver (विंडोज CPU ड्रायव्हर हटवते)", "Linux formats the RAM (लिनक्स RAM फॉरमॅट करते)", "The monitor turns off (मॉनिटर बंद पडतो)"], answer: 0 },
+                { q: "Which Windows command-line utility is used to view, add, or edit entries in the Windows Boot Configuration Data (BCD)?<br>(विंडोज बूट कॉन्फिगरेशन डेटा (BCD) मधील नोंदी पाहण्यासाठी, जोडण्यासाठी किंवा संपादित करण्यासाठी कोणते विंडोज कमांड-लाइन टूल वापरले जाते?)", options: ["bcdedit", "ipconfig", "ping", "chkdsk"], answer: 0 },
+                { q: "Which graphical GUI tool in Windows allows you to change the default OS and boot menu timeout duration?<br>(विंडोजमधील कोणते ग्राफिकल GUI टूल तुम्हाला डिफॉल्ट OS आणि बूट मेनू टाईमआउट कालावधी बदलण्याची परवानगी देते?)", options: ["System Configuration (msconfig) -> Boot tab", "Device Manager (devmgmt.msc)", "Disk Management (diskmgmt.msc)", "Paint (mspaint)"], answer: 0 },
+                { q: "Where are boot loaders stored on a modern UEFI-based multi-boot computer?<br>(आधुनिक UEFI-आधारित मल्टी-बूट संगणकावर बूट लोडर्स कोठे साठवले जातात?)", options: ["EFI System Partition (ESP) (EFI सिस्टम पार्टीशन)", "Recycle Bin (रिसायकल बिन)", "My Documents folder (माय डॉक्युमेंट्स फोल्डर)", "CD-ROM Drive (CD-ROM ड्राइव्ह)"], answer: 0 },
+                { q: "What is an example of an alternative third-party boot manager?<br>(पर्यायी थर्ड-पार्टी बूट मॅनेजरचे उदाहरण कोणते आहे?)", options: ["rEFInd / Clover / EasyBCD", "Adobe Reader", "WinRAR", "Google Chrome"], answer: 0 },
+                { q: "Can two different operating systems (e.g., Windows 10 and Ubuntu) be installed on the exact same partition without interfering?<br>(दोन वेगवेगळ्या ऑपरेटिंग सिस्टम (उदा. Windows 10 आणि Ubuntu) कोणत्याही अडथळ्याशिवाय एकाच पार्टीशनवर इन्स्टॉल करता येतात का?)", options: ["No, each OS requires its own separate partition (नाही, प्रत्येक OS ला स्वतःचे वेगळे पार्टीशन आवश्यक असते)", "Yes, always (होय, नेहमी)", "Only if the partition is 1 GB (फक्त पार्टीशन १ GB असल्यास)", "Yes, inside the Recycle Bin (होय, रिसायकल बिनमध्ये)"], answer: 0 }
+            ],
+                        "Set 3: Service Packs & Compressed Files": [
+                { q: "What is a 'Service Pack' (SP) in Windows operating systems?<br>(विंडोज ऑपरेटिंग सिस्टममध्ये 'सर्व्हिस पॅक' (Service Pack) म्हणजे काय?)", options: ["A single installable collection of previous updates, bug fixes, security patches, and enhancements (मागील अपडेट्स, बग फिक्सेस, सुरक्षा पॅचेस आणि सुधारणांचा एकच इन्स्टॉल करण्यायोग्य संग्रह)", "A hardware cleaning kit (हार्डवेअर क्लिनिंग किट)", "A type of antivirus USB stick (अँटीव्हायरस USB स्टिकचा प्रकार)", "A free office printer (मोफत ऑफिस प्रिंटर)"], answer: 0 },
+                { q: "How are modern Windows 10 and Windows 11 major updates distributed instead of traditional Service Packs?<br>(पारंपारिक सर्व्हिस पॅकऐवजी आधुनिक Windows 10 आणि Windows 11 चे मोठे अपडेट्स कसे वितरित केले जातात?)", options: ["Feature Updates and Cumulative Updates via Windows Update (विंडोज अपडेटद्वारे फीचर अपडेट्स आणि क्युम्युलेटिव्ह अपडेट्स)", "By floppy disks (फ्लॉपी डिस्कद्वारे)", "Through audio CDs (ऑडिओ CD द्वारे)", "By fax machine (फॅक्स मशीनद्वारे)"], answer: 0 },
+                { q: "What is the main purpose of compressing files into a .zip or .rar archive?<br>(फाइल्सना .zip किंवा .rar आर्काइव्हमध्ये कॉम्प्रेस करण्याचा मुख्य उद्देश काय आहे?)", options: ["To reduce file size for faster transfer/storage and bundle multiple files together (वेगवान ट्रान्सफर/स्टोरेजसाठी फाइलचा आकार कमी करणे आणि अनेक फाइल्स एकत्र बांधणे)", "To permanently delete the files (फाइल्स कायमच्या हटवणे)", "To increase monitor resolution (मॉनिटर रिझोल्यूशन वाढवणे)", "To format the hard drive (हार्ड ड्राइव्ह फॉरमॅट करणे)"], answer: 0 },
+                { q: "What does 'Extracting' or 'Uncompressing' a compressed file mean?<br>(कॉम्प्रेस केलेली फाइल 'एक्सट्रॅक्ट' किंवा 'अनकॉम्प्रेस' करणे म्हणजे काय?)", options: ["Restoring the compressed files back to their original uncompressed size and structure (कॉम्प्रेस केलेल्या फाइल्स त्यांच्या मूळ आकारात आणि रचनेत परत आणणे)", "Burning the file onto a DVD (फाइल DVD वर बर्न करणे)", "Encrypting the hard disk (हार्ड डिस्क एन्क्रिप्ट करणे)", "Sending the file to the Recycle Bin (फाइल रिसायकल बिनमध्ये पाठवणे)"], answer: 0 },
+                { q: "Which built-in option in Windows File Explorer lets you extract a .zip file without third-party software?<br>(थर्ड-पार्टी सॉफ्टवेअरशिवाय .zip फाइल एक्सट्रॅक्ट करण्याची सुविधा विंडोज फाइल एक्सप्लोररमधील कोणता इन-बिल्ट पर्याय देतो?)", options: ["Right-click -> Extract All... (राईट-क्लिक -> Extract All...)", "Right-click -> Format (राईट-क्लिक -> Format)", "Right-click -> Properties -> Read-only", "Right-click -> Print (राईट-क्लिक -> Print)"], answer: 0 },
+                { q: "Which popular free and open-source software supports extracting .7z, .zip, .rar, and .tar files?<br>(.7z, .zip, .rar आणि .tar फाइल्स एक्सट्रॅक्ट करण्यास सपोर्ट करणारे लोकप्रिय मोफत आणि ओपन-सोर्स सॉफ्टवेअर कोणते आहे?)", options: ["7-Zip", "Notepad", "MS Paint", "Windows Media Player"], answer: 0 },
+                { q: "Which archive format is proprietary to WinRAR for creation, though many tools can extract it?<br>(तयार करण्यासाठी WinRAR च्या मालकीचा असलेला कोणता आर्काइव्ह फॉरमॅट आहे?)", options: [".rar", ".docx", ".xlsx", ".mp3"], answer: 0 },
+                { q: "What should you do before installing a major Windows Service Pack or Feature Update?<br>(मोठा विंडोज सर्व्हिस पॅक किंवा फीचर अपडेट इन्स्टॉल करण्यापूर्वी तुम्ही काय करावे?)", options: ["Back up important personal data and ensure uninterrupted power supply (महत्त्वाच्या वैयक्तिक डेटाचा बॅकअप घ्यावा आणि अखंड वीज पुरवठ्याची खात्री करावी)", "Unplug the hard drive (हार्ड ड्राइव्ह काढावा)", "Delete the System32 folder (System32 फोल्डर हटवावे)", "Remove the RAM stick (RAM स्टिक काढावी)"], answer: 0 },
+                { q: "Why can't you directly run an .exe setup file located inside a compressed archive without extracting if it depends on external files?<br>(बाह्य फाइल्सवर अवलंबून असल्यास कॉम्प्रेस केलेल्या आर्काइव्हमधील .exe सेटअप फाइल एक्सट्रॅक्ट न करता थेट का चालवता येत नाही?)", options: ["Because the installer cannot access the other compressed DLL/data files until they are extracted to a folder (कारण इन्स्टॉलरला इतर कॉम्प्रेस केलेल्या DLL/डेटा फाइल्स फोल्डरमध्ये एक्सट्रॅक्ट होईपर्यंत वापरता येत नाहीत)", "Because .exe files are viruses (कारण .exe फाइल्स व्हायरस असतात)", "Because Windows blocks all .exe files (कारण विंडोज सर्व .exe फाइल्स ब्लॉक करते)", "Because .zip files have no folders (कारण .zip फाइल्समध्ये फोल्डर नसतात)"], answer: 0 },
+                { q: "Which archive extension is most commonly used in Linux environments for compressed tarballs?<br>(लिनक्स वातावरणामध्ये कॉम्प्रेस केलेल्या टारबॉल्ससाठी कोणते आर्काइव्ह एक्स्टेंशन सामान्यतः वापरले जाते?)", options: [".tar.gz / .tgz", ".exe", ".bat", ".msi"], answer: 0 }
+            ],
+            "Set 4: Updating Drivers & Repairing Corrupted Files": [
+                { q: "What is a 'Device Driver' in an operating system?<br>(ऑपरेटिंग सिस्टममध्ये 'डिव्हाइस ड्रायव्हर' म्हणजे काय?)", options: ["A specialized software program that allows the OS to communicate with a hardware device (OS ला हार्डवेअर उपकरणाशी संवाद साधण्याची परवानगी देणारा विशेष सॉफ्टवेअर प्रोग्राम)", "A person who repairs computers (संगणक दुरुस्त करणारी व्यक्ती)", "A power cable for the printer (प्रिंटरची पॉवर केबल)", "An internet browser extension (इंटरनेट ब्राउझर एक्स्टेंशन)"], answer: 0 },
+                { q: "Which Windows administrative tool is used to view hardware status and update, roll back, or uninstall drivers?<br>(हार्डवेअरची स्थिती पाहण्यासाठी आणि ड्रायव्हर्स अपडेट, रोल बॅक किंवा अनइन्स्टॉल करण्यासाठी कोणते विंडोज प्रशासकीय टूल वापरले जाते?)", options: ["Device Manager (devmgmt.msc) (डिव्हाइस मॅनेजर)", "Disk Defragmenter (डिस्क डीफ्रॅगमेंटर)", "Character Map (कॅरेक्टर मॅप)", "Sticky Notes (स्टिकी नोट्स)"], answer: 0 },
+                { q: "What does a yellow exclamation mark (!) next to a device in Windows Device Manager indicate?<br>(विंडोज डिव्हाइस मॅनेजरमधील उपकरणाशेजारी पिवळे उद्गारवाचक चिन्ह (!) काय दर्शवते?)", options: ["The device has a missing, corrupted, or incompatible driver (उपकरणाचा ड्रायव्हर गहाळ, खराब किंवा विसंगत आहे)", "The device is working at 100% speed (उपकरण १००% वेगाने काम करत आहे)", "The device has full battery (उपकरणाची बॅटरी पूर्ण आहे)", "The device is currently printing (उपकरण सध्या प्रिंट करत आहे)"], answer: 0 },
+                { q: "Which option in Device Manager reverts a newly updated driver back to its previous working version?<br>(नवीन अपडेट केलेला ड्रायव्हर त्याच्या मागील कार्यरत आवृत्तीवर परत आणण्यासाठी डिव्हाइस मॅनेजरमधील कोणता पर्याय वापरला जातो?)", options: ["Roll Back Driver (रोल बॅक ड्रायव्हर)", "Disable Device (डिव्हाइस डिसेबल करा)", "Scan for hardware changes (हार्डवेअर बदलांसाठी स्कॅन करा)", "Format Device (डिव्हाइस फॉरमॅट करा)"], answer: 0 },
+                { q: "Where is the safest and most reliable source to download official hardware drivers?<br>(अधिकृत हार्डवेअर ड्रायव्हर्स डाउनलोड करण्यासाठी सर्वात सुरक्षित आणि विश्वासार्ह स्त्रोत कोणता आहे?)", options: ["The hardware/motherboard manufacturer's official website or Windows Update (हार्डवेअर/मदरबोर्ड उत्पादकाची अधिकृत वेबसाइट किंवा विंडोज अपडेट)", "Random pop-up ads on unknown websites (अज्ञात वेबसाइटवरील पॉप-अप जाहिराती)", "Torrent sites (टोरेंट साइट्स)", "Email spam links (ईमेल स्पॅम लिंक्स)"], answer: 0 },
+                { q: "Which built-in Windows command-line utility scans and repairs corrupted system files?<br>(खराब झालेल्या सिस्टम फाइल्स स्कॅन आणि दुरुस्त करण्यासाठी कोणते इन-बिल्ट विंडोज कमांड-लाइन टूल वापरले जाते?)", options: ["sfc /scannow (System File Checker)", "ipconfig /all", "format c:", "dir /p"], answer: 0 },
+                { q: "Which command-line tool repairs the Windows component store (Windows Image) when sfc /scannow cannot fix corruption?<br>(जेव्हा sfc /scannow फाइल दुरुस्त करू शकत नाही, तेव्हा विंडोज इमेज दुरुस्त करण्यासाठी कोणते कमांड-लाइन टूल वापरले जाते?)", options: ["DISM /Online /Cleanup-Image /RestoreHealth", "netstat -an", "tracert", "shutdown -s"], answer: 0 },
+                { q: "Which utility checks a hard drive or partition for file system errors and bad sectors?<br>(फाइल सिस्टम त्रुटी आणि बॅड सेक्टर्ससाठी हार्ड ड्राइव्ह किंवा पार्टीशन कोणते टूल तपासते?)", options: ["CHKDSK (chkdsk /f /r) (चेक डिस्क)", "Paint (पेंट)", "Calculator (कॅल्क्युलेटर)", "Notepad (नोटपॅड)"], answer: 0 },
+                { q: "What privileges are required to run sfc /scannow or DISM in Command Prompt?<br>(कमांड प्रॉम्प्टमध्ये sfc /scannow किंवा DISM चालवण्यासाठी कोणते अधिकार आवश्यक असतात?)", options: ["Run as Administrator (ॲडमिनिस्ट्रेटर म्हणून चालवा)", "Guest user only (फक्त गेस्ट यूजर)", "No login required (लॉगिन आवश्यक नाही)", "Safe Mode with Networking only (फक्त नेटवर्किंगसह सेफ मोड)"], answer: 0 },
+                { q: "Which Windows recovery feature restores system files and settings to an earlier point in time without deleting personal files?<br>(वैयक्तिक फाइल्स न हटवता सिस्टम फाइल्स आणि सेटिंग्ज पूर्वीच्या वेळेवर परत आणणारे कोणते विंडोज रिकव्हरी वैशिष्ट्य आहे?)", options: ["System Restore (सिस्टम रिस्टोअर)", "Disk Format (डिस्क फॉरमॅट)", "Factory Reset (फॅक्टरी रीसेट)", "BitLocker Encryption (बिटलॉकर एन्क्रिप्शन)"], answer: 0 }
+            ],
+                       "Set 5: Browser Cache & Ubuntu Live CD Recovery": [
+                { q: "What is 'Web Browser Cache'?<br>('वेब ब्राउझर कॅशे' (Web Browser Cache) म्हणजे काय?)", options: ["Temporary storage of website images, scripts, and HTML files on your PC to load pages faster on future visits (पुढील भेटीत पृष्ठे जलद लोड होण्यासाठी तुमच्या PC वर वेबसाइट प्रतिमा, स्क्रिप्ट्स आणि HTML फाइल्सची तात्पुरती साठवणूक)", "Permanent storage of your bank balance (तुमच्या बँक बॅलन्सची कायमस्वरूपी साठवणूक)", "Your computer's RAM chips (तुमच्या संगणकाच्या RAM चिप्स)", "A type of computer virus (संगणक व्हायरसचा एक प्रकार)"], answer: 0 },
+                { q: "Which universal keyboard shortcut opens the 'Clear Browsing Data' window in Chrome, Firefox, and Edge?<br>(Chrome, Firefox आणि Edge मध्ये 'Clear Browsing Data' विंडो उघडण्यासाठी कोणता सार्वत्रिक कीबोर्ड शॉर्टकट वापरला जातो?)", options: ["Ctrl + Shift + Delete", "Ctrl + Alt + F4", "Ctrl + P", "Alt + Tab"], answer: 0 },
+                { q: "Why is clearing the web browser cache often recommended when troubleshooting website loading issues?<br>(वेबसाइट लोडिंग समस्यांचे निराकरण करताना वेब ब्राउझर कॅशे साफ करण्याची शिफारस का केली जाते?)", options: ["Outdated or corrupted cached files can prevent updated webpages from displaying properly (जुने किंवा खराब झालेले कॅशे फाइल्स अपडेटेड वेबपेजेस योग्यरित्या दिसण्यापासून रोखू शकतात)", "It increases hard disk RPM speed (ते हार्ड डिस्क RPM वेग वाढवते)", "It upgrades the CPU to a newer generation (ते CPU नवीन पिढीमध्ये अपग्रेड करते)", "It installs a new graphics card (ते नवीन ग्राफिक्स कार्ड इन्स्टॉल करते)"], answer: 0 },
+                { q: "In Internet Explorer, under which menu/dialog box is the 'Delete Browsing History' option found?<br>(Internet Explorer मध्ये 'Delete Browsing History' पर्याय कोणत्या मेनू/डायलॉग बॉक्समध्ये आढळतो?)", options: ["Internet Options -> General tab (इंटरनेट ऑप्शन्स -> जनरल टॅब)", "View -> Zoom", "Help -> About", "File -> Page Setup"], answer: 0 },
+                { q: "What is an 'Ubuntu Live CD / Live USB'?<br>('उबंटू लाइव्ह CD / लाइव्ह USB' म्हणजे काय?)", options: ["A bootable Ubuntu Linux medium that runs a complete OS directly from RAM without installing onto the hard drive (हार्ड ड्राइव्हवर इन्स्टॉल न करता थेट RAM मधून संपूर्ण OS चालवणारे बूटेबल उबंटू लिनक्स माध्यम)", "A music album CD (संगीत अल्बम CD)", "A Windows 11 installation DVD (विंडोज ११ इन्स्टॉलेशन DVD)", "An empty blank DVD (रिकामी कोरी DVD)"], answer: 0 },
+                { q: "Which option must you select when booting from an Ubuntu Live CD/USB to recover files from a crashed Windows PC?<br>(क्रॅश झालेल्या विंडोज PC मधून फाइल्स रिकव्हर करण्यासाठी उबंटू लाइव्ह CD/USB मधून बूट करताना तुम्ही कोणता पर्याय निवडावा?)", options: ["Try Ubuntu (without installing) (इन्स्टॉल न करता उबंटू वापरून पहा)", "Install Ubuntu (erase entire disk) (उबंटू इन्स्टॉल करा - संपूर्ण डिस्क पुसून टाका)", "Format Hard Drive (हार्ड ड्राइव्ह फॉरमॅट करा)", "Memory Test only (फक्त मेमरी टेस्ट)"], answer: 0 },
+                { q: "Why is an Ubuntu Live CD/USB useful when Windows fails to boot ('Dead Windows Computer')?<br>(जेव्हा विंडोज बूट होण्यात अयशस्वी होते ('Dead Windows Computer'), तेव्हा उबंटू लाइव्ह CD/USB का उपयुक्त ठरते?)", options: ["It bypasses the broken Windows OS, mounts the Windows NTFS hard drive, and lets you copy files to an external USB drive (ते खराब झालेल्या विंडोज OS ला बायपास करते, विंडोज NTFS हार्ड ड्राइव्ह माउंट करते आणि फाइल्स बाह्य USB ड्राइव्हवर कॉपी करू देते)", "It physically repairs a broken motherboard (ते तुटलेला मदरबोर्ड भौतिकरित्या दुरुस्त करते)", "It replaces a dead SMPS (ते मृत SMPS बदलते)", "It fixes a cracked LCD screen (ते फुटलेली LCD स्क्रीन दुरुस्त करते)"], answer: 0 },
+                { q: "In Ubuntu Live Desktop, which application is used to browse the Windows C: drive and copy personal files?<br>(उबंटू लाइव्ह डेस्कटॉपमध्ये, विंडोज C: ड्राइव्ह ब्राउझ करण्यासाठी आणि वैयक्तिक फाइल्स कॉपी करण्यासाठी कोणते ॲप्लिकेशन वापरले जाते?)", options: ["Files (Nautilus File Manager) (फाइल्स मॅनेजर)", "LibreOffice Calc", "Rhythmbox", "Cheese"], answer: 0 },
+                { q: "What happens to changes made inside the Ubuntu Live environment after you reboot and remove the Live USB?<br>(लाइव्ह USB काढून रीबूट केल्यानंतर उबंटू लाइव्ह वातावरणात केलेल्या बदलांचे काय होते?)", options: ["Any files saved to an external drive remain safe, while temporary Live session changes in RAM are cleared (बाह्य ड्राइव्हवर सेव्ह केलेल्या फाइल्स सुरक्षित राहतात, तर RAM मधील तात्पुरते बदल पुसले जातात)", "The entire hard drive is wiped clean (संपूर्ण हार्ड ड्राइव्ह पुसला जातो)", "Windows automatically upgrades to Windows 12 (विंडोज आपोआप विंडोज १२ मध्ये अपग्रेड होते)", "The BIOS password changes (BIOS पासवर्ड बदलतो)"], answer: 0 },
+                { q: "What is a common reason why an Ubuntu Live session might fail to mount a Windows 10/11 partition?<br>(उबंटू लाइव्ह सेशन विंडोज १०/११ पार्टीशन माउंट करण्यात अयशस्वी होण्याचे सामान्य कारण काय असू शकते?)", options: ["Windows 'Fast Startup' or 'BitLocker' encryption left the NTFS partition in a locked/hibernated state (विंडोज 'फास्ट स्टार्टअप' किंवा 'बिटलॉकर' एन्क्रिप्शनमुळे NTFS पार्टीशन लॉक स्थितीत राहणे)", "The mouse is wireless (माउस वायरलेस आहे)", "The monitor is set to 60Hz (मॉनिटर ६०Hz वर सेट आहे)", "The PC has too much RAM (PC मध्ये खूप जास्त RAM आहे)"], answer: 0 }
+            ],
+            "Set 6: Installing Application Software & File Formats": [
+                { q: "What is 'Application Software'?<br>('ॲप्लिकेशन सॉफ्टवेअर' म्हणजे काय?)", options: ["Programs designed to perform specific tasks for end users, such as MS Office, browsers, or media players (वापरकर्त्यांसाठी विशिष्ट कामे करण्यासाठी तयार केलेले प्रोग्राम, जसे की MS Office, ब्राउझर किंवा मीडिया प्लेअर)", "The physical motherboard inside the cabinet (कॅबिनेटमधील भौतिक मदरबोर्ड)", "The BIOS chip soldered on the PCB (PCB वर सोल्डर केलेली BIOS चिप)", "The SMPS cooling fan (SMPS कूलिंग फॅन)"], answer: 0 },
+                { q: "Which two file extensions are most commonly used for Windows software installers?<br>(विंडोज सॉफ्टवेअर इन्स्टॉलर्ससाठी कोणती दोन फाइल एक्स्टेंशन्स सामान्यतः वापरली जातात?)", options: [".exe and .msi", ".docx and .xlsx", ".jpg and .png", ".mp3 and .wav"], answer: 0 },
+                { q: "What does .msi stand for in Windows software installation?<br>(विंडोज सॉफ्टवेअर इन्स्टॉलेशनमध्ये .msi चे पूर्ण रूप काय आहे?)", options: ["Microsoft Installer (मायक्रोसॉफ्ट इन्स्टॉलर)", "Memory System Interface (मेमरी सिस्टम इंटरफेस)", "Master Software Index (मास्टर सॉफ्टवेअर इंडेक्स)", "Main Screen Icon (मेन स्क्रीन आयकॉन)"], answer: 0 },
+                { q: "In which default folder are 64-bit application programs normally installed on 64-bit Windows?<br>(६४-बिट विंडोजवर ६४-बिट ॲप्लिकेशन प्रोग्राम सामान्यतः कोणत्या डिफॉल्ट फोल्डरमध्ये इन्स्टॉल केले जातात?)", options: ["C:\\Program Files", "C:\\Windows\\System32", "C:\\Users\\Public\\Music", "C:\\Recycle Bin"], answer: 0 },
+                { q: "In which folder are 32-bit application programs installed on a 64-bit Windows OS?<br>(६४-बिट विंडोज OS वर ३२-बिट ॲप्लिकेशन प्रोग्राम कोणत्या फोल्डरमध्ये इन्स्टॉल केले जातात?)", options: ["C:\\Program Files (x86)", "C:\\ProgramData", "C:\\Temp", "C:\\Boot"], answer: 0 },
+                { q: "Which Windows security prompt asks for confirmation before an installer makes changes to your system?<br>(इन्स्टॉलरने तुमच्या सिस्टममध्ये बदल करण्यापूर्वी कोणता विंडोज सुरक्षा प्रॉम्प्ट परवानगी विचारतो?)", options: ["User Account Control (UAC) (यूजर अकाउंट कंट्रोल)", "Windows Media Player (विंडोज मीडिया प्लेअर)", "Disk Cleanup (डिस्क क्लीनअप)", "Snipping Tool (स्निपिंग टूल)"], answer: 0 },
+                { q: "What is the difference between a 'Typical/Express' installation and a 'Custom' installation of an application?<br>(ॲप्लिकेशनच्या 'Typical/Express' इन्स्टॉलेशन आणि 'Custom' इन्स्टॉलेशनमध्ये काय फरक आहे?)", options: ["Custom allows you to choose the installation path and select/deselect optional features (कस्टम तुम्हाला इन्स्टॉलेशन पाथ निवडण्याची आणि पर्यायी वैशिष्ट्ये निवडण्याची/काढण्याची परवानगी देते)", "Typical deletes Windows (Typical विंडोज हटवते)", "Custom only works without a hard drive (कस्टम फक्त हार्ड ड्राइव्हशिवाय चालते)", "There is no difference (काहीही फरक नाही)"], answer: 0 },
+                { q: "Which Control Panel / Settings section is used to properly remove an installed application software from Windows?<br>(विंडोजमधून इन्स्टॉल केलेले ॲप्लिकेशन सॉफ्टवेअर योग्यरित्या काढण्यासाठी Control Panel / Settings मधील कोणता विभाग वापरला जातो?)", options: ["Programs and Features / Installed Apps (प्रोग्राम्स अँड फीचर्स / इन्स्टॉल केलेले ॲप्स)", "Mouse Properties (माउस प्रॉपर्टीज)", "Date and Time (तारीख आणि वेळ)", "Display Calibration (डिस्प्ले कॅलिब्रेशन)"], answer: 0 },
+                { q: "Why should you NEVER delete an application simply by deleting its folder in C:\\Program Files?<br>(फक्त C:\\Program Files मधील फोल्डर डिलीट करून कोणतेही ॲप्लिकेशन का काढू नये?)", options: ["It leaves behind broken Windows Registry entries, Start Menu shortcuts, and shared DLL files (त्यामुळे खराब झालेल्या विंडोज रजिस्ट्री नोंदी, स्टार्ट मेनू शॉर्टकट्स आणि शेअर्ड DLL फाइल्स मागे राहतात)", "It formats the USB flash drive (त्यामुळे USB फ्लॅश ड्राइव्ह फॉरमॅट होतो)", "It damages the monitor pixels (त्यामुळे मॉनिटर पिक्सेल खराब होतात)", "It resets the BIOS clock (त्यामुळे BIOS घड्याळ रीसेट होते)"], answer: 0 },
+                { q: "Which built-in Windows command-line package manager allows installing and updating apps directly via commands?<br>(थेट कमांड्सद्वारे ॲप्स इन्स्टॉल आणि अपडेट करण्याची परवानगी कोणते इन-बिल्ट विंडोज कमांड-लाइन पॅकेज मॅनेजर देते?)", options: ["winget (Windows Package Manager)", "ipconfig", "ping", "chkdsk"], answer: 0 }
+            ],
+                         "Set 7: Windows Installation & Partitioning Deep Dive": [
+                { q: "Which key is commonly pressed immediately after turning on a PC to enter the Boot Menu or BIOS Setup?<br>(PC चालू केल्यानंतर लगेच बूट मेनू किंवा BIOS सेटअपमध्ये प्रवेश करण्यासाठी कोणती की सामान्यतः दाबली जाते?)", options: ["F2, F12, Esc, or Del (F2, F12, Esc किंवा Del)", "Spacebar (स्पेसबार)", "Caps Lock (कॅप्स लॉक)", "Num Lock (नम लॉक)"], answer: 0 },
+                { q: "What is an .iso file used for during OS installation?<br>(OS इन्स्टॉलेशन दरम्यान .iso फाइल कशासाठी वापरली जाते?)", options: ["It is a complete disc image file containing all installation files of an operating system (ही ऑपरेटिंग सिस्टमच्या सर्व इन्स्टॉलेशन फाइल्स असलेली संपूर्ण डिस्क इमेज फाइल आहे)", "It is an audio ringtone file (ही ऑडिओ रिंगटोन फाइल आहे)", "It is a spreadsheet formula file (ही स्प्रेडशीट फॉर्म्युला फाइल आहे)", "It is a screenshot picture (हे स्क्रीनशॉट चित्र आहे)"], answer: 0 },
+                { q: "How many primary partitions can a legacy MBR (Master Boot Record) disk support at maximum?<br>(जुनी MBR (Master Boot Record) डिस्क जास्तीत जास्त किती प्राथमिक (primary) पार्टीशनला सपोर्ट करू शकते?)", options: ["4 primary partitions (किंवा ३ प्राथमिक + १ एक्सटेंडेड)", "128 primary partitions", "1 primary partition only", "500 primary partitions"], answer: 0 },
+                { q: "How many primary partitions does a modern GPT (GUID Partition Table) disk support in Windows?<br>(विंडोजमध्ये आधुनिक GPT (GUID Partition Table) डिस्क किती प्राथमिक पार्टीशनला सपोर्ट करते?)", options: ["Up to 128 primary partitions (१२८ पर्यंत प्राथमिक पार्टीशन्स)", "Only 2 partitions", "Only 4 partitions", "10 partitions"], answer: 0 },
+                { q: "Which partition is automatically created by Windows Setup to hold boot files and Windows Recovery Environment (WinRE)?<br>(बूट फाइल्स आणि विंडोज रिकव्हरी एन्व्हायर्नमेंट (WinRE) ठेवण्यासाठी विंडोज सेटअपद्वारे कोणते पार्टीशन आपोआप तयार केले जाते?)", options: ["System Reserved / EFI System Partition & Recovery Partition", "Data Backup Partition (D:)", "Linux Swap Partition", "Temporary Internet Partition"], answer: 0 },
+                { q: "What happens during Windows Setup if you click 'Delete' on an existing partition?<br>(विंडोज सेटअप दरम्यान तुम्ही अस्तित्वात असलेल्या पार्टीशनवर 'Delete' क्लिक केल्यास काय होते?)", options: ["All data on that partition is erased and the space becomes 'Unallocated Space' (त्या पार्टीशनवरील सर्व डेटा पुसला जातो आणि ती जागा 'Unallocated Space' बनते)", "The hard disk physically disconnects (हार्ड डिस्क भौतिकरित्या वेगळी होते)", "Windows finishes installing immediately (विंडोज इन्स्टॉलेशन लगेच पूर्ण होते)", "The BIOS password resets (BIOS पासवर्ड रीसेट होतो)"], answer: 0 },
+                { q: "Which Windows edition feature allows joining a corporate Active Directory domain and using BitLocker?<br>(कोणते विंडोज एडिशन वैशिष्ट्य कॉर्पोरेट ॲक्टिव्ह डायरेक्टरी डोमेनमध्ये सामील होण्याची आणि BitLocker वापरण्याची परवानगी देते?)", options: ["Windows Pro / Enterprise (विंडोज प्रो / एंटरप्राइझ)", "Windows Home Single Language", "Windows Starter", "MS-DOS"], answer: 0 },
+                { q: "What is the main difference between 32-bit (x86) and 64-bit (x64) operating systems regarding RAM?<br>(RAM च्या बाबतीत ३२-बिट (x86) आणि ६४-बिट (x64) ऑपरेटिंग सिस्टममध्ये मुख्य फरक काय आहे?)", options: ["32-bit OS can address a maximum of ~4 GB RAM, whereas 64-bit OS supports much larger RAM capacities (३२-बिट OS जास्तीत जास्त ~४ GB RAM वापरू शकते, तर ६४-बिट OS खूप मोठ्या RAM क्षमतेला सपोर्ट करते)", "32-bit OS requires 64 GB RAM minimum (३२-बिट OS ला किमान ६४ GB RAM लागते)", "64-bit OS only works without a hard drive (६४-बिट OS फक्त हार्ड ड्राइव्हशिवाय चालते)", "There is no difference in RAM support (RAM सपोर्टमध्ये काहीही फरक नाही)"], answer: 0 },
+                { q: "What is 'Clean Boot' in Windows troubleshooting?<br>(विंडोज ट्रबलशूटिंगमध्ये 'क्लीन बूट' (Clean Boot) म्हणजे काय?)", options: ["Starting Windows with only a minimal set of drivers and startup programs to identify software conflicts (सॉफ्टवेअरमधील बिघाड ओळखण्यासाठी केवळ किमान ड्रायव्हर्स आणि स्टार्टअप प्रोग्रामसह विंडोज सुरू करणे)", "Washing the keyboard with water (कीबोर्ड पाण्याने धुणे)", "Formatting the C: drive twice (C: ड्राइव्ह दोनदा फॉरमॅट करणे)", "Deleting all user photos (सर्व वापरकर्त्यांचे फोटो हटवणे)"], answer: 0 },
+                { q: "Which key combination opens the 'Windows Recovery Environment' (WinRE) or Advanced Startup options from the Start Menu?<br>(स्टार्ट मेनूमधून 'Windows Recovery Environment' (WinRE) किंवा Advanced Startup पर्याय उघडण्यासाठी कोणते की संयोजन वापरले जाते?)", options: ["Hold Shift while clicking Restart (Restart वर क्लिक करताना Shift की दाबून ठेवणे)", "Hold Ctrl while clicking Shut down", "Press Alt + F4 twice", "Press Windows + L"], answer: 0 }
+            ],
+            "Set 8: Multi-Boot, Drivers & Browser Cache Advanced": [
+                { q: "Which BIOS/UEFI security feature must sometimes be disabled or configured to boot certain Linux Live CDs or unsigned bootloaders?<br>(काही लिनक्स लाइव्ह CD किंवा अनसाइन केलेले बूटलोडर्स बूट करण्यासाठी कोणते BIOS/UEFI सुरक्षा वैशिष्ट्य कधीकधी बंद किंवा कॉन्फिगर करावे लागते?)", options: ["Secure Boot (सिक्युअर बूट)", "Num Lock (नम लॉक)", "Virtualization (व्हर्च्युअलायझेशन)", "Hyper-Threading (हायपर-थ्रेडिंग)"], answer: 0 },
+                { q: "What is 'Safe Mode' in Windows?<br>(विंडोजमध्ये 'सेफ मोड' (Safe Mode) म्हणजे काय?)", options: ["A diagnostic startup mode that loads Windows with basic generic drivers to fix driver or startup problems (ड्रायव्हर किंवा स्टार्टअप समस्या सोडवण्यासाठी मूलभूत जेनेरिक ड्रायव्हर्ससह विंडोज लोड करणारा डायग्नोस्टिक स्टार्टअप मोड)", "A mode that locks the PC cabinet (PC कॅबिनेट लॉक करणारा मोड)", "A mode that increases gaming FPS (गेमिंग FPS वाढवणारा मोड)", "A mode that deletes browser history automatically (ब्राउझर इतिहास आपोआप हटवणारा मोड)"], answer: 0 },
+                { q: "Which driver should be installed FIRST right after a clean Windows installation?<br>(क्लीन विंडोज इन्स्टॉलेशननंतर सर्वात आधी कोणता ड्रायव्हर इन्स्टॉल करावा?)", options: ["Motherboard Chipset Driver (मदरबोर्ड चिपसेट ड्रायव्हर)", "Printer Driver (प्रिंटर ड्रायव्हर)", "Game Controller Driver (गेम कंट्रोलर ड्रायव्हर)", "Webcam Filter Driver (वेबकॅम फिल्टर ड्रायव्हर)"], answer: 0 },
+                { q: "What happens if the Graphics (Display) Driver is missing after installing Windows?<br>(विंडोज इन्स्टॉल केल्यानंतर ग्राफिक्स (डिस्प्ले) ड्रायव्हर गहाळ असल्यास काय होते?)", options: ["Windows uses 'Microsoft Basic Display Adapter' with low resolution and no Sleep/brightness controls (विंडोज कमी रिझोल्यूशनसह 'Microsoft Basic Display Adapter' वापरते आणि स्लीप/ब्राइटनेस नियंत्रणे काम करत नाहीत)", "The keyboard stops typing numbers (कीबोर्ड अंक टाईप करणे बंद करतो)", "The hard drive disappears (हार्ड ड्राइव्ह गायब होते)", "The PC cannot connect to power (PC पॉवरला जोडू शकत नाही)"], answer: 0 },
+                { q: "In Google Chrome and Mozilla Firefox, what is the difference between clearing 'Cache' and clearing 'Cookies'?<br>(Google Chrome आणि Mozilla Firefox मध्ये 'Cache' साफ करणे आणि 'Cookies' साफ करणे यात काय फरक आहे?)", options: ["Clearing Cache deletes stored webpage images/files; clearing Cookies signs you out of websites and deletes site preferences (Cache साफ केल्याने साठवलेल्या वेबपेज प्रतिमा/फाइल्स हटतात; Cookies साफ केल्याने तुम्ही वेबसाइटवरून साइन आउट होता)", "Both delete your Windows C: drive (दोन्ही तुमचा विंडोज C: ड्राइव्ह हटवतात)", "Clearing Cache deletes bookmarks; clearing Cookies deletes Chrome (Cache साफ केल्याने बुकमार्क हटतात; Cookies साफ केल्याने Chrome हटते)", "There is no difference (काहीही फरक नाही)"], answer: 0 },
+                { q: "Which Firefox menu path leads to clearing web browser cache?<br>(वेब ब्राउझर कॅशे साफ करण्यासाठी Firefox चा कोणता मेनू मार्ग आहे?)", options: ["Settings -> Privacy & Security -> Cookies and Site Data -> Clear Data...", "File -> Print Preview -> Margins", "Bookmarks -> Show All Bookmarks", "Help -> Troubleshooting Information"], answer: 0 },
+                { q: "Which Chrome URL typed in the address bar directly opens the Clear Browsing Data dialog?<br>(Chrome च्या ॲड्रेस बारमध्ये कोणती URL टाईप केल्यास थेट Clear Browsing Data डायलॉग उघडतो?)", options: ["chrome://settings/clearBrowserData", "chrome://dino", "chrome://gpu", "chrome://version"], answer: 0 },
+                { q: "What does sfc /scannow do when it finds a corrupted Windows system file?<br>(जेव्हा sfc /scannow ला खराब झालेली विंडोज सिस्टम फाइल सापडते तेव्हा ते काय करते?)", options: ["It replaces the corrupted file with a cached healthy copy stored in WinSxS (ते खराब झालेली फाइल WinSxS मधील सुरक्षित कॉपीने बदलते)", "It formats the entire hard disk (ते संपूर्ण हार्ड डिस्क फॉरमॅट करते)", "It uninstalls Microsoft Office (ते मायक्रोसॉफ्ट ऑफिस अनइन्स्टॉल करते)", "It changes the Wi-Fi password (ते वाय-फाय पासवर्ड बदलते)"], answer: 0 },
+                { q: "Which file stores the Windows Boot Configuration Data on a UEFI system?<br>(UEFI सिस्टमवर विंडोज बूट कॉन्फिगरेशन डेटा कोणत्या फाइलमध्ये साठवला जातो?)", options: ["BCD (Boot Configuration Data store)", "autoexec.bat", "win.ini", "pagefile.sys"], answer: 0 },
+                { q: "Which command repairs the Master Boot Record and boot sector on a legacy BIOS Windows system?<br>(जुन्या BIOS विंडोज सिस्टमवर मास्टर बूट रेकॉर्ड आणि बूट सेक्टर दुरुस्त करण्यासाठी कोणती कमांड वापरली जाते?)", options: ["bootrec /fixmbr and bootrec /fixboot", "ipconfig /flushdns", "tasklist /svc", "net user"], answer: 0 }
+            ],
+                        "Set 9: Practical Scenarios & Troubleshooting": [
+                { q: "A customer's Windows PC shows a Blue Screen (BSOD) and refuses to boot, and they need urgent files from Desktop before formatting. What is the best solution?<br>(ग्राहकाचा विंडोज PC ब्लू स्क्रीन (BSOD) दाखवतो आणि बूट होत नाही, आणि फॉरमॅट करण्यापूर्वी त्यांना डेस्कटॉपवरील महत्त्वाच्या फाइल्स हव्या आहेत. सर्वोत्तम उपाय कोणता आहे?)", options: ["Boot the PC using an Ubuntu Live CD/USB ('Try Ubuntu'), mount the Windows drive, and copy the Desktop folder to an external USB drive (Ubuntu Live CD/USB वापरून PC बूट करा, विंडोज ड्राइव्ह माउंट करा आणि डेस्कटॉप फोल्डर बाह्य USB ड्राइव्हवर कॉपी करा)", "Format the C: drive first and then look for files (आधी C: ड्राइव्ह फॉरमॅट करा आणि नंतर फाइल्स शोधा)", "Remove the CMOS battery for 10 seconds (१० सेकंदांसाठी CMOS बॅटरी काढा)", "Replace the monitor cable (मॉनिटर केबल बदला)"], answer: 0 },
+                { q: "In an Ubuntu Live session, where are the Windows user's 'Desktop' and 'Documents' folders located on the mounted Windows drive?<br>(उबंटू लाइव्ह सेशनमध्ये, माउंट केलेल्या विंडोज ड्राइव्हवर विंडोज वापरकर्त्याचे 'Desktop' आणि 'Documents' फोल्डर कोठे असतात?)", options: ["Users/<Username>/Desktop and Users/<Username>/Documents", "Windows/System32/Drivers", "Program Files/Common Files", "Recovery/Logs"], answer: 0 },
+                { q: "You downloaded a driver package named Audio_Driver_Setup.zip. What must you do before running the setup?<br>(तुम्ही Audio_Driver_Setup.zip नावाचे ड्रायव्हर पॅकेज डाउनलोड केले आहे. सेटअप चालवण्यापूर्वी तुम्ही काय केले पाहिजे?)", options: ["Extract/uncompress the .zip archive into a regular folder and run setup.exe (.zip आर्काइव्ह एका सामान्य फोल्डरमध्ये एक्सट्रॅक्ट करा आणि setup.exe चालवा)", "Rename .zip to .mp3 (.zip चे नाव बदलून .mp3 करा)", "Burn it onto a floppy disk (ते फ्लॉपी डिस्कवर बर्न करा)", "Delete the file immediately (फाइल लगेच हटवा)"], answer: 0 },
+                { q: "After installing a new graphics card driver, the screen starts flickering badly. What is the quickest way to fix it?<br>(नवीन ग्राफिक्स कार्ड ड्रायव्हर इन्स्टॉल केल्यानंतर स्क्रीन खूप फ्लिकर होऊ लागते. ते दुरुस्त करण्याचा सर्वात जलद मार्ग कोणता आहे?)", options: ["Boot into Safe Mode, open Device Manager -> Display Adapters -> Properties -> Driver -> Roll Back Driver (सेफ मोडमध्ये बूट करा, डिव्हाइस मॅनेजर उघडा आणि Roll Back Driver निवडा)", "Format the entire hard disk (संपूर्ण हार्ड डिस्क फॉरमॅट करा)", "Replace the SMPS (SMPS बदला)", "Clear the Chrome browser cache (Chrome ब्राउझर कॅशे साफ करा)"], answer: 0 },
+                { q: "When installing Windows on a modern NVMe SSD, Setup says 'We couldn't create a new partition or locate an existing one.' What is a common fix?<br>(आधुनिक NVMe SSD वर विंडोज इन्स्टॉल करताना सेटअप 'We couldn't create a new partition...' असे म्हणतो. यावर सामान्य उपाय काय आहे?)", options: ["Disconnect all secondary hard drives/USB drives except the Windows installation USB, or load the Intel RST/NVMe storage driver (विंडोज इन्स्टॉलेशन USB व्यतिरिक्त इतर सर्व हार्ड ड्राइव्ह काढून टाका किंवा स्टोरेज ड्रायव्हर लोड करा)", "Remove the RAM sticks (RAM स्टिक्स काढा)", "Unplug the keyboard (कीबोर्ड काढा)", "Change the monitor to VGA (मॉनिटर VGA वर बदला)"], answer: 0 },
+                { q: "What is a 'Dual-Boot Menu' timeout?<br>('ड्युअल-बूट मेनू' टाईमआउट म्हणजे काय?)", options: ["The number of seconds the boot manager waits for you to select an OS before automatically booting the default OS (डिफॉल्ट OS आपोआप बूट होण्यापूर्वी बूट मॅनेजर तुम्ही OS निवडण्यासाठी किती सेकंद थांबतो ते)", "The time it takes to format a DVD (DVD फॉरमॅट करण्यासाठी लागणारा वेळ)", "The battery life of the CMOS cell (CMOS सेलचे बॅटरी आयुष्य)", "The internet download speed (इंटरनेट डाउनलोड वेग)"], answer: 0 },
+                { q: "Which file system is used by Ubuntu Linux by default when installed on a dual-boot system?<br>(ड्युअल-बूट सिस्टमवर इन्स्टॉल केल्यावर उबंटू लिनक्स डिफॉल्टनुसार कोणती फाइल सिस्टम वापरते?)", options: ["ext4 (Fourth Extended File System)", "NTFS", "FAT12", "exFAT"], answer: 0 },
+                { q: "Can Windows File Explorer natively read and write to a Linux ext4 partition without third-party tools?<br>(थर्ड-पार्टी टूल्सशिवाय विंडोज फाइल एक्सप्लोरर थेट लिनक्स ext4 पार्टीशन वाचू आणि लिहू शकते का?)", options: ["No, Windows natively supports NTFS, FAT32, and exFAT, whereas Linux can read/write Windows NTFS partitions (नाही, विंडोज मूळतः NTFS, FAT32 आणि exFAT ला सपोर्ट करते, तर लिनक्स विंडोज NTFS पार्टीशन वाचू/लिहू शकते)", "Yes, always (होय, नेहमी)", "Only on Windows XP (फक्त Windows XP वर)", "Yes, via MS Paint (होय, MS Paint द्वारे)"], answer: 0 },
+                { q: "What is the purpose of 'Windows Update' regarding device drivers?<br>(डिव्हाइस ड्रायव्हर्सच्या संदर्भात 'विंडोज अपडेट'चा उद्देश काय आहे?)", options: ["It automatically downloads and installs WHQL-certified hardware drivers from Microsoft servers (ते मायक्रोसॉफ्ट सर्व्हरवरून प्रमाणित हार्डवेअर ड्रायव्हर्स आपोआप डाउनलोड आणि इन्स्टॉल करते)", "It deletes all third-party software (ते सर्व थर्ड-पार्टी सॉफ्टवेअर हटवते)", "It formats the D: drive (D: ड्राइव्ह फॉरमॅट करते)", "It blocks USB pen drives (ते USB पेन ड्राइव्ह ब्लॉक करते)"], answer: 0 },
+                { q: "Which file compression algorithm/format is built natively into Windows since Windows XP?<br>(Windows XP पासून विंडोजमध्ये मूळतः कोणता फाइल कॉम्प्रेशन फॉरमॅट इन-बिल्ट आहे?)", options: [".zip (Compressed Zipped Folder)", ".rar", ".7z", ".ace"], answer: 0 }
+            ],
+                       "Set 10: Comprehensive Chapter 15 Revision": [
+                { q: "Which NOS code corresponds to Chapter 15 ('Install Operating System and all other application software') in the ICTSM syllabus?<br>(ICTSM अभ्यासक्रमातील Chapter 15 ('Install Operating System and all other application software') साठी कोणता NOS कोड आहे?)", options: ["NOS: SSC/N9422", "NOS: SSC/N9421", "NOS: SSC/N9420", "NOS: SSC/N9423"], answer: 0 },
+                { q: "What is the difference between System Software (OS) and Application Software?<br>(सिस्टम सॉफ्टवेअर (OS) आणि ॲप्लिकेशन सॉफ्टवेअरमध्ये काय फरक आहे?)", options: ["System software manages hardware and provides a platform to run programs; Application software performs specific user tasks (सिस्टम सॉफ्टवेअर हार्डवेअर व्यवस्थापित करते आणि प्लॅटफॉर्म देते; ॲप्लिकेशन सॉफ्टवेअर वापरकर्त्याची विशिष्ट कामे करते)", "Application software boots the computer; System software edits photos (ॲप्लिकेशन सॉफ्टवेअर संगणक बूट करते; सिस्टम सॉफ्टवेअर फोटो संपादित करते)", "Both are hardware cables (दोन्ही हार्डवेअर केबल्स आहेत)", "There is no difference (काहीही फरक नाही)"], answer: 0 },
+                { q: "Which command checks and repairs Windows system files immediately when run as Administrator?<br>(ॲडमिनिस्ट्रेटर म्हणून चालवल्यावर कोणती कमांड ताबडतोब विंडोज सिस्टम फाइल्स तपासते आणि दुरुस्त करते?)", options: ["sfc /scannow", "cls", "date", "ver"], answer: 0 },
+                { q: "Which tool is used in Windows to configure multi-boot options like default operating system and timeout?<br>(डिफॉल्ट ऑपरेटिंग सिस्टम आणि टाईमआउट यांसारखे मल्टी-बूट पर्याय कॉन्फिगर करण्यासाठी विंडोजमध्ये कोणते टूल वापरले जाते?)", options: ["msconfig (System Configuration)", "calc (Calculator)", "notepad (Notepad)", "charmap (Character Map)"], answer: 0 },
+                { q: "What does 'Extract All' do on a compressed .zip file?<br>(कॉम्प्रेस केलेल्या .zip फाइलवर 'Extract All' काय करते?)", options: ["Decompresses all files inside the archive into a normal usable folder (आर्काइव्हमधील सर्व फाइल्स अनकॉम्प्रेस करून एका सामान्य वापरण्यायोग्य फोल्डरमध्ये ठेवते)", "Compresses the folder even smaller (फोल्डर अजून लहान करते)", "Sends the file via Bluetooth (फाइल ब्लूटूथद्वारे पाठवते)", "Encrypts the file with a password (फाइलला पासवर्ड लावते)"], answer: 0 },
+                { q: "Why is an Ubuntu Live CD/USB able to boot even when the computer's internal hard drive OS is completely dead?<br>(संगणकाच्या अंतर्गत हार्ड ड्राइव्हवरील OS पूर्णपणे बंद पडलेले असतानाही उबंटू लाइव्ह CD/USB बूट होण्यास का सक्षम असते?)", options: ["Because it loads its own Linux kernel and OS directly from the CD/USB into RAM without relying on the internal hard disk (कारण ते अंतर्गत हार्ड डिस्कवर अवलंबून न राहता थेट CD/USB मधून स्वतःचे लिनक्स कर्नल आणि OS RAM मध्ये लोड करते)", "Because it repairs the hard disk motor wirelessly (कारण ते हार्ड डिस्क मोटर वायरलेस दुरुस्त करते)", "Because it uses the monitor's internal memory (कारण ते मॉनिटरची अंतर्गत मेमरी वापरते)", "Because it runs on the CMOS battery (कारण ते CMOS बॅटरीवर चालते)"], answer: 0 },
+                { q: "What is a 'Service Pack'?<br>('सर्व्हिस पॅक' म्हणजे काय?)", options: ["A cumulative update package released to fix bugs, security holes, and improve OS stability (बग्स, सुरक्षा त्रुटी दूर करण्यासाठी आणि OS स्थिरता सुधारण्यासाठी जारी केलेले एकत्रित अपडेट पॅकेज)", "A replacement CPU fan (बदली CPU फॅन)", "A monthly internet bill (मासिक इंटरनेट बिल)", "A keyboard dust cover (कीबोर्ड डस्ट कव्हर)"], answer: 0 },
+                { q: "Which shortcut key clears browser cache, cookies, and browsing history in almost all modern web browsers?<br>(जवळपास सर्व आधुनिक वेब ब्राउझरमध्ये ब्राउझर कॅशे, कुकीज आणि ब्राउझिंग इतिहास साफ करण्यासाठी कोणती शॉर्टकट की वापरली जाते?)", options: ["Ctrl + Shift + Delete", "Ctrl + Shift + N", "Ctrl + H", "Ctrl + J"], answer: 0 },
+                { q: "What should you verify before installing any new application software on Windows?<br>(विंडोजवर कोणतेही नवीन ॲप्लिकेशन सॉफ्टवेअर इन्स्टॉल करण्यापूर्वी तुम्ही काय तपासले पाहिजे?)", options: ["Minimum system requirements (OS version, 32/64-bit architecture, RAM, and free disk space) (किमान सिस्टम आवश्यकता - OS आवृत्ती, ३२/६४-बिट, RAM आणि रिकामी डिस्क जागा)", "The color of the mouse pad (माउस पॅडचा रंग)", "The brand of the power strip (पॉवर स्ट्रिपचा ब्रँड)", "The desktop wallpaper resolution (डेस्कटॉप वॉलपेपर रिझोल्यूशन)"], answer: 0 },
+                { q: "Which utility in Windows opens when you type devmgmt.msc in the Run dialog (Win + R)?<br>(Run डायलॉग (Win + R) मध्ये devmgmt.msc टाईप केल्यावर विंडोजमध्ये कोणते टूल उघडते?)", options: ["Device Manager (डिव्हाइस मॅनेजर)", "Disk Management (डिस्क मॅनेजर)", "Services (सर्व्हिसेस)", "Event Viewer (इव्हेंट व्ह्यूअर)"], answer: 0 }
+            ]
+        };
+                 let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerHTML = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.answer;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.answer]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+        

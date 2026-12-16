@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 1 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 1</h1>
+        <p>Identify basic Electrical Components & measure current, voltage using multimeter following safety precautions (NOS: MIN/N3101)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Simple Circuit & Components": [
+                { q: "1. विद्युत प्रवाह वाहण्यासाठी आवश्यक असलेल्या बंद मार्गाला काय म्हणतात? (What is the closed path required for electric current to flow called?)", options: ["विद्युत परिपथ (Electric Circuit)", "चुंबकीय क्षेत्र (Magnetic Field)", "इन्सुलेटर (Insulator)", "अर्थिंग (Earthing)"], ans: 0 },
+                { q: "2. साध्या विद्युत परिपथातील चार मुख्य घटक कोणते आहेत? (What are the four main components of a simple electric circuit?)", options: ["वीज पुरवठा (Supply), फ्यूज (Fuse), स्विच (Switch) आणि लोड/लॅम्प (Lamp)", "ट्रान्झिस्टर, डायोड, आयसी आणि कॅपॅसिटर", "मोटर, जनरेटर, टर्बाइन आणि बॉयलर", "फक्त तारा आणि बॅटरी"], ans: 0 },
+                { q: "3. विद्युत परिपथात 'लोड' (Load) म्हणून खालीलपैकी कशाचा वापर केला जातो? (Which of the following acts as a 'Load' in a simple circuit?)", options: ["लॅम्प / दिवा (Lamp)", "स्विच (Switch)", "फ्यूज (Fuse)", "कनेक्टिंग वायर (Connecting wire)"], ans: 0 },
+                { q: "4. परिपथामध्ये फ्यूज नेहमी कोणत्या तारेत (Wire) जोडला जातो? (In which wire is a fuse always connected in an AC circuit?)", options: ["फेज / लाईव्ह वायर (Phase / Live wire)", "न्यूट्रल वायर (Neutral wire)", "अर्थ वायर (Earth wire)", "कोणत्याही तारेत नाही (None)"], ans: 0 },
+                { q: "5. विद्युत प्रवाह मोजण्याचे एसआय (SI) एकक कोणते आहे? (What is the SI unit of electric current?)", options: ["अँपिअर (Ampere - A)", "व्होल्ट (Volt - V)", "ओहम (Ohm - Ω)", "वॅट (Watt - W)"], ans: 0 },
+                { q: "6. विद्युत दाब (Voltage / Potential Difference) मोजण्याचे एकक कोणते आहे? (What is the unit of electrical voltage or potential difference?)", options: ["व्होल्ट (Volt - V)", "अँपिअर (Ampere - A)", "वॅट (Watt - W)", "ज्यूल (Joule - J)"], ans: 0 },
+                { q: "7. जर विद्युत परिपथ मधोमध तुटलेला असेल किंवा स्विच बंद (OFF) असेल तर त्यास काय म्हणतात? (What is a circuit called when the path is broken or the switch is OFF?)", options: ["ओपन सर्किट (Open Circuit)", "क्लोज्ड सर्किट (Closed Circuit)", "शॉर्ट सर्किट (Short Circuit)", "पॅरॅलल सर्किट (Parallel Circuit)"], ans: 0 },
+                { q: "8. जेव्हा फेज आणि न्यूट्रल वायर थेट एकमेकांना स्पर्श करतात, तेव्हा कोणता दोष निर्माण होतो? (Which fault occurs when Live and Neutral wires touch each other directly without a load?)", options: ["शॉर्ट सर्किट (Short Circuit)", "ओपन सर्किट (Open Circuit)", "अर्थ फॉल्ट (Earth Fault)", "लिकेज सर्किट (Leakage Circuit)"], ans: 0 },
+                { q: "9. विद्युत परिपथात वीज वाहून नेण्यासाठी तांब्याच्या तारा का वापरल्या जातात? (Why are copper wires used to conduct electricity in circuits?)", options: ["तांबे उत्तम विद्युत वाहक (Good Conductor) आहे आणि त्याचा रोध कमी असतो", "तांबे विद्युत रोधक (Insulator) आहे", "तांबे लवकर वितळते", "तांबे खूप जड असते"], ans: 0 },
+                { q: "10. वायरच्या वरील प्लास्टिक किंवा पीव्हीसी (PVC) आवरण कशाचे काम करते? (What is the function of the PVC coating over electrical wires?)", options: ["विद्युत रोधक / इन्सुलेशन (Insulation - शॉक लागू नये म्हणून)", "करंट वाढवणे (Increasing current)", "व्होल्टेज वाढवणे (Increasing voltage)", "उष्णता निर्माण करणे (Generating heat)"], ans: 0 }
+            ],
+            "Set 2: AC & DC Supply Basics": [
+                { q: "11. DC चा पूर्ण अर्थ काय आहे? (What is the full form of DC in electrical supply?)", options: ["Direct Current (डायरेक्ट करंट)", "Dual Current", "Digital Circuit", "Dynamic Current"], ans: 0 },
+                { q: "12. AC चा पूर्ण अर्थ काय आहे? (What is the full form of AC in electrical supply?)", options: ["Alternating Current (अल्टरनेटिंग करंट)", "Active Current", "Analog Circuit", "Automatic Current"], ans: 0 },
+                { q: "13. भारतातील घरगुती सिंगल फेज AC वीज पुरवठ्याची वारंवारता (Frequency) किती असते? (What is the standard frequency of domestic AC supply in India?)", options: ["50 Hz (हर्ट्झ)", "60 Hz", "100 Hz", "0 Hz"], ans: 0 },
+                { q: "14. DC विद्युत पुरवठ्याची फ्रिक्वेन्सी (Frequency) किती असते? (What is the frequency of a pure DC supply?)", options: ["0 Hz", "50 Hz", "60 Hz", "120 Hz"], ans: 0 },
+                { q: "15. भारतातील घरगुती सिंगल फेज AC पुरवठ्याचे मानक व्होल्टेज किती असते? (What is the standard single-phase domestic AC voltage in India?)", options: ["230 V (220V - 240V)", "110 V", "12 V", "440 V"], ans: 0 },
+                { q: "16. खालीलपैकी कोणते साधन DC विद्युत पुरवठा देते? (Which of the following provides a DC supply?)", options: ["बॅटरी किंवा ड्राय सेल (Battery or Dry Cell)", "ट्रान्सफॉर्मर (Transformer)", "अल्टरनेटर (Alternator)", "घरगुती वॉल सॉकेट (Wall Socket)"], ans: 0 },
+                { q: "17. DC पुरवठ्यामध्ये दोन टर्मिनल्स कोणते असतात? (What are the two polarity terminals of a DC supply?)", options: ["पॉझिटिव्ह (+) आणि निगेटिव्ह (-) (Positive and Negative)", "फेज आणि न्यूट्रल (Phase and Neutral)", "अर्थ आणि लाईव्ह (Earth and Live)", "इनपुट आणि आउटपुट (Input and Output)"], ans: 0 },
+                { q: "18. AC विद्युत प्रवाहाची दिशा आणि मूल्य कसे असते? (How do the direction and magnitude of AC behave?)", options: ["ठराविक वेळेनंतर दिशा आणि मूल्य सतत बदलत राहते (Changes direction and magnitude periodically)", "नेहमी एकाच दिशेने स्थिर वाहते (Flows constantly in one direction)", "कधीच बदलत नाही (Never changes)", "शून्य असते (Always zero)"], ans: 0 },
+                { q: "19. मानक रंग कोडिंगनुसार (Color Code) सिंगल फेज AC मधील 'फेज' (Live) वायरचा रंग कोणता असतो? (According to standard color coding in India, what is the color of the Phase/Live wire?)", options: ["लाल (Red) किंवा तपकिरी (Brown)", "काळा (Black)", "हिरवा (Green)", "पांढरा (White)"], ans: 0 },
+                { q: "20. विद्युत परिपथात 'अर्थिंग' (Earth) वायरचा रंग कोणता असतो? (What is the standard color of the Earth wire?)", options: ["हिरवा किंवा हिरवा-पिवळा (Green or Green-Yellow)", "लाल (Red)", "निळा (Blue)", "काळा (Black)"], ans: 0 }
+            ],
+                        "Set 3: Fuses & Circuit Protection": [
+                { q: "21. विद्युत परिपथात फ्यूज (Fuse) वापरण्याचा मुख्य उद्देश काय आहे? (What is the main purpose of using a fuse in an electrical circuit?)", options: ["ओव्हरलोड किंवा शॉर्ट सर्किट झाल्यास परिपथ तोडून उपकरणांचे संरक्षण करणे", "व्होल्टेज वाढवणे", "करंट वाढवणे", "वीज बिल कमी करणे"], ans: 0 },
+                { q: "22. फ्यूज कोणत्या तत्त्वावर कार्य करतो? (On which principle does an electric fuse work?)", options: ["विद्युत प्रवाहाचा औष्णिक परिणाम (Heating effect of electric current)", "चुंबकीय परिणाम (Magnetic effect)", "रासायनिक परिणाम (Chemical effect)", "प्रकाश परिणाम (Photoelectric effect)"], ans: 0 },
+                { q: "23. फ्यूज तार (Fuse wire) बनवण्यासाठी कोणता धातू वापरला जातो? (Which material is commonly used to make a fuse wire?)", options: ["कथील आणि शिसे यांचे संमिश्र (Alloy of Tin and Lead)", "टंगस्टन (Tungsten)", "लोखंड (Iron)", "निक्रोम (Nichrome)"], ans: 0 },
+                { q: "24. फ्यूज तारेचे गुणधर्म कसे असले पाहिजेत? (What should be the properties of a good fuse wire?)", options: ["कमी वितळण बिंदू (Low melting point) आणि उच्च वाहकता (High conductivity)", "खूप जास्त वितळण बिंदू (Very high melting point)", "विद्युत रोधक (Insulator)", "गंजणारा धातू (Rusting metal)"], ans: 0 },
+                { q: "25. फ्यूज परिपथात लोडच्या (Load) कसा जोडला जातो? (How is a fuse connected with respect to the load in a circuit?)", options: ["एकसर जोडणीत (In Series)", "समांतर जोडणीत (In Parallel)", "तिरकस जोडणीत (Diagonally)", "अर्थिंगला (To Earth)"], ans: 0 },
+                { q: "26. काचेच्या नळीत बंद असलेल्या लहान इलेक्ट्रॉनिक फ्यूजला काय म्हणतात? (What is the small glass-tube fuse used in electronic instruments called?)", options: ["कार्ट्रिज फ्यूज (Cartridge Fuse)", "किटकॅट फ्यूज (Kit-Kat Fuse)", "एचआरसी फ्यूज (HRC Fuse)", "एमसीबी (MCB)"], ans: 0 },
+                { q: "27. फ्यूज जळाल्यानंतर (Blown fuse) नवीन फ्यूज टाकताना कोणती काळजी घ्यावी? (What precaution must be taken when replacing a blown fuse?)", options: ["मुख्य वीज पुरवठा बंद (OFF) करून त्याच योग्य अँपिअर रेटिंगचा फ्यूज टाकावा", "जाड तांब्याची तार गुंडाळावी", "चालू लाईनवर फ्यूज बदलावा", "फ्यूज ऐवजी खिळा टाकावा"], ans: 0 },
+                { q: "28. फ्यूजचे रेटिंग कशामध्ये दर्शवले जाते? (In which unit is a fuse rated?)", options: ["अँपिअर (Ampere - A)", "ओहम (Ohm)", "हर्ट्झ (Hertz)", "ज्यूल (Joule)"], ans: 0 },
+                { q: "29. आधुनिक परिपथांमध्ये रिवायरेबल फ्यूज ऐवजी कोणते स्वयंचलित संरक्षक उपकरण वापरले जाते? (Which automatic protection device is commonly used instead of rewirable fuses in modern circuits?)", options: ["एमसीबी - मिनिएचर सर्किट ब्रेकर (MCB - Miniature Circuit Breaker)", "ट्रान्सफॉर्मर (Transformer)", "कॅपॅसिटर (Capacitor)", "रेक्टिफायर (Rectifier)"], ans: 0 },
+                { q: "30. खराब झालेला (उडालेला) कार्ट्रिज फ्यूज मल्टीमीटरने तपासल्यास काय रीडिंग दिसेल? (What reading will a multimeter show on a blown/open cartridge fuse in continuity mode?)", options: ["अनंत रोध (Infinite resistance / OL) आणि बीप आवाज येणार नाही", "शून्य ओहम (0 Ω) आणि बीप आवाज येईल", "230 V दिसेल", "5 A दिसेल"], ans: 0 }
+            ],
+            "Set 4: Switches & Lamps": [
+                { q: "31. विद्युत परिपथ चालू (ON) किंवा बंद (OFF) करण्यासाठी वापरल्या जाणाऱ्या साधनास काय म्हणतात? (Which device is used to make or break an electric circuit?)", options: ["स्विच (Switch)", "फ्यूज (Fuse)", "सॉकेट (Socket)", "प्लग (Plug)"], ans: 0 },
+                { q: "32. SPST स्विचचा पूर्ण अर्थ काय आहे? (What does SPST stand for in switches?)", options: ["Single Pole Single Throw", "Single Phase Single Terminal", "Series Parallel Switch Type", "Double Pole Single Throw"], ans: 0 },
+                { q: "33. जिन्याच्या दिव्यासाठी (Staircase wiring) एकाच दिव्याला दोन ठिकाणांहून नियंत्रित करण्यासाठी कोणता स्विच वापरतात? (Which switch is used to control one lamp from two different places, such as in staircase wiring?)", options: ["टू-वे स्विच / SPDT (Two-way switch / SPDT)", "वन-वे स्विच (One-way switch)", "पुश बटन स्विच (Push button switch)", "रोटरी स्विच (Rotary switch)"], ans: 0 },
+                { q: "34. स्विच नेहमी कोणत्या तारेत जोडला जातो? (In which wire should a control switch always be connected?)", options: ["फेज / लाईव्ह वायर (Phase / Live wire)", "न्यूट्रल वायर (Neutral wire)", "अर्थ वायर (Earth wire)", "कोणत्याही तारेत नाही"], ans: 0 },
+                { q: "35. इनकॅन्डेसेंट लॅम्पचा (Incandescent Lamp) फिलामेंट कोणत्या धातूचा बनलेला असतो? (Which metal is used to make the filament of an incandescent lamp?)", options: ["टंगस्टन (Tungsten)", "तांबे (Copper)", "ॲल्युमिनियम (Aluminum)", "शिसे (Lead)"], ans: 0 },
+                { q: "36. टंगस्टन धातूचा वितळण बिंदू (Melting point) किती असतो? (What is the approximate melting point of tungsten used in lamp filaments?)", options: ["सुमारे 3400°C", "100°C", "500°C", "1000°C"], ans: 0 },
+                { q: "37. दाबल्यावरच फक्त परिपथ जोडणाऱ्या आणि सोडल्यावर पुन्हा पूर्वस्थितीत येणाऱ्या स्विचला काय म्हणतात? (What is the switch called that closes the circuit only while pressed and returns when released?)", options: ["पुश बटन स्विच (Push Button Switch)", "टॉगल स्विच (Toggle Switch)", "स्लाईड स्विच (Slide Switch)", "नाईफ स्विच (Knife Switch)"], ans: 0 },
+                { q: "38. एकच वेळी फेज आणि न्यूट्रल दोन्ही लाईन्स कट करण्यासाठी कोणता स्विच वापरला जातो? (Which switch is used to disconnect both Phase and Neutral lines simultaneously?)", options: ["DPST (Double Pole Single Throw)", "SPST (Single Pole Single Throw)", "पुश बटन (Push Button)", "बेल स्विच (Bell Switch)"], ans: 0 },
+                { q: "39. LED लॅम्पचा पूर्ण अर्थ काय आहे? (What is the full form of LED?)", options: ["Light Emitting Diode", "Low Energy Device", "Light Electric Display", "Linear Energy Diode"], ans: 0 },
+                { q: "40. खालीलपैकी कोणता लॅम्प सर्वात कमी वीज वापरतो आणि जास्त प्रकाश देतो? (Which type of lamp consumes the least electrical power for the same light output?)", options: ["एलईडी लॅम्प (LED Lamp)", "इनकॅन्डेसेंट बल्ब (Incandescent Bulb)", "हॅलोजन लॅम्प (Halogen Lamp)", "कार्बन आर्क लॅम्प (Carbon Arc Lamp)"], ans: 0 }
+            ],
+                        "Set 5: Analog & Digital Multimeter": [
+                { q: "41. व्होल्टेज, करंट आणि रोध (Resistance) मोजणाऱ्या बहुउद्देशीय उपकरणास काय म्हणतात? (What is the multipurpose instrument used to measure voltage, current, and resistance called?)", options: ["मल्टीमीटर / एव्हो मीटर (Multimeter / AVO Meter)", "बॅरोमीटर (Barometer)", "थर्मामीटर (Thermometer)", "लॅक्टोमीटर (Lactometer)"], ans: 0 },
+                { q: "42. मल्टीमीटरला 'AVO Meter' का म्हणतात? (Why is a multimeter also known as an AVO meter?)", options: ["कारण ते Ampere (करंट), Volt (व्होल्टेज) आणि Ohm (रोध) मोजते", "कारण ते हवा, पाणी आणि तेल मोजते", "कारण ते फक्त AC मोजते", "कारण ते स्वयंचलित आहे"], ans: 0 },
+                { q: "43. ॲनालॉग मल्टीमीटरमध्ये रीडिंग कशाच्या साहाय्याने दाखवले जाते? (How is the reading displayed in an analog multimeter?)", options: ["मोजपट्टीवर फिरणाऱ्या काट्याच्या (Moving Pointer / Needle) साहाय्याने", "एलसीडी अंकांवर (LCD Digits)", "आवाजाद्वारे (By Sound)", "दिव्याद्वारे (By Bulb)"], ans: 0 },
+                { q: "44. डिजिटल मल्टीमीटर (DMM) मध्ये रीडिंग कसे दिसते? (How is the measured value displayed in a Digital Multimeter?)", options: ["एलसीडी (LCD) किंवा एलईडी स्क्रीनवर थेट अंकांमध्ये (In numeric digits on LCD display)", "काट्यावर (On needle)", "कागदावर (On paper)", "दिव्यांच्या संख्येवर (On LED count)"], ans: 0 },
+                { q: "45. मल्टीमीटरमधील काळी प्रोब (Black test lead) नेहमी कोणत्या सॉकेटमध्ये लावली जाते? (In which jack is the black test lead always plugged in a multimeter?)", options: ["COM (Common)", "10A", "VΩmA", "+V"], ans: 0 },
+                { q: "46. व्होल्टेज आणि कमी करंट मोजण्यासाठी लाल प्रोब (Red test lead) कोणत्या सॉकेटमध्ये लावतात? (In which jack is the red probe plugged for measuring voltage and small currents?)", options: ["VΩmA", "COM", "GND", "EARTH"], ans: 0 },
+                { q: "47. डिजिटल मल्टीमीटरच्या स्क्रीनवर 'OL' किंवा '1' दाखवण्याचा अर्थ काय असतो? (What does 'OL' or '1' on a digital multimeter screen indicate?)", options: ["ओव्हर लिमिट / निवडलेल्या रेंजपेक्षा जास्त मूल्य किंवा ओपन सर्किट (Over Limit / Out of range or Open circuit)", "शून्य व्होल्टेज (Zero voltage)", "बॅटरी पूर्ण भरली आहे (Battery full)", "उपकरण बंद आहे (Meter is off)"], ans: 0 },
+                { q: "48. ॲनालॉग मल्टीमीटरच्या तुलनेत डिजिटल मल्टीमीटरचा मुख्य फायदा कोणता? (What is the main advantage of a digital multimeter over an analog multimeter?)", options: ["उच्च अचूकता (High accuracy) आणि पॅरॅलॅक्स त्रुटी (Parallax error) नसते", "बॅटरी लागत नाही", "काटा लवकर तुटतो", "रीडिंग वाचणे कठीण असते"], ans: 0 },
+                { q: "49. डिजिटल मल्टीमीटरमध्ये 'HOLD' बटणाचा उपयोग कशासाठी होतो? (What is the function of the 'HOLD' button on a digital multimeter?)", options: ["स्क्रीनवरील चालू रीडिंग स्थिर (Freeze) ठेवण्यासाठी", "मीटर बंद करण्यासाठी", "बॅटरी चार्ज करण्यासाठी", "व्होल्टेज वाढवण्यासाठी"], ans: 0 },
+                { q: "50. ॲनालॉग मल्टीमीटरमध्ये काटा बरोबर शून्यावर आणण्यासाठी कोणता स्क्रू वापरला जातो? (Which adjustment is used in an analog multimeter to bring the pointer to exact mechanical zero?)", options: ["झिरो ॲडजस्ट स्क्रू (Mechanical Zero Adjust Screw)", "रेंज सिलेक्टर नॉब (Range Selector Knob)", "प्रोब सॉकेट (Probe Socket)", "बॅटरी कव्हर (Battery Cover)"], ans: 0 }
+            ],
+            "Set 6: Voltage Measurement": [
+                { q: "51. परिपथातील कोणत्याही दोन बिंदूंमधील व्होल्टेज मोजण्यासाठी मल्टीमीटर कसा जोडला जातो? (How is a multimeter connected to measure voltage across a component or supply?)", options: ["समांतर जोडणीत (In Parallel across the component/supply)", "एकसर जोडणीत (In Series)", "अर्थिंगला (To Earth only)", "परिपथ तोडून (Breaking the circuit)"], ans: 0 },
+                { q: "52. व्होल्टमीटर किंवा मल्टीमीटरच्या व्होल्टेज रेंजचा अंतर्गत रोध (Internal Resistance) कसा असतो? (How is the internal resistance of a voltmeter/voltage mode in a multimeter?)", options: ["अत्यंत जास्त (Very High - मेगाव्होल्टमध्ये)", "शून्य (Zero)", "अत्यंत कमी (Very Low)", "१ ओहम (1 Ohm)"], ans: 0 },
+                { q: "53. DC व्होल्टेज मोजताना मल्टीमीटरचा सिलेक्टर नॉब कोणत्या चिन्हावर सेट करावा? (To which symbol should the multimeter selector knob be set to measure DC voltage?)", options: ["V⎓ किंवा DCV", "V~ किंवा ACV", "A~", "Ω"], ans: 0 },
+                { q: "54. AC व्होल्टेज मोजताना मल्टीमीटरचा सिलेक्टर नॉब कोणत्या चिन्हावर सेट करावा? (To which symbol should the selector knob be set to measure AC voltage?)", options: ["V~ किंवा ACV", "V⎓ किंवा DCV", "mA", "Buzzer"], ans: 0 },
+                { q: "55. जर तुम्हाला मोजायचे असलेले व्होल्टेज किती आहे हे माहित नसेल, तर सिलेक्टर नॉब प्रथम कोणत्या रेंजवर ठेवावा? (If the approximate voltage to be measured is unknown, which range should be selected first?)", options: ["सर्वात मोठ्या रेंजवर (Highest voltage range, e.g., 600V or 1000V)", "सर्वात लहान रेंजवर (Lowest range, e.g., 200mV)", "करंट रेंजवर (Current range)", "कंटिन्युइटी रेंजवर (Continuity range)"], ans: 0 },
+                { q: "56. DC व्होल्टेज मोजताना लाल प्रोब बॅटरीच्या निगेटिव्ह (-) ला आणि काळी प्रोब पॉझिटिव्ह (+) ला लावल्यास डिजिटल मल्टीमीटरवर काय दिसेल? (What happens on a digital multimeter if red and black probes are reversed while measuring DC voltage?)", options: ["रीडिंगच्या पुढे उणे (-) चिन्ह दिसेल, पण मीटर खराब होणार नाही", "मीटर लगेच जळून जाईल", "काहीच दिसणार नाही", "आवाज येईल"], ans: 0 },
+                { q: "57. सिंगल फेज AC सॉकेटमध्ये फेज आणि न्यूट्रल दरम्यान मल्टीमीटर लावल्यास सामान्यतः किती व्होल्टेज दिसते? (What voltage is normally displayed when probes are placed across Phase and Neutral of a healthy Indian domestic socket?)", options: ["सुमारे 220V ते 240V AC", "0 V", "12 V", "440 V"], ans: 0 },
+                { q: "58. चालू व्होल्टेज मोजताना मल्टीमीटरचा सिलेक्टर नॉब चुकून 'ओहम' (Ω) किंवा 'कंटिन्युइटी' रेंजवर ठेवल्यास काय होऊ शकते? (What can happen if the selector knob is accidentally kept on Ohm/Continuity mode while measuring live AC mains voltage?)", options: ["मल्टीमीटरचा अंतर्गत फ्यूज उडू शकतो किंवा मीटर खराब होऊ शकतो", "व्होल्टेज अचूक दिसेल", "बॅटरी चार्ज होईल", "काहीच होणार नाही"], ans: 0 },
+                { q: "59. व्होल्टेज मोजताना प्रोब्सच्या धातूच्या टोकांना (Metal tips) बोटांनी स्पर्श का करू नये? (Why should you never touch the metal tips of the probes while measuring voltage?)", options: ["गंभीर विद्युत शॉक (Electric shock) लागू शकतो", "रीडिंग वाढते", "प्रोब थंड होते", "काहीच होत नाही"], ans: 0 },
+                { q: "60. पूर्ण चार्ज असलेल्या १२ व्होल्ट कार बॅटरीचे DC व्होल्टेज मल्टीमीटरवर किती दिसते? (What DC voltage does a fully charged 12V lead-acid battery show on a digital multimeter?)", options: ["सुमारे 12.6 V ते 12.8 V", "230 V", "5 V", "1.5 V"], ans: 0 }
+            ],
+                      "Set 7: Current Measurement": [
+                { q: "61. परिपथातून वाहणारा करंट (विद्युत प्रवाह) मोजण्यासाठी मल्टीमीटर कसा जोडला जातो? (How is a multimeter connected in a circuit to measure electric current?)", options: ["लोडच्या एकसर जोडणीत (In Series with the load by breaking the circuit)", "लोडच्या समांतर जोडणीत (In Parallel across the load)", "थेट सॉकेटमध्ये (Directly across Live and Neutral)", "अर्थिंगला (To Earth)"], ans: 0 },
+                { q: "62. अँमीटर किंवा मल्टीमीटरच्या करंट रेंजचा अंतर्गत रोध (Internal Resistance) कसा असतो? (How is the internal resistance of an ammeter/current mode in a multimeter?)", options: ["अत्यंत कमी (Very Low - जवळपास शून्य)", "अत्यंत जास्त (Very High)", "अनंत (Infinite)", "100 किलो ओहम"], ans: 0 },
+                { q: "63. जर करंट मोजताना मल्टीमीटर चुकून वीज पुरवठ्याच्या समांतर (Parallel) जोडला तर काय होईल? (What happens if a multimeter in current mode is accidentally connected in parallel across a voltage source?)", options: ["शॉर्ट सर्किट होऊन मल्टीमीटरचा फ्यूज जळेल किंवा मीटर खराब होईल", "अचूक करंट दिसेल", "व्होल्टेज दुप्पट होईल", "दिवा अधिक प्रकाशमान होईल"], ans: 0 },
+                { q: "64. जास्त करंट (उदा. 2A ते 10A) मोजण्यासाठी लाल प्रोब मल्टीमीटरच्या कोणत्या सॉकेटमध्ये लावावी? (In which socket must the red probe be inserted to measure high current like 2A to 10A?)", options: ["10A (किंवा 20A) सॉकेटमध्ये", "VΩmA सॉकेटमध्ये", "COM सॉकेटमध्ये", "कोणत्याही सॉकेटमध्ये"], ans: 0 },
+                { q: "65. १ अँपिअर (1 A) म्हणजे किती मिलीअँपिअर (mA) असतात? (1 Ampere is equal to how many milliamperes?)", options: ["1000 mA", "100 mA", "10 mA", "10,000 mA"], ans: 0 },
+                { q: "66. परिपथ न तोडता (Without breaking the wire) AC करंट मोजण्यासाठी कोणते उपकरण वापरले जाते? (Which instrument is used to measure AC current without breaking the circuit wire?)", options: ["क्लॅम्प मीटर / टोंग टेस्टर (Clamp Meter / Tong Tester)", "साधा व्होल्टमीटर (Simple Voltmeter)", "हायड्रोमीटर (Hydrometer)", "ओहममीटर (Ohmmeter)"], ans: 0 },
+                { q: "67. करंट मोजण्यापूर्वी परिपथातील वीज पुरवठा प्रथम का बंद (OFF) करावा? (Why should power be turned OFF before connecting multimeter probes in series to measure current?)", options: ["स्पार्किंग व विद्युत शॉक टाळण्यासाठी आणि सुरक्षित जोडणी करण्यासाठी", "मीटर चालू करण्यासाठी", "व्होल्टेज वाढवण्यासाठी", "वायर गरम करण्यासाठी"], ans: 0 },
+                { q: "68. 10A सॉकेट वापरून करंट मोजल्यानंतर लगेच लाल प्रोब परत VΩmA सॉकेटमध्ये का लावावी? (Why should the red lead be moved back from the 10A jack to the VΩmA jack immediately after measuring current?)", options: ["पुढच्या वेळी चुकून व्होल्टेज मोजताना शॉर्ट सर्किट होऊ नये म्हणून", "बॅटरी वाचवण्यासाठी", "प्रोब स्वच्छ राहण्यासाठी", "काहीच कारण नाही"], ans: 0 },
+                { q: "69. एकसर जोडणीतील (Series circuit) सर्व घटकांमधून वाहणारा करंट कसा असतो? (How is the electric current flowing through all components in a series circuit?)", options: ["सर्वत्र समान (Same throughout the circuit)", "वेगवेगळा (Different in each part)", "शून्य (Zero)", "दुप्पट (Double)"], ans: 0 },
+                { q: "70. १०० मिलीअँपिअर (100 mA) म्हणजे किती अँपिअर (A)? (100 mA is equal to how many Amperes?)", options: ["0.1 A", "1.0 A", "10 A", "0.01 A"], ans: 0 }
+            ],
+            "Set 8: Power Measurement (V-I Method)": [
+                { q: "71. विद्युत शक्ती (Electrical Power) मोजण्याचे एसआय (SI) एकक कोणते आहे? (What is the SI unit of electrical power?)", options: ["वॅट (Watt - W)", "व्होल्ट (Volt - V)", "अँपिअर (Ampere - A)", "ओहम (Ohm - Ω)"], ans: 0 },
+                { q: "72. DC परिपथातील पॉवर (Power) मोजण्याचे V-I पद्धतीचे सूत्र कोणते आहे? (What is the formula for calculating DC power using the V-I method?)", options: ["P = V × I (व्होल्टेज × करंट)", "P = V / I", "P = I / V", "P = V + I"], ans: 0 },
+                { q: "73. सिंगल फेज AC परिपथातील खरी पॉवर (True/Active Power) मोजण्याचे सूत्र कोणते आहे? (What is the formula for calculating True Power in a single-phase AC circuit?)", options: ["P = V × I × cos φ", "P = V × I", "P = I² × V", "P = V + I + cos φ"], ans: 0 },
+                { q: "74. AC पॉवर सूत्रातील 'cos φ' (Cos phi) ला काय म्हणतात? (What does 'cos φ' represent in the AC power formula?)", options: ["पॉवर फॅक्टर (Power Factor)", "व्होल्टेज ड्रॉप (Voltage Drop)", "फ्रिक्वेन्सी (Frequency)", "रोध (Resistance)"], ans: 0 },
+                { q: "75. शुद्ध रोधक लोडसाठी (Purely Resistive Load उदा. इनकॅन्डेसेंट लॅम्प, हीटर) पॉवर फॅक्टर (cos φ) किती असतो? (What is the power factor for a purely resistive load like an incandescent lamp?)", options: ["1 (Unity)", "0", "0.5", "-1"], ans: 0 },
+                { q: "76. V-I पद्धतीने पॉवर मोजण्यासाठी कोणती दोन उपकरणे एकाच वेळी वापरली जातात? (Which two instruments are used simultaneously in the V-I method of power measurement?)", options: ["व्होल्टमीटर आणि अँमीटर (Voltmeter and Ammeter)", "थर्मामीटर आणि बॅरोमीटर", "ओहममीटर आणि लॅक्टोमीटर", "फक्त फ्यूज आणि स्विच"], ans: 0 },
+                { q: "77. जर एका DC लॅम्पला 12 V पुरवठा दिला आणि त्यातून 2 A करंट वाहत असेल, तर लॅम्पची पॉवर किती वॅट असेल? (If a DC lamp operates at 12 V and draws 2 A current, what is its power?)", options: ["24 W", "6 W", "14 W", "10 W"], ans: 0 },
+                { q: "78. एका 230 V AC लॅम्पमधून (Power Factor = 1) 0.5 A करंट वाहत असल्यास त्याची पॉवर किती असेल? (If a 230 V AC resistive lamp draws 0.5 A current, what is its power?)", options: ["115 W", "230 W", "460 W", "50 W"], ans: 0 },
+                { q: "79. १ किलोवॅट (1 kW) म्हणजे किती वॅट (W)? (1 kilowatt is equal to how many watts?)", options: ["1000 W", "100 W", "10 W", "10,000 W"], ans: 0 },
+                { q: "80. AC परिपथातील आभासी शक्ती (Apparent Power = V × I) कोणत्या एककात मोजली जाते? (In which unit is Apparent Power expressed in an AC circuit?)", options: ["व्होल्ट-अँपिअर (VA किंवा kVA)", "वॅट (Watt)", "व्होल्ट (Volt)", "ओहम (Ohm)"], ans: 0 }
+            ],
+                        "Set 9: Power Meter / Wattmeter": [
+                { q: "81. विद्युत परिपथातील पॉवर थेट मोजण्यासाठी वापरल्या जाणाऱ्या उपकरणास काय म्हणतात? (Which instrument directly measures electrical power in a circuit?)", options: ["वॅटमीटर / पॉवर मीटर (Wattmeter / Power Meter)", "अँमीटर (Ammeter)", "व्होल्टमीटर (Voltmeter)", "फ्रिक्वेन्सी मीटर (Frequency Meter)"], ans: 0 },
+                { q: "82. डायनॅमोमीटर प्रकारच्या वॅटमीटरमध्ये किती कॉइल्स (Coils) असतात? (How many coils are present in an electrodynamometer type wattmeter?)", options: ["दोन - करंट कॉइल (CC) आणि प्रेशर/व्होल्टेज कॉइल (PC)", "फक्त एक कॉइल", "चार कॉइल्स", "एकही नाही"], ans: 0 },
+                { q: "83. वॅटमीटरची 'करंट कॉइल' (Current Coil - M, L) लोडच्या कशी जोडली जाते? (How is the Current Coil of a wattmeter connected with respect to the load?)", options: ["एकसर जोडणीत (In Series with the load)", "समांतर जोडणीत (In Parallel across the load)", "अर्थिंगला (To Earth)", "जोडली जात नाही (Not connected)"], ans: 0 },
+                { q: "84. वॅटमीटरची 'प्रेशर कॉइल' किंवा 'व्होल्टेज कॉइल' (Pressure Coil - C, V) पुरवठ्याच्या कशी जोडली जाते? (How is the Pressure/Voltage Coil of a wattmeter connected?)", options: ["पुरवठ्याच्या समांतर जोडणीत (In Parallel across the supply)", "लोडच्या एकसर जोडणीत (In Series with the load)", "फ्यूजच्या समांतर (Parallel to fuse)", "अर्थिंगला (To Earth)"], ans: 0 },
+                { q: "85. वॅटमीटरवरील चार मानक टर्मिनल्स कोणते असतात? (What are the four standard terminals marked on a wattmeter?)", options: ["M, L, C, V (Mains, Load, Common, Voltage)", "A, B, C, D", "P, Q, R, S", "+ , - , ~ , ="], ans: 0 },
+                { q: "86. वॅटमीटर जोडताना कोणते दोन टर्मिनल्स एका छोट्या तारेने (Jumper) शॉर्ट केले जातात? (Which two terminals are shorted together using a jumper wire when connecting a wattmeter?)", options: ["M आणि C (Mains आणि Common)", "L आणि V", "M आणि L", "C आणि V"], ans: 0 },
+                { q: "87. AC परिपथात वॅटमीटर कोणती पॉवर मोजून दाखवतो? (Which type of power does a wattmeter measure in an AC circuit?)", options: ["खरी / वास्तविक पॉवर (True / Active Power in Watts)", "फक्त व्होल्टेज", "फक्त करंट", "फक्त रोध"], ans: 0 },
+                { q: "88. डिजिटल पॉवर मीटरचा (Digital Power Analyzer) मुख्य फायदा काय आहे? (What is the advantage of a digital power meter?)", options: ["ते एकाच वेळी व्होल्टेज, करंट, पॉवर (W), पॉवर फॅक्टर आणि एनर्जी (kWh) अचूक दाखवते", "ते फक्त DC मोजते", "त्यात काटा असतो", "ते अचूक नसते"], ans: 0 },
+                { q: "89. वॅटमीटरचा काटा उलट्या दिशेने (Backward) जात असल्यास कोणते टर्मिनल्स अदलाबदल करावेत? (If the pointer of an analog wattmeter deflects backward, which terminals should be interchanged?)", options: ["प्रेशर कॉइलचे किंवा करंट कॉइलचे कनेक्शन उलटे करावेत", "फ्यूज काढावा", "व्होल्टेज वाढवावे", "मीटर बंद ठेवावे"], ans: 0 },
+                { q: "90. विद्युत ऊर्जा (Electrical Energy) मोजण्याचे व्यावसायिक एकक कोणते आहे? (What is the commercial unit of electrical energy consumed over time?)", options: ["किलोवॅट-तास (kWh / Unit)", "वॅट (Watt)", "व्होल्ट (Volt)", "अँपिअर (Ampere)"], ans: 0 }
+            ],
+            "Set 10: Electrical Safety & Revision": [
+                { q: "91. विद्युत प्रयोगशाळेत काम करताना कोणती वैयक्तिक सुरक्षा साधने (PPE) वापरणे अनिवार्य आहे? (Which personal protective equipment is essential while working on electrical circuits?)", options: ["रबर सोलचे इन्सुलेटेड बूट आणि इन्सुलेटेड हातमोजे (Rubber-soled insulated shoes and insulated gloves)", "लोखंडी बूट आणि ओले कपडे", "धातूचे दागिने व घड्याळ", "अनवाणी पाय"], ans: 0 },
+                { q: "92. विद्युत परिपथाची जोडणी (Wiring/Connection) करताना वीज पुरवठा कसा असावा? (What must be the state of the power supply while making circuit connections?)", options: ["मुख्य स्विच पूर्णपणे बंद (OFF) असावा", "स्विच चालू (ON) असावा", "फ्यूज लावलेला असावा", "काहीही फरक पडत नाही"], ans: 0 },
+                { q: "93. विद्युत आगीवर (Electrical Fire) विझवण्यासाठी कोणते अग्निरोधक यंत्र (Fire Extinguisher) वापरावे? (Which type of fire extinguisher should be used to put out an electrical fire?)", options: ["CO2 किंवा ड्राय केमिकल पावडर (DCP) अग्निरोधक यंत्र (Class C / E)", "पाण्याची बादली (Water bucket)", "फोम एक्सटिंग्विशर (Foam extinguisher)", "ओले कापड (Wet cloth)"], ans: 0 },
+                { q: "94. विद्युत आगीवर पाणी कधीही का ओतू नये? (Why should water NEVER be thrown on an electrical fire?)", options: ["पाणी विद्युत वाहक असल्याने विझवणाऱ्या व्यक्तीला तीव्र शॉक लागू शकतो", "आग अधिक भडकते फक्त", "पाणी थंड असते", "काहीच होत नाही"], ans: 0 },
+                { q: "95. एखाद्या व्यक्तीला विजेचा शॉक (Electric Shock) लागून ती तारेला चिकटली असल्यास प्रथम काय करावे? (What is the immediate first action if a person is stuck to a live electric wire?)", options: ["मुख्य स्विच (Main Switch) बंद करावा किंवा कोरड्या लाकडी काठीने तार बाजूला करावी", "त्या व्यक्तीला थेट उघड्या हाताने ओढावे", "अंगावर पाणी ओतावे", "लोखंडी सळीने तार काढावी"], ans: 0 },
+                { q: "96. विद्युत उपकरणांच्या धातूच्या बॉडीला 'अर्थिंग' (Earthing) करण्याचा मुख्य उद्देश काय आहे? (What is the main purpose of earthing the metallic body of electrical appliances?)", options: ["लीकेज करंट जमिनीत पाठवून वापरकर्त्याला शॉक लागण्यापासून वाचवणे", "वीज वाचवणे", "करंट वाढवणे", "उपकरण गरम करणे"], ans: 0 },
+                { q: "97. सॉकेटमध्ये फेज (Live) सप्लाय येत आहे की नाही हे तपासण्यासाठी कोणते लहान साधन वापरले जाते? (Which small handheld tool is used to check the presence of Phase/Live supply in a socket?)", options: ["निऑन फेज टेस्टर (Neon Phase Tester / Line Tester)", "बॅरोमीटर (Barometer)", "हायड्रोमीटर (Hydrometer)", "कॅलिपर (Caliper)"], ans: 0 },
+                { q: "98. मल्टीमीटर वापरताना कोणत्या गोष्टीची काळजी घेणे अत्यावश्यक आहे? (Which precaution is critical while using a multimeter?)", options: ["मोजमाप करण्यापूर्वी सिलेक्टर नॉब योग्य फंक्शन (V, A, Ω) आणि योग्य रेंजवर असल्याची खात्री करणे", "प्रोब्सच्या तारा फाटलेल्या ठेवणे", "ओल्या हातांनी मोजमाप करणे", "बॅटरी संपल्यावरही चुकीचे रीडिंग घेणे"], ans: 0 },
+                { q: "99. पॅरॅलॅक्स त्रुटी (Parallax Error) कोणत्या उपकरणात रीडिंग वाचताना होऊ शकते? (In which instrument can 'Parallax Error' occur while reading the scale?)", options: ["ॲनालॉग मल्टीमीटर / ॲनालॉग वॅटमीटर (Analog meters with moving pointer)", "डिजिटल मल्टीमीटर (Digital multimeter)", "एलईडी बल्ब (LED bulb)", "फ्यूज (Fuse)"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 1) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 1?)", options: ["MIN/N3101", "MIN/N3102", "SSC/N9412", "FIC/N0204"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+  

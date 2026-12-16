@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 8 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 8</h1>
+        <p>Assemble and test various Power Supply circuit & UPS controls (NOS: SSC/N9415)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Regulated Power Supply Basics": [
+                { q: "1. इनपुट व्होल्टेज किंवा लोड करंटमध्ये बदल झाला तरी आउटपुट DC व्होल्टेज स्थिर ठेवणाऱ्या परिपथास काय म्हणतात? (Which circuit maintains a constant DC output voltage regardless of changes in input AC voltage or load current?)", options: ["रेग्युलेटेड पॉवर सप्लाय (Regulated Power Supply)", "अनरेग्युलेटेड पॉवर सप्लाय (Unregulated Power Supply)", "इन्व्हर्टर (Inverter)", "ऑसिलेटर (Oscillator)"], ans: 0 },
+                { q: "2. रेग्युलेटेड DC पॉवर सप्लायच्या मुख्य चार टप्प्यांचा (Block Diagram) अचूक क्रम कोणता आहे? (What is the correct sequence of blocks in a standard DC regulated power supply?)", options: ["स्टेप-डाउन ट्रान्सफॉर्मर -> रेक्टिफायर -> फिल्टर -> व्होल्टेज रेग्युलेटर", "फिल्टर -> रेक्टिफायर -> ट्रान्सफॉर्मर -> रेग्युलेटर", "रेग्युलेटर -> ट्रान्सफॉर्मर -> फिल्टर -> रेक्टिफायर", "रेक्टिफायर -> ट्रान्सफॉर्मर -> रेग्युलेटर -> फिल्टर"], ans: 0 },
+                { q: "3. 'लोड रेग्युलेशन' (Load Regulation) म्हणजे काय? (What does 'Load Regulation' of a power supply mean?)", options: ["नो-लोडपासून (No-load) ते फुल-लोडपर्यंत (Full-load) आउटपुट व्होल्टेजमध्ये होणारा बदल (Change in output voltage from no-load to full-load condition)", "इनपुट व्होल्टेज बदलणे", "तापमान वाढणे", "फ्रिक्वेन्सी बदलणे"], ans: 0 },
+                { q: "4. 'लाइन रेग्युलेशन' (Line Regulation) म्हणजे काय? (What does 'Line Regulation' indicate?)", options: ["इनपुट AC मेन्स व्होल्टेज बदलल्यानंतरही आउटपुट DC व्होल्टेज स्थिर ठेवण्याची क्षमता (Ability to maintain constant DC output despite variations in AC mains input voltage)", "लोड करंट बदलणे", "फ्यूज उडणे", "बॅटरी चार्ज होणे"], ans: 0 },
+                { q: "5. आदर्श व्होल्टेज रेग्युलेटरचा टक्केवारी व्होल्टेज रेग्युलेशन (Percentage Voltage Regulation) किती असावा? (What should be the percentage voltage regulation of an ideal voltage regulator?)", options: ["शून्य टक्के (0%)", "१००%", "५०%", "१०%"], ans: 0 },
+                { q: "6. ट्रान्झिस्टर सिरीज व्होल्टेज रेग्युलेटरमध्ये कंट्रोल एलिमेंट (Series Pass Transistor) लोडच्या कसा जोडलेला असतो? (How is the control transistor connected with respect to the load in a Series Voltage Regulator?)", options: ["लोडच्या एकसर जोडणीत (In Series with the load)", "लोडच्या समांतर जोडणीत (In Parallel across the load)", "अर्थिंगला (To Earth)", "जोडलेला नसतो"], ans: 0 },
+                { q: "7. सिरीज व्होल्टेज रेग्युलेटरमध्ये 'संदर्भ व्होल्टेज' (Reference Voltage) देण्यासाठी कोणता घटक वापरला जातो? (Which component provides a stable reference voltage in a discrete series voltage regulator?)", options: ["झेनर डायोड (Zener Diode)", "साधा रेझिस्टर", "इंडक्टर कॉइल", "फ्यूज"], ans: 0 },
+                { q: "8. सिरीज पास ट्रान्झिस्टर आणि झेनर डायोडच्या तुलनेत शंट रेग्युलेटरचा मुख्य तोटा कोणता? (What is the main disadvantage of a Shunt Regulator compared to a Series Regulator?)", options: ["नो-लोड स्थितीतही शंट घटकामधून सतत करंट वाहत राहतो आणि पॉवर वाया जाते (Lower efficiency because current flows continuously even at no-load)", "ते खूप महाग असते", "व्होल्टेज स्थिर राहत नाही", "ट्रान्सफॉर्मर लागत नाही"], ans: 0 },
+                { q: "9. लोड व्होल्टेजचा नमुना (Sample) घेऊन तो झेनर संदर्भ व्होल्टेजशी तुलना करणाऱ्या घटकाला सिरीज रेग्युलेटरमध्ये काय म्हणतात? (In a feedback series regulator, which component compares the sampled output voltage with the Zener reference voltage?)", options: ["एरर ॲम्प्लिफायर (Error Amplifier - Transistor or Op-Amp)", "ब्रिज रेक्टिफायर", "ट्रान्सफॉर्मर", "स्नबर सर्किट"], ans: 0 },
+                { q: "10. पॉवर सप्लाय बंद केल्यानंतर फिल्टर कॅपॅसिटर्स सुरक्षितपणे डिस्चार्ज करण्यासाठी आउटपुटला समांतर जोडलेल्या रेझिस्टरला काय म्हणतात? (What is the resistor connected across the filter capacitor to discharge it safely when power is turned OFF called?)", options: ["ब्लीडर रेझिस्टर (Bleeder Resistor)", "शंट रेझिस्टर", "थर्मिस्टर", "व्हेरिस्टर"], ans: 0 }
+            ],
+            "Set 2: Fixed 3-Pin Regulators (78xx & 79xx)": [
+                { q: "11. फिक्स्ड पॉझिटिव्ह DC व्होल्टेज देणाऱ्या ३-पिन रेग्युलेटर IC मालिकेचा नंबर कशाने सुरू होतो? (Which 3-pin IC series provides a fixed positive regulated DC output voltage?)", options: ["78xx मालिका (उदा. 7805, 7809, 7812)", "79xx मालिका", "74xx मालिका", "555 मालिका"], ans: 0 },
+                { q: "12. फिक्स्ड निगेटिव्ह DC व्होल्टेज देणाऱ्या ३-पिन रेग्युलेटर IC मालिकेचा नंबर कशाने सुरू होतो? (Which 3-pin IC series provides a fixed negative regulated DC output voltage?)", options: ["79xx मालिका (उदा. 7905, 7912, 7915)", "78xx मालिका", "LM317", "LM741"], ans: 0 },
+                { q: "13. 'LM7805' या ३-पिन व्होल्टेज रेग्युलेटर IC चे आउटपुट व्होल्टेज किती असते? (What is the fixed output voltage of an LM7805 voltage regulator IC?)", options: ["+5 V DC", "-5 V DC", "+12 V DC", "+15 V DC"], ans: 0 },
+                { q: "14. 'LM7912' या ३-पिन व्होल्टेज रेग्युलेटर IC चे आउटपुट व्होल्टेज किती असते? (What is the output voltage of an LM7912 voltage regulator IC?)", options: ["-12 V DC (निगेटिव्ह १२ व्होल्ट)", "+12 V DC", "+5 V DC", "-5 V DC"], ans: 0 },
+                { q: "15. 7805 (TO-220 पॅकेज) IC ची छापील बाजू समोर धरल्यास डावीकडून उजवीकडे तीन पिनचा क्रम कोणता असतो? (Looking at the front marked face of a 7805 TO-220 IC with pins down, what is the pinout from left to right?)", options: ["Pin 1: Input, Pin 2: Ground, Pin 3: Output (In - GND - Out)", "Pin 1: Ground, Pin 2: Input, Pin 3: Output (GND - In - Out)", "Pin 1: Output, Pin 2: Ground, Pin 3: Input", "Pin 1: Adjust, Pin 2: Output, Pin 3: Input"], ans: 0 },
+                { q: "16. निगेटिव्ह रेग्युलेटर 7905 (TO-220 पॅकेज) चा पिनआउट 7805 पेक्षा कसा वेगळा असतो? (What is the pinout from left to right of a negative 7905 TO-220 regulator IC?)", options: ["Pin 1: Ground, Pin 2: Input (-Vin), Pin 3: Output (-Vout) (GND - In - Out)", "Pin 1: Input, Pin 2: Ground, Pin 3: Output", "दोन्ही अगदी सारखे असतात", "पिन ४ असतात"], ans: 0 },
+                { q: "17. LM7805 IC ला योग्य आउटपुट +5V मिळण्यासाठी किमान किती अनरेग्युलेटेड इनपुट व्होल्टेज (Vin) देणे आवश्यक असते? (What is the minimum unregulated input voltage required by an LM7805 due to its ~2V dropout voltage?)", options: ["किमान 7 V ते 7.5 V DC (आणि कमाल 35 V पर्यंत)", "3 V DC", "5 V DC", "230 V AC"], ans: 0 },
+                { q: "18. मानक TO-220 पॅकेजमधील 78xx आणि 79xx IC कमाल किती आउटपुट करंट देऊ शकतात (योग्य हीट सिंकसह)? (What is the maximum output current rating of standard TO-220 78xx/79xx voltage regulator ICs with proper heat sinking?)", options: ["1 A ते 1.5 A", "100 mA फक्त", "50 A", "100 A"], ans: 0 },
+                { q: "19. 78xx IC च्या इनपुट आणि आउटपुट पिनजवळ छोटे सिरॅमिक कॅपॅसिटर (उदा. 0.33 µF आणि 0.1 µF) ग्राउंडला का जोडले जातात? (Why are small ceramic capacitors placed close to the input and output pins of a 78xx regulator IC?)", options: ["उच्च वारंवारतेचे ऑसिलेशन आणि नॉईज (Noise) रोखून आउटपुट स्थिर ठेवण्यासाठी (To prevent high-frequency oscillations and improve transient response)", "व्होल्टेज दुप्पट करण्यासाठी", "IC गरम करण्यासाठी", "काहीच उपयोग नाही"], ans: 0 },
+                { q: "20. आधुनिक 3-पिन रेग्युलेटर IC मध्ये कोणती दोन अंतर्गत संरक्षण वैशिष्ट्ये (Built-in Protections) असतात? (Which two built-in protection features are integrated inside 78xx/79xx regulator ICs?)", options: ["शॉर्ट-सर्किट करंट लिमिटिंग आणि थर्मल शटडाऊन (Short-circuit current limiting and Thermal overload shutdown)", "फक्त व्होल्टेज वाढवणे", "मेमरी स्टोरेज", "ऑडिओ ॲम्प्लिफिकेशन"], ans: 0 }
+            ],
+                        "Set 3: Variable Regulators (LM317 & LM723)": [
+                { q: "21. 1.25 V पासून 37 V पर्यंत बदलणारे (Adjustable/Variable) पॉझिटिव्ह DC व्होल्टेज देणारा सर्वात लोकप्रिय ३-पिन IC कोणता आहे? (Which popular 3-pin adjustable positive voltage regulator IC provides an output from 1.25 V to 37 V?)", options: ["LM317", "LM7805", "LM7912", "NE555"], ans: 0 },
+                { q: "22. LM317 या व्हेरिएबल रेग्युलेटर IC च्या तीन पिन्सची नावे कोणती आहेत? (What are the three pin names of an LM317 adjustable voltage regulator IC?)", options: ["Adjust (ADJ), Output (Vout) आणि Input (Vin)", "Input, Ground आणि Output", "Base, Collector आणि Emitter", "Gate, Drain आणि Source"], ans: 0 },
+                { q: "23. LM317 (TO-220 पॅकेज) ची छापील बाजू समोर धरल्यास डावीकडून उजवीकडे पिनआउट कोणता असतो? (Looking at the front marked face of an LM317 TO-220 IC with pins down, what is the pinout from left to right?)", options: ["Pin 1: Adjust (ADJ), Pin 2: Output (Vout), Pin 3: Input (Vin)", "Pin 1: Input, Pin 2: Ground, Pin 3: Output", "Pin 1: Output, Pin 2: Input, Pin 3: Adjust", "Pin 1: Ground, Pin 2: Output, Pin 3: Input"], ans: 0 },
+                { q: "24. LM317 IC मधील Output पिन आणि Adjust पिन यांमध्ये असलेले अंतर्गत संदर्भ व्होल्टेज (Vref) किती असते? (What is the constant internal reference voltage Vref maintained between Vout and ADJ pins of an LM317?)", options: ["1.25 V", "5.0 V", "0.7 V", "12 V"], ans: 0 },
+                { q: "25. LM317 चे आउटपुट व्होल्टेज (Vout) बदलण्यासाठी कोणता घटक Adjust पिन व ग्राउंड यांमध्ये जोडतात? (Which component is connected between the ADJ pin and ground to vary the output voltage of an LM317?)", options: ["पोटेन्शियोमीटर / व्हेरिएबल रेझिस्टर (R2)", "ट्रान्सफॉर्मर", "फ्यूज", "लाऊडस्पीकर"], ans: 0 },
+                { q: "26. LM317 व्हेरिएबल पॉवर सप्लायचे आउटपुट व्होल्टेज काढण्याचे अचूक सूत्र कोणते आहे? (What is the output voltage formula for an LM317 regulator circuit?)", options: ["Vout = 1.25 × (1 + R2 / R1)", "Vout = 5 × (R1 + R2)", "Vout = 1.25 × (R1 / R2)", "Vout = Vin - 1.25"], ans: 0 },
+                { q: "27. निगेटिव्ह बदलणारे व्होल्टेज (-1.25V ते -37V) मिळवण्यासाठी LM317 चा निगेटिव्ह जोडीदार IC कोणता आहे? (Which 3-pin adjustable negative voltage regulator IC is the complement to LM317?)", options: ["LM337", "LM7805", "LM7905", "LM741"], ans: 0 },
+                { q: "28. प्रयोगशाळेतील (Lab Bench Power Supply) 2V ते 37V अचूक व्हेरिएबल पॉवर सप्लायमध्ये वापरला जाणारा १४-पिन मल्टी-फंक्शन रेग्युलेटर IC कोणता? (Which classic 14-pin precision voltage regulator IC is widely used in laboratory variable DC power supplies with current limiting?)", options: ["LM723 (किंवा μA723)", "7400", "555", "4017"], ans: 0 },
+                { q: "29. LM317 सर्किटमध्ये जर पोटेंशियोमीटर (R2) शून्य ओहमवर (0 Ω) ठेवला, तर आउटपुटला किमान किती व्होल्टेज मिळेल? (If potentiometer R2 = 0 Ω in an LM317 regulator, what is the minimum output voltage?)", options: ["1.25 V", "0 V", "5 V", "12 V"], ans: 0 },
+                { q: "30. LM317 IC ला जास्त करंटसाठी (उदा. 5A पर्यंत) वापरण्यासाठी त्याच्यासोबत कोणता बाह्य घटक जोडतात? (Which external component is added to boost the output current capability of an LM317 regulator above 1.5A?)", options: ["एक्सटर्नल पास पॉवर ट्रान्झिस्टर (External Pass Power Transistor like 2N3055 / TIP2955)", "एलईडी", "फ्यूज", "झेनर डायोड"], ans: 0 }
+            ],
+            "Set 4: SMPS & Linear Power Supply": [
+                { q: "31. SMPS चा पूर्ण अर्थ काय आहे? (What does SMPS stand for?)", options: ["Switched Mode Power Supply", "Simple Main Power System", "Series Magnetic Power Source", "Static Motor Power Supply"], ans: 0 },
+                { q: "32. लीनियर पॉवर सप्लायच्या (Linear Power Supply) तुलनेत SMPS चा मुख्य फायदा कोणता? (What is the biggest advantage of an SMPS over a traditional Linear Power Supply?)", options: ["खूप जास्त कार्यक्षमता (80% - 90% Efficiency), लहान आकार आणि हलके वजन", "खूप मोठा आणि जड ट्रान्सफॉर्मर असतो", "फक्त 50 Hz वर चालतो", "खूप जास्त उष्णता निर्माण करतो"], ans: 0 },
+                { q: "33. SMPS मध्ये आउटपुट व्होल्टेज स्थिर ठेवण्यासाठी स्विचिंग ट्रान्झिस्टरची ड्युटी सायकल (Duty Cycle) कशाद्वारे बदलली जाते? (Which technique is used in SMPS to regulate output voltage by varying the switching pulse width?)", options: ["पल्स विड्थ मॉड्युलेशन (PWM - Pulse Width Modulation)", "AM मॉड्युलेशन", "FM मॉड्युलेशन", "फक्त रेझिस्टरने"], ans: 0 },
+                { q: "34. कॉम्प्युटरच्या ATX SMPS मधून मदरबोर्डला कोणते मुख्य DC व्होल्टेजेस पुरवले जातात? (Which standard DC output voltages are provided by a computer ATX SMPS?)", options: ["+3.3 V, +5 V, +12 V आणि -12 V", "फक्त 230 V AC", "फक्त 1.5 V", "+100 V आणि +200 V"], ans: 0 },
+                { q: "35. लीनियर पॉवर सप्लायचा (उदा. 7805 आधारित) मुख्य फायदा कोणता जो संवेदनशील ऑडिओ/RF उपकरणांसाठी महत्त्वाचा असतो? (What is the main advantage of a Linear Power Supply over an SMPS for sensitive audio/RF circuits?)", options: ["अत्यंत कमी आउटपुट नॉईज आणि उच्च वारंवारता स्विचिंग रिपल्स नसतात (Very low output ripple and zero high-frequency switching noise)", "वजन खूप कमी असते", "कार्यक्षमता ९९% असते", "ट्रान्सफॉर्मर लागत नाही"], ans: 0 },
+                { q: "36. डेस्कटॉप कॉम्प्युटरच्या SMPS मधील २४-पिन ATX कनेक्टरमध्ये ग्रीन वायर (PS_ON) कोणत्या रंगाच्या वायरशी शॉर्ट केल्यास SMPS बाहेरून चालू होते? (To test a standalone ATX SMPS, the Green PS_ON wire is shorted to which wire?)", options: ["कोणतीही काळी वायर (Black - Ground / COM)", "पिवळी वायर (+12V)", "लाल वायर (+5V)", "केशरी वायर (+3.3V)"], ans: 0 },
+                { q: "37. बक कन्व्हर्टर (Buck Converter) म्हणजे काय? (What is a DC-to-DC Buck Converter?)", options: ["उच्च DC व्होल्टेजचे रूपांतर कमी DC व्होल्टेजमध्ये करणारा स्विचिंग स्टेप-डाउन रेग्युलेटर", "कमी DC चे जास्त DC मध्ये रूपांतर करणारा", "AC चे DC मध्ये रूपांतर करणारा", "DC चे AC मध्ये रूपांतर करणारा"], ans: 0 },
+                { q: "38. बूस्ट कन्व्हर्टर (Boost Converter) म्हणजे काय? (What is a DC-to-DC Boost Converter?)", options: ["कमी DC व्होल्टेजचे रूपांतर जास्त DC व्होल्टेजमध्ये करणारा स्टेप-अप स्विचिंग रेग्युलेटर", "जास्त DC चे कमी DC करणारा", "फ्यूज उडवणारा", "मोटर थांबवणारा"], ans: 0 },
+                { q: "39. जर 7805 रेग्युलेटरला 20V DC इनपुट दिले आणि लोड 1A करंट घेत असेल, तर IC मध्ये किती पॉवर उष्णतेच्या स्वरूपात वाया जाईल? (How much power is dissipated as heat in a 7805 IC if Vin = 20 V and IL = 1 A?)", options: ["15 W ((20 - 5) × 1)", "5 W", "20 W", "25 W"], ans: 0 },
+                { q: "40. लो ड्रॉपआउट (LDO - Low Dropout) व्होल्टेज रेग्युलेटर (उदा. AMS1117) चे वैशिष्ट्य काय असते? (What is the special feature of an LDO regulator like AMS1117-3.3V?)", options: ["इनपुट व आउटपुट व्होल्टेजमध्ये अत्यंत कमी फरक (फक्त 0.2V ते 1.1V) असतानाही अचूक रेग्युलेशन देतो", "230V AC इनपुट घेतो", "हीट सिंक लागतच नाही कधी", "फक्त निगेटिव्ह व्होल्टेज देतो"], ans: 0 }
+            ],
+                        "Set 5: UPS Parts & Types": [
+                { q: "41. UPS चा पूर्ण अर्थ काय आहे? (What does UPS stand for?)", options: ["Uninterruptible Power Supply", "Universal Power System", "Ultra Power Source", "Unit Power Switch"], ans: 0 },
+                { q: "42. मुख्य वीज पुरवठा (Mains AC) खंडित झाल्यानंतर कॉम्प्युटर आणि संवेदनशील उपकरणांना त्वरित अखंडित वीज पुरवठा देणारे उपकरण कोणते? (Which device provides immediate emergency backup AC power to computers when main power fails?)", options: ["यूपीएस (UPS)", "स्टेप-डाउन ट्रान्सफॉर्मर", "ब्रिज रेक्टिफायर", "फंक्शन जनरेटर"], ans: 0 },
+                { q: "43. UPS मधील मुख्य चार अंतर्गत विभाग (Blocks) कोणते असतात? (What are the four main internal blocks of a standard UPS system?)", options: ["बॅटरी चार्जर / रेक्टिफायर, बॅटरी बँक, इन्व्हर्टर (Inverter) आणि ट्रान्सफर स्विच", "फक्त ट्रान्सफॉर्मर आणि फ्यूज", "फक्त मोटर आणि जनरेटर", "फक्त कॅपॅसिटर आणि रेझिस्टर"], ans: 0 },
+                { q: "44. UPS मधील 'इन्व्हर्टर' (Inverter) विभागाचे मुख्य कार्य काय असते? (What is the function of the Inverter section inside a UPS?)", options: ["बॅटरीतील DC व्होल्टेजचे रूपांतर 230V AC व्होल्टेजमध्ये करणे (Converts DC battery power into AC output power)", "AC चे DC मध्ये रूपांतर करणे", "बॅटरी चार्ज करणे", "व्होल्टेज शून्य करणे"], ans: 0 },
+                { q: "45. UPS चे मुख्य तीन प्रकार कोणते आहेत? (What are the three primary types/topologies of UPS systems?)", options: ["ऑफलाईन / स्टँडबाय (Offline/Standby), लाईन-इंटरॲक्टिव्ह (Line-Interactive) आणि ऑनलाईन डबल-कन्व्हर्जन (Online Double-Conversion)", "हाफ-वेव्ह, फुल-वेव्ह आणि ब्रिज", "सिंगल पोल, डबल पोल आणि ट्रिपल पोल", "क्लास A, B आणि C"], ans: 0 },
+                { q: "46. कोणत्या प्रकारच्या UPS मध्ये ट्रान्सफर टाईम (Transfer Time) शून्य (0 ms) असतो आणि संवेदनशील सर्व्हर व वैद्यकीय उपकरणांसाठी वापरला जातो? (Which type of UPS has zero transfer time 0 ms and is ideal for critical servers and medical equipment?)", options: ["ऑनलाईन डबल-कन्व्हर्जन यूपीएस (Online Double-Conversion UPS)", "ऑफलाईन यूपीएस (Offline UPS)", "साधा इन्व्हर्टर", "व्होल्टेज स्टॅबिलायझर"], ans: 0 },
+                { q: "47. लाईन-इंटरॲक्टिव्ह UPS मध्ये व्होल्टेज चढ-उतार नियंत्रित करण्यासाठी कोणता घटक बसवलेला असतो? (Which component is built into a Line-Interactive UPS to regulate minor voltage sags and surges without switching to battery?)", options: ["ऑटोमॅटिक व्होल्टेज रेग्युलेटर (AVR - Buck/Boost Autotransformer)", "7805 IC", "झेनर डायोड", "फ्यूज वायर"], ans: 0 },
+                { q: "48. कॉम्प्युटर UPS मध्ये वापरली जाणारी बॅटरी सामान्यतः कोणत्या प्रकारची असते? (Which type of maintenance-free battery is most commonly used inside desktop UPS units?)", options: ["सील्ड लीड-ॲसिड / VRLA / SMF बॅटरी (12V, 7Ah किंवा 9Ah)", "ड्राय सेल 1.5V", "निकेल-कॅडमियम बटन सेल", "लिथियम कॉईन सेल"], ans: 0 },
+                { q: "49. प्युअर साईन वेव्ह (Pure Sine Wave) UPS आणि मॉडिफाईड स्क्वेअर वेव्ह UPS यांपैकी कोणता UPS सर्व उपकरणांसाठी सर्वोत्तम असतो? (Which UPS output waveform is cleanest and safest for all sensitive electronics and inductive motor loads?)", options: ["प्युअर साईन वेव्ह (Pure Sine Wave)", "स्क्वेअर वेव्ह (Square Wave)", "त्रिकोणी वेव्ह (Triangular Wave)", "पल्सेटिंग डीसी"], ans: 0 },
+                { q: "50. UPS ची क्षमता (Capacity) कोणत्या एककात मोजली जाते? (In which unit is the power capacity of a UPS rated?)", options: ["VA किंवा kVA (उदा. 600 VA, 1 kVA, 5 kVA)", "ओहम (Ohm)", "हेन्री (Henry)", "हर्ट्झ (Hz)"], ans: 0 }
+            ],
+            "Set 6: UPS Controls & Switch On/Off": [
+                { q: "51. UPS च्या समोरील पॅनेलवर (Front Panel) हिरवा दिवा (Green LED) सतत लागलेला असणे काय दर्शवते? (What does a steady Green LED on the front panel of a standard UPS usually indicate?)", options: ["मेन्स AC पुरवठा सामान्य आहे आणि UPS नॉर्मल मोडवर कार्यरत आहे (Normal AC mains operation)", "बॅटरी पूर्ण संपली आहे", "ओव्हरलोड दोष आहे", "फ्यूज उडाला आहे"], ans: 0 },
+                { q: "52. वीज गेल्यानंतर UPS बॅटरी मोडवर (Backup Mode) सुरू होताच वापरकर्त्याला कसे कळते? (How does a UPS alert the user when mains power fails and it switches to Battery Backup Mode?)", options: ["पिवळा/नारिंगी दिवा (Amber/Yellow LED) लागतो आणि दर काही सेकंदांनी बीप आवाज (Intermittent Beep) येतो", "UPS पूर्ण बंद पडतो", "धुराचे लोट येतात", "काहीच बदल होत नाही"], ans: 0 },
+                { q: "53. UPS मधून सतत वेगाने बीप आवाज (Continuous / Rapid Beep) आणि लाल दिवा (Red LED) लागण्याचा अर्थ काय असतो? (What does a continuous alarm tone with a Red LED on a UPS typically indicate?)", options: ["बॅटरी अत्यंत कमी झाली आहे (Low Battery) किंवा ओव्हरलोड / अंतर्गत दोष (Overload / Fault) झाला आहे", "बॅटरी १००% चार्ज झाली आहे", "मेन्स वीज आली आहे", "पंखा चालू आहे"], ans: 0 },
+                { q: "54. UPS सुरू (Switch-ON) करण्याचा अचूक क्रम कोणता आहे? (What is the correct safe procedure to switch ON a computer system connected to a UPS?)", options: ["वॉल सॉकेट चालू करा -> UPS चे पॉवर बटण दाबून UPS चालू करा -> त्यानंतर CPU आणि मॉनिटर चालू करा", "आधी सर्व लोड चालू करा आणि मग वॉल प्लग लावा", "सर्व उपकरणे एकाच वेळी बंद करा", "UPS बंद ठेवून फक्त बॅटरी काढा"], ans: 0 },
+                { q: "55. काम पूर्ण झाल्यानंतर UPS बंद (Switch-OFF) करण्याचा योग्य क्रम कोणता आहे? (What is the proper sequence for switching OFF a UPS system after work?)", options: ["प्रथम कॉम्प्युटर शटडाऊन करा -> मॉनिटर बंद करा -> UPS पॉवर बटण दाबून UPS बंद करा -> शेवटी वॉल सॉकेट स्विच बंद करा", "थेट मुख्य वॉल स्विच बंद करा", "चालू कॉम्प्युटरची पॉवर कॉर्ड ओढा", "UPS कधीच बंद करू नये"], ans: 0 },
+                { q: "56. मेन्स वीज पुरवठा नसतानाही फक्त बॅटरीवर UPS चालू करण्याच्या सुविधेला काय म्हणतात? (What is the feature that allows turning ON a UPS directly on battery power when no AC mains is available called?)", options: ["कोल्ड स्टार्ट फंक्शन (Cold Start Function)", "हॉट स्वॅप (Hot Swap)", "बायपास मोड (Bypass Mode)", "शॉर्ट स्टार्ट"], ans: 0 },
+                { q: "57. 'म्यूट बटण' (Mute / Alarm Silence Button) चा उपयोग UPS मध्ये कशासाठी होतो? (What is the function of the 'Mute' button on a UPS front panel?)", options: ["बॅटरी मोडवर असताना येणारा बीप आवाज तात्पुरता बंद करण्यासाठी", "आउटपुट वीज बंद करण्यासाठी", "बॅटरी डिस्चार्ज करण्यासाठी", "व्होल्टेज वाढवण्यासाठी"], ans: 0 },
+                { q: "58. मोठ्या ऑनलाईन UPS मध्ये दुरुस्ती किंवा देखभालीसाठी लोड बंद न करता थेट मेन्स वीज देणाऱ्या स्विचला काय म्हणतात? (Which switch in large online UPS systems connects utility power directly to the load during maintenance without shutting down equipment?)", options: ["मेंटेनन्स बायपास स्विच (Maintenance Bypass Switch)", "कोल्ड स्टार्ट स्विच", "इमर्जन्सी स्टॉप स्विच", "रोटरी स्विच"], ans: 0 },
+                { q: "59. UPS च्या मागील बाजूस (Rear Panel) असलेले सर्ज-प्रोटेक्टेड आउटलेट्स (Surge-Only Outlets) कशासाठी असतात? (What is the purpose of 'Surge-Only' outlets on the back of a UPS?)", options: ["प्रिंटर किंवा स्कॅनरसारख्या जास्त करंट घेणाऱ्या उपकरणांना व्होल्टेज स्पाईकपासून संरक्षण देण्यासाठी (बॅटरी बॅकअपशिवाय)", "फक्त CPU साठी", "मॉनिटरसाठी", "नेटवर्क केबलसाठी"], ans: 0 },
+                { q: "60. नवीन UPS प्रथमच वापरण्यापूर्वी बॅटरी पूर्ण चार्ज होण्यासाठी साधारण किती तास चार्जिंगवर ठेवणे शिफारस केले जाते? (For how many hours should a new UPS battery typically be charged before full backup testing?)", options: ["सुमारे 6 ते 8 तास (6 to 8 hours)", "5 मिनिटे", "10 सेकंद", "48 तास सतत"], ans: 0 }
+            ],
+                        "Set 7: Troubleshooting Power Supply & UPS": [
+                { q: "61. जर 7805 रेग्युलेटर सर्किटमध्ये इनपुट व्होल्टेज 12V बरोबर येत असेल, पण आउटपुट व्होल्टेज शून्य (0 V) येत असेल आणि IC खूप गरम होत असेल, तर संभाव्य कारण काय आहे? (If a 7805 IC receives 12V input, outputs 0V, and gets extremely hot, what is the most likely cause?)", options: ["आउटपुट लोड शॉर्ट सर्किट झाला आहे किंवा 7805 उलटा (Pin 1 व Pin 3 अदलाबदल) जोडला गेला आहे", "इनपुट फ्यूज उडाला आहे", "ट्रान्सफॉर्मर ओपन आहे", "कॅपॅसिटर चांगला आहे"], ans: 0 },
+                { q: "62. जर UPS मेन्स वीज असताना सामान्य चालतो, पण वीज जाताच क्षणार्धात बंद पडतो (बॅकअप देत नाही), तर कोणता घटक खराब आहे? (If a UPS works fine on AC mains but shuts down immediately when power fails, what is the most common fault?)", options: ["UPS ची बॅटरी जुनी व कमकुवत झाली असून ती चार्ज धरून ठेवत नाही (Dead / Weak Battery)", "वॉल सॉकेट खराब आहे", "पॉवर कॉर्ड तुटली आहे", "मॉनिटर खराब आहे"], ans: 0 },
+                { q: "63. जर मेन्स वीज पुरवठा सामान्य असूनही UPS सतत बॅटरी मोडवरच चालत असेल आणि चार्जिंग होत नसेल, तर प्रथम काय तपासावे? (If a UPS stays in battery mode despite normal wall outlet power, what should be checked first?)", options: ["UPS च्या मागील बाजूचा इनपुट फ्यूज किंवा रिसेटेबल सर्किट ब्रेकर (Input Fuse / Resettable Circuit Breaker) व पॉवर केबल", "मॉनिटरची केबल", "माउस आणि कीबोर्ड", "हार्ड डिस्क"], ans: 0 },
+                { q: "64. स्टँडबाय / ऑफलाईन UPS चा इन्व्हर्टर आउटपुट व्होल्टेज मोजण्यासाठी कोणते मल्टीमीटर वापरणे अचूक ठरते? (Which type of multimeter gives accurate AC voltage readings on a stepped/modified sine-wave UPS output?)", options: ["ट्रू-आरएमएस डिजिटल मल्टीमीटर (True-RMS Digital Multimeter)", "साधा एव्हरेज-रेस्पॉन्सिंग मीटर", "कंटिन्युइटी टेस्टर", "थर्मामीटर"], ans: 0 },
+                { q: "65. LM317 रेग्युलेटरमध्ये जर Adjust पिनचा ग्राउंडशी असलेला संपर्क तुटला (Open ADJ path), तर आउटपुट व्होल्टेजवर काय परिणाम होईल? (What happens to the output voltage of an LM317 circuit if the connection from ADJ pin to ground opens up?)", options: ["आउटपुट व्होल्टेज वाढून कमाल अनरेग्युलेटेड इनपुट व्होल्टेजच्या (Vin - 1.5V) जवळ पोहोचेल", "आउटपुट शून्य होईल", "आउटपुट 1.25V राहील", "ट्रान्सफॉर्मर जळेल"], ans: 0 },
+                { q: "66. UPS मधील इन्व्हर्टर विभागात मोठा दोष आल्यास कोणते घटक सर्वाधिक जळण्याची शक्यता असते? (Which power semiconductor components most commonly fail shorted in a UPS inverter stage during overload?)", options: ["इन्व्हर्टर पॉवर MOSFETs किंवा IGBTs", "छोटे कार्बन रेझिस्टर्स फक्त", "एलईडी इंडिकेटर्स", "प्लॅस्टिक केसिंग"], ans: 0 },
+                { q: "67. पूर्ण चार्ज असलेल्या 12V SMF UPS बॅटरीचे नो-लोड व्होल्टेज मल्टीमीटरवर किती दिसते? (What is the healthy open-circuit DC voltage of a fully charged 12V VRLA/SMF UPS battery?)", options: ["सुमारे 12.6 V ते 13.0 V", "5.0 V", "24.0 V", "230 V"], ans: 0 },
+                { q: "68. UPS मधील सर्ज प्रोटेक्शनसाठी (Surge Suppression) इनपुट लाईनच्या समांतर कोणता घटक जोडलेला असतो? (Which voltage-dependent component is connected across the AC input of a UPS to absorb high-voltage surges/spikes?)", options: ["एमओव्ही - मेटल ऑक्साईड व्हेरिस्टर (MOV - Metal Oxide Varistor)", "एलडीआर (LDR)", "थर्मिस्टर (Thermistor)", "7805 IC"], ans: 0 },
+                { q: "69. रेग्युलेटेड पॉवर सप्लायची चाचणी करताना लोड बदलण्यासाठी प्रयोगशाळेत कोणते उपकरण वापरतात? (Which device is used in electronics labs to vary load current while testing a power supply's load regulation?)", options: ["व्हेरिएबल रियोस्टॅट / डिकेड रेझिस्टन्स बॉक्स / इलेक्ट्रॉनिक लोड (Variable Rheostat / Electronic DC Load)", "थर्मामीटर", "फंक्शन जनरेटर", "स्टॉपवॉच"], ans: 0 },
+                { q: "70. जर पॉवर सप्लायमधील एक डायोड ब्रिज रेक्टिफायरमध्ये शॉर्ट झाला, तर रेग्युलेटर IC च्या आधी काय होईल? (If a diode shorts inside the bridge rectifier of a regulated power supply, what happens?)", options: ["प्रायमरी फ्यूज उडेल किंवा ट्रान्सफॉर्मर अतिगरम होऊन धूर निघेल", "आउटपुट व्होल्टेज स्थिर राहील", "बॅटरी चार्ज होईल", "काहीच होणार नाही"], ans: 0 }
+            ],
+            "Set 8: Safety Precautions": [
+                { q: "71. UPS ला लेझर प्रिंटर (Laser Printer) किंवा रूम हीटर का जोडू नये? (Why should a Laser Printer or Room Heater NEVER be plugged into the battery backup outlets of a standard UPS?)", options: ["लेझर प्रिंटरचा फ्यूझर हीटर क्षणार्धात खूप जास्त करंट (Surge) ओढतो ज्यामुळे UPS ओव्हरलोड होऊन खराब होऊ शकतो", "प्रिंटरची शाई सुकते", "कागद अडकतो", "काहीच कारण नाही"], ans: 0 },
+                { q: "72. UPS चा प्लग जमिनीवरून (Wall socket) बंद असला तरीही त्याच्या आउटपुट सॉकेटमध्ये वीज का असू शकते? (Why can a UPS output socket still carry lethal 230V AC even when unplugged from the wall?)", options: ["अंतर्गत बॅटरीवरून इन्व्हर्टर चालू असल्यास आउटपुट सॉकेटमध्ये 230V AC वीज येत राहते", "प्लॅस्टिकमधून वीज येते", "पृथ्वीच्या चुंबकत्वामुळे", "काहीच वीज नसते"], ans: 0 },
+                { q: "73. UPS उघडून अंतर्गत दुरुस्ती (Servicing) करण्यापूर्वी कोणती सुरक्षितता कृती अनिवार्य आहे? (What safety steps are mandatory before opening a UPS cabinet for servicing?)", options: ["मेन्स प्लग काढा, फ्रंट बटणाने UPS पूर्ण बंद करा, अंतर्गत बॅटरी टर्मिनल्स डिस्कनेक्ट करा आणि मोठे कॅपॅसिटर्स डिस्चार्ज करा", "फक्त मेन्स प्लग काढा आणि लगेच हात घाला", "चालू UPS मध्ये स्क्रू ड्रायव्हर घाला", "ओल्या हातांनी काम करा"], ans: 0 },
+                { q: "74. 78xx आणि LM317 सारख्या व्होल्टेज रेग्युलेटर IC ना जास्त करंटवर चालवताना काय लावणे आवश्यक आहे? (What must be mounted on TO-220 voltage regulator ICs when supplying moderate-to-high load currents?)", options: ["योग्य आकाराचा ॲल्युमिनियम हीट सिंक (Aluminum Heat Sink)", "लाकडी तुकडा", "कागदाचे आवरण", "रबर बँड"], ans: 0 },
+                { q: "75. 78xx आणि 79xx रेग्युलेटर IC एकत्र एकाच हीट सिंकवर बसवताना कोणती काळजी घेणे अत्यावश्यक आहे? (What critical precaution must be taken if mounting both a 7812 and a 7912 IC on the same shared heat sink?)", options: ["दोघांचे मेटल टॅब वेगवेगळ्या पोटेन्शियलवर (7812 चा टॅब Ground, तर 7912 चा टॅब -Vin वर) असल्याने इन्सुलेटिंग मायका वॉशर वापरणे अनिवार्य आहे", "दोघांना थेट स्क्रूने घट्ट कसावे", "काहीही काळजी घेऊ नये", "दोघे शॉर्ट करावेत"], ans: 0 },
+                { q: "76. UPS ठेवण्याच्या जागेबद्दल कोणती सुरक्षा काळजी घ्यावी? (What environmental/placement precaution applies to a UPS unit?)", options: ["UPS थंड, कोरड्या आणि हवा खेळती असलेल्या जागेत (Air vents मोकळे ठेवून) आणि उष्णतेच्या स्रोतांपासून दूर ठेवावा", "UPS कापडाने पूर्ण झाकून बंद कपाटात ठेवावा", "पाण्याच्या टाकीखाली ठेवावा", "उन्हात ठेवावा"], ans: 0 },
+                { q: "77. नवीन रेग्युलेटेड पॉवर सप्लाय असेंबल केल्यानंतर प्रथमच चालू करताना कोणती पद्धत सुरक्षित असते? (What is the safest way to power ON a newly assembled regulated power supply for the first time?)", options: ["सिरीज टेस्ट लॅम्प बोर्डद्वारे (Series Test Lamp) किंवा करंट-लिमिटेड सप्लायने प्रथम लोड न जोडता आउटपुट व्होल्टेज तपासावे", "थेट महागडे मायक्रोकंट्रोलर जोडून चालू करावे", "फ्यूज काढून वायर टाकावी", "काहीही तपासण्याची गरज नाही"], ans: 0 },
+                { q: "78. UPS बॅटरी बदलताना धातूची अवजारे (Spanners/Screwdrivers) वापरताना कोणता धोका टाळावा? (What hazard must be avoided when using metal tools near UPS battery terminals?)", options: ["पॉझिटिव्ह (+) आणि निगेटिव्ह (-) टर्मिनल्स चुकून शॉर्ट होऊ नयेत म्हणून इन्सुलेटेड टूल्स वापरावेत व घड्याळ/अंगठी काढावी", "बॅटरी उलटी ठेवावी", "टर्मिनल्सला ग्रीस लावू नये", "काहीही धोका नाही"], ans: 0 },
+                { q: "79. खराब झालेल्या UPS मधील जुन्या लीड-ॲसिड बॅटरीची विल्हेवाट कशी लावावी? (How should old/dead UPS lead-acid batteries be disposed of?)", options: ["अधिकृत ई-कचरा / बॅटरी रीसायकलिंग केंद्राकडे सुपूर्द कराव्यात (Hand over to authorized battery recycling centers; never throw in regular trash)", "सामान्य कचराकुंडीत फेकून द्याव्यात", "जाळून टाकाव्यात", "नदीत टाकाव्यात"], ans: 0 },
+                { q: "80. एक UPS दुसऱ्या UPS च्या आउटपुटमध्ये (Daisy-chaining UPS) का जोडू नये? (Why should one UPS NEVER be plugged into the output of another UPS?)", options: ["वेव्हफॉर्म विसंगती, ओव्हरलोड आणि सिंक्रोनायझेशन दोष निर्माण होऊन दोन्ही UPS खराब होऊ शकतात", "बॅकअप दुप्पट होतो", "वीज बिल शून्य होते", "काहीच होत नाही"], ans: 0 }
+            ],
+                        "Set 9: Calculations & Formulas": [
+                { q: "81. जर पॉवर सप्लायचे नो-लोड व्होल्टेज VNL = 12.2 V आणि फुल-लोड व्होल्टेज VFL = 12.0 V असेल, तर टक्केवारी लोड रेग्युलेशन किती आहे? (Calculate % Load Regulation if VNL = 12.2 V and VFL = 12.0 V.)", options: ["सुमारे 1.67%", "10%", "0.2%", "20%"], ans: 0 },
+                { q: "82. LM317 रेग्युलेटरमध्ये R1 = 240 Ω आणि R2 = 720 Ω असेल, तर आउटपुट व्होल्टेज (Vout) किती मिळेल? (Calculate Vout for an LM317 circuit with R1 = 240 Ω and R2 = 720 Ω.)", options: ["5.0 V (1.25 × (1 + 3) = 5 V)", "1.25 V", "12 V", "3.75 V"], ans: 0 },
+                { q: "83. एका 600 VA UPS चा पॉवर फॅक्टर 0.6 असल्यास तो कमाल किती वॅट (Watts) लोड सुरक्षितपणे चालवू शकतो? (What is the maximum real power in Watts that a 600 VA UPS with 0.6 power factor can support?)", options: ["360 W", "600 W", "1000 W", "100 W"], ans: 0 },
+                { q: "84. जर दोन 12V, 7Ah UPS बॅटरी एकसर जोडणीत (Series) जोडल्या तर एकूण व्होल्टेज आणि Ah क्षमता किती होईल? (If two 12V, 7Ah batteries are connected in series inside a 1 kVA UPS, what is the resulting bank rating?)", options: ["24 V, 7 Ah", "12 V, 14 Ah", "24 V, 14 Ah", "6 V, 7 Ah"], ans: 0 },
+                { q: "85. जर दोन 12V, 7Ah बॅटरी समांतर जोडणीत (Parallel) जोडल्या तर एकूण व्होल्टेज आणि Ah क्षमता किती होईल? (If two 12V, 7Ah batteries are connected in parallel, what is the resulting rating?)", options: ["12 V, 14 Ah", "24 V, 7 Ah", "24 V, 14 Ah", "12 V, 3.5 Ah"], ans: 0 },
+                { q: "86. '7815' आणि '7915' हे दोन्ही IC एकत्र वापरून बनवलेल्या पॉवर सप्लायमधून कोणते आउटपुट मिळते? (What output is obtained from a dual power supply built using both 7815 and 7915 ICs?)", options: ["+15 V, 0 V (GND) आणि -15 V ड्युअल सप्लाय (Op-Amp सर्किट्ससाठी उपयुक्त)", "फक्त +30 V", "फक्त 5 V", "230 V AC"], ans: 0 },
+                { q: "87. जर 7809 IC चा आउटपुट व्होल्टेज +9V असेल आणि लोड करंट 500 mA (0.5 A) असेल, तर लोडला मिळणारी पॉवर किती वॅट आहे? (What power is delivered to the load if a 7809 regulator supplies 0.5 A at 9 V?)", options: ["4.5 W", "18 W", "9.5 W", "0.45 W"], ans: 0 },
+                { q: "88. 'ड्रॉपआउट व्होल्टेज' (Dropout Voltage) म्हणजे काय? (What is the 'Dropout Voltage' of a linear voltage regulator?)", options: ["योग्य रेग्युलेशन टिकवून ठेवण्यासाठी इनपुट आणि आउटपुट व्होल्टेज यांत आवश्यक असलेला किमान फरक (Vin - Vout)", "कमाल आउटपुट व्होल्टेज", "बॅटरी डिस्चार्ज व्होल्टेज", "शॉर्ट सर्किट व्होल्टेज"], ans: 0 },
+                { q: "89. 78L05 आणि 7805 यांत काय मुख्य फरक आहे? (What is the main difference between 78L05 and standard 7805 regulator ICs?)", options: ["78L05 हा कमी करंटचा (100 mA, TO-92 पॅकेज) रेग्युलेटर आहे, तर 7805 हा 1A (TO-220) रेग्युलेटर आहे", "78L05 निगेटिव्ह व्होल्टेज देतो", "78L05 12V देतो", "काहीच फरक नाही"], ans: 0 },
+                { q: "90. कॉम्प्युटरच्या SMPS मधील 'Power Good' (PG) सिग्नल वायरीचा रंग कोणता असतो? (What is the standard wire color for the 'Power Good' signal on an ATX PC power supply?)", options: ["राखाडी (Grey)", "लाल (Red)", "पिवळा (Yellow)", "हिरवा (Green)"], ans: 0 }
+            ],
+            "Set 10: Revision & Quick Recap": [
+                { q: "91. सर्किट आकृतीमध्ये व्होल्टेज रेग्युलेटर IC दर्शवण्यासाठी कोणती अक्षरे वापरली जातात? (Which reference designator letters are used for Voltage Regulator ICs in schematics?)", options: ["U किंवा IC या VR (उदा. U1, IC1, VR1)", "R1", "C1", "L1"], ans: 0 },
+                { q: "92. '+12V' फिक्स्ड पॉझिटिव्ह रेग्युलेटर IC चा नंबर कोणता आहे? (What is the part number of a +12V fixed positive regulator IC?)", options: ["7812", "7912", "7805", "7824"], ans: 0 },
+                { q: "93. '-5V' फिक्स्ड निगेटिव्ह रेग्युलेटर IC चा नंबर कोणता आहे? (What is the part number of a -5V fixed negative regulator IC?)", options: ["7905", "7805", "7912", "LM317"], ans: 0 },
+                { q: "94. कोणत्या प्रकारच्या रेग्युलेटरमध्ये ट्रान्झिस्टर पूर्ण सॅच्युरेशन आणि पूर्ण कट-ऑफ स्थितीत वेगाने स्विच होतो? (In which type of power supply does the control transistor switch rapidly between saturation and cut-off?)", options: ["स्विचिंग रेग्युलेटर / SMPS (Switching Regulator / SMPS)", "लीनियर सिरीज रेग्युलेटर", "झेनर शंट रेग्युलेटर", "साधा रेक्टिफायर"], ans: 0 },
+                { q: "95. सिरीज रेग्युलेटरमध्ये जर सिरीज पास ट्रान्झिस्टर आतून शॉर्ट (Collector-Emitter Short) झाला तर आउटपुट व्होल्टेजवर काय परिणाम होईल? (What happens to the output voltage in a series regulator if the series pass transistor shorts between Collector and Emitter?)", options: ["अनरेग्युलेटेड उच्च इनपुट व्होल्टेज थेट आउटपुटला जाईल (Unregulated high input voltage appears directly at the output)", "आउटपुट शून्य होईल", "आउटपुट स्थिर राहील", "ट्रान्सफॉर्मर थंड होईल"], ans: 0 },
+                { q: "96. 'क्रोबार' (Crowbar) सर्किट पॉवर सप्लायमध्ये का वापरले जाते? (Why is an SCR Crowbar circuit used at the output of a regulated power supply?)", options: ["रेग्युलेटर फेल होऊन अतिउच्च व्होल्टेज आल्यास लोड (ICs) जळण्यापासून वाचवण्यासाठी", "व्होल्टेज वाढवण्यासाठी", "बॅटरी चार्ज करण्यासाठी", "रिपल्स वाढवण्यासाठी"], ans: 0 },
+                { q: "97. UPS मधील बॅटरी चार्जरचे मुख्य कार्य कोणते? (What is the role of the charger circuit inside a UPS?)", options: ["मेन्स वीज उपलब्ध असताना बॅटरी चार्ज करून पूर्ण क्षमतेने तयार ठेवणे", "बॅटरी डिस्चार्ज करणे", "कॉम्प्युटर बंद करणे", "फ्यूज उडवणे"], ans: 0 },
+                { q: "98. रेग्युलेटेड पॉवर सप्लायमध्ये रिपल व्होल्टेज (Ripple Voltage) तपासण्यासाठी मल्टीमीटर कोणत्या मोडवर ठेवावा? (To measure small residual AC ripple voltage riding on a DC power supply output, which DMM mode should be selected?)", options: ["AC व्होल्टेज मोड (ACV / mV~ रेंज)", "10A करंट मोड", "कंटिन्युइटी मोड", "ओहम मोड"], ans: 0 },
+                { q: "99. पॅरॅलल रिडंडंट UPS (Parallel Redundant UPS) कोठे वापरतात? (Where are Parallel Redundant UPS systems typically deployed?)", options: ["डेटा सेंटर्स, बँका आणि हॉस्पिटल्समध्ये जिथे एका UPS मध्ये बिघाड झाला तरी दुसरा UPS अखंड वीज देतो", "साध्या टॉर्चमध्ये", "लहान खेळण्यांमध्ये", "घड्याळात"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 8) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 8?)", options: ["SSC/N9415", "SSC/N9414", "SSC/N9413", "MIN/N3101"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+       

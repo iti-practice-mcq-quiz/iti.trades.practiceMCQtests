@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 9 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 9</h1>
+        <p>Construct all digital circuit using logic gates and verify truth table (NOS: SSC/N9416)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Digital Number Systems & Basics": [
+                { q: "1. डिजिटल इलेक्ट्रॉनिक्समध्ये सिग्नलच्या दोन तार्किक अवस्था (Logic States) कोणत्या अंकांनी दर्शवल्या जातात? (Which two binary digits represent the logic states in digital electronics?)", options: ["0 आणि 1 (LOW आणि HIGH)", "2 आणि 5", "-1 आणि +10", "0 आणि 9"], ans: 0 },
+                { q: "2. मानक TTL (Transistor-Transistor Logic) डिजिटल आयसीमध्ये लॉजिक '1' (HIGH) व्होल्टेज पातळी किती असते? (What is the standard supply and Logic '1' voltage level in TTL digital ICs?)", options: ["+5 V DC (2.0 V ते 5.0 V पर्यंत HIGH)", "+24 V DC", "-12 V DC", "230 V AC"], ans: 0 },
+                { q: "3. बायनरी संख्या पद्धतीचा (Binary Number System) पाया (Base / Radix) किती असतो? (What is the base/radix of the Binary number system?)", options: ["2", "8", "10", "16"], ans: 0 },
+                { q: "4. हेक्साडेसिमल संख्या पद्धतीचा (Hexadecimal Number System) पाया (Base) किती असतो? (What is the base of the Hexadecimal number system?)", options: ["16 (0 ते 9 आणि A ते F)", "8", "2", "10"], ans: 0 },
+                { q: "5. दशमान (Decimal) संख्या '10' चे बायनरी रूपांतर काय आहे? (What is the binary equivalent of decimal number 10?)", options: ["1010", "1100", "1001", "1110"], ans: 0 },
+                { q: "6. बायनरी संख्या '1111' चे दशमान (Decimal) मूल्य किती असते? (What is the decimal value of binary number 1111?)", options: ["15", "8", "16", "7"], ans: 0 },
+                { q: "7. चार बिट्सच्या (4 Bits) समूहाला काय म्हणतात? (What is a group of 4 binary bits called?)", options: ["निबल (Nibble)", "बाइट (Byte - 8 bits)", "किलोबाइट (Kilobyte)", "वर्ड (Word)"], ans: 0 },
+                { q: "8. आठ बिट्सच्या (8 Bits) समूहाला काय म्हणतात? (What is a group of 8 bits called?)", options: ["बाइट (Byte)", "निबल (Nibble)", "बिट (Bit)", "मेगाबाइट (Megabyte)"], ans: 0 },
+                { q: "9. लॉजिक गेट्सच्या सर्व संभाव्य इनपुट आणि आउटपुट अवस्था दर्शवणाऱ्या तक्त्यास काय म्हणतात? (What is the table showing all possible input combinations and corresponding outputs of a logic gate called?)", options: ["ट्रुथ टेबल (Truth Table)", "पिरीऑडिक टेबल (Periodic Table)", "मल्टिप्लिकेशन टेबल", "लॉग टेबल"], ans: 0 },
+                { q: "10. जर लॉजिक गेटला n इनपुट्स असतील, तर ट्रुथ टेबलमध्ये एकूण किती इनपुट संयोग (Combinations) असतील? (If a logic circuit has n inputs, how many total input combinations appear in its truth table?)", options: ["2ⁿ", "2 × n", "n²", "n + 2"], ans: 0 }
+            ],
+            "Set 2: Basic Logic Gates (AND, OR, NOT)": [
+                { q: "11. सर्व इनपुट '1' (HIGH) असतील तरच आउटपुट '1' देणाऱ्या लॉजिक गेटला काय म्हणतात? (Which logic gate produces a HIGH '1' output only when ALL of its inputs are HIGH '1'?)", options: ["अँड गेट (AND Gate - Y = A · B)", "ऑर गेट (OR Gate)", "नॉट गेट (NOT Gate)", "नॉर गेट (NOR Gate)"], ans: 0 },
+                { q: "12. किमान एक जरी इनपुट '1' (HIGH) असेल तरी आउटपुट '1' देणाऱ्या गेटला काय म्हणतात? (Which logic gate produces a HIGH '1' output if ANY one or more of its inputs are HIGH '1'?)", options: ["ऑर गेट (OR Gate - Y = A + B)", "अँड गेट (AND Gate)", "नँड गेट (NAND Gate)", "एक्स-नॉर गेट (XNOR Gate)"], ans: 0 },
+                { q: "13. इनपुट सिग्नलच्या बरोबर उलट (Complement / Invert) आउटपुट देणाऱ्या एक-इनपुट गेटला काय म्हणतात? (Which single-input gate inverts the input state, giving '1' for '0' and '0' for '1'?)", options: ["नॉट गेट / इन्व्हर्टर (NOT Gate / Inverter - Y = Ā)", "बफर गेट (Buffer Gate)", "ऑर गेट (OR Gate)", "अँड गेट (AND Gate)"], ans: 0 },
+                { q: "14. दोन-इनपुट AND गेटच्या ट्रुथ टेबलमध्ये जर A = 1 आणि B = 0 असेल, तर आउटपुट Y किती असेल? (In a 2-input AND gate, if A = 1 and B = 0, what is the output Y?)", options: ["0", "1", "X", "Z"], ans: 0 },
+                { q: "15. दोन-इनपुट OR गेटच्या ट्रुथ टेबलमध्ये जर A = 0 आणि B = 0 असेल, तर आउटपुट Y किती असेल? (In a 2-input OR gate, if A = 0 and B = 0, what is the output Y?)", options: ["0", "1", "2", "अनंत"], ans: 0 },
+                { q: "16. '7408' हा TTL डिजिटल आयसी कोणत्या गेटचा आहे? (Which quad 2-input logic gate is contained inside IC 7408?)", options: ["क्वाड २-इनपुट AND गेट (Quad 2-input AND Gate)", "क्वाड २-इनपुट OR गेट", "हेक्स NOT गेट", "क्वाड २-इनपुट NAND गेट"], ans: 0 },
+                { q: "17. '7432' हा TTL डिजिटल आयसी कोणत्या गेटचा आहे? (Which logic gate IC is numbered 7432?)", options: ["क्वाड २-इनपुट OR गेट (Quad 2-input OR Gate)", "क्वाड २-इनपुट AND गेट", "क्वाड २-इनपुट NOR गेट", "हेक्स इन्व्हर्टर"], ans: 0 },
+                { q: "18. '7404' या १४-पिन TTL आयसीमध्ये किती NOT गेट्स (Inverters) असतात? (How many NOT gates/inverters are built inside a 14-pin 7404 Hex Inverter IC?)", options: ["६ नॉट गेट्स (6 NOT gates)", "४ नॉट गेट्स", "२ नॉट गेट्स", "८ नॉट गेट्स"], ans: 0 },
+                { q: "19. मानक १४-पिन TTL लॉजिक आयसीमध्ये (उदा. 7400, 7404, 7408, 7432) कोणत्या पिनवर +5 V (VCC) आणि कोणत्या पिनवर ग्राउंड (GND) जोडले जाते? (On standard 14-pin 74xx DIP ICs, which pins are connected to +VCC and GND?)", options: ["Pin 14 ला +VCC (+5V) आणि Pin 7 ला GND", "Pin 7 ला +VCC आणि Pin 14 ला GND", "Pin 1 ला +VCC आणि Pin 8 ला GND", "Pin 16 ला +VCC आणि Pin 8 ला GND"], ans: 0 },
+                { q: "20. एकसर जोडणीत (Series) लावलेले दोन विद्युत स्विच कोणत्या लॉजिक गेटचे कार्य दर्शवतात? (Two electrical switches connected in series to control a lamp represent which logic gate?)", options: ["अँड गेट (AND Gate - दोन्ही स्विच चालू तरच दिवा लागेल)", "ऑर गेट (OR Gate)", "नॉट गेट (NOT Gate)", "नॉर गेट (NOR Gate)"], ans: 0 }
+            ],
+                        "Set 3: Universal & Derived Gates": [
+                { q: "21. कोणत्या दोन लॉजिक गेट्सना 'युनिव्हर्सल गेट्स' (Universal Gates) म्हणतात कारण त्यांच्या मदतीने कोणतेही इतर गेट बनवता येते? (Which two logic gates are called Universal Gates because any logic function can be built using only them?)", options: ["NAND आणि NOR गेट (NAND and NOR Gates)", "AND आणि OR गेट", "NOT आणि XOR गेट", "XOR आणि XNOR गेट"], ans: 0 },
+                { q: "22. '7400' हा सर्वात प्रसिद्ध डिजिटल आयसी कोणत्या गेटचा आहे? (Which gate is contained in the classic 7400 IC?)", options: ["क्वाड २-इनपुट NAND गेट (Quad 2-input NAND Gate)", "क्वाड २-इनपुट NOR गेट", "क्वाड २-इनपुट XOR गेट", "हेक्स इन्व्हर्टर"], ans: 0 },
+                { q: "23. '7402' हा डिजिटल आयसी कोणत्या गेटचा आहे? (Which gate is contained inside IC 7402?)", options: ["क्वाड २-इनपुट NOR गेट (Quad 2-input NOR Gate)", "क्वाड २-इनपुट NAND गेट", "क्वाड २-इनपुट AND गेट", "क्वाड २-इनपुट OR गेट"], ans: 0 },
+                { q: "24. दोन-इनपुट NAND गेटचे आउटपुट केव्हा '0' (LOW) असते? (When is the output of a 2-input NAND gate equal to '0' LOW?)", options: ["जेव्हा दोन्ही इनपुट '1' (HIGH) असतात तेव्हाच (Only when both inputs A=1 and B=1)", "जेव्हा दोन्ही इनपुट '0' असतात", "जेव्हा एक इनपुट '0' असतो", "कधीच नाही"], ans: 0 },
+                { q: "25. दोन-इनपुट NOR गेटचे आउटपुट केव्हा '1' (HIGH) असते? (When does a 2-input NOR gate produce a '1' HIGH output?)", options: ["जेव्हा दोन्ही इनपुट '0' (LOW) असतात तेव्हाच (Only when both inputs A=0 and B=0)", "जेव्हा दोन्ही इनपुट '1' असतात", "जेव्हा एक इनपुट '1' असतो", "नेहमी '1' असते"], ans: 0 },
+                { q: "26. दोन्ही इनपुट वेगवेगळे असतील (A ≠ B, उदा. 0,1 किंवा 1,0) तरच आउटपुट '1' देणाऱ्या गेटला काय म्हणतात? (Which logic gate outputs '1' only when its two inputs are different from each other?)", options: ["एक्स-ऑर गेट (XOR / Exclusive-OR Gate - IC 7486)", "एक्स-नॉर गेट (XNOR Gate)", "अँड गेट (AND Gate)", "नॉर गेट (NOR Gate)"], ans: 0 },
+                { q: "27. दोन्ही इनपुट समान असतील (A = B, उदा. 0,0 किंवा 1,1) तरच आउटपुट '1' देणाऱ्या गेटला काय म्हणतात? (Which gate acts as an equality detector, outputting '1' only when both inputs are identical?)", options: ["एक्स-नॉर गेट (XNOR / Exclusive-NOR Gate)", "एक्स-ऑर गेट (XOR Gate)", "नँड गेट (NAND Gate)", "ऑर गेट (OR Gate)"], ans: 0 },
+                { q: "28. दोन-इनपुट NAND गेटचे दोन्ही इनपुट एकत्र शॉर्ट करून एकच इनपुट दिल्यास ते कोणते गेट तयार होते? (What logic gate is formed when both inputs of a 2-input NAND gate are tied together?)", options: ["नॉट गेट / इन्व्हर्टर (NOT Gate / Inverter)", "ऑर गेट (OR Gate)", "एक्स-ऑर गेट (XOR Gate)", "एक्स-नॉर गेट (XNOR Gate)"], ans: 0 },
+                { q: "29. फक्त २-इनपुट NAND गेट्स वापरून 'AND गेट' तयार करण्यासाठी किती NAND गेट्स लागतात? (How many 2-input NAND gates are required to construct a 2-input AND gate?)", options: ["२ NAND गेट्स (पहिल्या NAND च्या आउटपुटला दुसरा NAND इन्व्हर्टर म्हणून जोडून)", "१ NAND गेट", "३ NAND गेट्स", "४ NAND गेट्स"], ans: 0 },
+                { q: "30. फक्त २-इनपुट NAND गेट्स वापरून 'OR गेट' तयार करण्यासाठी किती NAND गेट्स लागतात? (How many 2-input NAND gates are required to realize a 2-input OR gate?)", options: ["३ NAND गेट्स (डी-मॉर्गनच्या नियमानुसार)", "१ NAND गेट", "२ NAND गेट्स", "५ NAND गेट्स"], ans: 0 }
+            ],
+            "Set 4: Boolean Algebra & Combinational Circuits": [
+                { q: "31. डी-मॉर्गनच्या पहिल्या नियमानुसार (De Morgan's First Theorem) (A · B)' कशाच्या समान असते? (According to De Morgan's theorem, NOT(A · B) is equivalent to?)", options: ["A' + B'", "A' · B'", "A + B", "A · B"], ans: 0 },
+                { q: "32. डी-मॉर्गनच्या दुसऱ्या नियमानुसार (A + B)' कशाच्या समान असते? (According to De Morgan's theorem, NOT(A + B) is equivalent to?)", options: ["A' · B'", "A' + B'", "A · B", "A + B"], ans: 0 },
+                { q: "33. बुलियन बीजगणितानुसार A + 1 चे मूल्य नेहमी किती असते? (In Boolean algebra, what is the simplified value of A + 1?)", options: ["1", "0", "A", "A'"], ans: 0 },
+                { q: "34. बुलियन बीजगणितानुसार A · 0 चे मूल्य नेहमी किती असते? (In Boolean algebra, what is the value of A · 0?)", options: ["0", "1", "A", "A'"], ans: 0 },
+                { q: "35. दोन सिंगल-बिट बायनरी अंकांची बेरीज करणाऱ्या 'हाफ ॲडर' (Half Adder) परिपथात कोणते दोन गेट्स वापरले जातात? (Which two logic gates are used to construct a Half Adder circuit?)", options: ["एक XOR गेट (Sum साठी) आणि एक AND गेट (Carry साठी)", "दोन OR गेट्स", "दोन NOT गेट्स", "फक्त एक NAND गेट"], ans: 0 },
+                { q: "36. फुल ॲडर (Full Adder) परिपथामध्ये एकूण किती इनपुट्स आणि किती आउटपुट्स असतात? (How many inputs and outputs does a Full Adder circuit have?)", options: ["३ इनपुट्स (A, B, Cin) आणि २ आउटपुट्स (Sum, Carry)", "२ इनपुट्स आणि १ आउटपुट", "४ इनपुट्स आणि ४ आउटपुट्स", "१ इनपुट आणि २ आउटपुट्स"], ans: 0 },
+                { q: "37. बबल केलेला OR गेट (Bubbled OR Gate - ज्याच्या इनपुटला बबल्स आहेत) कोणत्या गेटच्या समतुल्य असतो? (A Bubbled-input OR gate is logically equivalent to which standard gate?)", options: ["NAND गेट (NAND Gate)", "AND गेट", "XOR गेट", "बफर गेट"], ans: 0 },
+                { q: "38. बबल केलेला AND गेट (Bubbled AND Gate) कोणत्या गेटच्या समतुल्य असतो? (A Bubbled-input AND gate is logically equivalent to which standard gate?)", options: ["NOR गेट (NOR Gate)", "OR गेट", "XNOR गेट", "NOT गेट"], ans: 0 },
+                { q: "39. फक्त २-इनपुट NAND गेट्स वापरून 'XOR गेट' तयार करण्यासाठी किमान किती NAND गेट्स लागतात? (What is the minimum number of 2-input NAND gates needed to construct an XOR gate?)", options: ["४ NAND गेट्स (4 NAND gates)", "२ NAND गेट्स", "१ NAND गेट", "६ NAND गेट्स"], ans: 0 },
+                { q: "40. 4-इनपुट AND गेटमध्ये जर सर्व इनपुट '1' असतील आणि फक्त एक इनपुट '0' असेल, तर आउटपुट काय असेल? (In a 4-input AND gate, if three inputs are '1' and one input is '0', what is the output?)", options: ["0", "1", "3", "X"], ans: 0 }
+            ],
+                        "Set 5: Encoder & Decoder ICs": [
+                { q: "41. दशमान (Decimal) किंवा सक्रिय इनपुट लाईनचे रूपांतर बायनरी कोडमध्ये (उदा. 8-to-3 किंवा 10-to-4 BCD) करणाऱ्या परिपथास काय म्हणतात? (Which combinational logic circuit converts an active input line into a coded binary/BCD output?)", options: ["एनकोडर (Encoder)", "डिकोडर (Decoder)", "मल्टिप्लेक्सर (Multiplexer)", "फ्लिप-फ्लॉप (Flip-Flop)"], ans: 0 },
+                { q: "42. बायनरी किंवा BCD कोडचे रूपांतर मूळ दशमान (Decimal) किंवा 7-सेगमेंट डिस्प्ले सिग्नलमध्ये करणाऱ्या परिपथास काय म्हणतात? (Which circuit converts coded binary/BCD inputs back into individual active output lines or display segments?)", options: ["डिकोडर (Decoder)", "एनकोडर (Encoder)", "काउंटर (Counter)", "ऑसिलेटर (Oscillator)"], ans: 0 },
+                { q: "43. n-बिट बायनरी डिकोडरमध्ये जर n = 3 इनपुट लाईन्स असतील, तर कमाल किती आउटपुट लाईन्स असतील? (How many output lines does a 3-line-to-8-line binary decoder have?)", options: ["2³ = 8 आउटपुट लाईन्स", "3 आउटपुट लाईन्स", "6 आउटपुट लाईन्स", "16 आउटपुट लाईन्स"], ans: 0 },
+                { q: "44. '74147' हा प्रसिद्ध TTL आयसी कशासाठी वापरला जातो? (What is the function of IC 74147?)", options: ["10-लाइन-टू-4-लाइन प्रायॉरिटी एनकोडर (Decimal-to-BCD Priority Encoder)", "3-टू-8 डिकोडर", "8-टू-1 मल्टिप्लेक्सर", "क्वाड NAND गेट"], ans: 0 },
+                { q: "45. '74138' हा डिजिटल आयसी कोणत्या प्रकारचा आहे? (What is IC 74138 used for in digital circuits?)", options: ["3-लाइन-टू-8-लाइन डिकोडर / डिमल्टिप्लेक्सर (3-to-8 Line Decoder / Demultiplexer)", "8-टू-3 एनकोडर", "7-सेगमेंट ड्रायव्हर", "शिफ्ट रजिस्टर"], ans: 0 },
+                { q: "46. BCD डेटाचे रूपांतर 7-सेगमेंट LED डिस्प्लेवर अंक दाखवण्यासाठी कोणता डिकोडर आयसी वापरतात? (Which IC is a standard BCD-to-7-Segment Decoder/Driver for common-anode LED displays?)", options: ["IC 7447 (आणि कॉमन कॅथोडसाठी 7448 / CD4511)", "IC 7400", "IC 7474", "IC 555"], ans: 0 },
+                { q: "47. प्रायॉरिटी एनकोडरमध्ये (Priority Encoder) जर एकाच वेळी दोन इनपुट दाबले गेले (उदा. Input 3 आणि Input 7), तर आउटपुट कोणाचा कोड दाखवते? (In a Priority Encoder, if two inputs are active simultaneously, which input is encoded at the output?)", options: ["ज्या इनपुटचा क्रमांक / प्राधान्य जास्त आहे त्याचा (Highest priority input - Input 7)", "कमी क्रमांकाचा", "शून्य दाखवते", "एरर दाखवते"], ans: 0 },
+                { q: "48. कॉम्प्युटर कीबोर्डमध्ये दाबलेली की (Key) ओळखून तिचा बायनरी कोड तयार करण्यासाठी कोणता परिपथ वापरतात? (Which logic circuit is used inside keypads/keyboards to convert a pressed key into binary code?)", options: ["एनकोडर (Encoder)", "डिकोडर (Decoder)", "डिमल्टिप्लेक्सर", "हाफ ॲडर"], ans: 0 },
+                { q: "49. कॉमन ॲनोड (Common Anode) 7-सेगमेंट डिस्प्लेसाठी वापरल्या जाणाऱ्या IC 7447 चे आउटपुट कसे असतात? (What is the active state of the segment outputs of a 7447 BCD-to-7-segment decoder?)", options: ["ॲक्टिव्ह LOW (0 असल्यास सेगमेंट पेटतो)", "ॲक्टिव्ह HIGH (1 असल्यास सेगमेंट पेटतो)", "फक्त AC व्होल्टेज", "शॉर्ट सर्किट"], ans: 0 },
+                { q: "50. 8-टू-3 ऑक्टल-टू-बायनरी एनकोडरमध्ये एकूण किती इनपुट लाईन्स आणि किती आउटपुट लाईन्स असतात? (How many input and output lines does an Octal-to-Binary encoder have?)", options: ["8 इनपुट लाईन्स आणि 3 आउटपुट लाईन्स", "3 इनपुट लाईन्स आणि 8 आउटपुट लाईन्स", "4 इनपुट आणि 2 आउटपुट", "16 इनपुट आणि 4 आउटपुट"], ans: 0 }
+            ],
+            "Set 6: Multiplexer (MUX) & Demux (DEMUX)": [
+                { q: "51. अनेक इनपुट लाईन्समधून सिलेक्ट लाईन्सच्या मदतीने एकच इनपुट निवडून एकाच आउटपुट लाईनवर पाठवणाऱ्या उपकरणाला काय म्हणतात? (Which combinational circuit selects one of several input signals and forwards it to a single output line?)", options: ["मल्टिप्लेक्सर / डेटा सिलेक्टर (Multiplexer - MUX / Data Selector)", "डिमल्टिप्लेक्सर (Demultiplexer - DEMUX)", "एनकोडर (Encoder)", "काउंटर (Counter)"], ans: 0 },
+                { q: "52. एका इनपुट लाईनवरील डेटा सिलेक्ट लाईन्सच्या मदतीने अनेक आउटपुट लाईन्सपैकी एका निवडलेल्या आउटपुटवर पाठवणाऱ्या परिपथास काय म्हणतात? (Which circuit takes a single input and routes it to one of many output lines based on select inputs?)", options: ["डिमल्टिप्लेक्सर / डेटा डिस्ट्रिब्युटर (Demultiplexer - DEMUX / Data Distributor)", "मल्टिप्लेक्सर (MUX)", "ॲडर (Adder)", "रेग्युलेटर (Regulator)"], ans: 0 },
+                { q: "53. 8:1 (8-to-1) मल्टिप्लेक्सरमध्ये इनपुट निवडण्यासाठी किती सिलेक्ट लाईन्स (Select Lines) आवश्यक असतात? (How many select lines are needed for an 8:1 Multiplexer, since 2^S = 8?)", options: ["३ सिलेक्ट लाईन्स (S0, S1, S2)", "२ सिलेक्ट लाईन्स", "४ सिलेक्ट लाईन्स", "८ सिलेक्ट लाईन्स"], ans: 0 },
+                { q: "54. 16:1 मल्टिप्लेक्सरसाठी किती सिलेक्ट लाईन्स लागतात? (How many select lines are required for a 16:1 Multiplexer?)", options: ["४ सिलेक्ट लाईन्स (2⁴ = 16)", "३ सिलेक्ट लाईन्स", "५ सिलेक्ट लाईन्स", "८ सिलेक्ट लाईन्स"], ans: 0 },
+                { q: "55. '74151' हा डिजिटल आयसी कोणत्या प्रकारचा आहे? (What is the function of TTL IC 74151?)", options: ["8-इनपुट मल्टिप्लेक्सर (8-to-1 Line Multiplexer)", "1-टू-8 डिमल्टिप्लेक्सर", "क्वाड AND गेट", "4-बिट काउंटर"], ans: 0 },
+                { q: "56. '74153' हा डिजिटल आयसी कोणत्या प्रकारचा आहे? (What is contained inside IC 74153?)", options: ["ड्युअल 4-टू-1 मल्टिप्लेक्सर (Dual 4-to-1 Line Multiplexer)", "सिंगल 16-टू-1 MUX", "क्वाड NOR गेट", "डिकोडर"], ans: 0 },
+                { q: "57. '74154' हा २४-पिन आयसी कोणत्या कामासाठी वापरला जातो? (What is the function of 24-pin IC 74154?)", options: ["4-लाइन-टू-16-लाइन डिकोडर / डिमल्टिप्लेक्सर (4-to-16 Line Decoder / Demultiplexer)", "2-टू-1 MUX", "हेक्स इन्व्हर्टर", "टाइमर IC"], ans: 0 },
+                { q: "58. '74157' हा डिजिटल आयसी कोणत्या प्रकारचा आहे? (What is the function of IC 74157?)", options: ["क्वाड 2-टू-1 लाइन मल्टिप्लेक्सर (Quad 2-to-1 Line Data Selector/Multiplexer)", "ऑक्टल डिकोडर", "शिफ्ट रजिस्टर", "फुल ॲडर"], ans: 0 },
+                { q: "59. MUX आणि DEMUX यांमधील 'Strobe' किंवा 'Enable' (E) पिनचे कार्य काय असते? (What is the role of the Enable / Strobe pin on MUX and DEMUX ICs?)", options: ["आयसी कार्यान्वित किंवा निष्क्रिय (Activate or Disable) करण्यासाठी नियंत्रण देणे", "पॉवर सप्लाय वाढवणे", "तापमान मोजणे", "क्लॉक पल्स तयार करणे"], ans: 0 },
+                { q: "60. टेलिकम्युनिकेशनमध्ये एकाच केबलवरून एकाच वेळी अनेक सिग्नल पाठवण्यासाठी कोणते तंत्र वापरले जाते? (Which technique uses multiplexers to transmit multiple signals over a single communication channel?)", options: ["टाइम डिव्हिजन मल्टिप्लेक्सिंग (TDM - Time Division Multiplexing)", "हाफ वेव्ह रेक्टिफिकेशन", "सिरीज व्होल्टेज रेग्युलेशन", "इंडक्टिव्ह कपलिंग"], ans: 0 }
+            ],
+                        "Set 7: Flip-Flops & Shift Registers (SIPO/PISO)": [
+                { q: "61. १-बिट बायनरी डेटा (एकतर 0 किंवा 1) साठवून ठेवणाऱ्या मूलभूत मेमरी घटकाला काय म्हणतात? (What is the basic 1-bit sequential memory element called?)", options: ["फ्लिप-फ्लॉप / लॅच (Flip-Flop / Latch)", "अँड गेट (AND Gate)", "एनकोडर (Encoder)", "मल्टिप्लेक्सर (MUX)"], ans: 0 },
+                { q: "62. शिफ्ट रजिस्टर (Shift Register) तयार करण्यासाठी कोणते घटक एकसर जोडणीत वापरले जातात? (Which sequential building blocks are cascaded together to form a Shift Register?)", options: ["डी फ्लिप-फ्लॉप्स (D Flip-Flops - उदा. IC 7474)", "फक्त रेझिस्टर्स", "फक्त OR गेट्स", "ब्रिज रेक्टिफायर्स"], ans: 0 },
+                { q: "63. ४-बिट डेटा साठवण्यासाठी शिफ्ट रजिस्टरमध्ये किती फ्लिप-फ्लॉप्स आवश्यक असतात? (How many flip-flops are required to build a 4-bit shift register?)", options: ["४ फ्लिप-फ्लॉप्स (4 Flip-Flops)", "२ फ्लिप-फ्लॉप्स", "८ फ्लिप-फ्लॉप्स", "१ फ्लिप-फ्लॉप"], ans: 0 },
+                { q: "64. 'SIPO' शिफ्ट रजिस्टरचा पूर्ण अर्थ काय आहे? (What does SIPO stand for in shift registers?)", options: ["Serial-In Parallel-Out", "Single-Input Power-Output", "Synchronous-In Parallel-Off", "Serial-Internal Phase-Out"], ans: 0 },
+                { q: "65. 'PISO' शिफ्ट रजिस्टरचा पूर्ण अर्थ काय आहे? (What does PISO stand for in shift registers?)", options: ["Parallel-In Serial-Out", "Power-In Signal-Out", "Parallel-Internal Synchronous-Out", "Phase-In Serial-Off"], ans: 0 },
+                { q: "66. SIPO शिफ्ट रजिस्टरमध्ये ४-बिट सिरीयल डेटा आत लोड करण्यासाठी किती क्लॉक पल्स (Clock Pulses) लागतात? (How many clock pulses are required to shift 4 bits of serial data into a 4-bit SIPO shift register?)", options: ["४ क्लॉक पल्स (4 Clock Pulses)", "१ क्लॉक पल्स", "८ क्लॉक पल्स", "१६ क्लॉक पल्स"], ans: 0 },
+                { q: "67. सिरीयल डेटाचे रूपांतर पॅरॅलल डेटा मध्ये करण्यासाठी (उदा. मायक्रोकंट्रोलरचे आउटपुट पिन वाढवण्यासाठी) कोणता आयसी वापरतात? (Which popular IC is an 8-bit Serial-In Parallel-Out (SIPO) shift register?)", options: ["IC 74HC595 किंवा IC 74164", "IC 7400", "IC 7805", "IC 7432"], ans: 0 },
+                { q: "68. पॅरॅलल डेटाचे रूपांतर सिरीयल डेटा मध्ये करण्यासाठी (PISO - उदा. कीबोर्डचे अनेक इनपुट वाचण्यासाठी) कोणता आयसी वापरला जातो? (Which IC is an 8-bit Parallel-In Serial-Out (PISO) shift register?)", options: ["IC 74165 किंवा IC 74HC165", "IC 7408", "IC 7447", "IC 7912"], ans: 0 },
+                { q: "69. PISO शिफ्ट रजिस्टरमध्ये सर्व पॅरॅलल बिट्स एकाच वेळी रजिस्टरमध्ये भरण्यासाठी कोणती कंट्रोल पिन वापरतात? (Which control pin on a PISO shift register loads all parallel data bits simultaneously into the flip-flops?)", options: ["Shift / Load (SH/LD') पिन", "VCC पिन", "GND पिन", "टेस्ट पिन"], ans: 0 },
+                { q: "70. चारही प्रकारे (SISO, SIPO, PISO, PIPO) काम करू शकणाऱ्या आयसीला काय म्हणतात? (What is a shift register IC like 74194 that can shift data left/right and operate in SISO, SIPO, PISO, and PIPO modes called?)", options: ["युनिव्हर्सल बायडायरेक्शनल शिफ्ट रजिस्टर (Universal Bidirectional Shift Register)", "फक्त काउंटर", "ब्रिज रेक्टिफायर", "व्होल्टेज रेग्युलेटर"], ans: 0 }
+            ],
+            "Set 8: Troubleshooting Digital Circuits": [
+                { q: "71. डिजिटल आयसीच्या पिनवरील लॉजिक पातळी (HIGH '1', LOW '0' किंवा पल्स) झटपट तपासण्यासाठी कोणते लहान साधन वापरले जाते? (Which handheld test tool indicates HIGH, LOW, or pulsing logic levels on digital IC pins using LEDs?)", options: ["लॉजिक प्रोब (Logic Probe)", "थर्मामीटर (Thermometer)", "हायड्रोमीटर (Hydrometer)", "मेगर (Megger)"], ans: 0 },
+                { q: "72. लॉजिक प्रोब सोबत डिजिटल सर्किटमध्ये ठराविक लॉजिक पल्स इंजेक्ट करण्यासाठी कोणते साधन वापरले जाते? (Which companion tool injects brief digital pulses into a circuit node during logic troubleshooting?)", options: ["लॉजिक पल्सर (Logic Pulser)", "सोल्डरिंग आयर्न", "रियोस्टॅट", "डी-सोल्डरिंग पंप"], ans: 0 },
+                { q: "73. जर TTL लॉजिक गेटची इनपुट पिन मोकळी / अनकनेक्टेड (Floating) सोडली तर ती सामान्यतः कोणती अवस्था पकडते? (In TTL logic ICs like 74xx, what logic state does an unconnected/floating input pin usually assume?)", options: ["लॉजिक '1' (HIGH - पण नॉईजमुळे अस्थिर राहू शकते म्हणून उघडी सोडू नये)", "कायम शून्य (0)", "-12 V", "230 V"], ans: 0 },
+                { q: "74. ब्रेडबोर्डवर डिजिटल सर्किट जोडल्यानंतर सर्व LED एकाच वेळी पूर्ण बंद (0) दिसत असतील तर सर्वप्रथम काय तपासावे? (If all output LEDs remain completely OFF in a newly wired breadboard logic circuit, what should be checked first?)", options: ["आयसीच्या Pin 14 (+5V) आणि Pin 7 (GND) वर मल्टीमीटरने योग्य व्होल्टेज पोहोचत आहे की नाही ते तपासणे", "आयसी फोडून पाहणे", "सप्लाय 24V करणे", "सर्व वायर्स काढून फेकणे"], ans: 0 },
+                { q: "75. डिजिटल आयसीची पिन नंबरिंग (Pin 1 ते 14) कशी मोजली जाते? (How are pins numbered on a standard Dual In-line Package - DIP digital IC?)", options: ["खाच / डॉट (Notch/Dot) डाव्या बाजूला ठेवून खालच्या डाव्या कोपऱ्यापासून Pin 1 सुरू करून घड्याळाच्या उलट दिशेने (Counter-clockwise)", "घड्याळाच्या दिशेने (Clockwise)", "मध्यभागीून सुरुवात करून", "कसेही मोजले तरी चालते"], ans: 0 },
+                { q: "76. जर शिफ्ट रजिस्टरमध्ये डेटा पुढे सरकत (Shift होत) नसेल तर कोणता सिग्नल तपासावा? (If data does not shift through a SIPO or PISO shift register, which input signal should be checked first?)", options: ["क्लॉक इनपुट पल्स (Clock - CLK signal) आणि क्लिअर/रिसेट पिन (CLR / MR)", "पॉवर कॉर्डचा रंग", "ब्रेडबोर्डचा आकार", "काहीच तपासण्याची गरज नाही"], ans: 0 },
+                { q: "77. मल्टीप्लेक्सर (MUX) मध्ये निवडलेल्या इनपुटनुसार आउटपुट बदलत नसेल तर कोणता भाग तपासावा? (If a multiplexer output does not respond to changes on the selected data input, what should be verified?)", options: ["सिलेक्ट लाईन्स (S0, S1, S2) चा बायनरी पत्ता आणि Enable (E') पिन LOW असल्याची खात्री करावी", "फ्यूज बदलावा", "ट्रान्सफॉर्मर काढावा", "व्होल्टेज 15V करावे"], ans: 0 },
+                { q: "78. डिजिटल आउटपुट तपासण्यासाठी आयसी आउटपुट पिनवर LED जोडताना कोणता घटक जोडणे आवश्यक असते? (Which component must be connected in series when using an LED to display a logic gate output?)", options: ["करंट लिमिटिंग रेझिस्टर (सुमारे 220 Ω ते 470 Ω)", "इंडक्टर कॉइल", "फ्यूज वायर", "ट्रान्सफॉर्मर"], ans: 0 },
+                { q: "79. कॉम्प्युटर आणि मायक्रोकंट्रोलर बसमधील अनेक सिग्नल लाइन्सचे टाइमिंग एकाच वेळी पाहण्यासाठी कोणते उपकरण वापरले जाते? (Which test instrument captures and displays multiple digital logic channels simultaneously to verify timing diagrams?)", options: ["लॉजिक ॲनालायझर (Logic Analyzer)", "अँमीटर", "बॅरोमीटर", "लॅक्टोमीटर"], ans: 0 },
+                { q: "80. डिजिटल सर्किटमध्ये स्विच दाबल्यावर निर्माण होणारे अनेक अनपेक्षित छोटे पल्सेस (Switch Bounce) रोखण्यासाठी कोणते सर्किट वापरतात? (Which circuit is used to eliminate mechanical switch contact bounce in digital clock inputs?)", options: ["स्विच डिबाऊन्सर सर्किट (Switch Debouncer using SR Latch or RC Schmitt Trigger)", "ब्रिज रेक्टिफायर", "व्होल्टेज डबलर", "झेनर क्लिपर"], ans: 0 }
+            ],
+                        "Set 9: Safety Precautions": [
+                { q: "81. TTL डिजिटल आयसीना (74xx मालिका) कमाल किती DC व्होल्टेज पुरवठा द्यावा? (What is the strict regulated supply voltage required by standard 74xx TTL ICs?)", options: ["+5 V ± 5% (4.75 V ते 5.25 V; 6V पेक्षा जास्त व्होल्टेज दिल्यास IC त्वरित जळतो)", "+12 V", "+24 V", "230 V AC"], ans: 0 },
+                { q: "82. CMOS डिजिटल आयसी (उदा. 4000 मालिका किंवा 74HC मालिका) हाताळताना कोणती सर्वात महत्त्वाची सुरक्षा पाळावी? (What is the most important precaution when handling CMOS logic ICs?)", options: ["स्थिर विद्युत प्रभार (ESD - Electrostatic Discharge) पासून रक्षणासाठी अँटी-स्टॅटिक रिस्ट स्ट्रॅप वापरावा; उघड्या पिनला स्पर्श टाळावा", "प्लॅस्टिक पिशवीत घासावे", "लोकरीच्या कपड्यांवर ठेवावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "83. CMOS आयसीच्या न वापरलेल्या (Unused) इनपुट पिन्स कधीही उघड्या (Floating) का सोडू नयेत? (Why should unused input pins of a CMOS IC NEVER be left floating?)", options: ["स्टॅटिक नॉईजमुळे आयसी अनपेक्षित स्विचिंग करून अतिगरम होऊन खराब होऊ शकतो; त्या +VDD किंवा GND ला जोडाव्यात", "बॅटरी चार्ज होते", "आउटपुट दुप्पट होते", "काहीच होत नाही"], ans: 0 },
+                { q: "84. ब्रेडबोर्डवर आयसी बसवताना (Inserting) आणि काढताना (Removing) कोणती काळजी घ्यावी? (What proper tool and method should be used to insert or remove DIP ICs from a breadboard or IC socket?)", options: ["पिन वाकू नयेत म्हणून समांतर दाबून बसवावा आणि काढताना IC एक्स्ट्रॅक्टर (IC Extractor) वापरावा", "स्क्रू ड्रायव्हरने एकाच बाजूने जोरात उचकावे", "हातोडीने ठोकावे", "पिन वाकवून दाबावे"], ans: 0 },
+                { q: "85. पीसीबीवर (PCB) डिजिटल आयसी थेट सोल्डर करण्याऐवजी 'IC बेस / सॉकेट' (IC Socket) वापरणे का सुरक्षित असते? (Why is using an IC socket recommended instead of soldering digital ICs directly onto a PCB?)", options: ["सोल्डरिंगच्या उष्णतेपासून IC वाचतो आणि खराब झाल्यास IC सहज बदलता येतो", "व्होल्टेज वाढते", "फ्रिक्वेन्सी कमी होते", "काहीच फायदा नाही"], ans: 0 },
+                { q: "86. डिजिटल आयसीला पॉवर सप्लाय जोडताना चुकून +5 V आणि GND उलटे जोडले (Reverse Polarity) तर काय होईल? (What happens if +5 V and GND connections are accidentally reversed on a logic IC?)", options: ["आयसी काही सेकंदांतच अतिगरम होऊन कायमचा जळून खराब होतो", "गेट्स उलटे काम करतात", "आउटपुट दुप्पट होते", "काहीच नुकसान होत नाही"], ans: 0 },
+                { q: "87. दोन डिजिटल गेट्सचे आउटपुट कधीही एकमेकांना थेट शॉर्ट का करू नयेत (जोवर ते ओपन-कलेक्टर किंवा ट्राय-स्टेट नसतील)? (Why should the outputs of two standard totem-pole logic gates NEVER be shorted together?)", options: ["एक आउटपुट HIGH (1) आणि दुसरे LOW (0) झाल्यास थेट शॉर्ट सर्किट होऊन आयसी जळतो (Bus contention)", "सिग्नल मजबूत होतो", "व्होल्टेज स्थिर राहते", "काहीच होत नाही"], ans: 0 },
+                { q: "88. ब्रेडबोर्डवर वायरिंग बदलताना पॉवर सप्लाय कसा असावा? (What should be the power supply state while modifying jumper wires or inserting ICs on a breadboard?)", options: ["वीज पुरवठा नेहमी बंद (OFF) असावा", "वीज पुरवठा चालू असावा", "व्होल्टेज १० व्होल्ट असावे", "काहीही फरक पडत नाही"], ans: 0 },
+                { q: "89. डिजिटल ट्रेनर किट वापरताना पॅच कॉर्ड्स (Patch Cords) कशा हाताळाव्यात? (How should patch cords be disconnected from a digital trainer kit?)", options: ["प्लास्टिक प्लग धरून सरळ वर ओढावे; वायरला धरून ओढू नये", "वायरला धरून झटक्याने ओढावे", "कात्रीने कापावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "90. प्रयोगशाळेत काम करताना आयसीच्या तीक्ष्ण पिन्सपासून हाताचे व डोळ्यांचे संरक्षण कसे करावे? (What safety practices prevent injuries from sharp IC pins and wire trimmings in a digital lab?)", options: ["आयसी जमिनीवर न टाकता अँटी-स्टॅटिक फोमवर ठेवावेत आणि वायर कटिंग करताना सेफ्टी गॉगल्स वापरावेत", "आयसी खिशात ठेवावेत", "जमिनीवर पसरवून ठेवावेत", "काहीही काळजी घेऊ नये"], ans: 0 }
+            ],
+            "Set 10: Revision & Quick IC Directory": [
+                { q: "91. TTL आणि CMOS या दोन प्रमुख डिजिटल आयसी कुटुंबांपैकी कोणाचा वीज वापर (Power Consumption) सर्वात कमी असतो? (Between TTL and CMOS logic families, which consumes significantly less static power?)", options: ["सीमॉस (CMOS - 4000 / 74HC series)", "मानक TTL (7400 series)", "ECL", "DTL"], ans: 0 },
+                { q: "92. खालीलपैकी 'क्वाड २-इनपुट XOR गेट' आयसीचा नंबर कोणता आहे? (Which IC is a Quad 2-input Exclusive-OR gate?)", options: ["7486", "7400", "7402", "7408"], ans: 0 },
+                { q: "93. 'फॅन-आऊट' (Fan-Out) म्हणजे काय? (What does 'Fan-Out' of a logic gate mean?)", options: ["एका गेटच्या आउटपुटला सुरक्षितपणे जोडता येणाऱ्या समान गेट्सच्या कमाल इनपुट्सची संख्या (Maximum number of standard gate inputs that a gate output can reliably drive)", "पंख्याचा वेग", "कमाल व्होल्टेज", "तापमान मर्यादा"], ans: 0 },
+                { q: "94. 'प्रोपगेशन डिले' (Propagation Delay - tpd) म्हणजे काय? (What is 'Propagation Delay' in a logic gate?)", options: ["इनपुट बदलल्यानंतर आउटपुट बदलण्यासाठी लागणारा अत्यंत सूक्ष्म वेळ (नॅनोसेकंदमध्ये)", "बॅटरी चार्जिंग वेळ", "फ्यूज उडण्याचा वेळ", "स्विच बंद करण्याचा वेळ"], ans: 0 },
+                { q: "95. नँड (NAND) आणि नॉर (NOR) गेट्सचा वापर करून कोणता मूलभूत मेमरी घटक तयार केला जातो? (Which basic 1-bit memory element is built using two cross-coupled NAND or NOR gates?)", options: ["एस-आर लॅच (SR Latch / Flip-Flop)", "व्होल्टेज रेग्युलेटर", "ट्रान्सफॉर्मर", "ब्रिज रेक्टिफायर"], ans: 0 },
+                { q: "96. '7474' हा डिजिटल आयसी कशाचा आहे? (What is TTL IC 7474?)", options: ["ड्युअल डी-टाईप फ्लिप-फ्लॉप (Dual D-Type Positive-Edge-Triggered Flip-Flop)", "क्वाड OR गेट", "8-टू-1 MUX", "BCD डिकोडर"], ans: 0 },
+                { q: "97. '7476' हा डिजिटल आयसी कशाचा आहे? (What is TTL IC 7476?)", options: ["ड्युअल जे-के फ्लिप-फ्लॉप (Dual JK Flip-Flop with Preset and Clear)", "हेक्स NOT गेट", "3-टू-8 डिकोडर", "10-टू-4 एनकोडर"], ans: 0 },
+                { q: "98. कॉम्बिनेशनल लॉजिक सर्किट आणि सिक्वेन्शियल लॉजिक सर्किट यांतील मुख्य फरक कोणता? (What is the main difference between Combinational and Sequential logic circuits?)", options: ["सिक्वेन्शियल सर्किटमध्ये मेमरी आणि क्लॉक असते (आउटपुट सध्याच्या व मागील स्थितीवर अवलंबून असते), तर कॉम्बिनेशनलमध्ये मेमरी नसते", "कॉम्बिनेशनलमध्ये मेमरी असते", "दोन्ही अगदी सारखे असतात", "सिक्वेन्शियलमध्ये गेट्स नसतात"], ans: 0 },
+                { q: "99. पॅरॅलल डेटा ट्रान्समिशनच्या तुलनेत सिरीयल डेटा ट्रान्समिशनचा मुख्य फायदा कोणता? (What is the main advantage of Serial data transfer over Parallel data transfer over long distances?)", options: ["खूप कमी वायर्स लागतात आणि खर्च व क्रॉस-टॉक कमी होतो (Requires fewer wires/pins and reduces cost over long distances)", "एकाच वेळी १०० बिट्स जातात", "वीज लागत नाही", "काहीच फायदा नाही"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 9) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 9?)", options: ["SSC/N9416", "SSC/N9415", "SSC/N9414", "SSC/N9417"], ans: 0 }
+            ]
+        };
+                let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+            

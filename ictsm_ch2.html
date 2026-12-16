@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 2 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 2</h1>
+        <p>Perform different functions of Resistors including Soldering, De-soldering practice (NOS: MIN/N3102)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Resistor Basics & Types": [
+                { q: "1. विद्युत प्रवाहाच्या मार्गात अडथळा निर्माण करणाऱ्या इलेक्ट्रॉनिक घटकास काय म्हणतात? (Which electronic component opposes the flow of electric current in a circuit?)", options: ["रोधक / रेझिस्टर (Resistor)", "कॅपॅसिटर (Capacitor)", "इंडक्टर (Inductor)", "डायोड (Diode)"], ans: 0 },
+                { q: "2. विद्युत रोध (Resistance) मोजण्याचे एसआय (SI) एकक कोणते आहे? (What is the SI unit of electrical resistance?)", options: ["ओहम (Ohm - Ω)", "व्होल्ट (Volt - V)", "अँपिअर (Ampere - A)", "वॅट (Watt - W)"], ans: 0 },
+                { q: "3. ज्या रोधकाचे मूल्य कायमस्वरूपी स्थिर असते व बदलता येत नाही, त्यास काय म्हणतात? (What is a resistor whose value cannot be changed called?)", options: ["फिक्स्ड रेझिस्टर (Fixed Resistor)", "व्हेरिएबल रेझिस्टर (Variable Resistor)", "पोटेंशियोमीटर (Potentiometer)", "रियोस्टॅट (Rheostat)"], ans: 0 },
+                { q: "4. रेडिओ किंवा टीव्हीमध्ये आवाज (Volume) कमी-जास्त करण्यासाठी कोणता रोधक वापरतात? (Which variable resistor is commonly used as a volume control in audio devices?)", options: ["पोटेंशियोमीटर / पॉट (Potentiometer / Pot)", "कार्बन फिल्म रेझिस्टर (Carbon Film Resistor)", "वायर वाऊंड फिक्स्ड रेझिस्टर (Wire Wound Fixed Resistor)", "थर्मिस्टर (Thermistor)"], ans: 0 },
+                { q: "5. जास्त पॉवर (High Wattage) हाताळण्यासाठी कोणता रोधक वापरला जातो? (Which type of resistor is built to handle high power dissipation?)", options: ["वायर वाऊंड रेझिस्टर (Wire Wound Resistor)", "कार्बन कंपोझिशन रेझिस्टर (Carbon Composition Resistor)", "एसएमडी रेझिस्टर (SMD Resistor)", "एलडीआर (LDR)"], ans: 0 },
+                { q: "6. प्रकाशाच्या तीव्रतेनुसार ज्या रोधकाचा रोध बदलतो, त्यास काय म्हणतात? (Which resistor changes its resistance value according to the intensity of light falling on it?)", options: ["एलडीआर - लाईट डिपेंडंट रेझिस्टर (LDR - Light Dependent Resistor)", "थर्मिस्टर (Thermistor)", "व्हेरिस्टर (Varistor)", "रियोस्टॅट (Rheostat)"], ans: 0 },
+                { q: "7. तापमानातील बदलानुसार ज्या रोधकाचा रोध बदलतो, त्यास काय म्हणतात? (Which temperature-sensitive resistor changes its resistance with temperature?)", options: ["थर्मिस्टर (Thermistor)", "एलडीआर (LDR)", "पोटेंशियोमीटर (Potentiometer)", "कॅपॅसिटर (Capacitor)"], ans: 0 },
+                { q: "8. १ किलो ओहम (1 kΩ) म्हणजे किती ओहम (Ω) असतात? (1 kilo-ohm is equal to how many ohms?)", options: ["1000 Ω", "100 Ω", "10 Ω", "1,000,000 Ω"], ans: 0 },
+                { q: "9. १ मेगा ओहम (1 MΩ) म्हणजे किती ओहम (Ω) असतात? (1 mega-ohm is equal to how many ohms?)", options: ["1,000,000 Ω", "1000 Ω", "100 Ω", "10,000 Ω"], ans: 0 },
+                { q: "10. एसएमडी (SMD) रेझिस्टरचा पूर्ण अर्थ काय आहे? (What does SMD stand for in modern electronic resistors?)", options: ["Surface Mount Device", "Single Metal Diode", "Small Measuring Device", "Series Mounting Diode"], ans: 0 }
+            ],
+            "Set 2: Resistor Colour Code Part 1": [
+                { q: "11. रोधकाच्या रंग संकेतामध्ये (Color Code) 'काळा' (Black) रंगाचा अंक किती असतो? (What is the digit value for 'Black' in resistor color coding?)", options: ["0", "1", "2", "9"], ans: 0 },
+                { q: "12. रंग संकेतामध्ये 'तपकिरी' (Brown) रंगाचा अंक किती असतो? (What is the digit value for 'Brown' in resistor color coding?)", options: ["1", "0", "2", "3"], ans: 0 },
+                { q: "13. रंग संकेतामध्ये 'लाल' (Red) रंगाचा अंक किती असतो? (What is the digit value for 'Red' in resistor color coding?)", options: ["2", "3", "4", "5"], ans: 0 },
+                { q: "14. रंग संकेतामध्ये 'नारिंगी' (Orange) रंगाचा अंक किती असतो? (What is the digit value for 'Orange' in resistor color coding?)", options: ["3", "2", "4", "6"], ans: 0 },
+                { q: "15. रंग संकेतामध्ये 'पिवळा' (Yellow) रंगाचा अंक किती असतो? (What is the digit value for 'Yellow' in resistor color coding?)", options: ["4", "5", "3", "7"], ans: 0 },
+                { q: "16. रंग संकेतामध्ये 'हिरवा' (Green) रंगाचा अंक किती असतो? (What is the digit value for 'Green' in resistor color coding?)", options: ["5", "4", "6", "8"], ans: 0 },
+                { q: "17. रंग संकेतामध्ये 'निळा' (Blue) रंगाचा अंक किती असतो? (What is the digit value for 'Blue' in resistor color coding?)", options: ["6", "5", "7", "8"], ans: 0 },
+                { q: "18. रंग संकेतामध्ये 'जांभळा' (Violet) रंगाचा अंक किती असतो? (What is the digit value for 'Violet' in resistor color coding?)", options: ["7", "6", "8", "9"], ans: 0 },
+                { q: "19. रंग संकेतामध्ये 'राखाडी' (Grey) रंगाचा अंक किती असतो? (What is the digit value for 'Grey' in resistor color coding?)", options: ["8", "7", "9", "0"], ans: 0 },
+                { q: "20. रंग संकेतामध्ये 'पांढरा' (White) रंगाचा अंक किती असतो? (What is the digit value for 'White' in resistor color coding?)", options: ["9", "8", "0", "1"], ans: 0 }
+            ],
+                        "Set 3: Colour Code & Tolerance Part 2": [
+                { q: "21. ४-बँड (4-Band) रोधकावर तिसरा बँड काय दर्शवतो? (What does the 3rd band represent on a 4-band resistor?)", options: ["गुणक (Multiplier - शून्यांची संख्या)", "पहिला अंक (First digit)", "टॉलरन्स (Tolerance)", "वॅटेज (Wattage)"], ans: 0 },
+                { q: "22. ४-बँड रोधकावर चौथा बँड काय दर्शवतो? (What does the 4th band represent on a 4-band resistor?)", options: ["टॉलरन्स (Tolerance - सहनशीलता टक्केवारी)", "पहिला अंक (First digit)", "दुसरा अंक (Second digit)", "तापमान (Temperature)"], ans: 0 },
+                { q: "23. टॉलरन्स बँड 'सोनेरी' (Gold) रंगाचा असल्यास टॉलरन्स किती टक्के असतो? (What is the tolerance percentage if the tolerance band is Gold?)", options: ["±5%", "±10%", "±20%", "±1%"], ans: 0 },
+                { q: "24. टॉलरन्स बँड 'चंदेरी' (Silver) रंगाचा असल्यास टॉलरन्स किती टक्के असतो? (What is the tolerance percentage if the tolerance band is Silver?)", options: ["±10%", "±5%", "±2%", "±20%"], ans: 0 },
+                { q: "25. जर रोधकावर चौथा टॉलरन्स बँड नसेल (No Color), तर त्याचा टॉलरन्स किती मानला जातो? (What is the tolerance if there is no 4th color band on a resistor?)", options: ["±20%", "±5%", "±10%", "±1%"], ans: 0 },
+                { q: "26. जर रोधकावर 'तपकिरी, काळा, लाल, सोनेरी' (Brown, Black, Red, Gold) असे रंग असतील तर त्याचे मूल्य किती? (What is the resistance value of a resistor with bands: Brown, Black, Red, Gold?)", options: ["1000 Ω (1 kΩ) ±5%", "100 Ω ±5%", "10 kΩ ±5%", "10 Ω ±5%"], ans: 0 },
+                { q: "27. 'पिवळा, जांभळा, नारिंगी, चंदेरी' (Yellow, Violet, Orange, Silver) या रोधकाचे मूल्य किती असेल? (What is the value of a resistor with color code: Yellow, Violet, Orange, Silver?)", options: ["47 kΩ ±10%", "4.7 kΩ ±10%", "470 Ω ±10%", "470 kΩ ±10%"], ans: 0 },
+                { q: "28. 'लाल, लाल, तपकिरी, सोनेरी' (Red, Red, Brown, Gold) या रोधकाचे मूल्य किती आहे? (What is the resistance value for Red, Red, Brown, Gold?)", options: ["220 Ω ±5%", "2.2 kΩ ±5%", "22 Ω ±5%", "22 kΩ ±5%"], ans: 0 },
+                { q: "29. गुणक बँड (Multiplier) 'सोनेरी' (Gold) रंगाचा असल्यास किती ने गुणावे लागते? (What is the multiplier factor when the 3rd band is Gold?)", options: ["0.1", "0.01", "10", "100"], ans: 0 },
+                { q: "30. 'नारिंगी, पांढरा, काळा, सोनेरी' (Orange, White, Black, Gold) या रोधकाचे मूल्य किती आहे? (What is the value of a resistor with bands: Orange, White, Black, Gold?)", options: ["39 Ω ±5%", "390 Ω ±5%", "3.9 kΩ ±5%", "39 kΩ ±5%"], ans: 0 }
+            ],
+            "Set 4: Resistance Measurement": [
+                { q: "31. मल्टीमीटरच्या साहाय्याने रोध (Resistance) मोजताना परिपथातील वीज पुरवठा कसा असावा? (What must be the power state of a circuit before measuring resistance with a multimeter?)", options: ["वीज पुरवठा पूर्णपणे बंद (OFF) असावा (Power must be completely OFF)", "वीज पुरवठा चालू (ON) असावा", "व्होल्टेज जास्त असावे", "काहीही फरक पडत नाही"], ans: 0 },
+                { q: "32. रोध मोजण्यासाठी मल्टीमीटरचा सिलेक्टर नॉब कोणत्या चिन्हावर सेट करतात? (To which symbol is the multimeter selector knob set for measuring resistance?)", options: ["Ω (ओहम)", "V~", "A⎓", "Hz"], ans: 0 },
+                { q: "33. रोध मोजताना लाल आणि काळी प्रोब कोणत्या सॉकेटमध्ये लावलेली असावी? (In which jacks must the red and black leads be plugged to measure resistance?)", options: ["लाल प्रोब VΩmA मध्ये आणि काळी प्रोब COM मध्ये", "लाल प्रोब 10A मध्ये आणि काळी COM मध्ये", "दोन्ही 10A मध्ये", "कोणत्याही सॉकेटमध्ये"], ans: 0 },
+                { q: "34. रोध मोजताना दोन्ही प्रोब्सच्या धातूच्या टोकांना बोटांनी स्पर्श का करू नये? (Why should you avoid touching both metal probe tips with your fingers while measuring high resistance?)", options: ["मानवी शरीराचा रोध समांतर जोडला जाऊन चुकीचे (कमी) रीडिंग येते (Body resistance gets connected in parallel, causing inaccurate lower readings)", "मीटर जळून जाते", "तीव्र शॉक लागतो", "प्रोब वितळते"], ans: 0 },
+                { q: "35. जर सर्किट बोर्डवर (PCB) जोडलेल्या रोधकाचे अचूक मूल्य मोजायचे असेल तर काय करावे? (How should a resistor soldered on a PCB be measured to get an accurate value?)", options: ["रोधकाचे किमान एक टोक (Lead) डी-सोल्डर करून बाजूला काढावे (De-solder and lift at least one lead from the PCB)", "चालू सप्लायवर मोजावे", "दोन्ही टोके शॉर्ट करावीत", "पाण्यात टाकून मोजावे"], ans: 0 },
+                { q: "36. मल्टीमीटरवर रोध मोजताना स्क्रीनवर '0.00' किंवा जवळपास शून्य रीडिंग आले तर रोधक कसा आहे? (What does a reading of '0.00 Ω' across a resistor indicate?)", options: ["रोधक शॉर्ट (Shorted) झाला आहे (किंवा 0-ओहम जंपर आहे)", "रोधक ओपन (Open) आहे", "रोधक १ मेगाव्होल्टचा आहे", "बॅटरी संपली आहे"], ans: 0 },
+                { q: "37. रोधक जळून आतून तुटला (Open) असल्यास डिजिटल मल्टीमीटरवर काय दिसेल? (What will a digital multimeter display if a resistor is internally open/burnt?)", options: ["OL किंवा 1 (अनंत रोध / Infinite resistance)", "0 Ω", "100 Ω", "-5 V"], ans: 0 },
+                { q: "38. ॲनालॉग मल्टीमीटरने रोध मोजण्यापूर्वी कोणती सेटिंग करणे अनिवार्य आहे? (Which adjustment is mandatory before measuring resistance with an analog multimeter?)", options: ["दोन्ही प्रोब्स एकमेकांना जोडून झिरो ओहम ॲडजस्ट नॉबने (Zero Ohm Adjust) काटा ० वर आणणे", "मीटर पाण्यात बुडवणे", "230V ला जोडणे", "काहीही नाही"], ans: 0 },
+                { q: "39. जर 4.7 kΩ चा रोधक मोजायचा असेल, तर डिजिटल मल्टीमीटरवर कोणती रेंज निवडणे सर्वोत्तम आहे? (Which range on a manual DMM is best for measuring a 4.7 kΩ resistor?)", options: ["20 kΩ रेंज", "200 Ω रेंज", "2 kΩ रेंज", "20 MΩ रेंज"], ans: 0 },
+                { q: "40. रोधकाला पोलॅरिटी (+ आणि -) असते का? (Does a standard fixed resistor have polarity?)", options: ["नाही, रोधक कोणत्याही दिशेने जोडला तरी सारखेच काम करतो (No, resistors are non-polarized components)", "होय, लाल बाजू पॉझिटिव्ह असते", "होय, सोनेरी बाजू पॉझिटिव्ह असते", "फक्त DC मध्ये पोलॅरिटी असते"], ans: 0 }
+            ],
+                        "Set 5: Soldering Tools & Materials": [
+                { q: "41. दोन धातूंचे भाग किंवा इलेक्ट्रॉनिक घटक कमी वितळण बिंदू असलेल्या संमिश्र धातूने कायमस्वरूपी जोडण्याच्या प्रक्रियेस काय म्हणतात? (What is the process of joining two metal surfaces permanently using a low-melting-point filler alloy called?)", options: ["सोल्डरिंग (Soldering)", "वेल्डिंग (Welding)", "रिव्हेटिंग (Riveting)", "ड्रिलिंग (Drilling)"], ans: 0 },
+                { q: "42. इलेक्ट्रॉनिक सोल्डर वायर प्रामुख्याने कोणत्या दोन धातूंचे संमिश्र (Alloy) असते? (Standard electronic solder wire is an alloy of which two metals?)", options: ["कथील आणि शिसे (Tin - Sn आणि Lead - Pb)", "लोखंड आणि तांबे (Iron and Copper)", "सोने आणि चांदी (Gold and Silver)", "जस्त आणि ॲल्युमिनियम (Zinc and Aluminum)"], ans: 0 },
+                { q: "43. इलेक्ट्रॉनिक कामासाठी सर्वात लोकप्रिय युटेक्टिक (Eutectic) सोल्डर वायरमध्ये कथील आणि शिसे यांचे प्रमाण किती असते? (What is the standard ratio of Tin to Lead in eutectic electronic solder?)", options: ["60% Tin : 40% Lead (किंवा 63% Sn : 37% Pb)", "10% Tin : 90% Lead", "50% Copper : 50% Iron", "90% Lead : 10% Zinc"], ans: 0 },
+                { q: "44. 63/37 टिन-लेड सोल्डरचा वितळण बिंदू (Melting point) किती असतो? (What is the melting point of 63/37 Tin-Lead solder?)", options: ["183°C", "500°C", "100°C", "1000°C"], ans: 0 },
+                { q: "45. सोल्डरिंग करताना पृष्ठभागावरील ऑक्साईड थर काढण्यासाठी आणि सोल्डर सहज प्रवाहित होण्यासाठी कोणता पदार्थ वापरला जातो? (Which chemical substance is used during soldering to remove oxides and improve wetting/flow of solder?)", options: ["सोल्डरिंग फ्लक्स / रोझिन (Soldering Flux / Rosin)", "मशीन ऑईल (Machine oil)", "पाणी (Water)", "ग्रीस (Grease)"], ans: 0 },
+                { q: "46. इलेक्ट्रॉनिक घटकांच्या सोल्डरिंगसाठी कोणत्या प्रकारचा फ्लक्स वापरला जातो? (Which type of flux is specifically recommended for electronic circuit soldering?)", options: ["रोझिन कोअर / नॉन-कोरोझिव्ह फ्लक्स (Rosin-core / Non-corrosive flux)", "ॲसिड फ्लक्स (Acid flux)", "हायड्रोक्लोरिक ॲसिड (HCl)", "मीठ पाणी (Brine)"], ans: 0 },
+                { q: "47. इलेक्ट्रॉनिक सर्किट सोल्डरिंगसाठी सोल्डरिंग आयर्नची (Soldering Iron) पॉवर सामान्यतः किती वॅट असते? (What is the typical wattage rating of a soldering iron used for general electronic components?)", options: ["25 W ते 35 W", "500 W", "1000 W", "2000 W"], ans: 0 },
+                { q: "48. सोल्डरिंग आयर्नचे 'बिट' (Tip / Bit) कोणत्या धातूचे बनलेले असते? (Which base metal is used for making a soldering iron tip due to high thermal conductivity?)", options: ["तांबे (Copper - आयरन व निकेल कोटिंगसह)", "लाकूड (Wood)", "काच (Glass)", "शिसे (Lead)"], ans: 0 },
+                { q: "49. सोल्डरिंग आयर्नची टीप स्वच्छ करण्यासाठी काय वापरले जाते? (What is used to clean the hot tip of a soldering iron during work?)", options: ["ओला सेल्युलोज स्पंज किंवा ब्रास वूल (Damp cellulose sponge or brass wire cleaner)", "कानस / फाईल (Rough metal file)", "प्लास्टिक कापड (Plastic cloth)", "सँडपेपर (Sandpaper)"], ans: 0 },
+                { q: "50. गरम सोल्डरिंग आयर्न काम नसताना कोठे ठेवावा? (Where should a hot soldering iron be placed when not actively soldering?)", options: ["सोल्डरिंग आयर्न स्टँडमध्ये (In a proper heat-resistant soldering iron stand)", "लाकडी टेबलावर थेट (Directly on wooden table)", "प्लास्टिक पिशवीवर (On plastic sheet)", "हातात धरून (Holding in hand continuously)"], ans: 0 }
+            ],
+            "Set 6: Soldering Techniques & Hook-up Wires": [
+                { q: "51. सोल्डरिंग आयर्नच्या टीपवर सोल्डरचा पातळ थर चढवण्याच्या क्रियेस काय म्हणतात? (What is the process of coating the soldering iron tip with a thin layer of solder called?)", options: ["टिनिंग (Tinning)", "ब्लँचिंग (Blanching)", "ॲनिलिंग (Annealing)", "टेम्परिंग (Tempering)"], ans: 0 },
+                { q: "52. टिनिंग (Tinning) करण्याचा मुख्य फायदा कोणता आहे? (What is the main benefit of tinning a soldering iron tip and wire ends?)", options: ["उष्णतेचे वहन जलद होते आणि ऑक्सिडेशन टळते (Improves heat transfer and prevents tip oxidation)", "आयर्न थंड होते (Cools the iron)", "वीज वाचते (Saves electricity)", "रंग बदलतो (Changes color)"], ans: 0 },
+                { q: "53. हुक-अप वायरचे (Hook-up wire) इन्सुलेशन काढण्यासाठी कोणते साधन वापरले जाते? (Which tool is best used to strip insulation from hook-up wires without nicking the conductor?)", options: ["वायर स्ट्रिपर (Wire Stripper)", "हातोडी (Hammer)", "स्क्रू ड्रायव्हर (Screwdriver)", "कटर प्लायरने दातांनी (Teeth)"], ans: 0 },
+                { q: "54. चांगल्या आणि मजबूत सोल्डर जॉईंटचे (Good Solder Joint) मुख्य लक्षण कोणते? (What is the appearance of a good quality solder joint?)", options: ["गुळगुळीत, चमकदार आणि अंतर्वक्र शंकूसारखा (Smooth, shiny, and concave fillet shape)", "खडबडीत, निस्तेज आणि गोळ्यासारखा (Rough, dull, and ball-shaped)", "फाटलेला (Cracked)", "काळा पडलेला (Charred black)"], ans: 0 },
+                { q: "55. 'कोल्ड सोल्डर जॉईंट' (Cold Solder Joint) म्हणजे काय? (What is a 'Cold Solder Joint'?)", options: ["अपुऱ्या उष्णतेमुळे किंवा सोल्डर थंड होताना वायर हलल्यामुळे तयार झालेला निस्तेज व कमकुवत सांधा (A dull, grainy, weak joint caused by insufficient heat or movement while cooling)", "बर्फातील सांधा (Joint in ice)", "सर्वात मजबूत सांधा (Strongest joint)", "शून्य रोध सांधा (Zero-resistance joint)"], ans: 0 },
+                { q: "56. सोल्डरिंग करताना उष्णता कशी दिली पाहिजे? (How should heat be applied during proper soldering?)", options: ["सोल्डरिंग आयर्नच्या टीपने जॉईंट (पॅड आणि वायर दोन्ही) गरम करून त्यावर सोल्डर वायर लावावी (Heat both the pad/lug and component lead simultaneously, then apply solder to the joint)", "सोल्डर आयर्नवर वितळवून थेंब खाली पाडावा (Melt solder on iron and drop it onto joint)", "फक्त प्लास्टिक गरम करावे (Heat only plastic insulation)", "१० मिनिटे आयर्न धरून ठेवावे (Hold iron for 10 minutes)"], ans: 0 },
+                { q: "57. पीसीबीवर किंवा टॅग बोर्डवर सोल्डरिंगसाठी एका सांध्याला साधारण किती सेकंद गरम करावे? (How many seconds does it typically take to heat and solder a standard electronic joint?)", options: ["2 ते 3 सेकंद (2 to 3 seconds)", "30 सेकंद (30 seconds)", "2 मिनिटे (2 minutes)", "5 मिनिटे (5 minutes)"], ans: 0 },
+                { q: "58. मल्टि-स्ट्रँड (Multi-strand) हुक-अप वायर सोल्डर करण्यापूर्वी काय करणे गरजेचे असते? (What should be done to stripped multi-strand hook-up wire before soldering it to a lug?)", options: ["तारा पीळून एकत्र करणे आणि टिनिंग करणे (Twist the strands tightly together and tin them with solder)", "तारा पसरवून ठेवणे (Spread strands apart)", "अर्ध्या तारा कापून टाकणे (Cut half the strands)", "तेलात बुडवणे (Dip in oil)"], ans: 0 },
+                { q: "59. 'ड्राय जॉईंट' (Dry Joint) होण्याचे मुख्य कारण कोणते? (What is the primary cause of a 'Dry Joint' in soldering?)", options: ["अस्वच्छ पृष्ठभाग (ऑक्साईड/तेल), फ्लक्सचा अभाव किंवा अपुरे तापमान (Dirty/oxidized surfaces, lack of flux, or insufficient heat)", "जास्त फ्लक्स (Too much flux)", "स्वच्छ तांब्याची तार (Clean copper wire)", "नवीन सोल्डरिंग आयर्न (New soldering iron)"], ans: 0 },
+                { q: "60. सोल्डरिंग पूर्ण झाल्यानंतर जास्तीची उरलेली वायर किंवा रेझिस्टर लीड कशाने कापली जाते? (Which tool is used to trim excess component leads after soldering?)", options: ["साईड कटर / निपर (Side cutter / Diagonal nipper)", "हातोडी (Hammer)", "करवत (Hacksaw)", "पाना (Spanner)"], ans: 0 }
+            ],
+                        "Set 7: De-soldering & Tag Board": [
+                { q: "61. जोडलेला सोल्डर सांधा पुन्हा वितळवून सोल्डर काढून टाकण्याच्या आणि घटक वेगळा करण्याच्या क्रियेस काय म्हणतात? (What is the process of removing solder and disconnecting components from a joint called?)", options: ["डी-सोल्डरिंग (De-soldering)", "टिनिंग (Tinning)", "क्रिम्पिंग (Crimping)", "पॉलिशिंग (Polishing)"], ans: 0 },
+                { q: "62. डी-सोल्डरिंग करण्यासाठी कोणते मुख्य साधन वापरले जाते? (Which tool is commonly used to suck up molten solder during de-soldering?)", options: ["डी-सोल्डरिंग पंप / सोल्डर सकर (De-soldering pump / Solder sucker)", "ड्रिल मशीन (Drill machine)", "व्हर्नियर कॅलिपर (Vernier caliper)", "लॅक्टोमीटर (Lactometer)"], ans: 0 },
+                { q: "63. तांब्याच्या बारीक विणलेल्या जाळीसारख्या पट्टीचा उपयोग करून वितळलेला सोल्डर शोषून घेणाऱ्या साधनास काय म्हणतात? (What is the braided copper ribbon used to absorb molten solder during de-soldering called?)", options: ["डी-सोल्डरिंग विक / सोल्डर ब्रेड (De-soldering wick / Solder braid)", "फ्यूज वायर (Fuse wire)", "इन्सुलेशन टेप (Insulation tape)", "सँडपेपर (Sandpaper)"], ans: 0 },
+                { q: "64. टॅग बोर्डवर (Tag Board) रोधक जोडताना लीड्स कशा अडकवल्या जातात? (How are resistor leads attached to lugs on a tag board before soldering?)", options: ["टॅगच्या छिद्रातून घालून अर्धा वेढा (Hook/Wrap) देऊन यांत्रिकदृष्ट्या घट्ट अडकवल्या जातात (Passed through the lug hole and bent/hooked for mechanical strength before soldering)", "फक्त वर ठेवून सोल्डर केले जातात (Merely touched on top without hooking)", "गोंद लावून चिकटवले जातात (Glued with gum)", "टेपने बांधले जातात (Tied with tape)"], ans: 0 },
+                { q: "65. उष्णतेला संवेदनशील असलेल्या घटकांचे सोल्डरिंग करताना उष्णतेपासून संरक्षण करण्यासाठी कोणते साधन वापरतात? (Which tool is clipped onto component leads to absorb excess heat during soldering?)", options: ["हीट सिंक क्लिप / क्रोकोडाईल क्लिप (Heat sink clip / Alligator clip)", "प्लास्टिक रबर (Plastic rubber)", "कागद (Paper)", "काच (Glass)"], ans: 0 },
+                { q: "66. डी-सोल्डरिंग पंप वापरताना कोणता क्रम बरोबर आहे? (What is the correct sequence when using a manual de-soldering pump?)", options: ["प्लंजर दाबून लॉक करा -> आयर्नने सांधा वितळवा -> नोझल सांध्यावर ठेवून रिलीज बटण दाबा (Press plunger to cock -> melt solder with iron -> place nozzle on molten solder & press release button)", "आधी बटण दाबा आणि नंतर आयर्न गरम करा", "थंड सांध्यावर पंप दाबा", "पाण्यात बुडवून पंप वापरा"], ans: 0 },
+                { q: "67. टॅग बोर्डवर सोल्डरिंग करताना दोन शेजारच्या टॅग्समध्ये सोल्डर चिकटून शॉर्ट झाल्यास त्या दोषाला काय म्हणतात? (What defect occurs when excess solder accidentally connects two adjacent tags or tracks?)", options: ["सोल्डर ब्रिज (Solder Bridge)", "कोल्ड जॉईंट (Cold Joint)", "ओपन जॉईंट (Open Joint)", "पिन होल (Pin Hole)"], ans: 0 },
+                { q: "68. टॅग बोर्डवर रोधक बसवताना रोधकाची बॉडी टॅगच्या किती जवळ असावी? (How should a resistor body be positioned on a tag board?)", options: ["दोन्ही टॅग्सच्या बरोबर मध्यभागी आणि लीड्सना हलका ताण देऊन (Centered neatly between the two tags with slight lead clearance)", "एकाच टॅगला चिकटून (Pressed hard against one tag)", "बोर्डच्या बाहेर लोंबकळत (Hanging outside the board)", "वाकडीतिकडी (Twisted randomly)"], ans: 0 },
+                { q: "69. सोल्डरिंग नंतर बोर्डवरील जास्तीचा चिकट फ्लक्स (Flux residue) कशाने स्वच्छ केला जातो? (Which solvent is commonly used to clean flux residue after soldering?)", options: ["आयसोप्रोपाइल अल्कोहोल - IPA (Isopropyl Alcohol - IPA)", "खोबरेल तेल (Coconut oil)", "साखरेचे पाणी (Sugar water)", "मीठ पाणी (Salt water)"], ans: 0 },
+                { q: "70. लेड-फ्री (Lead-Free / RoHS) सोल्डर वापरण्याचे मुख्य कारण काय आहे? (What is the main reason for using Lead-Free solder in modern electronics?)", options: ["पर्यावरणाचे आणि मानवी आरोग्याचे शिस्याच्या विषारी परिणामांपासून रक्षण करण्यासाठी (To protect environment and human health from lead toxicity)", "ते स्वस्त असते म्हणून (It is cheaper)", "त्याचा वितळण बिंदू खूप कमी असतो म्हणून (Lower melting point)", "ते काळे दिसते म्हणून (Looks black)"], ans: 0 }
+            ],
+            "Set 8: Ohm's Law & Series/Parallel": [
+                { q: "71. ओहमच्या नियमानुसार (Ohm's Law) स्थिर तापमानाला वाहकातून वाहणारा करंट (I) कशाच्या समानुपाती असतो? (According to Ohm's Law, at constant temperature, current flowing through a conductor is directly proportional to?)", options: ["लागू केलेला विद्युत दाब / व्होल्टेज (Applied Voltage - V)", "रोध (Resistance)", "वेळ (Time)", "लांबी (Length)"], ans: 0 },
+                { q: "72. ओहमच्या नियमाचे गणितीय सूत्र कोणते आहे? (What is the mathematical formula for Ohm's Law?)", options: ["V = I × R (किंवा I = V / R)", "V = I / R", "R = V × I", "I = V + R"], ans: 0 },
+                { q: "73. जर एका 10 Ω रोधकाला 20 V पुरवठा दिला, तर त्यातून वाहणारा करंट किती अँपिअर असेल? (If 20 V is applied across a 10 Ω resistor, how much current will flow?)", options: ["2 A", "200 A", "0.5 A", "30 A"], ans: 0 },
+                { q: "74. एकसर जोडणीमध्ये (Series Connection) एकूण रोध (RT) काढण्याचे सूत्र कोणते? (What is the formula for total resistance in a series connection of resistors?)", options: ["RT = R1 + R2 + R3", "1/RT = 1/R1 + 1/R2 + 1/R3", "RT = R1 × R2", "RT = R1 - R2"], ans: 0 },
+                { q: "75. समांतर जोडणीमध्ये (Parallel Connection) एकूण रोध (RT) काढण्याचे सूत्र कोणते? (What is the formula for total resistance in a parallel connection?)", options: ["1/RT = 1/R1 + 1/R2 + 1/R3", "RT = R1 + R2 + R3", "RT = R1 × R2 × R3", "RT = R1 / R2"], ans: 0 },
+                { q: "76. जर 100 Ω चे दोन रोधक समांतर (Parallel) जोडले तर त्यांचा एकूण रोध किती होईल? (If two 100 Ω resistors are connected in parallel, what is their equivalent resistance?)", options: ["50 Ω", "200 Ω", "100 Ω", "25 Ω"], ans: 0 },
+                { q: "77. जर 100 Ω चे दोन रोधक एकसर (Series) जोडले तर त्यांचा एकूण रोध किती होईल? (If two 100 Ω resistors are connected in series, what is their total resistance?)", options: ["200 Ω", "50 Ω", "100 Ω", "10 Ω"], ans: 0 },
+                { q: "78. एकसर (Series) परिपथात कोणती राशी सर्व रोधकांमध्ये समान राहते? (Which electrical quantity remains identical through every resistor in a series circuit?)", options: ["करंट / विद्युत प्रवाह (Current - I)", "व्होल्टेज ड्रॉप (Voltage drop)", "पॉवर (Power)", "तापमान (Temperature)"], ans: 0 },
+                { q: "79. समांतर (Parallel) परिपथात कोणती राशी सर्व शाखांवर समान राहते? (Which electrical quantity remains the same across all branches of a parallel circuit?)", options: ["व्होल्टेज (Voltage - V)", "करंट (Current)", "एकूण रोध (Total resistance)", "काहीच नाही"], ans: 0 },
+                { q: "80. ओहमचा नियम पडताळण्यासाठी (Verification) कोणती दोन उपकरणे वापरली जातात? (Which two meters are used to verify Ohm's law experimentally?)", options: ["व्होल्टमीटर आणि अँमीटर (Voltmeter and Ammeter)", "थर्मामीटर आणि बॅरोमीटर", "लॅक्टोमीटर आणि हायड्रोमीटर", "क्रोनोमीटर आणि स्पीडोमीटर"], ans: 0 }
+            ],
+                        "Set 9: Kirchhoff's Laws (KCL & KVL)": [
+                { q: "81. किरचॉफचा पहिला नियम (KCL - Kirchhoff's Current Law) कशाशी संबंधित आहे? (Kirchhoff's Current Law - KCL is based on the conservation of what?)", options: ["विद्युत प्रभार संवर्धन (Conservation of Electric Charge)", "ऊर्जा संवर्धन (Conservation of Energy)", "वस्तुमान संवर्धन (Conservation of Mass)", "संवेग संवर्धन (Conservation of Momentum)"], ans: 0 },
+                { q: "82. KCL नियमानुसार कोणत्याही जंक्शन किंवा नोडवर येणाऱ्या व जाणाऱ्या करंटची बैजिक बेरीज किती असते? (According to KCL, what is the algebraic sum of currents meeting at a node/junction?)", options: ["शून्य (∑I = 0)", "अनंत (∞)", "१ (1)", "१० (10)"], ans: 0 },
+                { q: "83. एका जंक्शनकडे 5 A आणि 3 A करंट येत असेल आणि त्या जंक्शनमधून दोन तारा बाहेर जात असतील (एका तारेतून 6 A करंट जात असेल), तर दुसऱ्या तारेतून किती करंट जाईल? (If 5 A and 3 A enter a node, and 6 A leaves through one branch, how much current leaves through the second branch?)", options: ["2 A", "8 A", "14 A", "4 A"], ans: 0 },
+                { q: "84. किरचॉफचा दुसरा नियम (KVL - Kirchhoff's Voltage Law) कशाच्या संवर्धनावर आधारित आहे? (Kirchhoff's Voltage Law - KVL is based on the conservation of what?)", options: ["ऊर्जा संवर्धन (Conservation of Energy)", "प्रभार संवर्धन (Conservation of Charge)", "तापमान (Temperature)", "चुंबकत्व (Magnetism)"], ans: 0 },
+                { q: "85. KVL नियमानुसार कोणत्याही बंद परिपथातील (Closed Loop/Mesh) सर्व व्होल्टेजची बैजिक बेरीज किती असते? (According to KVL, what is the algebraic sum of all voltages around any closed loop?)", options: ["शून्य (∑V = 0)", "230 V", "12 V", "100 V"], ans: 0 },
+                { q: "86. परिपथात ज्या बिंदूवर तीन किंवा अधिक शाखा एकत्र येतात, त्या बिंदूला काय म्हणतात? (What is a point in a circuit where three or more branches meet called?)", options: ["नोड / जंक्शन (Node / Junction)", "मेश (Mesh)", "फ्यूज (Fuse)", "ग्राउंड (Ground)"], ans: 0 },
+                { q: "87. १२ व्होल्ट बॅटरीला एकसर जोडणीत दोन रोधक जोडले आहेत. पहिल्या रोधकावर 5 V व्होल्टेज ड्रॉप होत असेल, तर दुसऱ्या रोधकावर किती व्होल्टेज ड्रॉप होईल? (Two resistors are connected in series to a 12 V battery. If the drop across the first is 5 V, what is the voltage drop across the second?)", options: ["7 V", "17 V", "5 V", "12 V"], ans: 0 },
+                { q: "88. कोणत्याही स्वतंत्र बंद मार्गाला (Closed conducting path) काय म्हणतात? (What is any closed conducting path in an electrical network called?)", options: ["लूप / मेश (Loop / Mesh)", "ओपन सर्किट (Open circuit)", "शॉर्ट सर्किट (Short circuit)", "टर्मिनल (Terminal)"], ans: 0 },
+                { q: "89. KCL आणि KVL नियमांचा मुख्य उपयोग कोठे होतो? (Where are Kirchhoff's laws primarily applied?)", options: ["गुंतागुंतीच्या विद्युत आणि इलेक्ट्रॉनिक जाळ्यांमधील (Complex networks) करंट आणि व्होल्टेज काढण्यासाठी", "फक्त तापमान मोजण्यासाठी", "वजन मोजण्यासाठी", "सोल्डरिंग आयर्न गरम करण्यासाठी"], ans: 0 },
+                { q: "90. KVL नियमानुसार पुरवठा व्होल्टेज (VS) आणि सर्व रोधकांवरील व्होल्टेज ड्रॉप यांची बेरीज यांत काय संबंध असतो? (According to KVL in a single loop, how does supply voltage relate to the sum of voltage drops?)", options: ["VS = V1 + V2 + V3 (समान असते)", "VS = 0", "VS = V1 - V2", "काहीच संबंध नसतो"], ans: 0 }
+            ],
+            "Set 10: Safety Precautions & Revision": [
+                { q: "91. सोल्डरिंग करताना निघणारा धूर (Solder Fumes) श्वासात जाऊ नये म्हणून कोणती काळजी घ्यावी? (What precaution should be taken to avoid inhaling toxic solder fumes?)", options: ["चांगली हवा खेळती असलेली जागा (Ventilation) किंवा फ्यूम एक्सट्रॅक्टर (Fume extractor) वापरावा", "चेहरा अगदी सोल्डरिंग आयर्नजवळ न्यावा", "बंद हवाबंद खोलीत काम करावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "92. सोल्डरिंग झाल्यानंतर हात स्वच्छ साबणाने का धुवावेत? (Why must you wash your hands thoroughly with soap after soldering?)", options: ["सोल्डर वायरमधील शिसे (Lead) आणि फ्लक्सचे विषारी कण पोटात जाऊ नयेत म्हणून", "हात थंड करण्यासाठी", "हात सुंदर दिसण्यासाठी", "काहीच कारण नाही"], ans: 0 },
+                { q: "93. सोल्डरिंग आणि डी-सोल्डरिंग करताना डोळ्यांच्या संरक्षणासाठी काय वापरावे? (What PPE should be worn to protect eyes from molten solder splashes and flying wire trimmings?)", options: ["सेफ्टी गॉगल्स (Safety Goggles)", "साधे काळे चष्मे", "काहीही नाही", "फक्त टोपी"], ans: 0 },
+                { q: "94. गरम सोल्डरिंग आयर्नचा स्पर्श होऊन त्वचा भाजल्यास प्रथम काय करावे? (What is the immediate first aid if a hot soldering iron burns your skin?)", options: ["भाजलेल्या जागेवर १०-१५ मिनिटे थंड वाहते पाणी ओतावे (Run cool clean water over the burn for 10-15 minutes)", "तेल किंवा शाई लावावी", "कपड्याने जोरात घासावे", "फोड फोडून टाकावा"], ans: 0 },
+                { q: "95. चालू विद्युत परिपथावर (Live circuit) कधीही सोल्डरिंग का करू नये? (Why should you NEVER solder on a live powered circuit?)", options: ["विद्युत शॉक लागू शकतो तसेच सोल्डरिंग आयर्न व घटक खराब होऊ शकतात", "सोल्डर लवकर वितळत नाही", "फ्लक्स काम करत नाही", "काहीच होत नाही"], ans: 0 },
+                { q: "96. रोधकाचे पॉवर रेटिंग (Wattage) कशावरून ठरते? (What physical characteristic of a fixed resistor generally indicates its wattage/power rating?)", options: ["रोधकाचा भौतिक आकार (Physical size - मोठा आकार म्हणजे जास्त वॅटेज)", "रंग संकेत (Color bands)", "तारेची लांबी (Lead length)", "काहीच नाही"], ans: 0 },
+                { q: "97. जर रोधकातून त्याच्या क्षमतेपेक्षा जास्त करंट गेला तर काय होते? (What happens if excessive current flows through a resistor beyond its wattage rating?)", options: ["रोधक अतिगरम होऊन जळतो व काळा पडतो (Overheats, burns out, and gets charred)", "रोधक थंड होतो", "रोध शून्य होतो", "काहीच होत नाही"], ans: 0 },
+                { q: "98. रेझिस्टर कलर कोड लक्षात ठेवण्यासाठी कोणते प्रसिद्ध इंग्रजी वाक्य वापरले जाते? (Which famous mnemonic is used to remember the 0 to 9 resistor color code sequence?)", options: ["B B ROY of Great Britain had a Very Good Wife", "All Silver Tea Cups", "My Very Educated Mother", "King Philip Came Over"], ans: 0 },
+                { q: "99. पोटेन्शियोमीटरला (Potentiometer) किती टर्मिनल्स (Pins) असतात? (How many terminals/pins does a standard potentiometer have?)", options: ["3 टर्मिनल्स (दोन स्थिर टोके आणि मधला वायपर पिन)", "2 टर्मिनल्स", "4 टर्मिनल्स", "1 टर्मिनल"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 2) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 2?)", options: ["MIN/N3102", "MIN/N3101", "SSC/N9412", "FIC/N0204"], ans: 0 }
+            ]
+        };
+        
+                   let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+ 

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 16 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 16</h1>
+        <p>Customize Operating System and maintain system application software (NOS: SSC/N9423)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+                const quizData = {
+            "Set 1: Restoring Deleted Items from Outlook PST": [
+                { q: "What is the full form of PST in Microsoft Outlook?<br>(मायक्रोसॉफ्ट आउटलुकमध्ये PST चे पूर्ण रूप काय आहे?)", options: ["Personal Storage Table (पर्सनल स्टोरेज टेबल)", "Public System Transfer (पब्लिक सिस्टम ट्रान्सफर)", "Primary Server Text (प्रायमरी सर्व्हर टेक्स्ट)", "Private Security Token (प्रायव्हेट सिक्युरिटी टोकन)"], answer: 0 },
+                { q: "Where do deleted emails, contacts, or calendar items go first when deleted in Outlook?<br>(आउटलुकमध्ये डिलीट केलेले ईमेल, कॉन्टॅक्ट्स किंवा कॅलेंडर आयटम सर्वात आधी कोठे जातात?)", options: ["Deleted Items folder (डिलीटेड आयटम्स फोल्डर)", "Outbox folder (आउटबॉक्स फोल्डर)", "Drafts folder (ड्राफ्ट्स फोल्डर)", "Sent Items folder (सेंट आयटम्स फोल्डर)"], answer: 0 },
+                { q: "Which option in Outlook allows you to recover items even after they are emptied from the 'Deleted Items' folder?<br>('Deleted Items' फोल्डरमधून रिकामे केल्यानंतरही आयटम परत मिळवण्याची परवानगी आउटलुकमधील कोणता पर्याय देतो?)", options: ["Recover Deleted Items From Server / Folder (रिकव्हर डिलीटेड आयटम्स)", "Empty Folder (एम्प्टी फोल्डर)", "Compact Now (कॉम्पॅक्ट नाऊ)", "Archive Settings (आर्काइव्ह सेटिंग्ज)"], answer: 0 },
+                { q: "Which keyboard shortcut permanently deletes an item in Outlook without sending it to the Deleted Items folder?<br>(डिलीटेड आयटम्स फोल्डरमध्ये न पाठवता आउटलुकमधील आयटम कायमचा हटवण्यासाठी कोणता कीबोर्ड शॉर्टकट वापरला जातो?)", options: ["Shift + Delete", "Ctrl + D", "Alt + F4", "Ctrl + Z"], answer: 0 },
+                { q: "Which built-in Microsoft tool is used to repair a corrupted Outlook .pst file?<br>(खराब झालेली आउटलुक .pst फाइल दुरुस्त करण्यासाठी कोणते इन-बिल्ट मायक्रोसॉफ्ट टूल वापरले जाते?)", options: ["Scanpst.exe (Inbox Repair Tool) (इनबॉक्स रिपेअर टूल)", "Chkdsk.exe", "Msconfig.exe", "Format.exe"], answer: 0 },
+                { q: "How can you restore an email from the 'Deleted Items' folder back to your Inbox?<br>('Deleted Items' फोल्डरमधून ईमेल परत तुमच्या इनबॉक्समध्ये कसा आणता येतो?)", options: ["Right-click the email -> Move -> Inbox (ईमेलवर राईट-क्लिक करा -> Move -> Inbox)", "Press Shift + Delete (Shift + Delete दाबा)", "Close Outlook (आउटलुक बंद करा)", "Uninstall MS Office (MS Office अनइन्स्टॉल करा)"], answer: 0 },
+                { q: "Which Outlook menu option is used to import data from a backup .pst file?<br>(बॅकअप .pst फाइलमधून डेटा इम्पोर्ट करण्यासाठी आउटलुकमधील कोणता मेनू पर्याय वापरला जातो?)", options: ["File -> Open & Export -> Import/Export", "View -> Reading Pane", "Send / Receive -> Update Folder", "Help -> Contact Support"], answer: 0 },
+                { q: "What does a .pst file store on a local computer?<br>(स्थानिक संगणकावर .pst फाइल काय साठवते?)", options: ["Outlook emails, contacts, calendar events, and tasks (आउटलुक ईमेल्स, कॉन्टॅक्ट्स, कॅलेंडर इव्हेंट्स आणि टास्क्स)", "Windows operating system drivers (विंडोज ऑपरेटिंग सिस्टम ड्रायव्हर्स)", "BIOS firmware settings (BIOS फर्मवेअर सेटिंग्ज)", "MP3 audio playlists (MP3 ऑडिओ प्लेलिस्ट)"], answer: 0 },
+                { q: "Which option reduces the file size of a .pst file after permanently deleting large emails?<br>(मोठे ईमेल कायमचे डिलीट केल्यानंतर .pst फाइलचा आकार कोणता पर्याय कमी करतो?)", options: ["Account Settings -> Data Files -> Settings -> Compact Now", "New Email -> Attach File", "Rules -> Manage Rules", "Clean Up -> Ignore"], answer: 0 },
+                { q: "What should you do before running Scanpst.exe on a .pst file?<br>(.pst फाइलवर Scanpst.exe चालवण्यापूर्वी तुम्ही काय केले पाहिजे?)", options: ["Close Microsoft Outlook completely and make a backup copy of the .pst file (मायक्रोसॉफ्ट आउटलुक पूर्णपणे बंद करावे आणि .pst फाइलची बॅकअप प्रत बनवावी)", "Format the hard drive (हार्ड ड्राइव्ह फॉरमॅट करावा)", "Delete all contacts (सर्व कॉन्टॅक्ट्स हटवावेत)", "Disconnect the monitor (मॉनिटर वेगळा करावा)"], answer: 0 }
+            ],
+            "Set 2: Automated Backups in Windows": [
+                { q: "Why is creating automated backups important for a computer system?<br>(संगणक प्रणालीसाठी स्वयंचलित बॅकअप (Automated Backups) तयार करणे का महत्त्वाचे आहे?)", options: ["To protect important files against accidental deletion, hardware failure, or malware attacks (चुकून हटवणे, हार्डवेअर बिघाड किंवा मालवेअर हल्ल्यांपासून महत्त्वाच्या फाइल्सचे संरक्षण करण्यासाठी)", "To increase the processor clock speed (प्रोसेसर क्लॉक स्पीड वाढवण्यासाठी)", "To change the monitor resolution (मॉनिटर रिझोल्यूशन बदलण्यासाठी)", "To clean dust from the CPU fan (CPU फॅनमधील धूळ साफ करण्यासाठी)"], answer: 0 },
+                { q: "Which built-in Windows feature automatically backs up personal files (Desktop, Documents, Pictures) every hour to an external drive?<br>(बाह्य ड्राइव्हवर दर तासाला वैयक्तिक फाइल्सचा (Desktop, Documents, Pictures) आपोआप बॅकअप कोणते इन-बिल्ट विंडोज वैशिष्ट्य घेते?)", options: ["File History (फाइल हिस्ट्री)", "Disk Cleanup (डिस्क क्लीनअप)", "Snipping Tool (स्निपिंग टूल)", "Sticky Notes (स्टिकी नोट्स)"], answer: 0 },
+                { q: "Where is the safest place to store automated system backups?<br>(स्वयंचलित सिस्टम बॅकअप साठवण्यासाठी सर्वात सुरक्षित ठिकाण कोणते आहे?)", options: ["On a separate external hard drive, network drive (NAS), or cloud storage (वेगळ्या बाह्य हार्ड ड्राइव्हवर, नेटवर्क ड्राइव्हवर किंवा क्लाउड स्टोरेजवर)", "Inside the C:\\Windows\\Temp folder (C:\\Windows\\Temp फोल्डरमध्ये)", "Inside the Recycle Bin (रिसायकल बिनमध्ये)", "On the exact same C: partition (त्याच C: पार्टीशनवर)"], answer: 0 },
+                { q: "What is a 'System Image' backup in Windows?<br>(विंडोजमध्ये 'सिस्टम इमेज' (System Image) बॅकअप म्हणजे काय?)", options: ["An exact, complete copy of the entire operating system drive, including Windows, settings, programs, and files (विंडोज, सेटिंग्ज, प्रोग्राम आणि फाइल्ससह संपूर्ण ऑपरेटिंग सिस्टम ड्राइव्हची अचूक प्रत)", "A screenshot of the desktop wallpaper (डेस्कटॉप वॉलपेपरचा स्क्रीनशॉट)", "A backup of only .jpg photos (फक्त .jpg फोटोंचा बॅकअप)", "A list of installed fonts (इन्स्टॉल केलेल्या फॉन्ट्सची यादी)"], answer: 0 },
+                { q: "Which Windows tool lets you schedule automatic weekly or daily backups of files and system images?<br>(फाइल्स आणि सिस्टम इमेजचा स्वयंचलित साप्ताहिक किंवा दैनिक बॅकअप शेड्यूल करण्याची सुविधा कोणते विंडोज टूल देते?)", options: ["Backup and Restore (Windows 7) in Control Panel (कंट्रोल पॅनेलमधील बॅकअप अँड रिस्टोअर)", "Windows Media Player (विंडोज मीडिया प्लेअर)", "Character Map (कॅरेक्टर मॅप)", "Paint 3D (पेंट 3D)"], answer: 0 },
+                { q: "Which cloud backup service is built directly into Windows 10 and Windows 11?<br>(Windows 10 आणि Windows 11 मध्ये कोणती क्लाउड बॅकअप सेवा थेट इन-बिल्ट आहे?)", options: ["Microsoft OneDrive", "iCloud", "Adobe Cloud", "Steam Cloud"], answer: 0 },
+                { q: "What is an 'Incremental Backup'?<br>('इंक्रीमेंटल बॅकअप' (Incremental Backup) म्हणजे काय?)", options: ["A backup that saves only the files that have changed or been created since the last backup (मागील बॅकअपनंतर फक्त बदललेल्या किंवा नवीन तयार झालेल्या फाइल्स सेव्ह करणारा बॅकअप)", "A backup that formats the hard disk (हार्ड डिस्क फॉरमॅट करणारा बॅकअप)", "A backup that copies only system drivers (फक्त सिस्टम ड्रायव्हर्स कॉपी करणारा बॅकअप)", "A backup stored in RAM (RAM मध्ये साठवलेला बॅकअप)"], answer: 0 },
+                { q: "Which Windows utility can run custom backup scripts automatically at scheduled times?<br>(नियोजित वेळी कस्टम बॅकअप स्क्रिप्ट्स आपोआप चालवण्यासाठी कोणते विंडोज टूल वापरता येते?)", options: ["Task Scheduler (टास्क शेड्युलर)", "Device Manager (डिव्हाइस मॅनेजर)", "Calculator (कॅल्क्युलेटर)", "Magnifier (मॅग्निफायर)"], answer: 0 },
+                { q: "What is the '3-2-1 Backup Rule' recommended by IT professionals?<br>(IT तज्ञांनी शिफारस केलेला '3-2-1 बॅकअप नियम' काय आहे?)", options: ["Keep 3 copies of data, on 2 different storage media, with 1 copy stored off-site/cloud (डेटाच्या ३ प्रती ठेवा, २ वेगवेगळ्या स्टोरेज माध्यमांवर, आणि १ प्रत ऑफ-साइट/क्लाउडवर ठेवा)", "Backup 3 times a year for 2 minutes on 1 USB (वर्षातून ३ वेळा १ USB वर बॅकअप घ्या)", "Delete 3 files every 2 days on 1 drive (दर २ दिवसांनी १ ड्राइव्हवरील ३ फाइल्स हटवा)", "Use 3 monitors with 2 keyboards on 1 PC (१ PC वर २ कीबोर्डसह ३ मॉनिटर वापरा)"], answer: 0 },
+                { q: "What do you need to boot a dead computer and restore a full System Image backup?<br>(बंद पडलेला संगणक बूट करण्यासाठी आणि पूर्ण सिस्टम इमेज बॅकअप रिस्टोअर करण्यासाठी तुम्हाला कशाची आवश्यकता असते?)", options: ["A Windows Installation USB or System Repair Disc (विंडोज इन्स्टॉलेशन USB किंवा सिस्टम रिपेअर डिस्क)", "An audio CD (एक ऑडिओ CD)", "A blank floppy disk (एक कोरी फ्लॉपी डिस्क)", "A printer driver CD (प्रिंटर ड्रायव्हर CD)"], answer: 0 }
+            ],
+                        "Set 3: Checking Hard Drive for Errors": [
+                { q: "Which built-in Windows command-line utility checks a hard drive for file system errors and bad sectors?<br>(फाइल सिस्टम त्रुटी आणि बॅड सेक्टर्ससाठी हार्ड ड्राइव्ह तपासण्यासाठी कोणते इन-बिल्ट विंडोज कमांड-लाइन टूल वापरले जाते?)", options: ["CHKDSK (chkdsk)", "IPCONFIG (ipconfig)", "PING (ping)", "TRACERT (tracert)"], answer: 0 },
+                { q: "What does the /f parameter do in the command chkdsk C: /f?<br>(chkdsk C: /f या कमांडमध्ये /f पॅरामीटर काय करतो?)", options: ["Fixes file system errors found on the disk (डिस्कवर आढळलेल्या फाइल सिस्टम त्रुटी दुरुस्त करतो)", "Formats the entire C: drive (संपूर्ण C: ड्राइव्ह फॉरमॅट करतो)", "Finds deleted photos (हटवलेले फोटो शोधतो)", "Freezes the screen (स्क्रीन फ्रीझ करतो)"], answer: 0 },
+                { q: "What does the /r parameter do in the command chkdsk C: /r?<br>(chkdsk C: /r या कमांडमध्ये /r पॅरामीटर काय करतो?)", options: ["Locates bad sectors on the drive and recovers readable information (ड्राइव्हवरील बॅड सेक्टर्स शोधतो आणि वाचण्यायोग्य माहिती परत मिळवतो)", "Restarts the router (राउटर रीस्टार्ट करतो)", "Renames the hard drive (हार्ड ड्राइव्हचे नाव बदलतो)", "Removes Windows updates (विंडोज अपडेट्स काढतो)"], answer: 0 },
+                { q: "How can you check a drive for errors using the Windows File Explorer GUI?<br>(Windows File Explorer GUI वापरून तुम्ही ड्राइव्हमधील त्रुटी कशा तपासू शकता?)", options: ["Right-click Drive -> Properties -> Tools tab -> Error checking -> Check (ड्राइव्हवर राईट-क्लिक करा -> Properties -> Tools टॅब -> Error checking -> Check)", "Right-click Drive -> Format -> Start", "Right-click Drive -> Delete", "Right-click Drive -> Rename"], answer: 0 },
+                { q: "Why does chkdsk C: /f ask to schedule the scan at the next system restart?<br>(chkdsk C: /f पुढील सिस्टम रीस्टार्टवेळी स्कॅन शेड्यूल करण्यास का विचारते?)", options: ["Because the C: drive is currently in use by Windows and cannot be locked while the OS is running (कारण C: ड्राइव्ह सध्या विंडोजद्वारे वापरला जात आहे आणि OS चालू असताना तो लॉक करता येत नाही)", "Because chkdsk only works at night (कारण chkdsk फक्त रात्री काम करते)", "Because the keyboard is disconnected (कारण कीबोर्ड जोडलेला नाही)", "Because the CMOS battery is dead (कारण CMOS बॅटरी संपली आहे)"], answer: 0 },
+                { q: "What is a 'Bad Sector' on a hard disk drive?<br>(हार्ड डिस्क ड्राइव्हवरील 'बॅड सेक्टर' (Bad Sector) म्हणजे काय?)", options: ["A tiny damaged storage area on the disk that cannot reliably store or read data (डिस्कवरील एक छोटा खराब झालेला भाग जो विश्वासार्हपणे डेटा साठवू किंवा वाचू शकत नाही)", "A virus in the web browser (वेब ब्राउझरमधील व्हायरस)", "An empty folder on the desktop (डेस्कटॉपवरील रिकामे फोल्डर)", "A broken keyboard key (तुटलेली कीबोर्ड की)"], answer: 0 },
+                { q: "Which technology built into modern HDDs and SSDs monitors drive health and predicts impending failure?<br>(आधुनिक HDD आणि SSD मध्ये अंतर्भूत असलेले कोणते तंत्रज्ञान ड्राइव्हच्या आरोग्यावर लक्ष ठेवते आणि संभाव्य बिघाडाचा अंदाज लावते?)", options: ["S.M.A.R.T. (Self-Monitoring, Analysis, and Reporting Technology)", "HDMI (High-Definition Multimedia Interface)", "DHCP (Dynamic Host Configuration Protocol)", "SMTP (Simple Mail Transfer Protocol)"], answer: 0 },
+                { q: "Which command checks the S.M.A.R.T. status of hard drives in Windows Command Prompt?<br>(विंडोज कमांड प्रॉम्प्टमध्ये हार्ड ड्राइव्हची S.M.A.R.T. स्थिती तपासण्यासाठी कोणती कमांड वापरली जाते?)", options: ["wmic diskdrive get status", "netstat -a", "cls", "vol"], answer: 0 },
+                { q: "Which physical sound from a mechanical Hard Disk Drive (HDD) warns of imminent hardware failure?<br>(मेकॅनिकल हार्ड डिस्क ड्राइव्हमधून (HDD) येणारा कोणता भौतिक आवाज हार्डवेअर बिघाडाचा इशारा देतो?)", options: ["Repeated loud clicking, grinding, or scraping noises ('Click of Death') (वारंवार मोठा क्लिकिंग किंवा खरखरण्याचा आवाज)", "Complete silence (पूर्ण शांतता)", "A single startup beep from the motherboard (मदरबोर्डवरून एकच स्टार्टअप बीप)", "Soft fan airflow sound (हळुवार पंख्याचा आवाज)"], answer: 0 },
+                { q: "Which Windows tool optimizes traditional mechanical HDDs by reorganizing fragmented data (and performs TRIM on SSDs)?<br>(खंडित डेटा पुनर्रचित करून पारंपारिक मेकॅनिकल HDD ऑप्टिमाइझ करणारे (आणि SSD वर TRIM करणारे) कोणते विंडोज टूल आहे?)", options: ["Defragment and Optimize Drives (dfrgui) (डिस्क डीफ्रॅगमेंट अँड ऑप्टिमाइझ ड्राइव्हस्)", "Snipping Tool (स्निपिंग टूल)", "Windows Firewall (विंडोज फायरवॉल)", "Remote Desktop (रिमोट डेस्कटॉप)"], answer: 0 }
+            ],
+                       "Set 4: Increasing Airflow & Computer Lifespan": [
+                { q: "Why is good airflow inside a desktop computer cabinet essential for its lifespan?<br>(संगणकाचे आयुष्य वाढवण्यासाठी डेस्कटॉप कॅबिनेटमध्ये हवेचा चांगला प्रवाह का आवश्यक आहे?)", options: ["It removes heat generated by the CPU, GPU, and SMPS, preventing thermal throttling and component degradation (ते CPU, GPU आणि SMPS मुळे निर्माण होणारी उष्णता बाहेर टाकते, ज्यामुळे जास्त गरम होणे आणि भागांचे नुकसान टळते)", "It increases internet download speed (ते इंटरनेट डाउनलोड वेग वाढवते)", "It increases hard disk capacity (ते हार्ड डिस्क क्षमता वाढवते)", "It makes the monitor screen larger (ते मॉनिटर स्क्रीन मोठी करते)"], answer: 0 },
+                { q: "What is the standard airflow direction inside a desktop PC cabinet?<br>(डेस्कटॉप PC कॅबिनेटमधील हवेच्या प्रवाहाची मानक दिशा कोणती असते?)", options: ["Cool air intake from the front/bottom, and hot air exhaust out the rear/top (पुढील/खालच्या बाजूने थंड हवा आत घेणे, आणि मागील/वरच्या बाजूने गरम हवा बाहेर सोडणे)", "Hot air intake from the rear, exhaust out the front (मागील बाजूने गरम हवा आत घेणे, पुढून बाहेर सोडणे)", "All fans blowing air inward only (सर्व पंखे फक्त आत हवा फेकतात)", "All fans blowing air outward only (सर्व पंखे फक्त बाहेर हवा फेकतात)"], answer: 0 },
+                { q: "Which substance is safest and most effective for cleaning dust out of heatsinks, fans, and PC interiors?<br>(हीटसिंक, पंखे आणि PC च्या आतील भागातून धूळ साफ करण्यासाठी कोणते साधन सर्वात सुरक्षित आणि प्रभावी आहे?)", options: ["Can of compressed air / air blower and a soft anti-static brush (कॉम्प्रेस्ड एअर / एअर ब्लोअर आणि मऊ अँटी-स्टॅटिक ब्रश)", "A wet sponge and soapy water (ओला स्पंज आणि साबणाचे पाणी)", "A standard household vacuum cleaner nozzle touching the motherboard (मदरबोर्डला स्पर्श करणारा घरगुती व्हॅक्यूम क्लिनर)", "Sandpaper (सँडपेपर)"], answer: 0 },
+                { q: "What happens to fan blades if you blow compressed air at them without holding them still?<br>(पंख्याची पाती न धरता त्यावर कॉम्प्रेस्ड एअर मारल्यास काय होऊ शकते?)", options: ["Over-spinning the fan can damage its bearings or send reverse voltage into the motherboard fan header (पंखा खूप वेगाने फिरल्याने त्याचे बेअरिंग खराब होऊ शकतात किंवा मदरबोर्डला उलट व्होल्टेज जाऊ शकते)", "The fan blades turn into metal (पंख्याची पाती धातूची होतात)", "It charges the CMOS battery (त्यामुळे CMOS बॅटरी चार्ज होते)", "Nothing happens (काहीही होत नाही)"], answer: 0 },
+                { q: "How does poor cable management reduce airflow inside a PC case?<br>(खराब केबल मॅनेजमेंटमुळे PC केसमध्ये हवेचा प्रवाह कसा कमी होतो?)", options: ["Loose tangled cables block the path of cool air moving from intake fans to hot components (सैल गुंतलेल्या केबल्स इनटेक फॅनकडून गरम भागांकडे जाणाऱ्या थंड हवेचा मार्ग अडवतात)", "Cables absorb electricity from the air (केबल्स हवेतून वीज शोषून घेतात)", "Cables freeze the hard drive (केबल्स हार्ड ड्राइव्ह गोठवतात)", "Cables slow down the mouse pointer (केबल्स माउस पॉइंटर धीमा करतात)"], answer: 0 },
+                { q: "What is 'Thermal Throttling' in a CPU or GPU?<br>(CPU किंवा GPU मध्ये 'थर्मल थ्रॉटलिंग' (Thermal Throttling) म्हणजे काय?)", options: ["Automatically lowering clock speed and performance when temperatures get dangerously high to prevent overheating damage (अतिउष्णतेमुळे होणारे नुकसान टाळण्यासाठी तापमान धोकादायक पातळीवर गेल्यावर क्लॉक स्पीड आणि कार्यक्षमता आपोआप कमी करणे)", "Overclocking the processor to 10 GHz (प्रोसेसर १० GHz पर्यंत ओव्हरक्लॉक करणे)", "Turning on RGB case lights (RGB केस लाइट्स चालू करणे)", "Formatting the SSD automatically (SSD आपोआप फॉरमॅट करणे)"], answer: 0 },
+                { q: "How often should desktop dust filters and internal fans generally be cleaned in a dusty environment?<br>(धूळ असलेल्या वातावरणात डेस्कटॉप डस्ट फिल्टर्स आणि अंतर्गत पंखे साधारणपणे किती वेळा स्वच्छ करावेत?)", options: ["Every 3 to 6 months (दर ३ ते ६ महिन्यांनी)", "Once every 15 years (दर १५ वर्षांनी एकदा)", "Every 10 minutes (दर १० मिनिटांनी)", "Never (कधीही नाही)"], answer: 0 },
+                { q: "Why should you NEVER place a desktop PC cabinet directly on a thick carpet floor?<br>(डेस्कटॉप PC कॅबिनेट थेट जाड गालिच्यावर (carpet) का ठेवू नये?)", options: ["Carpet fibers block the bottom SMPS intake vent and generate static electricity (गालिच्याचे धागे तळाशी असलेले SMPS हवा छिद्र बंद करतात आणि स्थिर वीज निर्माण करतात)", "Carpet makes the PC heavier (गालिच्यामुळे PC जड होतो)", "Carpet deletes Wi-Fi passwords (गालिच्यामुळे वाय-फाय पासवर्ड हटवले जातात)", "Carpet turns the screen blue (गालिच्यामुळे स्क्रीन निळी होते)"], answer: 0 },
+                { q: "What happens when old thermal paste between the CPU and heatsink dries out and cracks after several years?<br>(काही वर्षांनी CPU आणि हीटसिंकमधील जुनी थर्मल पेस्ट सुकून तडे गेल्यावर काय होते?)", options: ["Heat transfer drops sharply, causing high CPU temperatures and loud fan noise (उष्णता हस्तांतरण झपाट्याने कमी होते, ज्यामुळे CPU तापमान वाढते आणि फॅनचा मोठा आवाज येतो)", "The PC becomes completely silent and cool (PC पूर्णपणे शांत आणि थंड होतो)", "RAM capacity doubles (RAM क्षमता दुप्पट होते)", "Monitor colors become brighter (मॉनिटरचे रंग अधिक चमकदार होतात)"], answer: 0 },
+                { q: "Which hardware device protects a desktop computer from sudden power surges, voltage spikes, and abrupt shutdowns?<br>(अचानक येणारे पॉवर सर्ज, व्होल्टेज स्पाइक्स आणि अचानक बंद पडण्यापासून डेस्कटॉप संगणकाचे संरक्षण कोणते उपकरण करते?)", options: ["UPS (Uninterruptible Power Supply) with surge protection (सर्ज प्रोटेक्शनसह UPS)", "USB Hub (USB हब)", "Optical Mouse (ऑप्टिकल माउस)", "Webcam (वेबकॅम)"], answer: 0 }
+            ],
+                        "Set 5: Partitioning Hard Disk (Primary & Extended)": [
+                { q: "What is 'Disk Partitioning'?<br>('डिस्क पार्टीशनिंग' (Disk Partitioning) म्हणजे काय?)", options: ["Dividing a single physical hard drive into multiple logical storage sections (such as C:, D:, E:) (एका भौतिक हार्ड ड्राइव्हचे अनेक लॉजिकल स्टोरेज विभागांमध्ये विभाजन करणे)", "Physically cutting a hard drive with a saw (करवतीने हार्ड ड्राइव्ह कापणे)", "Compressing files into a .zip folder (.zip फोल्डरमध्ये फाइल्स कॉम्प्रेस करणे)", "Cleaning the monitor glass (मॉनिटरची काच स्वच्छ करणे)"], answer: 0 },
+                { q: "Which built-in Windows graphical utility is used to create, shrink, extend, or delete disk partitions?<br>(डिस्क पार्टीशन तयार करण्यासाठी, लहान करण्यासाठी, वाढवण्यासाठी किंवा हटवण्यासाठी कोणते इन-बिल्ट विंडोज ग्राफिकल टूल वापरले जाते?)", options: ["Disk Management (diskmgmt.msc) (डिस्क मॅनेजमेंट)", "Device Manager (devmgmt.msc) (डिव्हाइस मॅनेजर)", "Task Manager (taskmgr.exe) (टास्क मॅनेजर)", "Event Viewer (eventvwr.msc) (इव्हेंट व्ह्यूअर)"], answer: 0 },
+                { q: "What is a 'Primary Partition'?<br>('प्रायमरी पार्टीशन' (Primary Partition) म्हणजे काय?)", options: ["A partition that can hold an operating system and be marked as active to boot a computer (ऑपरेटिंग सिस्टम ठेवू शकणारे आणि संगणक बूट करण्यासाठी सक्रिय म्हणून चिन्हांकित केले जाऊ शकणारे पार्टीशन)", "A partition used only for MP3 songs (फक्त MP3 गाण्यांसाठी वापरले जाणारे पार्टीशन)", "A temporary RAM cache (तात्पुरता RAM कॅशे)", "An external DVD disc (बाह्य DVD डिस्क)"], answer: 0 },
+                { q: "On an MBR (Master Boot Record) disk, why were 'Extended Partitions' invented?<br>(MBR (Master Boot Record) डिस्कवर 'एक्सटेंडेड पार्टीशन्स' (Extended Partitions) का तयार केले गेले?)", options: ["To overcome the 4-primary-partition limit of MBR by allowing multiple Logical Drives inside one Extended Partition (MBR च्या ४-प्राथमिक-पार्टीशन मर्यादेवर मात करण्यासाठी, एका एक्सटेंडेड पार्टीशनमध्ये अनेक लॉजिकल ड्राइव्ह तयार करता यावेत म्हणून)", "To connect wireless keyboards (वायरलेस कीबोर्ड जोडण्यासाठी)", "To speed up the CD-ROM drive (CD-ROM ड्राइव्हचा वेग वाढवण्यासाठी)", "To increase monitor brightness (मॉनिटरचा प्रकाश वाढवण्यासाठी)"], answer: 0 },
+                { q: "How many Extended Partitions can exist on a single MBR hard disk?<br>(एका MBR हार्ड डिस्कवर जास्तीत जास्त किती एक्सटेंडेड पार्टीशन्स असू शकतात?)", options: ["Only 1 Extended Partition (फक्त १ एक्सटेंडेड पार्टीशन)", "4 Extended Partitions", "10 Extended Partitions", "128 Extended Partitions"], answer: 0 },
+                { q: "What are the subdivisions created inside an Extended Partition called?<br>(एक्सटेंडेड पार्टीशनच्या आत तयार केलेल्या उपविभागांना काय म्हणतात?)", options: ["Logical Drives / Logical Partitions (लॉजिकल ड्राइव्हस्)", "Primary Sectors (प्रायमरी सेक्टर्स)", "Optical Volumes (ऑप्टिकल व्हॉल्यूम्स)", "Swap Clusters (स्वॅप क्लस्टर्स)"], answer: 0 },
+                { q: "Do modern GPT (GUID Partition Table) disks need Extended and Logical partitions?<br>(आधुनिक GPT (GUID Partition Table) डिस्कला एक्सटेंडेड आणि लॉजिकल पार्टीशन्सची आवश्यकता असते का?)", options: ["No, because GPT natively supports up to 128 primary partitions in Windows (नाही, कारण GPT विंडोजमध्ये मूळतः १२८ प्राथमिक पार्टीशन्सना सपोर्ट करते)", "Yes, always (होय, नेहमी)", "Only if the disk is smaller than 10 GB (फक्त डिस्क १० GB पेक्षा लहान असल्यास)", "GPT does not support any partitions (GPT कोणत्याही पार्टीशनला सपोर्ट करत नाही)"], answer: 0 },
+                { q: "Which option in Disk Management allows you to take free space from an existing partition (C:) to create a new partition (D:)?<br>(नवीन पार्टीशन (D:) तयार करण्यासाठी अस्तित्वात असलेल्या पार्टीशनमधून (C:) मोकळी जागा घेण्याची परवानगी डिस्क मॅनेजमेंटमधील कोणता पर्याय देतो?)", options: ["Shrink Volume (श्रिंक व्हॉल्यूम)", "Format Volume (फॉरमॅट व्हॉल्यूम)", "Delete Volume (डिलीट व्हॉल्यूम)", "Change Drive Letter (चेंज ड्राइव्ह लेटर)"], answer: 0 },
+                { q: "What is 'Unallocated Space' in Disk Management?<br>(डिस्क मॅनेजमेंटमध्ये 'अनॲलोकेटेड स्पेस' (Unallocated Space) म्हणजे काय?)", options: ["Raw storage space on a disk that has not yet been assigned to any partition or formatted with a file system (डिस्कवरील अशी मोकळी जागा जी अद्याप कोणत्याही पार्टीशनला दिलेली नाही किंवा फॉरमॅट केलेली नाही)", "Space occupied by Windows system files (विंडोज सिस्टम फाइल्सनी व्यापलेली जागा)", "Space inside the Recycle Bin (रिसायकल बिनमधील जागा)", "Free space on Google Drive (गुगल ड्राइव्हवरील मोकळी जागा)"], answer: 0 },
+                { q: "Which file system should you choose when formatting a new Windows partition larger than 32 GB?<br>(३२ GB पेक्षा मोठे नवीन विंडोज पार्टीशन फॉरमॅट करताना तुम्ही कोणती फाइल सिस्टम निवडावी?)", options: ["NTFS", "FAT16", "FAT12", "CDFS"], answer: 0 }
+            ],
+            "Set 6: Running a Full System Scan (Antivirus)": [
+                { q: "What is the main difference between a 'Quick Scan' and a 'Full System Scan' in antivirus software?<br>(अँटीव्हायरस सॉफ्टवेअरमधील 'क्विक स्कॅन' आणि 'फुल सिस्टम स्कॅन' यामध्ये मुख्य फरक काय आहे?)", options: ["Quick Scan checks only common malware hiding spots; Full Scan checks every single file, folder, and running program on all drives (क्विक स्कॅन फक्त सामान्य मालवेअर जागा तपासतो; फुल स्कॅन सर्व ड्राइव्हवरील प्रत्येक फाइल, फोल्डर आणि चालू प्रोग्राम तपासतो)", "Quick Scan formats the drive; Full Scan deletes Windows (क्विक स्कॅन ड्राइव्ह फॉरमॅट करतो; फुल स्कॅन विंडोज हटवतो)", "Quick Scan takes 10 hours; Full Scan takes 5 seconds (क्विक स्कॅनला १० तास लागतात; फुल स्कॅनला ५ सेकंद लागतात)", "There is no difference (काहीही फरक नाही)"], answer: 0 },
+                { q: "What is the name of the built-in antivirus suite included in Windows 10 and Windows 11?<br>(Windows 10 आणि Windows 11 मध्ये समाविष्ट असलेल्या इन-बिल्ट अँटीव्हायरस सूटचे नाव काय आहे?)", options: ["Microsoft Defender Antivirus (Windows Security) (मायक्रोसॉफ्ट डिफेंडर अँटीव्हायरस)", "Windows Media Center (विंडोज मीडिया सेंटर)", "Windows Paint (विंडोज पेंट)", "Internet Explorer (इंटरनेट एक्सप्लोरर)"], answer: 0 },
+                { q: "What is an 'Offline Scan' (Microsoft Defender Offline) used for?<br>('ऑफलाइन स्कॅन' (Microsoft Defender Offline) कशासाठी वापरला जातो?)", options: ["Removing deeply embedded rootkits and persistent malware before Windows fully boots up (विंडोज पूर्णपणे बूट होण्यापूर्वी खोलवर रुजलेले रूटकिट्स आणि मालवेअर काढून टाकण्यासाठी)", "Scanning when the internet router is unplugged (इंटरनेट राउटर बंद असताना स्कॅन करण्यासाठी)", "Scanning printed paper documents (प्रिंट केलेले कागदपत्र स्कॅन करण्यासाठी)", "Checking monitor dead pixels (मॉनिटरचे डेड पिक्सेल तपासण्यासाठी)"], answer: 0 },
+                { q: "What should you always update right before running a Full System Scan?<br>(फुल सिस्टम स्कॅन चालवण्यापूर्वी तुम्ही नेहमी काय अपडेट केले पाहिजे?)", options: ["Antivirus Virus & Threat Definitions (अँटीव्हायरस व्हायरस आणि थ्रेट डेफिनिशन्स)", "Desktop wallpaper (डेस्कटॉप वॉलपेपर)", "Mouse pointer speed (माउस पॉइंटर वेग)", "Screen saver timer (स्क्रीन सेव्हर टायमर)"], answer: 0 },
+                { q: "What happens when antivirus software places an infected file into 'Quarantine'?<br>(जेव्हा अँटीव्हायरस सॉफ्टवेअर संक्रमित फाइलला 'क्वारंटाइन' (Quarantine) मध्ये ठेवते तेव्हा काय होते?)", options: ["The infected file is isolated and encrypted in a secure folder so it cannot execute or harm the system (संक्रमित फाइल एका सुरक्षित फोल्डरमध्ये वेगळी करून एन्क्रिप्ट केली जाते जेणेकरून ती चालू शकत नाही किंवा सिस्टमला हानी पोहोचवू शकत नाही)", "The file is emailed to all your contacts (फाइल तुमच्या सर्व कॉन्टॅक्ट्सना ईमेल केली जाते)", "The file is copied to the Desktop (फाइल डेस्कटॉपवर कॉपी केली जाते)", "The computer formats itself (संगणक स्वतःला फॉरमॅट करतो)"], answer: 0 },
+                { q: "Which built-in Windows command-line malware removal tool can be launched from the Run dialog (Win + R)?<br>(Run डायलॉग (Win + R) मधून कोणते इन-बिल्ट विंडोज कमांड-लाइन मालवेअर रिमूव्हल टूल सुरू करता येते?)", options: ["mrt (Microsoft Windows Malicious Software Removal Tool)", "calc", "mspaint", "charmap"], answer: 0 },
+                { q: "Which type of malware encrypts your personal files and demands payment (ransom) to unlock them?<br>(कोणत्या प्रकारचा मालवेअर तुमच्या वैयक्तिक फाइल्स एन्क्रिप्ट करतो आणि त्या अनलॉक करण्यासाठी पैशांची (खंडणीची) मागणी करतो?)", options: ["Ransomware (रॅन्समवेअर)", "Adware (ॲडवेअर)", "Firmware (फर्मवेअर)", "Freeware (फ्रीवेअर)"], answer: 0 },
+                { q: "Which Windows Security feature blocks unauthorized applications from modifying files in protected folders (like Documents and Pictures)?<br>(संरक्षित फोल्डरमधील (जसे की Documents आणि Pictures) फाइल्समध्ये अनधिकृत ॲप्लिकेशन्सना बदल करण्यापासून कोणते विंडोज सिक्युरिटी वैशिष्ट्य रोखते?)", options: ["Controlled Folder Access (कंट्रोल्ड फोल्डर ॲक्सेस)", "Night Light (नाईट लाईट)", "Storage Sense (स्टोरेज सेन्स)", "Narrator (नॅरेटर)"], answer: 0 },
+                { q: "What is 'Real-Time Protection' in antivirus software?<br>(अँटीव्हायरस सॉफ्टवेअरमध्ये 'रिअल-टाइम प्रोटेक्शन' (Real-Time Protection) म्हणजे काय?)", options: ["Continuous background monitoring that scans files as they are downloaded, opened, or executed (फाइल्स डाउनलोड, उघडल्या किंवा चालवल्या जाताना सतत पार्श्वभूमीवर स्कॅन करणारी सुरक्षा)", "A scan that runs once every 5 years (दर ५ वर्षांनी एकदा चालणारा स्कॅन)", "A screen protector glass (स्क्रीन प्रोटेक्टर ग्लास)", "A hardware fan controller (हार्डवेअर फॅन कंट्रोलर)"], answer: 0 },
+                { q: "Which type of malware disguises itself as a legitimate, useful software program to trick users into installing it?<br>(वापरकर्त्यांना इन्स्टॉल करण्यास फसवण्यासाठी कोणता मालवेअर स्वतःला कायदेशीर, उपयुक्त सॉफ्टवेअर प्रोग्राम म्हणून दाखवतो?)", options: ["Trojan Horse (ट्रोजन हॉर्स)", "Firewall (फायरवॉल)", "Device Driver (डिव्हाइस ड्रायव्हर)", "Patch Cable (पॅच केबल)"], answer: 0 }
+            ],
+                       "Set 7: Using Task Manager & Event Viewer": [
+                { q: "Which direct keyboard shortcut opens Windows Task Manager immediately?<br>(विंडोज टास्क मॅनेजर ताबडतोब उघडण्यासाठी कोणता थेट कीबोर्ड शॉर्टकट वापरला जातो?)", options: ["Ctrl + Shift + Esc", "Ctrl + C", "Alt + F4", "Win + D"], answer: 0 },
+                { q: "What is the primary purpose of Windows Task Manager?<br>(विंडोज टास्क मॅनेजरचा मुख्य उद्देश काय आहे?)", options: ["To monitor running apps/processes, view CPU/RAM/Disk/GPU usage, manage startup apps, and end unresponsive tasks (चालू ॲप्स/प्रोसेसवर लक्ष ठेवणे, CPU/RAM/डिस्क वापर पाहणे, स्टार्टअप ॲप्स व्यवस्थापित करणे आणि प्रतिसाद न देणारे प्रोग्राम बंद करणे)", "To edit video clips and add music (व्हिडिओ क्लिप संपादित करणे आणि संगीत जोडणे)", "To format hard disk partitions (हार्ड डिस्क पार्टीशन फॉरमॅट करणे)", "To send Outlook emails (आउटलुक ईमेल पाठवणे)"], answer: 0 },
+                { q: "Which tab in Task Manager lets you disable unnecessary programs from launching automatically when Windows boots?<br>(विंडोज बूट होताना अनावश्यक प्रोग्राम आपोआप सुरू होण्यापासून रोखण्यासाठी टास्क मॅनेजरमधील कोणता टॅब वापरला जातो?)", options: ["Startup / Startup apps tab (स्टार्टअप टॅब)", "Details tab (डिटेल्स टॅब)", "Users tab (यूजर्स टॅब)", "Services tab (सर्व्हिसेस टॅब)"], answer: 0 },
+                { q: "Which button in Task Manager forcefully closes a frozen or 'Not Responding' application?<br>(गोठलेले किंवा 'Not Responding' ॲप्लिकेशन जबरदस्तीने बंद करण्यासाठी टास्क मॅनेजरमधील कोणते बटण वापरले जाते?)", options: ["End Task (एंड टास्क)", "Restart Windows (रीस्टार्ट विंडोज)", "Minimize (मिनिमाइझ)", "Run new task (रन न्यू टास्क)"], answer: 0 },
+                { q: "Which tab in Task Manager displays live graphs of CPU, Memory (RAM), Disk, Wi-Fi/Ethernet, and GPU utilization?<br>(टास्क मॅनेजरमधील कोणता टॅब CPU, मेमरी (RAM), डिस्क, वाय-फाय आणि GPU वापराचे लाईव्ह आलेख दाखवतो?)", options: ["Performance tab (परफॉर्मन्स टॅब)", "App history tab (ॲप हिस्ट्री टॅब)", "Startup tab (स्टार्टअप टॅब)", "Users tab (यूजर्स टॅब)"], answer: 0 },
+                { q: "What is the purpose of Windows Event Viewer (eventvwr.msc)?<br>(विंडोज इव्हेंट व्ह्यूअर (eventvwr.msc) चा उद्देश काय आहे?)", options: ["To view detailed logs of system, security, and application events, warnings, and errors for troubleshooting crashes (क्रॅशचे निवारण करण्यासाठी सिस्टम, सुरक्षा आणि ॲप्लिकेशन इव्हेंट्स, चेतावणी आणि त्रुटींचे तपशीलवार लॉग पाहणे)", "To watch live cricket matches (लाईव्ह क्रिकेट सामने पाहणे)", "To create calendar reminders (कॅलेंडर रिमाइंडर तयार करणे)", "To adjust speaker volume (स्पीकरचा आवाज समायोजित करणे)"], answer: 0 },
+                { q: "Which three main categories appear under 'Windows Logs' in Event Viewer?<br>(इव्हेंट व्ह्यूअरमधील 'Windows Logs' अंतर्गत कोणत्या तीन मुख्य श्रेणी दिसतात?)", options: ["Application, Security, and System (ॲप्लिकेशन, सिक्युरिटी आणि सिस्टम)", "Music, Videos, and Pictures", "Word, Excel, and PowerPoint", "Primary, Extended, and Logical"], answer: 0 },
+                { q: "Which icon level in Event Viewer indicates a severe problem such as a system crash, BSOD, or service failure?<br>(इव्हेंट व्ह्यूअरमधील कोणता आयकॉन स्तर सिस्टम क्रॅश, BSOD किंवा सर्व्हिस बिघाडासारखी गंभीर समस्या दर्शवतो?)", options: ["Critical / Error (रेड सर्कल आयकॉन) (क्रिटिकल / एरर)", "Information (निळा 'i' आयकॉन)", "Audit Success (ताला आयकॉन)", "Help (प्रश्नचिन्ह आयकॉन)"], answer: 0 },
+                { q: "Which log in Event Viewer records login attempts (successful and failed) and security policy changes?<br>(इव्हेंट व्ह्यूअरमधील कोणता लॉग लॉगिन प्रयत्न (यशस्वी आणि अयशस्वी) आणि सुरक्षा धोरणातील बदलांची नोंद ठेवतो?)", options: ["Security Log (सिक्युरिटी लॉग)", "Application Log (ॲप्लिकेशन लॉग)", "Setup Log (सेटअप लॉग)", "Forwarded Events (फॉरवर्डेड इव्हेंट्स)"], answer: 0 },
+                { q: "How can you open Event Viewer directly from the Run dialog (Win + R)?<br>(Run डायलॉग (Win + R) मधून तुम्ही थेट इव्हेंट व्ह्यूअर कसा उघडू शकता?)", options: ["Type eventvwr.msc and press Enter (eventvwr.msc टाईप करा आणि Enter दाबा)", "Type mspaint and press Enter", "Type notepad and press Enter", "Type winver and press Enter"], answer: 0 }
+            ],
+                        "Set 8: Changing Storage Location of Installed Software": [
+                { q: "Why might a user want to change the storage location of installed software from the C: drive to the D: drive?<br>(वापरकर्ता इन्स्टॉल केलेल्या सॉफ्टवेअरचे स्टोरेज ठिकाण C: ड्राइव्हवरून D: ड्राइव्हवर का बदलू इच्छितो?)", options: ["Because the C: drive (OS drive) is running low on free space, which slows down Windows (कारण C: ड्राइव्हवर (OS ड्राइव्ह) मोकळी जागा कमी पडत आहे, ज्यामुळे विंडोज धीमे होते)", "Because D: drive has no electricity (कारण D: ड्राइव्हला वीज नसते)", "Because C: drive cannot run .exe files (कारण C: ड्राइव्ह .exe फाइल्स चालवू शकत नाही)", "Because changing drives increases monitor size (कारण ड्राइव्ह बदलल्याने मॉनिटरचा आकार वाढतो)"], answer: 0 },
+                { q: "How can you move modern Microsoft Store apps (UWP apps) to another drive without uninstalling them?<br>(आधुनिक मायक्रोसॉफ्ट स्टोअर ॲप्स (UWP apps) अनइन्स्टॉल न करता दुसऱ्या ड्राइव्हवर कसे हलवता येतात?)", options: ["Settings -> Apps -> Installed apps -> Click three dots (...) next to the app -> Move -> Select target drive (Settings -> Apps -> Installed apps -> ॲपच्या शेजारील तीन ठिपक्यांवर क्लिक करा -> Move -> नवीन ड्राइव्ह निवडा)", "Drag the desktop shortcut icon to the D: drive (डेस्कटॉप शॉर्टकट आयकॉन D: ड्राइव्हवर ड्रॅग करा)", "Rename the C: drive to D: (C: ड्राइव्हचे नाव बदलून D: करा)", "Use Disk Cleanup (डिस्क क्लीनअप वापरा)"], answer: 0 },
+                { q: "Where in Windows Settings can you change the default save location for new apps, documents, music, and photos?<br>(नवीन ॲप्स, दस्तऐवज, संगीत आणि फोटोंसाठी डिफॉल्ट सेव्ह ठिकाण विंडोज सेटिंग्जमध्ये कोठे बदलता येते?)", options: ["Settings -> System -> Storage -> Advanced storage settings -> Where new content is saved", "Settings -> Personalization -> Colors", "Settings -> Time & Language -> Date & time", "Settings -> Ease of Access -> Narrator"], answer: 0 },
+                { q: "How do you change the installation folder when installing a traditional desktop program (.exe / .msi)?<br>(पारंपारिक डेस्कटॉप प्रोग्राम (.exe / .msi) इन्स्टॉल करताना तुम्ही इन्स्टॉलेशन फोल्डर कसे बदलता?)", options: ["Select 'Custom / Advanced' during setup and click 'Browse' to choose a folder on D:\\ instead of C:\\Program Files (सेटअप दरम्यान 'Custom / Advanced' निवडा आणि C:\\Program Files ऐवजी D:\\ वरील फोल्डर निवडण्यासाठी 'Browse' वर क्लिक करा)", "Press Ctrl + P during setup (सेटअप दरम्यान Ctrl + P दाबा)", "Unplug the mouse during installation (इन्स्टॉलेशन दरम्यान माउस काढा)", "Cut and paste the folder after installation (इन्स्टॉलेशननंतर फोल्डर कट आणि पेस्ट करा)"], answer: 0 },
+                { q: "What usually happens if you simply Cut and Paste an already installed traditional desktop program folder from C:\\Program Files to D:\\?<br>(जर तुम्ही आधीच इन्स्टॉल केलेले पारंपारिक डेस्कटॉप प्रोग्राम फोल्डर फक्त C:\\Program Files मधून D:\\ वर कट आणि पेस्ट केले तर साधारणपणे काय होते?)", options: ["The program may fail to launch or crash because Windows Registry paths and shortcuts still point to C:\\Program Files (प्रोग्राम सुरू होण्यात अयशस्वी होऊ शकतो किंवा क्रॅश होऊ शकतो कारण विंडोज रजिस्ट्री पाथ आणि शॉर्टकट्स अजूनही C:\\Program Files कडे निर्देश करतात)", "The program runs 10 times faster (प्रोग्राम १० पट वेगाने चालतो)", "The C: drive automatically formats (C: ड्राइव्ह आपोआप फॉरमॅट होते)", "The program converts into a PDF file (प्रोग्राम PDF फाइलमध्ये रूपांतरित होतो)"], answer: 0 },
+                { q: "Which advanced NTFS command-line feature can redirect a moved program folder on D:\\ back to its original path on C:\\ so Windows doesn't break?<br>(विंडोजमध्ये बिघाड होऊ नये म्हणून D:\\ वर हलवलेले प्रोग्राम फोल्डर पुन्हा C:\\ वरील मूळ पाथवर रीडायरेक्ट करण्यासाठी कोणते प्रगत NTFS कमांड-लाइन वैशिष्ट्य वापरता येते?)", options: ["Symbolic Link / Directory Junction (mklink /J) (सिम्बॉलिक लिंक / डायरेक्टरी जंक्शन)", "ipconfig /release", "format d:", "chkdsk /f"], answer: 0 },
+                { q: "In Steam or Epic Games Launcher, how can you move an installed game to another drive without re-downloading it?<br>(Steam किंवा Epic Games Launcher मध्ये, पुन्हा डाउनलोड न करता इन्स्टॉल केलेला गेम दुसऱ्या ड्राइव्हवर कसा हलवता येतो?)", options: ["Add a new Library Folder on D:\\ in Settings -> Storage, then select 'Move' for the game (Settings -> Storage मध्ये D:\\ वर नवीन लायब्ररी फोल्डर जोडा, नंतर गेमसाठी 'Move' निवडा)", "Delete the game and buy it again (गेम हटवा आणि पुन्हा खरेदी करा)", "Format the C: drive (C: ड्राइव्ह फॉरमॅट करा)", "Clear browser history (ब्राउझर इतिहास साफ करा)"], answer: 0 },
+                { q: "Why is the 'Move' option greyed out for some apps under Windows Settings -> Installed Apps?<br>(Windows Settings -> Installed Apps अंतर्गत काही ॲप्ससाठी 'Move' पर्याय ग्रे (निष्क्रिय) का असतो?)", options: ["Because core system apps (like Microsoft Edge) or traditional Win32 desktop programs do not support UWP app relocation (कारण कोर सिस्टम ॲप्स किंवा पारंपारिक Win32 डेस्कटॉप प्रोग्राम UWP ॲप स्थलांतरणास सपोर्ट करत नाहीत)", "Because the monitor is turned off (कारण मॉनिटर बंद आहे)", "Because there is too much free space on C: (कारण C: वर खूप जास्त मोकळी जागा आहे)", "Because the keyboard is wireless (कारण कीबोर्ड वायरलेस आहे)"], answer: 0 },
+                { q: "What is the cleanest method to relocate a traditional Win32 application (like MS Office or Adobe) to another drive?<br>(पारंपारिक Win32 ॲप्लिकेशन (जसे की MS Office किंवा Adobe) दुसऱ्या ड्राइव्हवर हलवण्याची सर्वात स्वच्छ पद्धत कोणती आहे?)", options: ["Uninstall it properly via Control Panel/Settings, then reinstall it and select the new drive path during setup (Control Panel/Settings द्वारे ते योग्यरित्या अनइन्स्टॉल करा, नंतर पुन्हा इन्स्टॉल करा आणि सेटअप दरम्यान नवीन ड्राइव्ह पाथ निवडा)", "Delete its desktop icon (त्याचा डेस्कटॉप आयकॉन डिलीट करा)", "Rename the .exe file (.exe फाइलचे नाव बदला)", "Restart the PC in Safe Mode (सेफ मोडमध्ये PC रीस्टार्ट करा)"], answer: 0 },
+                { q: "Which Windows tool helps free up space on the C: drive by automatically deleting temporary files and old Recycle Bin items?<br>(तात्पुरत्या फाइल्स आणि जुने रिसायकल बिन आयटम आपोआप हटवून C: ड्राइव्हवरील जागा मोकळी करण्यास कोणते विंडोज टूल मदत करते?)", options: ["Storage Sense / Disk Cleanup (cleanmgr) (स्टोरेज सेन्स / डिस्क क्लीनअप)", "Windows Media Player (विंडोज मीडिया प्लेअर)", "Snipping Tool (स्निपिंग टूल)", "Magnifier (मॅग्निफायर)"], answer: 0 }
+            ],
+                        "Set 9: Practical Maintenance Scenarios": [
+                { q: "A user complains their PC is extremely slow right after booting up, and 15 background programs open automatically. Which tool should you use first?<br>(वापरकर्ता तक्रार करतो की बूट झाल्यानंतर लगेच त्यांचा PC खूप धीमा होतो आणि १५ बॅकग्राउंड प्रोग्राम आपोआप उघडतात. तुम्ही सर्वात आधी कोणते टूल वापरावे?)", options: ["Task Manager (Ctrl + Shift + Esc) -> Startup tab to disable unnecessary startup apps (टास्क मॅनेजर -> Startup टॅब, अनावश्यक स्टार्टअप ॲप्स बंद करण्यासाठी)", "Outlook Scanpst.exe", "Disk Format tool", "Character Map"], answer: 0 },
+                { q: "A computer suddenly restarts with a Blue Screen (BSOD) every afternoon, and you need to find the exact driver or error code that caused the crash. Where do you look?<br>(दररोज दुपारी संगणक अचानक ब्लू स्क्रीन (BSOD) सह रीस्टार्ट होतो आणि क्रॅशला कारणीभूत असलेला नेमका ड्रायव्हर किंवा एरर कोड तुम्हाला शोधायचा आहे. तुम्ही कोठे पहाल?)", options: ["Event Viewer (eventvwr.msc) -> Windows Logs -> System (look for Critical/Error events around the crash time) (इव्हेंट व्ह्यूअर -> Windows Logs -> System)", "MS Paint -> File -> Open", "Recycle Bin -> Properties", "Notepad -> Help"], answer: 0 },
+                { q: "A user accidentally emptied their Outlook 'Deleted Items' folder and lost an important client email from yesterday. What should you do?<br>(वापरकर्त्याने चुकून त्यांचे आउटलुक 'Deleted Items' फोल्डर रिकामे केले आणि कालचा एक महत्त्वाचा क्लायंट ईमेल गमावला. तुम्ही काय करावे?)", options: ["Use 'Recover Deleted Items From Server/Folder' in Outlook or restore from a recent .pst backup (आउटलुकमध्ये 'Recover Deleted Items' वापरावे किंवा अलीकडील .pst बॅकअपमधून रिस्टोअर करावे)", "Run chkdsk /f on the C: drive (C: ड्राइव्हवर chkdsk /f चालवावे)", "Disable startup programs in Task Manager (टास्क मॅनेजरमध्ये स्टार्टअप प्रोग्राम बंद करावेत)", "Clean dust from the CPU fan (CPU फॅनमधील धूळ साफ करावी)"], answer: 0 },
+                { q: "You have a 1 TB hard drive with only one C: partition (900 GB free), and you want to create a separate D: partition for backups without formatting Windows. How do you do it?<br>(तुमच्याकडे फक्त एकच C: पार्टीशन (९०० GB मोकळी जागा) असलेला १ TB हार्ड ड्राइव्ह आहे आणि विंडोज फॉरमॅट न करता बॅकअपसाठी वेगळे D: पार्टीशन तयार करायचे आहे. तुम्ही ते कसे कराल?)", options: ["Open Disk Management (diskmgmt.msc) -> Right-click C: -> Shrink Volume -> Right-click the resulting Unallocated Space -> New Simple Volume (D:)", "Format the entire 1 TB drive (संपूर्ण १ TB ड्राइव्ह फॉरमॅट करा)", "Run Scanpst.exe (Scanpst.exe चालवा)", "Run an Antivirus Quick Scan (अँटीव्हायरस क्विक स्कॅन चालवा)"], answer: 0 },
+                { q: "After a power outage, Windows shows a message saying 'We found errors on this drive to prevent data loss, repair this drive now.' Which tool runs to fix this?<br>(वीज गेल्यानंतर विंडोज 'We found errors on this drive...' असा संदेश दाखवते. हे दुरुस्त करण्यासाठी कोणते टूल चालते?)", options: ["CHKDSK / Error Checking tool (chkdsk)", "Task Scheduler", "OneDrive Sync", "Outlook Archive"], answer: 0 },
+                { q: "A desktop PC's CPU temperature reaches 95°C during normal work, and the case feels hot. Which maintenance steps should you perform?<br>(सामान्य कामादरम्यान डेस्कटॉप PC चे CPU तापमान ९५°C पर्यंत पोहोचते आणि केस गरम वाटते. तुम्ही कोणती देखभाल पावले उचलावीत?)", options: ["Clean dust from fans/heatsinks with compressed air, organize loose cables for better airflow, and replace dried thermal paste (कॉम्प्रेस्ड एअरने पंखे/हीटसिंकमधील धूळ साफ करा, चांगल्या एअरफ्लोसाठी सैल केबल्स व्यवस्थित करा आणि सुकलेली थर्मल पेस्ट बदला)", "Run chkdsk /r (chkdsk /r चालवा)", "Move apps from C: to D: (C: वरून D: वर ॲप्स हलवा)", "Run Event Viewer (इव्हेंट व्ह्यूअर चालवा)"], answer: 0 },
+                { q: "An office computer has suspicious pop-ups and sluggish performance. You suspect a hidden rootkit virus. Which scan is most thorough?<br>(ऑफिस संगणकावर संशयास्पद पॉप-अप येतात आणि वेग मंदावला आहे. तुम्हाला लपलेल्या रूटकिट व्हायरसचा संशय आहे. कोणता स्कॅन सर्वात सखोल आहे?)", options: ["Update virus definitions and run a Full System Scan followed by Microsoft Defender Offline Scan (व्हायरस डेफिनिशन्स अपडेट करा आणि फुल सिस्टम स्कॅन आणि त्यानंतर मायक्रोसॉफ्ट डिफेंडर ऑफलाइन स्कॅन चालवा)", "Open Calculator and check RAM (कॅल्क्युलेटर उघडा आणि RAM तपासा)", "Compact the Outlook .pst file (आउटलुक .pst फाइल कॉम्पॅक्ट करा)", "Shrink the D: partition (D: पार्टीशन लहान करा)"], answer: 0 },
+                { q: "You want your Windows PC to automatically back up your Documents and Desktop folders every hour without you remembering to do it manually. Which feature do you configure?<br>(तुम्हाला मॅन्युअली लक्षात ठेवल्याशिवाय तुमच्या विंडोज PC ने दर तासाला Documents आणि Desktop फोल्डरचा आपोआप बॅकअप घ्यावा असे वाटते. तुम्ही कोणते वैशिष्ट्य कॉन्फिगर कराल?)", options: ["File History (connected to an external USB or network drive) (फाइल हिस्ट्री)", "Event Viewer (इव्हेंट व्ह्यूअर)", "Disk Defragmenter (डिस्क डीफ्रॅगमेंटर)", "Device Manager (डिव्हाइस मॅनेजर)"], answer: 0 },
+                { q: "In Task Manager, you notice 'Disk' usage is stuck at 100% constantly, making the PC unresponsive. Which column helps you identify which program is causing it?<br>(टास्क मॅनेजरमध्ये तुम्हाला 'Disk' वापर सतत १००% वर अडकलेला दिसतो, ज्यामुळे PC प्रतिसाद देत नाही. कोणता प्रोग्राम यास कारणीभूत आहे हे ओळखण्यासाठी कोणता कॉलम मदत करतो?)", options: ["Click the 'Disk' column header in the Processes tab to sort programs from highest to lowest disk usage (Processes टॅबमधील 'Disk' कॉलम हेडरवर क्लिक करून सर्वाधिक डिस्क वापरणारे प्रोग्राम वर आणावेत)", "Look at the Users tab (Users टॅब पहावा)", "Look at the Battery icon (बॅटरी आयकॉन पहावा)", "Open Outlook Inbox (आउटलुक इनबॉक्स उघडावा)"], answer: 0 },
+                { q: "When Outlook fails to open and displays the error 'Errors have been detected in the file outlook.pst', which utility resolves it?<br>(जेव्हा आउटलुक उघडण्यात अयशस्वी होते आणि 'Errors have been detected in the file outlook.pst' अशी त्रुटी दाखवते, तेव्हा कोणते टूल ते सोडवते?)", options: ["Inbox Repair Tool (Scanpst.exe)", "Disk Management (diskmgmt.msc)", "Task Manager (taskmgr.exe)", "System Configuration (msconfig)"], answer: 0 }
+            ],
+                       "Set 10: Comprehensive Chapter 16 Revision": [
+                { q: "Which NOS code corresponds to Chapter 16 ('Customize Operating System and maintain system application software') in the ICTSM syllabus?<br>(ICTSM अभ्यासक्रमातील Chapter 16 ('Customize Operating System and maintain system application software') साठी कोणता NOS कोड आहे?)", options: ["NOS: SSC/N9423", "NOS: SSC/N9422", "NOS: SSC/N9421", "NOS: SSC/N9424"], answer: 0 },
+                { q: "Which file extension is used by Microsoft Outlook for local personal folder backups?<br>(स्थानिक वैयक्तिक फोल्डर बॅकअपसाठी मायक्रोसॉफ्ट आउटलुकद्वारे कोणते फाइल एक्स्टेंशन वापरले जाते?)", options: [".pst", ".xlsx", ".iso", ".mp4"], answer: 0 },
+                { q: "Which command checks and repairs hard drive file system errors and bad sectors?<br>(हार्ड ड्राइव्ह फाइल सिस्टम त्रुटी आणि बॅड सेक्टर्स कोणती कमांड तपासते आणि दुरुस्त करते?)", options: ["chkdsk /f /r", "ipconfig /all", "sfc /scannow", "ping 127.0.0.1"], answer: 0 },
+                { q: "Which partition type is required on a legacy MBR disk to create more than 4 partitions?<br>(जुन्या MBR डिस्कवर ४ पेक्षा जास्त पार्टीशन तयार करण्यासाठी कोणत्या प्रकारच्या पार्टीशनची आवश्यकता असते?)", options: ["Extended Partition (containing Logical Drives) (एक्सटेंडेड पार्टीशन)", "Optical Partition (ऑप्टिकल पार्टीशन)", "Cache Partition (कॅशे पार्टीशन)", "BIOS Partition (BIOS पार्टीशन)"], answer: 0 },
+                { q: "Which keyboard shortcut directly opens Windows Task Manager?<br>(कोणता कीबोर्ड शॉर्टकट थेट विंडोज टास्क मॅनेजर उघडतो?)", options: ["Ctrl + Shift + Esc", "Ctrl + Shift + Delete", "Win + E", "Alt + Tab"], answer: 0 },
+                { q: "Which administrative tool logs system crashes, driver errors, and security audit events in Windows?<br>(विंडोजमध्ये सिस्टम क्रॅश, ड्रायव्हर त्रुटी आणि सुरक्षा ऑडिट इव्हेंट्सची नोंद कोणते प्रशासकीय टूल ठेवते?)", options: ["Event Viewer (eventvwr.msc) (इव्हेंट व्ह्यूअर)", "Disk Cleanup (cleanmgr.exe)", "Paint (mspaint.exe)", "Calculator (calc.exe)"], answer: 0 },
+                { q: "What is the ideal airflow path inside a desktop computer case?<br>(डेस्कटॉप संगणकाच्या केसमध्ये हवेचा आदर्श मार्ग कोणता आहे?)", options: ["Front/Bottom intake -> Rear/Top exhaust (पुढून/खालून हवा आत -> मागून/वरून गरम हवा बाहेर)", "Top intake -> Bottom exhaust", "All fans sealed with tape (सर्व पंखे टेपने बंद करणे)", "Rear intake -> Front exhaust"], answer: 0 },
+                { q: "Which scan type in Windows Security checks every file and folder across all drives on your PC?<br>(विंडोज सिक्युरिटीमधील कोणता स्कॅन प्रकार तुमच्या PC वरील सर्व ड्राइव्हवरील प्रत्येक फाइल आणि फोल्डर तपासतो?)", options: ["Full Scan (फुल स्कॅन)", "Quick Scan (क्विक स्कॅन)", "Network Scan (नेटवर्क स्कॅन)", "Monitor Scan (मॉनिटर स्कॅन)"], answer: 0 },
+                { q: "Where can you move installed Microsoft Store apps from C: to D: in Windows?<br>(विंडोजमध्ये इन्स्टॉल केलेले मायक्रोसॉफ्ट स्टोअर ॲप्स C: वरून D: वर कोठे हलवता येतात?)", options: ["Settings -> Apps -> Installed apps -> Move", "Event Viewer -> Windows Logs", "Outlook -> Deleted Items", "Device Manager -> Monitors"], answer: 0 },
+                { q: "Which Windows feature automatically creates hourly backups of user files to an external drive?<br>(बाह्य ड्राइव्हवर वापरकर्त्याच्या फाइल्सचा दर तासाला आपोआप बॅकअप कोणते विंडोज वैशिष्ट्य तयार करते?)", options: ["File History (फाइल हिस्ट्री)", "Task Manager (टास्क मॅनेजर)", "DiskPart (डिस्कपार्ट)", "Windows Firewall (विंडोज फायरवॉल)"], answer: 0 }
+            ]
+        };
+                 let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerHTML = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.answer;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.answer]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+
+              

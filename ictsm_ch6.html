@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICTSM - Chapter 6 MCQ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 0; }
+        header { background: #1e3a8a; color: white; text-align: center; padding: 18px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #1e293b; margin-top: 0; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .back-btn { display: inline-block; background: #64748b; color: white; text-decoration: none; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 15px; font-size: 14px; font-weight: bold; }
+        .timer-bar { display: flex; justify-content: space-between; background: #fef3c7; padding: 12px 15px; border-radius: 8px; font-weight: bold; color: #b45309; margin-bottom: 15px; border: 1px solid #f59e0b; }
+        .option-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; text-align: left; font-size: 15px; cursor: pointer; line-height: 1.4; }
+        .selected { background: #dbeafe !important; border-color: #2563eb !important; font-weight: bold; }
+        .next-btn { background: #16a34a; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+        .next-btn:hover { background: #15803d; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ICTSM - Chapter 6</h1>
+        <p>Recognize different types of Transistors and use it as Amplifiers in electronic circuit (NOS: SSC/N9413)</p>
+    </header>
+
+    <div class="container">
+        <div id="set-screen">
+            <a href="ictsm.html" class="back-btn">⬅ Back to Chapters</a>
+            <h2>Select Practice Set (1 to 10):</h2>
+            <div id="set-list"></div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="timer-bar">
+                <span id="q-counter">Question: 1 / 10</span>
+                <span id="timer">Time: 05:00</span>
+            </div>
+            <h3 id="question-text"></h3>
+            <div id="options-container"></div>
+            <button class="next-btn" onclick="nextQuestion()">Save & Next ➔</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2>Test Completed!</h2>
+            <h3 id="score-text"></h3>
+            <div id="review-container" style="text-align: left; margin: 15px 0;"></div>
+            <button class="btn" onclick="showScreen('set-screen')">Try Another Set</button>
+            <a href="ictsm.html" class="back-btn">Back to Chapters</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+                    "Set 1: Transistor Basics & Types": [
+                { q: "1. सिग्नलचे वर्धन (Amplification) आणि इलेक्ट्रॉनिक स्विचिंग करण्यासाठी वापरल्या जाणाऱ्या तीन टर्मिनलच्या सेमीकंडक्टर घटकास काय म्हणतात? (Which three-terminal semiconductor device is used for signal amplification and electronic switching?)", options: ["ट्रान्झिस्टर - बीजेटी (Transistor - BJT)", "डायोड (Diode)", "रेझिस्टर (Resistor)", "कॅपॅसिटर (Capacitor)"], ans: 0 },
+                { q: "2. ट्रान्झिस्टरच्या तीन टर्मिनल्सना कोणती नावे आहेत? (What are the three terminals of a Bipolar Junction Transistor - BJT?)", options: ["एमिटर (Emitter), बेस (Base) आणि कलेक्टर (Collector)", "ॲनोड, कॅथोड आणि गेट", "सोर्स, ड्रेन आणि गेट", "फेज, न्यूट्रल आणि अर्थ"], ans: 0 },
+                { q: "3. बीजेटी (BJT) चा पूर्ण अर्थ काय आहे? (What does BJT stand for?)", options: ["Bipolar Junction Transistor", "Basic Junction Terminal", "Binary Joint Transistor", "Base Junction Tube"], ans: 0 },
+                { q: "4. रचना व ध्रुवीयतेनुसार (Polarity) BJT चे मुख्य दोन प्रकार कोणते आहेत? (What are the two main types of BJT based on semiconductor layer arrangement?)", options: ["NPN आणि PNP ट्रान्झिस्टर", "P-चॅनेल आणि N-चॅनेल", "फॉरवर्ड आणि रिव्हर्स", "स्टॅटिक आणि डायनॅमिक"], ans: 0 },
+                { q: "5. ट्रान्झिस्टरच्या कोणत्या भागात डोपिंगचे (Doping) प्रमाण सर्वात जास्त असते? (Which region of a BJT is most heavily doped to supply charge carriers?)", options: ["एमिटर (Emitter)", "बेस (Base)", "कलेक्टर (Collector)", "सर्व समान असतात"], ans: 0 },
+                { q: "6. ट्रान्झिस्टरचा कोणता भाग भौतिकदृष्ट्या सर्वात मोठा (रुंद) असतो ज्यामुळे उष्णता सहज बाहेर पडते? (Which region of a BJT has the largest physical area to dissipate heat?)", options: ["कलेक्टर (Collector)", "बेस (Base)", "एमिटर (Emitter)", "जंक्शन (Junction)"], ans: 0 },
+                { q: "7. ट्रान्झिस्टरचा कोणता भाग अत्यंत पातळ आणि सर्वात कमी डोपिंग केलेला असतो? (Which region of a BJT is very thin and lightly doped?)", options: ["बेस (Base)", "एमिटर (Emitter)", "कलेक्टर (Collector)", "बॉडी (Body)"], ans: 0 },
+                { q: "8. ट्रान्झिस्टरच्या प्रतीक चिन्हामध्ये (Symbol) बाण (Arrow) नेहमी कोणत्या टर्मिनलवर दाखवलेला असतो? (On which terminal is the arrow always drawn in a BJT schematic symbol?)", options: ["एमिटर टर्मिनलवर (On the Emitter lead)", "कलेक्टर टर्मिनलवर (On the Collector lead)", "बेस टर्मिनलवर (On the Base lead)", "बाण नसतोच"], ans: 0 },
+                { q: "9. जर ट्रान्झिस्टरच्या चिन्हात एमिटरवरील बाण बाहेरच्या दिशेने (Pointing outward) असेल, तर तो कोणता ट्रान्झिस्टर आहे? (If the emitter arrow points outward in a transistor symbol, which type of transistor is it?)", options: ["NPN ट्रान्झिस्टर (Not Pointing In)", "PNP ट्रान्झिस्टर (Pointing In Proudly)", "JFET", "MOSFET"], ans: 0 },
+                { q: "10. ट्रान्झिस्टरमध्ये एकूण किती PN जंक्शन्स असतात? (How many PN junctions are present inside a single BJT?)", options: ["२ जंक्शन्स (Emitter-Base जंक्शन आणि Collector-Base जंक्शन)", "१ जंक्शन", "३ जंक्शन्स", "४ जंक्शन्स"], ans: 0 }
+            ],
+            "Set 2: Physical Appearance & Leads": [
+                { q: "11. लहान सिग्नल ॲम्प्लिफायर्समध्ये वापरल्या जाणाऱ्या काळ्या प्लॅस्टिक बॉडीच्या ट्रान्झिस्टरचे (उदा. BC547, 2N2222) पॅकेज कोणते असते? (What is the standard plastic package type for small-signal transistors like BC547?)", options: ["TO-92 पॅकेज", "TO-220 पॅकेज", "TO-3 पॅकेज", "DIP-8 पॅकेज"], ans: 0 },
+                { q: "12. मध्यम आणि उच्च पॉवर ट्रान्झिस्टर (उदा. TIP122, BD139) हीट सिंकवर बसवण्यासाठी कोणते पॅकेज वापरतात? (Which package with a metal mounting tab is commonly used for medium/high power transistors like TIP122?)", options: ["TO-220 किंवा TO-126 पॅकेज", "TO-92 पॅकेज", "SMD-0805", "DO-41"], ans: 0 },
+                { q: "13. उच्च पॉवर ऑडिओ ॲम्प्लिफायर व पॉवर सप्लायमध्ये वापरल्या जाणाऱ्या धातूच्या अंडाकृती पॅकेजला (उदा. 2N3055) काय म्हणतात? (What is the heavy-duty all-metal diamond-shaped package used for high-power transistors like 2N3055 called?)", options: ["TO-3 पॅकेज", "TO-92 पॅकेज", "SOT-23", "TO-18"], ans: 0 },
+                { q: "14. TO-3 धातूच्या पॅकेजमध्ये ट्रान्झिस्टरची धातूची बॉडी (Metal Case) स्वतः कोणते टर्मिनल असते? (In a TO-3 metal-can power transistor like 2N3055, which terminal is connected directly to the metal case?)", options: ["कलेक्टर (Collector)", "बेस (Base)", "एमिटर (Emitter)", "ग्राउंड (Ground)"], ans: 0 },
+                { q: "15. धातूच्या गोल कॅन पॅकेजच्या (TO-18 / TO-39 उदा. BC107, SL100) बाजूला असलेल्या छोट्या धातूच्या खाचेजवळील (Tab/Notch) पाय कोणता असतो? (On a metal-can TO-18/TO-39 transistor like BC107, which lead is located closest to the metal tab?)", options: ["एमिटर (Emitter)", "कलेक्टर (Collector)", "बेस (Base)", "शील्ड (Shield)"], ans: 0 },
+                { q: "16. BC547 (TO-92 पॅकेज) ची चपटी बाजू (Flat face) समोर धरून पाय खाली केल्यास डावीकडून उजवीकडे क्रमाने कोणते टर्मिनल्स असतात? (Looking at the flat face of a BC547 TO-92 transistor with leads pointing down, what is the pinout from left to right?)", options: ["Collector - Base - Emitter (C - B - E)", "Emitter - Base - Collector (E - B - C)", "Base - Collector - Emitter (B - C - E)", "Base - Emitter - Collector (B - E - C)"], ans: 0 },
+                { q: "17. प्रो-इलेक्ट्रॉन (European) नंबरिंग पद्धतीनुसार 'BC547' मधील पहिले अक्षर 'B' काय दर्शवते? (In Pro-Electron numbering like BC547, what semiconductor material does the first letter 'B' indicate?)", options: ["सिलिकॉन (Silicon - आणि 'A' म्हणजे Germanium)", "तांबे (Copper)", "बोरॉन (Boron)", "बॅटरी (Battery)"], ans: 0 },
+                { q: "18. अमेरिकन (JEDEC) पद्धतीनुसार नंबर सुरू होणाऱ्या ट्रान्झिस्टरच्या नावापुढे कोणती अक्षरे असतात? (Which prefix is used in JEDEC numbering for transistors, e.g., 2N3055, 2N2222?)", options: ["2N (कारण दोन PN जंक्शन्स असतात; 1N डायोडसाठी असते)", "1N", "BC", "IC"], ans: 0 },
+                { q: "19. जपानी (JIS) नंबरिंग पद्धतीनुसार NPN उच्च वारंवारता व ऑडिओ ट्रान्झिस्टरचे नंबर कशाने सुरू होतात? (In JIS numbering, which prefixes denote NPN transistors like 2SC1815 or 2SD880?)", options: ["2SC आणि 2SD (तर 2SA आणि 2SB हे PNP असतात)", "2SA आणि 2SB", "1N आणि 2N", "BC आणि BF"], ans: 0 },
+                { q: "20. कोणत्याही अज्ञात ट्रान्झिस्टरचे अचूक पिनआउट व कमाल रेटिंग तपासण्यासाठी सर्वात विश्वसनीय मार्ग कोणता? (What is the most reliable way to verify exact pinout and maximum ratings of any unknown transistor?)", options: ["उत्पादकाचे डेटाशीट (Manufacturer's Datasheet) आणि मल्टीमीटर चाचणी", "अंदाजे जोडणे", "फक्त आकार पाहणे", "वास घेणे"], ans: 0 }
+            ],
+                        "Set 3: Quick Testing with Multimeter": [
+                { q: "21. मल्टीमीटरने ट्रान्झिस्टर तपासताना कोणता मोड (Range) निवडला जातो? (Which mode is selected on a Digital Multimeter to quick-test a transistor?)", options: ["डायोड टेस्ट मोड (Diode Test Mode)", "AC व्होल्टेज मोड (ACV)", "10A करंट मोड (10A)", "फ्रिक्वेन्सी मोड (Hz)"], ans: 0 },
+                { q: "22. ट्रान्झिस्टर तपासताना त्याचे कोणते टर्मिनल इतर दोन्ही टर्मिनल्ससोबत फॉरवर्ड बायस रीडिंग (सुमारे 0.5V ते 0.7V) दाखवते? (Which transistor terminal shows a forward voltage drop of ~0.5V–0.7V with both of the other two terminals?)", options: ["बेस टर्मिनल (Base terminal)", "कलेक्टर टर्मिनल (Collector terminal)", "एमिटर टर्मिनल (Emitter terminal)", "कोणतेही नाही"], ans: 0 },
+                { q: "23. जर डिजिटल मल्टीमीटरची लाल प्रोब (+) बेसवर ठेवून काळी प्रोब (-) कलेक्टर व एमिटरवर लावल्यास 0.6V रीडिंग आले, तर तो कोणता ट्रान्झिस्टर आहे? (If keeping the Red probe on Base and touching Black probe to Collector and Emitter shows ~0.6V drop, what type of transistor is it?)", options: ["NPN ट्रान्झिस्टर (Base is P-type, Collector & Emitter are N-type)", "PNP ट्रान्झिस्टर", "खराब डायोड", "रेझिस्टर"], ans: 0 },
+                { q: "24. जर मल्टीमीटरची काळी प्रोब (-) बेसवर ठेवून लाल प्रोब (+) कलेक्टर व एमिटरवर लावल्यास 0.6V रीडिंग आले, तर तो कोणता ट्रान्झिस्टर आहे? (If keeping the Black probe on Base and touching Red probe to Collector and Emitter gives ~0.6V drop, what type of transistor is it?)", options: ["PNP ट्रान्झिस्टर (Base is N-type, Collector & Emitter are P-type)", "NPN ट्रान्झिस्टर", "फ्यूज", "कॅपॅसिटर"], ans: 0 },
+                { q: "25. चांगल्या ट्रान्झिस्टरमध्ये कलेक्टर (C) आणि एमिटर (E) यांमध्ये दोन्ही दिशांनी मल्टीमीटर लावल्यास काय रीडिंग दिसेल? (What reading should appear between Collector and Emitter in both probe directions on a healthy BJT?)", options: ["दोन्ही दिशांनी 'OL' (Open - अनंत रोध)", "दोन्ही दिशांनी 0.00 V व बीप आवाज", "एका दिशेने 0.7 V", "12 V"], ans: 0 },
+                { q: "26. ट्रान्झिस्टरचे 'बेस' ओळखल्यानंतर कलेक्टर (C) आणि एमिटर (E) कसे वेगळे ओळखले जातात? (After identifying the Base lead, how do you distinguish between Collector and Emitter using a DMM in diode mode?)", options: ["Base-Emitter (B-E) जंक्शनचा फॉरवर्ड व्होल्टेज ड्रॉप Base-Collector (B-C) पेक्षा किंचित जास्त (सुमारे 5–15 mV जास्त) असतो", "दोन्हीचा ड्रॉप शून्य असतो", "कलेक्टर नेहमी शॉर्ट असतो", "ओळखता येत नाही"], ans: 0 },
+                { q: "27. जर मल्टीमीटरने तपासताना कलेक्टर आणि एमिटर यांमध्ये '0.00' व्होल्टेज व बीप आवाज येत असेल, तर ट्रान्झिस्टरमध्ये कोणता दोष आहे? (If a multimeter shows '0.00' and continuous beep between Collector and Emitter, what is the fault?)", options: ["कलेक्टर-एमिटर जंक्शन शॉर्ट (Shorted) झाले आहे", "ट्रान्झिस्टर ओपन आहे", "ट्रान्झिस्टर चांगला आहे", "बॅटरी संपली आहे"], ans: 0 },
+                { q: "28. जर बेस आणि एमिटर यांमध्ये दोन्ही दिशांनी 'OL' (Open) दिसत असेल तर दोष कोणता? (If Base-Emitter shows 'OL' in both probe polarities, what is the defect?)", options: ["बेस-एमिटर जंक्शन आतून ओपन / तुटलेले आहे (Open B-E junction)", "ट्रान्झिस्टर शॉर्ट आहे", "गेन खूप जास्त आहे", "ट्रान्झिस्टर नवीन आहे"], ans: 0 },
+                { q: "29. डिजिटल मल्टीमीटरवरील 'hFE' सॉकेटचा उपयोग कशासाठी केला जातो? (What is the 'hFE' socket on a digital multimeter used for?)", options: ["ट्रान्झिस्टरचा डीसी करंट गेन (β) मोजण्यासाठी (To measure the DC current gain β of a transistor)", "AC व्होल्टेज मोजण्यासाठी", "कॅपॅसिटन्स मोजण्यासाठी", "इंडक्टन्स मोजण्यासाठी"], ans: 0 },
+                { q: "30. मल्टीमीटरच्या hFE सॉकेटमध्ये ट्रान्झिस्टर घालून गेन मोजताना कोणती काळजी घ्यावी? (What must be matched when inserting a transistor into the DMM's hFE test socket?)", options: ["NPN किंवा PNP विभाग आणि E, B, C पिन बरोबर त्याच छिद्रांमध्ये घालाव्यात", "कोणतेही पाय कसेही घालावेत", "हाय व्होल्टेज ट्रान्झिस्टरला 230V जोडावे", "काहीही काळजी घेऊ नये"], ans: 0 }
+            ],
+            "Set 4: Biasing & Operating Regions": [
+                { q: "31. ट्रान्झिस्टरला ॲम्प्लिफायर म्हणून कार्य करण्यासाठी कोणत्या कार्यक्षेत्रात (Operating Region) चालवले जाते? (In which operating region must a BJT be biased to work linearly as an amplifier?)", options: ["ॲक्टिव्ह रीजन (Active Region)", "कट-ऑफ रीजन (Cut-off Region)", "सॅच्युरेशन रीजन (Saturation Region)", "ब्रेकडाऊन रीजन (Breakdown Region)"], ans: 0 },
+                { q: "32. ॲक्टिव्ह रीजनमध्ये (Active Region) ट्रान्झिस्टरच्या दोन जंक्शन्सचे बायसिंग कसे असते? (What is the biasing state of the two junctions in the Active Region of a BJT?)", options: ["एमिटर-बेस जंक्शन फॉरवर्ड बायस आणि कलेक्टर-बेस जंक्शन रिव्हर्स बायस (E-B Forward Biased, C-B Reverse Biased)", "दोन्ही जंक्शन्स रिव्हर्स बायस", "दोन्ही जंक्शन्स फॉरवर्ड बायस", "E-B रिव्हर्स आणि C-B फॉरवर्ड बायस"], ans: 0 },
+                { q: "33. ट्रान्झिस्टरला 'ओपन स्विच' (OFF Switch) म्हणून चालवण्यासाठी कोणत्या रीजनमध्ये ठेवले जाते? (In which region is a transistor operated when used as an OFF/open switch?)", options: ["कट-ऑफ रीजन (Cut-off Region - दोन्ही जंक्शन्स रिव्हर्स बायस)", "सॅच्युरेशन रीजन (Saturation Region)", "ॲक्टिव्ह रीजन (Active Region)", "ब्रेकडाऊन रीजन"], ans: 0 },
+                { q: "34. ट्रान्झिस्टरला 'क्लोज्ड स्विच' (ON Switch) म्हणून चालवण्यासाठी कोणत्या रीजनमध्ये ठेवले जाते? (In which region is a transistor operated when used as a fully ON/closed switch?)", options: ["सॅच्युरेशन रीजन (Saturation Region - दोन्ही जंक्शन्स फॉरवर्ड बायस)", "कट-ऑफ रीजन (Cut-off Region)", "ॲक्टिव्ह रीजन", "झिरो रीजन"], ans: 0 },
+                { q: "35. ट्रान्झिस्टरमधील तीनही करंट्समधील (IE, IB, IC) अचूक गणितीय संबंध कोणता आहे? (What is the exact relationship among Emitter current IE, Base current IB, and Collector current IC?)", options: ["IE = IB + IC", "IC = IE + IB", "IB = IE + IC", "IE = IC - IB"], ans: 0 },
+                { q: "36. ट्रान्झिस्टरच्या डीसी लोड लाईनवरील (DC Load Line) स्थिर कार्यबिंदूला काय म्हणतात? (What is the steady DC operating point chosen on the DC load line of an amplifier called?)", options: ["क्यू-पॉईंट / क्विसेंट पॉईंट (Q-Point / Quiescent Point)", "नी पॉईंट (Knee Point)", "पिंच-ऑफ पॉईंट (Pinch-off Point)", "शॉर्ट पॉईंट (Short Point)"], ans: 0 },
+                { q: "37. क्लास-A (Class-A) ॲम्प्लिफायरसाठी Q-पॉईंट डीसी लोड लाईनवर कोठे निवडला जातो? (Where is the Q-point located on the DC load line for distortion-free Class-A amplification?)", options: ["लोड लाईनच्या बरोबर मध्यभागी (At the exact center of the DC load line)", "कट-ऑफ पॉईंटवर (At cut-off)", "सॅच्युरेशन पॉईंटवर (At saturation)", "लोड लाईनच्या बाहेर"], ans: 0 },
+                { q: "38. सर्वात जास्त थर्मल स्थिरता (Thermal Stability) देणारी बायसिंग पद्धत कोणती आहे? (Which biasing circuit provides the best Q-point stability against temperature and β variations?)", options: ["व्होल्टेज डिव्हायडर बायस / सेल्फ बायस (Voltage Divider Bias / Self Bias)", "फिक्स्ड बेस बायस (Fixed Base Bias)", "झिरो बायस (Zero Bias)", "फक्त बॅटरी बायस"], ans: 0 },
+                { q: "39. ट्रान्झिस्टरचे तापमान वाढल्यामुळे कलेक्टर करंट वाढत जाऊन ट्रान्झिस्टर जळून जाण्याच्या प्रक्रियेस काय म्हणतात? (What is the self-destructive cumulative rise in temperature and collector current in a BJT called?)", options: ["थर्मल रनअवे (Thermal Runaway)", "एव्हलँच इफेक्ट (Avalanche Effect)", "झेनर इफेक्ट (Zener Effect)", "स्किन इफेक्ट (Skin Effect)"], ans: 0 },
+                { q: "40. व्होल्टेज डिव्हायडर बायस सर्किटमध्ये थर्मल रनअवे रोखण्यासाठी एमिटरला कोणता घटक जोडला जातो? (Which component is connected in the emitter leg to provide negative feedback and prevent thermal runaway?)", options: ["एमिटर स्टॅबिलायझिंग रेझिस्टर (RE)", "डायोड", "फ्यूज", "इंडक्टर"], ans: 0 }
+            ],
+                   "Set 5: CB, CE, CC Configurations": [
+                { q: "41. ट्रान्झिस्टर ॲम्प्लिफायर जोडणीचे मुख्य तीन प्रकार (Configurations) कोणते आहेत? (What are the three basic circuit configurations of a BJT?)", options: ["कॉमन बेस (CB), कॉमन एमिटर (CE) आणि कॉमन कलेक्टर (CC)", "सिंगल फेज, टू फेज आणि थ्री फेज", "हाफ वेव्ह, फुल वेव्ह आणि ब्रिज", "सिरीज, पॅरॅलल आणि मिक्स्ड"], ans: 0 },
+                { q: "42. तिन्ही कॉन्फिगरेशनपैकी कोणते कॉन्फिगरेशन व्होल्टेज गेन आणि करंट गेन दोन्ही देते व सर्वाधिक वापरले जाते? (Which BJT configuration provides both high voltage gain and high current gain, making it the most widely used amplifier?)", options: ["कॉमन एमिटर (CE - Common Emitter)", "कॉमन बेस (CB - Common Base)", "कॉमन कलेक्टर (CC - Common Collector)", "कोणतेही नाही"], ans: 0 },
+                { q: "43. कॉमन एमिटर (CE) ॲम्प्लिफायरमध्ये इनपुट सिग्नल आणि आउटपुट सिग्नल यांमध्ये किती अंश फेज शिफ्ट (Phase Shift) होतो? (What is the phase difference between input and output signals in a Common Emitter amplifier?)", options: ["180° (आउटपुट सिग्नल इनपुटच्या उलटा / Inverted असतो)", "0° (In-phase)", "90°", "45°"], ans: 0 },
+                { q: "44. कॉमन कलेक्टर (CC) ॲम्प्लिफायरला दुसरे कोणते लोकप्रिय नाव दिले जाते? (By what other popular name is the Common Collector configuration known?)", options: ["एमिटर फॉलोअर (Emitter Follower)", "बेस फॉलोअर (Base Follower)", "व्होल्टेज डबलर (Voltage Doubler)", "फेज इन्व्हर्टर (Phase Inverter)"], ans: 0 },
+                { q: "45. कॉमन कलेक्टर (CC / Emitter Follower) चा व्होल्टेज गेन किती असतो आणि त्याचा मुख्य उपयोग काय? (What is the voltage gain of a Common Collector circuit, and what is its main application?)", options: ["व्होल्टेज गेन जवळपास 1 (Unity) असतो; मुख्य उपयोग इम्पिडन्स मॅचिंग / बफर (Impedance Matching / Buffer) साठी होतो", "व्होल्टेज गेन १००० असतो", "करंट गेन शून्य असतो", "व्होल्टेज रेग्युलेशनसाठी फक्त"], ans: 0 },
+                { q: "46. कोणत्या कॉन्फिगरेशनचा इनपुट इम्पिडन्स खूप कमी आणि आउटपुट इम्पिडन्स खूप जास्त असतो, तसेच करंट गेन (α) नेहमी 1 पेक्षा कमी असतो? (Which configuration has very low input impedance, high output impedance, and current gain less than unity?)", options: ["कॉमन बेस (CB - Common Base)", "कॉमन एमिटर (CE)", "कॉमन कलेक्टर (CC)", "डार्लिंग्टन पेअर"], ans: 0 },
+                { q: "47. कॉमन एमिटर (CE) मधील करंट गेन (β - बीटा) काढण्याचे सूत्र कोणते आहे? (What is the formula for DC current gain β in a Common Emitter configuration?)", options: ["β = IC / IB", "β = IC / IE", "β = IB / IC", "β = IE / IB"], ans: 0 },
+                { q: "48. कॉमन बेस (CB) मधील करंट गेन (α - अल्फा) काढण्याचे सूत्र कोणते आहे? (What is the formula for DC current gain α in a Common Base configuration?)", options: ["α = IC / IE", "α = IC / IB", "α = IE / IC", "α = IC × IB"], ans: 0 },
+                { q: "49. कॉमन कलेक्टर (CC) मधील करंट गेन (γ - गॅमा) किती असतो? (What is the current gain γ of a Common Collector configuration in terms of β?)", options: ["γ = IE / IB = 1 + β", "γ = β - 1", "γ = α", "γ = 0"], ans: 0 },
+                { q: "50. कोणत्या कॉन्फिगरेशनमध्ये इनपुट सिग्नल व आउटपुट सिग्नल यांमध्ये कोणताही फेज शिफ्ट (0° Phase Shift) होत नाही? (Which BJT configurations produce 0° phase shift between input and output signals?)", options: ["कॉमन बेस (CB) आणि कॉमन कलेक्टर (CC) दोन्ही", "फक्त कॉमन एमिटर (CE)", "कोणतेही नाही", "फक्त क्लास-C ॲम्प्लिफायर"], ans: 0 }
+            ],
+            "Set 6: Gain Calculations & Coupling": [
+                { q: "51. जर कॉमन एमिटर (CE) ट्रान्झिस्टरचा बेस करंट IB = 50 µA आणि कलेक्टर करंट IC = 5 mA (5000 µA) असेल, तर करंट गेन (β) किती असेल? (Calculate β if IB = 50 µA and IC = 5 mA.)", options: ["100", "10", "250", "0.01"], ans: 0 },
+                { q: "52. α आणि β यांतील अचूक रूपांतरण सूत्र कोणते आहे? (What is the exact relationship between β and α?)", options: ["β = α / (1 - α)", "β = (1 - α) / α", "β = α + 1", "β = α × 2"], ans: 0 },
+                { q: "53. ॲम्प्लिफायरचा व्होल्टेज गेन (AV) काढण्याचे सूत्र कोणते आहे? (What is the formula for Voltage Gain AV of an amplifier?)", options: ["AV = Vout / Vin (आउटपुट व्होल्टेज ÷ इनपुट व्होल्टेज)", "AV = Vout × Vin", "AV = Vin / Vout", "AV = Vout - Vin"], ans: 0 },
+                { q: "54. जर एका CE ॲम्प्लिफायरला 20 mV इनपुट सिग्नल दिल्यास आउटपुटला 2 V (2000 mV) सिग्नल मिळत असेल, तर व्होल्टेज गेन किती आहे? (If Vin = 20 mV and Vout = 2 V, what is the Voltage Gain?)", options: ["100", "10", "40", "200"], ans: 0 },
+                { q: "55. ॲम्प्लिफायरचा पॉवर गेन (AP) डेसिबल (dB) मध्ये मोजण्याचे सूत्र कोणते आहे? (What is the formula to express Power Gain in decibels - dB?)", options: ["AP(dB) = 10 log10(Pout / Pin)", "AP(dB) = 20 log10(Pout / Pin)", "AP(dB) = Pout + Pin", "AP(dB) = Pout / Pin"], ans: 0 },
+                { q: "56. व्होल्टेज गेन डेसिबल (dB) मध्ये मोजण्याचे सूत्र कोणते आहे? (What is the formula for expressing Voltage Gain in decibels - dB?)", options: ["AV(dB) = 20 log10(Vout / Vin)", "AV(dB) = 10 log10(Vout / Vin)", "AV(dB) = 20 × Vout", "AV(dB) = log(Vin)"], ans: 0 },
+                { q: "57. CE ॲम्प्लिफायरमध्ये एमिटर रेझिस्टर (RE) च्या समांतर जोडलेल्या 'एमिटर बायपास कॅपॅसिटर' (CE) चे कार्य काय असते? (What is the function of the Emitter Bypass Capacitor CE connected in parallel with RE in a CE amplifier?)", options: ["AC सिग्नलला ग्राउंडसाठी कमी रिॲक्टन्सचा मार्ग देऊन AC व्होल्टेज गेन वाढवणे (Bypasses AC signals to ground to increase AC voltage gain)", "DC व्होल्टेज शॉर्ट करणे", "सप्लाय बंद करणे", "उष्णता वाढवणे"], ans: 0 },
+                { q: "58. जर CE ॲम्प्लिफायरमधील एमिटर बायपास कॅपॅसिटर (CE) आतून ओपन झाला तर काय परिणाम होईल? (What happens if the emitter bypass capacitor CE becomes open in a CE amplifier?)", options: ["ॲम्प्लिफायरचा AC व्होल्टेज गेन लक्षणीयरीत्या कमी होईल (AC voltage gain drops significantly)", "ट्रान्झिस्टर जळून जाईल", "गेन अनंत होईल", "सप्लाय बंद पडेल"], ans: 0 },
+                { q: "59. ऑडिओ ॲम्प्लिफायरच्या दोन स्टेज जोडण्यासाठी सर्वात स्वस्त आणि लोकप्रिय कपलिंग पद्धत कोणती आहे? (Which coupling method is most economical and widely used in multi-stage audio amplifiers?)", options: ["आरसी कपलिंग (RC Coupling - Resistor-Capacitor Coupling)", "डायरेक्ट कपलिंग", "ऑप्टिकल कपलिंग", "मॅग्नेटिक कपलिंग"], ans: 0 },
+                { q: "60. अत्यंत उच्च करंट गेन (βT = β1 × β2) मिळवण्यासाठी दोन ट्रान्झिस्टर एकत्र जोडण्याच्या रचनेस काय म्हणतात? (What is the two-transistor configuration that provides an extremely high overall current gain β1 × β2 called?)", options: ["डार्लिंग्टन पेअर (Darlington Pair)", "पुश-पुल पेअर (Push-Pull Pair)", "ब्रिज पेअर", "झेनर पेअर"], ans: 0 }
+            ],
+                      "Set 7: Amplifier Classes & Feedback": [
+                { q: "61. संपूर्ण 360° इनपुट सायकलसाठी आउटपुट करंट वाहू देणाऱ्या व सर्वात कमी विकृती (Distortion) देणाऱ्या ॲम्प्लिफायरला काय म्हणतात? (Which amplifier conducts for the full 360° of the input cycle and gives the highest linearity/lowest distortion?)", options: ["क्लास-A ॲम्प्लिफायर (Class-A Amplifier)", "क्लास-B ॲम्प्लिफायर (Class-B Amplifier)", "क्लास-C ॲम्प्लिफायर (Class-C Amplifier)", "क्लास-D ॲम्प्लिफायर (Class-D Amplifier)"], ans: 0 },
+                { q: "62. कोणत्या ॲम्प्लिफायर वर्गाची कार्यक्षमता (Efficiency) सर्वात कमी (फक्त 25% ते 50%) असते? (Which amplifier class has the lowest power conversion efficiency, around 25% for resistive load and 50% transformer-coupled?)", options: ["क्लास-A ॲम्प्लिफायर (Class-A Amplifier)", "क्लास-B ॲम्प्लिफायर", "क्लास-C ॲम्प्लिफायर", "क्लास-D ॲम्प्लिफायर"], ans: 0 },
+                { q: "63. पुश-पुल (Push-Pull) ऑडिओ पॉवर ॲम्प्लिफायरमध्ये कोणता वर्ग वापरला जातो ज्यामध्ये दोन ट्रान्झिस्टर प्रत्येकी 180° सायकलसाठी काम करतात? (Which amplifier class uses two complementary/push-pull transistors, each conducting for 180° of the input cycle?)", options: ["क्लास-B किंवा क्लास-AB ॲम्प्लिफायर (Class-B or Class-AB Amplifier)", "क्लास-A ॲम्प्लिफायर", "क्लास-C ॲम्प्लिफायर", "सिंगल-एंडेड क्लास-A"], ans: 0 },
+                { q: "64. शुद्ध क्लास-B पुश-पुल ॲम्प्लिफायरमध्ये शून्य क्रॉसिंगजवळ (0.7V डेड झोनमुळे) निर्माण होणाऱ्या विकृतीस काय म्हणतात? (What is the distortion near the zero-crossing point in a pure Class-B amplifier caused by the 0.7V base-emitter threshold called?)", options: ["क्रॉसओव्हर डिस्टॉर्शन (Crossover Distortion)", "हार्मोनिक डिस्टॉर्शन", "फेज डिस्टॉर्शन", "फ्रिक्वेन्सी डिस्टॉर्शन"], ans: 0 },
+                { q: "65. क्रॉसओव्हर डिस्टॉर्शन (Crossover Distortion) दूर करण्यासाठी कोणता ॲम्प्लिफायर वर्ग वापरतात? (Which amplifier class eliminates crossover distortion by applying a small quiescent forward bias?)", options: ["क्लास-AB ॲम्प्लिफायर (Class-AB Amplifier)", "क्लास-C ॲम्प्लिफायर", "क्लास-B ॲम्प्लिफायर", "क्लास-E ॲम्प्लिफायर"], ans: 0 },
+                { q: "66. रेडिओ ट्रान्समीटरमधील ट्यून्ड RF पॉवर ॲम्प्लिफायरमध्ये (180° पेक्षा कमी कंडक्शन अँगल व 85% पेक्षा जास्त कार्यक्षमता) कोणता वर्ग वापरला जातो? (Which amplifier class conducts for less than 180° and is used in tuned RF transmitters for very high efficiency?)", options: ["क्लास-C ॲम्प्लिफायर (Class-C Amplifier)", "क्लास-A ॲम्प्लिफायर", "क्लास-AB ॲम्प्लिफायर", "क्लास-B ॲम्प्लिफायर"], ans: 0 },
+                { q: "67. ॲम्प्लिफायरमध्ये 'निगेटिव्ह फीडबॅक' (Negative Feedback) वापरण्याचा मुख्य फायदा कोणता? (What is the primary benefit of applying Negative Feedback in an amplifier circuit?)", options: ["गेन स्थिर होतो, बँडविड्थ वाढते आणि डिस्टॉर्शन व नॉईज कमी होतात (Stabilizes gain, increases bandwidth, and reduces distortion and noise)", "ऑसिलेशन सुरू होतात", "डिस्टॉर्शन वाढते", "बँडविड्थ कमी होते"], ans: 0 },
+                { q: "68. ऑसिलेटर (Oscillator) तयार करण्यासाठी कोणत्या प्रकारचे फीडबॅक वापरले जाते? (Which type of feedback is used in electronic Oscillators to sustain continuous oscillations?)", options: ["पॉझिटिव्ह / रीजनरेटिव्ह फीडबॅक (Positive / Regenerative Feedback)", "निगेटिव्ह फीडबॅक (Negative Feedback)", "झिरो फीडबॅक", "रिव्हर्स बायस"], ans: 0 },
+                { q: "69. कॉम्प्लिमेंटरी सिमेट्री (Complementary Symmetry) पुश-पुल ॲम्प्लिफायरमध्ये कोणते दोन ट्रान्झिस्टर वापरतात? (Which pair of transistors is used in a Complementary Symmetry push-pull amplifier?)", options: ["एक NPN आणि एक जुळणारा PNP ट्रान्झिस्टर (One NPN and one matched PNP transistor, e.g., TIP31 & TIP32)", "दोन NPN ट्रान्झिस्टर", "दोन PNP ट्रान्झिस्टर", "दोन झेनर डायोड"], ans: 0 },
+                { q: "70. ॲम्प्लिफायरचा फ्रिक्वेन्सी रिस्पॉन्स आलेख (Frequency Response Curve) कोणत्या दोन राशींमध्ये काढला जातो? (Between which two parameters is the frequency response curve of an amplifier plotted?)", options: ["व्होल्टेज गेन (dB मध्ये) आणि इनपुट सिग्नलची वारंवारता (Frequency)", "तापमान आणि वेळ", "करंट आणि वजन", "रोध आणि व्होल्टेज"], ans: 0 }
+            ],
+            "Set 8: Troubleshooting Amplifiers": [
+                { q: "71. CE ॲम्प्लिफायरची चाचणी करताना इनपुट सिग्नल देण्यासाठी कोणते उपकरण वापरले जाते? (Which lab instrument is used to feed a known sine-wave input signal to test an amplifier?)", options: ["फंक्शन जनरेटर / ऑडिओ सिग्नल जनरेटर (Function Generator / Audio Signal Generator)", "लॅक्टोमीटर (Lactometer)", "बॅरोमीटर (Barometer)", "मेगर (Megger)"], ans: 0 },
+                { q: "72. ॲम्प्लिफायरच्या आउटपुट सिग्नलचे वर्धन (Amplification) आणि क्लिपिंग (Clipping) प्रत्यक्ष पाहण्यासाठी कोणते उपकरण वापरतात? (Which instrument is used to observe the amplified output waveform and check for clipping distortion?)", options: ["सीआरओ / डीएसओ ऑसिलोस्कोप (CRO / DSO Oscilloscope)", "थर्मामीटर (Thermometer)", "हायड्रोमीटर (Hydrometer)", "कंटिन्युइटी टेस्टर"], ans: 0 },
+                { q: "73. जर ॲम्प्लिफायरला खूप मोठा इनपुट सिग्नल दिला, तर आउटपुट तरंगाची शिखरे सपाट कापली जातात, या दोषाला काय म्हणतात? (What is the distortion called when an overly large input signal causes the top and bottom peaks of the output waveform to flatten?)", options: ["क्लिपिंग डिस्टॉर्शन (Clipping Distortion)", "क्रॉसओव्हर डिस्टॉर्शन", "थर्मल रनअवे", "ओपन सर्किट"], ans: 0 },
+                { q: "74. चांगल्या ॲक्टिव्ह सिलिकॉन NPN CE ॲम्प्लिफायरमध्ये बेस-एमिटर व्होल्टेज (VBE) किती असते? (In a properly biased active Silicon NPN amplifier, what is the typical DC voltage difference VBE between Base and Emitter?)", options: ["सुमारे 0.6 V ते 0.7 V", "0.0 V", "12 V", "-5 V"], ans: 0 },
+                { q: "75. जर CE ॲम्प्लिफायरमध्ये कलेक्टर व्होल्टेज (VC) पूर्ण पुरवठा व्होल्टेजएवढे (VCC, उदा. 12V) दिसत असेल आणि आउटपुट सिग्नल शून्य असेल, तर ट्रान्झिस्टर कोणत्या स्थितीत आहे? (If the collector voltage VC equals the full supply voltage VCC with no output signal, what is the state of the transistor?)", options: ["ट्रान्झिस्टर कट-ऑफ (Cut-off) मध्ये आहे किंवा बेस बायस उघडा (Open) आहे", "ट्रान्झिस्टर सॅच्युरेशनमध्ये आहे", "कलेक्टर-एमिटर शॉर्ट आहे", "सप्लाय बंद आहे"], ans: 0 },
+                { q: "76. जर CE ॲम्प्लिफायरमध्ये कलेक्टर व्होल्टेज (VC) एमिटर व्होल्टेजच्या जवळपास समान (अत्यंत कमी, उदा. 0.2V) असेल, तर काय समजावे? (If VC is nearly equal to VE (~0.2V) in a CE amplifier, what does it indicate?)", options: ["ट्रान्झिस्टर सॅच्युरेशनमध्ये (Saturation) आहे किंवा कलेक्टर-एमिटर शॉर्ट आहे", "ट्रान्झिस्टर कट-ऑफमध्ये आहे", "सप्लाय व्होल्टेज जास्त आहे", "इनपुट कॅपॅसिटर ओपन आहे"], ans: 0 },
+                { q: "77. जर ॲम्प्लिफायरचे डीसी बायस व्होल्टेजेस बरोबर असतील, पण इनपुट सिग्नल पुढे जात नसेल तर कोणता घटक खराब असू शकतो? (If DC bias voltages are normal in an amplifier, but no AC signal reaches the base or output, which component is likely faulty?)", options: ["इनपुट किंवा आउटपुट कपलिंग कॅपॅसिटर आतून ओपन झाला आहे (Input or output coupling capacitor is open)", "ट्रान्सफॉर्मर जळाला आहे", "पॉवर फ्यूज उडाला आहे", "सप्लाय बंद आहे"], ans: 0 },
+                { q: "78. पॉवर ट्रान्झिस्टर अतिगरम होऊन जळू नये म्हणून कोणती उपाययोजना केली जाते? (What is done to prevent high-power transistors from overheating and burning out?)", options: ["ट्रान्झिस्टर योग्य आकाराच्या ॲल्युमिनियम हीट सिंकवर थर्मल पेस्ट लावून बसवला जातो", "ट्रान्झिस्टर कापडात गुंडाळला जातो", "प्लास्टिक बॉक्समध्ये हवाबंद ठेवला जातो", "व्होल्टेज दुप्पट केले जाते"], ans: 0 },
+                { q: "79. हीट सिंकवर धातूचा ट्रान्झिस्टर (उदा. TO-220 किंवा TO-3) बसवताना त्यामध्ये पातळ मायका शीट (Mica Washer) का वापरली जाते? (Why is a thin Mica insulator washer placed between a TO-220/TO-3 transistor tab and the aluminum heat sink?)", options: ["उष्णता हीट सिंककडे जाऊ देण्यासाठी पण विद्युत संपर्क (Electrical short) रोखण्यासाठी (Allows heat conduction while providing electrical insulation)", "वीज प्रवाहित करण्यासाठी", "वजन वाढवण्यासाठी", "काहीच कारण नाही"], ans: 0 },
+                { q: "80. ट्रान्झिस्टरचे 'डेटाशीट' तपासताना VCEO रेटिंग काय दर्शवते? (What does the VCEO specification in a transistor datasheet represent?)", options: ["बेस ओपन असताना कलेक्टर आणि एमिटर यांतील कमाल सुरक्षित व्होल्टेज (Maximum Collector-Emitter voltage with Base open)", "किमान करंट", "कमाल तापमान", "वारंवारता"], ans: 0 }
+            ],
+                      "Set 9: Safety Precautions": [
+                { q: "81. सर्किट बोर्डवर ट्रान्झिस्टर जोडण्यापूर्वी कोणती सर्वात महत्त्वाची खात्री करावी? (What is the most critical check before soldering a transistor into a circuit?)", options: ["डेटाशीट किंवा मल्टीमीटरच्या मदतीने Emitter, Base आणि Collector पिन तसेच NPN/PNP प्रकार बरोबर असल्याची खात्री करणे", "कोणताही पाय कोठेही जोडणे", "सप्लाय चालू ठेवणे", "ट्रान्झिस्टरचे पाय मुळापासून कापून टाकणे"], ans: 0 },
+                { q: "82. ट्रान्झिस्टरचे सोल्डरिंग करताना उष्णतेमुळे जंक्शन खराब होऊ नये म्हणून कोणती काळजी घ्यावी? (What precaution prevents heat damage to delicate transistor junctions during soldering?)", options: ["सोल्डरिंग आयर्न २-३ सेकंदांपेक्षा जास्त वेळ लावू नये आणि लीड्सवर हीट सिंक क्लिप लावावी", "३० सेकंद आयर्न धरून ठेवावे", "१०० वॅटचा मोठा आयर्न वापरावा", "फ्लक्स वापरू नये"], ans: 0 },
+                { q: "83. पॉवर ॲम्प्लिफायर चालू असताना उघड्या हाताने हीट सिंकला अचानक स्पर्श का करू नये? (Why should you avoid touching the heat sink of a running power amplifier with bare hands?)", options: ["हीट सिंक अत्यंत गरम होऊन बोटे भाजू शकतात तसेच इन्सुलेशन नसल्यास शॉक लागू शकतो", "हीट सिंक बर्फासारखा थंड असतो", "आवाज बंद होतो", "काहीच होत नाही"], ans: 0 },
+                { q: "84. पॉवर ॲम्प्लिफायर चालू करण्यापूर्वी आउटपुटला योग्य लोड / स्पीकर जोडलेला असणे का महत्त्वाचे आहे? (Why is it important to connect the proper load/speaker before powering ON a power amplifier?)", options: ["लोडशिवाय पूर्ण इनपुट दिल्यास आउटपुट ट्रान्झिस्टरवर अस्थिरता व अतिदाब येऊन ते खराब होऊ शकतात", "स्पीकरला वीज लागत नाही", "फंक्शन जनरेटर बंद पडतो", "काहीच होत नाही"], ans: 0 },
+                { q: "85. उच्च संवेदनशील ट्रान्झिस्टर (High-frequency RF transistors) हाताळताना कोणती काळजी घ्यावी? (What precaution should be taken while handling sensitive high-frequency transistors?)", options: ["स्थिर विद्युत प्रभार (ESD - Electrostatic Discharge) टाळण्यासाठी अँटी-स्टॅटिक रिस्ट स्ट्रॅप वापरावा", "लोकरीच्या कपड्यांवर घासावे", "प्लास्टिक पिशवीत रगडावे", "काहीही काळजी घेऊ नये"], ans: 0 },
+                { q: "86. ट्रान्झिस्टरचे पाय (Leads) वाकवताना कोणती काळजी घेणे आवश्यक आहे? (What care must be taken when bending transistor leads to fit PCB holes?)", options: ["प्लॅस्टिक किंवा धातूच्या बॉडीपासून किमान 2-3 मिमी अंतरावर नोज प्लायरने धरून हलके वाकवावे", "बॉडीच्या अगदी मुळाशी जोरात वाकवावे", "पाय ओढून लांब करावेत", "हातोडीने ठोकावे"], ans: 0 },
+                { q: "87. डीसी पॉवर सप्लायचा व्होल्टेज आणि करंट मर्यादा सेट केल्याशिवाय ॲम्प्लिफायरला सप्लाय का देऊ नये? (Why should DC power supply voltage and current limit be checked before connecting to an amplifier circuit?)", options: ["जास्त व्होल्टेज किंवा उलट्या पोलॅरिटीमुळे ट्रान्झिस्टर व कॅपॅसिटर क्षणार्धात जळून जातात", "व्होल्टेज आपोआप कमी होते", "फ्यूज मजबूत होतो", "काहीच होत नाही"], ans: 0 },
+                { q: "88. मल्टीमीटरने चालू परिपथात ट्रान्झिस्टरचे व्होल्टेज मोजताना प्रोब निसटून शेजारच्या पिनला स्पर्श झाल्यास काय होऊ शकते? (What happens if a multimeter probe slips and shorts two adjacent transistor pins while measuring live DC voltages?)", options: ["ट्रान्झिस्टर तत्काळ शॉर्ट होऊन जळू शकतो; म्हणून स्प्रिंग-हुक प्रोब किंवा इन्सुलेटेड टिप वापरावी", "अचूक गेन दिसतो", "मीटर चार्ज होते", "काहीच होत नाही"], ans: 0 },
+                { q: "89. थर्मल कंपाऊंड / हीट सिंक पेस्ट (Silicon Thermal Grease) वापरताना कोणती स्वच्छता पाळावी? (What hygiene/safety rule applies when using white silicon thermal paste on heat sinks?)", options: ["कमी व पातळ थर लावावा आणि काम झाल्यावर हात साबणाने स्वच्छ धुवावेत", "संपूर्ण सर्किट बोर्डवर फासावे", "डोळ्यांना व तोंडाला लावावे", "पाण्यात मिसळावे"], ans: 0 },
+                { q: "90. प्रयोगशाळेत सर्किट असेंब्ली आणि सोल्डरिंग करताना कोणती सुरक्षा साधने वापरावीत? (Which PPE must be worn during circuit assembly, component lead cutting, and soldering?)", options: ["सेफ्टी गॉगल्स, इन्सुलेटेड बूट आणि हवेशीर जागेत काम करणे", "सैल स्कार्फ व ओले हात", "अनवाणी पाय", "काहीही नाही"], ans: 0 }
+            ],
+            "Set 10: Revision & Key Concepts": [
+                { q: "91. सर्किट आकृतीमध्ये ट्रान्झिस्टर दर्शवण्यासाठी कोणते इंग्रजी अक्षर वापरले जाते? (Which reference designator letter is used to denote Transistors in electronic schematics?)", options: ["Q किंवा TR (उदा. Q1, Q2)", "D", "R", "L"], ans: 0 },
+                { q: "92. 'ट्रान्झिस्टर' (Transistor) हा शब्द कोणत्या दोन शब्दांपासून तयार झाला आहे? (From which two words is the term 'Transistor' derived?)", options: ["Transfer + Resistor (कमी रोधाच्या इनपुटकडून जास्त रोधाच्या आउटपुटकडे सिग्नल ट्रान्सफर करणे)", "Transformer + Capacitor", "Transmitter + Inductor", "Transport + Motor"], ans: 0 },
+                { q: "93. ट्रान्झिस्टरचा शोध कोणी लावला? (Who invented the point-contact / junction transistor at Bell Labs in 1947–48?)", options: ["जॉन बार्डीन, वॉल्टर ब्रॅटन आणि विल्यम शॉकली (John Bardeen, Walter Brattain, and William Shockley)", "थॉमस एडिसन", "ग्रॅहम बेल", "मायकेल फॅरेडे"], ans: 0 },
+                { q: "94. कॉमन एमिटर ॲम्प्लिफायरचा इनपुट इम्पिडन्स आणि आउटपुट इम्पिडन्स कसा असतो? (How are the input and output impedances of a Common Emitter amplifier?)", options: ["मध्यम इनपुट इम्पिडन्स (सुमारे 1 kΩ - 2 kΩ) आणि मध्यम/जास्त आउटपुट इम्पिडन्स (सुमारे 40 kΩ - 50 kΩ)", "शून्य इनपुट इम्पिडन्स", "अनंत इनपुट इम्पिडन्स", "दोन्ही शून्य असतात"], ans: 0 },
+                { q: "95. जर ट्रान्झिस्टरचा α = 0.99 असेल, तर β किती असेल? (If α = 0.99, what is the value of β = α / (1 - α)?)", options: ["99", "100", "50", "1"], ans: 0 },
+                { q: "96. खालीलपैकी कोणता लोकप्रिय मध्यम पॉवर NPN ट्रान्झिस्टर आहे? (Which of the following is a widely used general-purpose NPN transistor?)", options: ["BC547 / 2N2222 / SL100", "BC557 (हा PNP आहे)", "1N4007 (हा डायोड आहे)", "7805 (हा व्होल्टेज रेग्युलेटर IC आहे)"], ans: 0 },
+                { q: "97. खालीलपैकी कोणता लोकप्रिय PNP ट्रान्झिस्टर आहे? (Which of the following is a standard PNP small-signal transistor?)", options: ["BC557 / 2N2907 / SK100", "BC547", "2N3055", "1N4148"], ans: 0 },
+                { q: "98. ऑप्टोकपलर (Optocoupler) मध्ये LED सोबत प्रकाश ओळखण्यासाठी कोणता ट्रान्झिस्टर वापरलेला असतो? (Which light-sensitive transistor is paired with an IR LED inside a standard Optocoupler IC like PC817?)", options: ["फोटोट्रान्झिस्टर (Phototransistor)", "पॉवर ट्रान्झिस्टर", "युनिजंक्शन ट्रान्झिस्टर (UJT)", "ट्रायॲक (TRIAC)"], ans: 0 },
+                { q: "99. ॲम्प्लिफायरमध्ये कपलिंग कॅपॅसिटरचे मुख्य कार्य काय असते? (What is the primary role of a coupling capacitor between two amplifier stages?)", options: ["AC सिग्नल पुढे जाऊ देणे आणि एका स्टेजचा DC बायस व्होल्टेज दुसऱ्या स्टेजमध्ये जाण्यापासून रोखणे", "DC करंट वाढवणे", "वीज पुरवठा शॉर्ट करणे", "फक्त उष्णता कमी करणे"], ans: 0 },
+                { q: "100. या पाठाचा (ICTSM Chapter 6) मुख्य कौशल्य कोड (NOS Code) कोणता आहे? (What is the NOS code for ICTSM Chapter 6?)", options: ["SSC/N9413", "SSC/N9412", "MIN/N3101", "SSC/N9414"], ans: 0 }
+            ]
+        };
+                   let currentSet = [];
+        let currentIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 300;
+
+        const setListDiv = document.getElementById("set-list");
+        Object.keys(quizData).forEach((setName) => {
+            const btn = document.createElement("button");
+            btn.className = "btn";
+            btn.innerText = setName;
+            btn.onclick = () => startQuiz(setName);
+            setListDiv.appendChild(btn);
+        });
+
+        function showScreen(screenId) {
+            document.getElementById("set-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function startQuiz(setName) {
+            currentSet = quizData[setName];
+            currentIndex = 0;
+            userAnswers = [];
+            timeLeft = 300;
+            showScreen("quiz-screen");
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const qObj = currentSet[currentIndex];
+            document.getElementById("q-counter").innerText = `Question: ${currentIndex + 1} / ${currentSet.length}`;
+            document.getElementById("question-text").innerText = qObj.q;
+            const optionsDiv = document.getElementById("options-container");
+            optionsDiv.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    selectedOption = idx;
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            userAnswers.push(selectedOption);
+            currentIndex++;
+            if (currentIndex < currentSet.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen("result-screen");
+            let score = 0;
+            const reviewDiv = document.getElementById("review-container");
+            reviewDiv.innerHTML = "";
+
+            currentSet.forEach((qObj, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns !== null && userAns !== undefined && userAns === qObj.ans;
+                if (isCorrect) score++;
+
+                const userAnsText = (userAns !== null && userAns !== undefined) ? qObj.options[userAns] : "Not Answered";
+
+                const card = document.createElement("div");
+                card.style.background = isCorrect ? "#dcfce7" : "#fee2e2";
+                card.style.border = isCorrect ? "2px solid #22c55e" : "2px solid #ef4444";
+                card.style.padding = "12px";
+                card.style.marginBottom = "12px";
+                card.style.borderRadius = "8px";
+
+                card.innerHTML = `
+                    <p style="margin-top:0;"><strong>${qObj.q}</strong></p>
+                    <p style="color: ${isCorrect ? '#15803d' : '#b91c1c'}; font-weight: bold;">
+                        तुमचे उत्तर: ${userAnsText} ${isCorrect ? "✅" : "❌"}
+                    </p>
+                    ${!isCorrect ? `<p style="color: #15803d; margin-bottom:0;"><strong>बरोबर उत्तर:</strong> ${qObj.options[qObj.ans]}</p>` : ""}
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            document.getElementById("score-text").innerText = `तुमचा स्कोअर: ${score} / ${currentSet.length}`;
+        }
+    </script>
+</body>
+</html>
+      
+            
